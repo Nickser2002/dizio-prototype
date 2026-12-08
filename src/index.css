@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #FAF9FC;
+    color: #3F2B46;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.dizio-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(63, 43, 70, 0.09);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(63, 43, 70, 0.09);
+}
+
+.hairline-l {
+  border-left: 1px solid rgba(63, 43, 70, 0.09);
+}
+
+.hairline-r {
+  border-right: 1px solid rgba(63, 43, 70, 0.09);
+}
+
+/* Smooth fade-in */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
