@@ -314,7 +314,6 @@ export default function App() {
   ];
 
   const STUDIO_URL = 'https://nickser2002.github.io/dizio-studio/';
-  const ROADMAP_URL = 'https://nickser2002.github.io/dizio-roadmap/';
 
   return (
     <div className="min-h-screen bg-[#FAF9FC] text-[#3F2B46] flex flex-col">
@@ -347,15 +346,6 @@ export default function App() {
             >
               Метки спринтов: {showSprintScope ? 'ВКЛ' : 'ВЫКЛ'}
             </button>
-            <a
-              href={ROADMAP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#D7C6FF] hover:text-white transition inline-flex items-center gap-1 text-[11px] font-medium"
-            >
-              <span>Дорожная карта</span>
-              <Solar.ArrowUpRight className="w-3 h-3" />
-            </a>
           </div>
         </div>
       </div>
@@ -509,14 +499,6 @@ export default function App() {
                 </span>
                 <span>{currentSprintMeta.desc}</span>
               </div>
-              <a
-                href={ROADMAP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[12px] font-medium underline underline-offset-4 hover:opacity-80 shrink-0"
-              >
-                Смотреть в дорожной карте ↗
-              </a>
             </div>
           </div>
         )}
