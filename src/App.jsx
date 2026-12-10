@@ -64,6 +64,7 @@ export default function App() {
   const [managerModal, setManagerModal] = useState(null);
   const [mediaModal, setMediaModal] = useState(null);
   const [toast, setToast] = useState(null);
+  const [showSprintScope, setShowSprintScope] = useState(true);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -222,34 +223,157 @@ export default function App() {
     cart,
     favorites,
     onToggleFavorite,
+    showSprintScope,
   };
 
+  const ROUTE_SPRINT_META = {
+    home: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Основная главная страница MVP (блоки 01–10 входят в базовую стоимость; переход в подборки и трекер — этапы Спринтов 2–3).',
+    },
+    catalog: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Каталог 73 моделей с живыми карточками (4 ракурса, смена обивки, наличие, добавление в корзину и избранное).',
+    },
+    product: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Карточка модели с 3 категориями ткани (₽/м и циклы), параметрами по типу изделия и добавлением в корзину.',
+    },
+    cart: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Корзина-комплектация на несколько позиций с суммой с НДС 20%, объёмом м³ и отправкой менеджеру без онлайн-оплаты.',
+    },
+    projects: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Раздел цельных реализованных проектов HoReCa с переходом в кейсы залов.',
+    },
+    project: {
+      sprint: 1,
+      badge: 'Спринт 1 · Базовая версия (156 000 ₽)',
+      short: 'С1',
+      desc: 'Кейс объекта с паспортом зала, прямой речью дизайнера, сравнением рендера с реальностью и товарами в корзину.',
+    },
+    designers: {
+      sprint: 2,
+      badge: 'Спринт 2 · Вне базовой цены Спринта 1',
+      short: 'С2',
+      desc: 'Отдельная страница для дизайнеров: 3D-библиотека (73 модели + техпаспорта) и физический сэмпл-бокс лицевых материалов. Оценивается в Спринте 2.',
+    },
+    collections: {
+      sprint: 2,
+      badge: 'Спринт 2 · Вне базовой цены Спринта 1',
+      short: 'С2',
+      desc: 'Готовые подборки под ключ (кофейня, бистро, ресторан, отель) с добавлением сета в корзину. Оценивается в Спринте 2.',
+    },
+    delivery: {
+      sprint: 3,
+      badge: 'Спринт 3 · Вне базовой цены Спринта 1',
+      short: 'С3',
+      desc: 'Отдельная страница «Сроки, счёт с НДС 20%, доставка и гарантия 36 месяцев». Расширение многостраничника в Спринте 3.',
+    },
+    map: {
+      sprint: 3,
+      badge: 'Спринт 3 · Вне базовой цены Спринта 1',
+      short: 'С3',
+      desc: 'Интерактивная карта объектов Dizio по городам России. Отдельная задача Спринта 3.',
+    },
+    media: {
+      sprint: 3,
+      badge: 'Спринт 3 · Вне базовой цены Спринта 1',
+      short: 'С3',
+      desc: 'Раздел статей, разборов тканей и шаблон статьи (блог). Расширение сайта в Спринте 3.',
+    },
+    tracker: {
+      sprint: 3,
+      badge: 'Спринт 3 · Вне базовой цены Спринта 1',
+      short: 'С3',
+      desc: 'Трекер этапов производства заказа + Telegram Mini App. Отдельный этап Спринта 3.',
+    },
+  };
+
+  const currentSprintMeta = ROUTE_SPRINT_META[route.page] || ROUTE_SPRINT_META.home;
+
   const headerNav = [
-    { id: 'catalog', label: 'Каталог', dest: { page: 'catalog', category: 'Все' }, match: ['catalog', 'product'] },
-    { id: 'projects', label: 'Проекты', dest: { page: 'projects' }, match: ['projects', 'project'] },
-    { id: 'collections', label: 'Подборки', dest: { page: 'collections' }, match: ['collections'] },
-    { id: 'designers', label: 'Дизайнерам и 3D', dest: { page: 'designers' }, match: ['designers'] },
-    { id: 'delivery', label: 'Доставка и гарантия', dest: { page: 'delivery' }, match: ['delivery'] },
-    { id: 'media', label: 'Медиа', dest: { page: 'media' }, match: ['media'] },
-    { id: 'tracker', label: 'Трекер заказа', dest: { page: 'tracker' }, match: ['tracker'] },
+    { id: 'catalog', label: 'Каталог', sprint: 1, dest: { page: 'catalog', category: 'Все' }, match: ['catalog', 'product'] },
+    { id: 'projects', label: 'Проекты', sprint: 1, dest: { page: 'projects' }, match: ['projects', 'project'] },
+    { id: 'collections', label: 'Подборки', sprint: 2, dest: { page: 'collections' }, match: ['collections'] },
+    { id: 'designers', label: 'Дизайнерам', sprint: 2, dest: { page: 'designers' }, match: ['designers'] },
+    { id: 'delivery', label: 'Доставка', sprint: 3, dest: { page: 'delivery' }, match: ['delivery'] },
+    { id: 'media', label: 'Медиа', sprint: 3, dest: { page: 'media' }, match: ['media'] },
+    { id: 'tracker', label: 'Трекер', sprint: 3, dest: { page: 'tracker' }, match: ['tracker'] },
   ];
+
+  const STUDIO_URL = 'https://nickser2002.github.io/dizio-studio/';
+  const ROADMAP_URL = 'https://nickser2002.github.io/dizio-roadmap/';
 
   return (
     <div className="min-h-screen bg-[#FAF9FC] text-[#3F2B46] flex flex-col">
+      {/* Executive Sprint Scope Bar (helps stakeholders distinguish Sprint 1 base vs Sprint 2–4 growth) */}
+      <div className="bg-[#3F2B46] text-white text-[11.5px]">
+        <div className="dizio-container px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-white/65 font-medium">Прототип многостраничника:</span>
+            <span
+              className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                currentSprintMeta.sprint === 1
+                  ? 'bg-[#236B4E] text-white'
+                  : currentSprintMeta.sprint === 2
+                  ? 'bg-[#6B3CF5] text-white'
+                  : 'bg-white/15 text-[#E5D9FF]'
+              }`}
+            >
+              {currentSprintMeta.badge}
+            </span>
+            <span className="hidden lg:inline text-white/75 text-[11px]">
+              · С1 = база 156 000 ₽ · С2 / С3 / С4 = следующие спринты по дорожной карте
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowSprintScope((v) => !v)}
+              className="px-2.5 py-0.5 rounded-full bg-white/12 hover:bg-white/20 text-white text-[11px] font-medium transition"
+            >
+              Метки спринтов: {showSprintScope ? 'ВКЛ' : 'ВЫКЛ'}
+            </button>
+            <a
+              href={ROADMAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#D7C6FF] hover:text-white transition inline-flex items-center gap-1 text-[11px] font-medium"
+            >
+              <span>Дорожная карта и цены</span>
+              <Solar.ArrowUpRight className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Multi-Page Functional Sticky Header */}
       <header className="sticky top-0 z-30 bg-[#FAF9FC]/92 backdrop-blur-md hairline-b">
-        <div className="dizio-container h-[60px] px-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
+        <div className="dizio-container h-[60px] px-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-5 min-w-0">
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
               className="flex items-center shrink-0"
               aria-label="На главную Dizio"
             >
-              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[18px] w-auto" />
+              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[17px] w-auto" />
             </button>
 
-            <nav className="hidden xl:flex items-center gap-5 text-[12px]">
+            <nav className="hidden xl:flex items-center gap-3.5 text-[12px]">
               {headerNav.map((item) => {
                 const isActive = item.match.includes(route.page);
                 return (
@@ -257,36 +381,49 @@ export default function App() {
                     key={item.id}
                     type="button"
                     onClick={() => navigate(item.dest)}
-                    className={`transition whitespace-nowrap ${
+                    className={`transition whitespace-nowrap inline-flex items-center gap-1 ${
                       isActive
                         ? 'font-medium text-[#3F2B46]'
                         : 'text-[#69576F] hover:text-[#3F2B46]'
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {showSprintScope && (
+                      <span
+                        className={`text-[9.5px] font-semibold px-1.5 py-[1px] rounded-full leading-tight ${
+                          item.sprint === 1
+                            ? 'bg-[#E7F4EE] text-[#1F6A4C]'
+                            : item.sprint === 2
+                            ? 'bg-[#EFE9FE] text-[#6B3CF5]'
+                            : 'bg-[#F0ECF7] text-[#69576F]'
+                        }`}
+                      >
+                        С{item.sprint}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Quick Search */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[12px] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-1.5"
+              className="w-8 h-8 rounded-full bg-[#F6F4F9] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
               aria-label="Поиск по каталогу и сайту"
+              title="Поиск по сайту (⌘K)"
             >
               <Solar.Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Поиск</span>
             </button>
 
             {/* Favorites Drawer Button */}
             <button
               type="button"
               onClick={() => setFavoritesOpen(true)}
-              className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-1.5 tabular-nums"
+              className="rounded-full bg-[#F6F4F9] px-2.5 py-1.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-1 tabular-nums"
               aria-label="Избранные модели"
             >
               <Solar.Heart className="w-3.5 h-3.5 text-[#3F2B46]" />
@@ -297,7 +434,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate({ page: 'cart' })}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition flex items-center gap-1.5 tabular-nums ${
+              className={`rounded-full px-3 py-1.5 text-[12px] font-medium transition flex items-center gap-1.5 tabular-nums whitespace-nowrap ${
                 route.page === 'cart'
                   ? 'bg-[#6B3CF5] text-white'
                   : 'bg-[#EDE7F5] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white'
@@ -305,28 +442,41 @@ export default function App() {
             >
               <Solar.Cart className="w-3.5 h-3.5" />
               <span>Корзина · {cartPositionsCount}</span>
-              {cartUnitsCount > 0 && (
-                <span className="hidden md:inline text-[11px] opacity-80">
-                  ({cartUnitsCount} шт.)
+            </button>
+
+            {/* Direct Link to Dizio Studio / Личный кабинет (visible right in Header!) */}
+            <a
+              href={STUDIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#F6F4F9] hover:bg-[#EDE7F5] px-3 py-1.5 text-[12px] font-medium text-[#3F2B46] transition whitespace-nowrap"
+              title="Перейти в сервис комплектации Dizio Studio (Спринт 4)"
+            >
+              <Solar.User className="w-3.5 h-3.5 text-[#6B3CF5]" />
+              <span>Личный кабинет</span>
+              {showSprintScope && (
+                <span className="text-[9.5px] font-semibold px-1.5 py-[1px] rounded-full bg-[#3F2B46] text-white leading-tight">
+                  С4
                 </span>
               )}
-            </button>
+              <Solar.ArrowUpRight className="w-3 h-3 text-[#9C90A2]" />
+            </a>
 
             {/* Direct Manager Contact Button (NO Quiz on Main Path) */}
             <button
               type="button"
               onClick={() => onOpenManager({ contextNote: `Страница: ${route.page}` })}
-              className="hidden sm:flex rounded-full bg-[#3F2B46] px-4 py-1.5 text-[12px] font-medium text-white hover:bg-[#2d1d33] transition items-center gap-1.5"
+              className="hidden md:flex rounded-full bg-[#3F2B46] px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#2d1d33] transition items-center gap-1.5 whitespace-nowrap"
             >
               <Solar.Chat className="w-3.5 h-3.5" />
-              <span>Написать менеджеру</span>
+              <span>Менеджер</span>
             </button>
 
             {/* Full Sitemap Burger Menu */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="w-9 h-9 rounded-full bg-[#F6F4F9] hover:bg-[#EDE7F5] flex items-center justify-center text-[#3F2B46] transition"
+              className="w-8 h-8 rounded-full bg-[#F6F4F9] hover:bg-[#EDE7F5] flex items-center justify-center text-[#3F2B46] transition"
               aria-label="Открыть карту сайта"
             >
               <Solar.Menu className="w-4 h-4" />
@@ -337,6 +487,39 @@ export default function App() {
 
       {/* Active Route (All 12 Multi-Page Routes) */}
       <main className="flex-1">
+        {/* Contextual Page Sprint Banner for all non-home routes when Sprint Scope mode is ON */}
+        {showSprintScope && route.page !== 'home' && (
+          <div className="dizio-container px-[10px] pt-5">
+            <div
+              className={`rounded-[20px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 ${
+                currentSprintMeta.sprint === 1
+                  ? 'bg-[#EAF5F0] text-[#1D5B42]'
+                  : 'bg-[#EFE9FE] text-[#3F2B46]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2.5 text-[12.5px]">
+                <span
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                    currentSprintMeta.sprint === 1
+                      ? 'bg-[#1F6A4C] text-white'
+                      : 'bg-[#6B3CF5] text-white'
+                  }`}
+                >
+                  {currentSprintMeta.badge}
+                </span>
+                <span>{currentSprintMeta.desc}</span>
+              </div>
+              <a
+                href={ROADMAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[12px] font-medium underline underline-offset-4 hover:opacity-80 shrink-0"
+              >
+                Смотреть в дорожной карте ↗
+              </a>
+            </div>
+          </div>
+        )}
         {route.page === 'home' && (
           <HomePage
             {...sharedPageProps}

@@ -31,14 +31,14 @@ export function MenuOverlay({
   onOpenFavorites,
 }) {
   const navItems = [
-    { num: '01', label: 'Каталог мебели', badge: '73 SKU', dest: { page: 'catalog', category: 'Все' } },
-    { num: '02', label: 'Готовые подборки залов', badge: '4 сета', dest: { page: 'collections' } },
-    { num: '03', label: 'Выполненные проекты', badge: '10 залов', dest: { page: 'projects' } },
-    { num: '04', label: 'Дизайнерам, 3D и сэмпл-бокс', badge: '3ds Max · PDF', dest: { page: 'designers' } },
-    { num: '05', label: 'Доставка, оплата с НДС и гарантия', badge: '36 мес.', dest: { page: 'delivery' } },
-    { num: '06', label: 'Карта объектов по России', badge: 'РФ и СНГ', dest: { page: 'map' } },
-    { num: '07', label: 'Медиа, статьи и подкаст', badge: 'Журнал', dest: { page: 'media' } },
-    { num: '08', label: 'Трекер заказа в производстве', badge: 'Telegram QR', dest: { page: 'tracker' } },
+    { num: '01', label: 'Каталог мебели', badge: 'Спринт 1 · 73 SKU', dest: { page: 'catalog', category: 'Все' } },
+    { num: '02', label: 'Выполненные проекты', badge: 'Спринт 1 · 10 залов', dest: { page: 'projects' } },
+    { num: '03', label: 'Готовые подборки залов', badge: 'Спринт 2 · 4 сета', dest: { page: 'collections' } },
+    { num: '04', label: 'Дизайнерам, 3D и сэмпл-бокс', badge: 'Спринт 2 · 3ds Max', dest: { page: 'designers' } },
+    { num: '05', label: 'Доставка, оплата с НДС и гарантия', badge: 'Спринт 3 · 36 мес.', dest: { page: 'delivery' } },
+    { num: '06', label: 'Карта объектов по России', badge: 'Спринт 3 · РФ и СНГ', dest: { page: 'map' } },
+    { num: '07', label: 'Медиа, статьи и подкаст', badge: 'Спринт 3 · Журнал', dest: { page: 'media' } },
+    { num: '08', label: 'Трекер заказа в производстве', badge: 'Спринт 3 · Telegram QR', dest: { page: 'tracker' } },
   ];
 
   return (
@@ -80,6 +80,16 @@ export function MenuOverlay({
             <Solar.Cart className="w-3.5 h-3.5 text-[#6B3CF5]" />
             <span>Корзина · {cartCount}</span>
           </button>
+
+          <a
+            href="https://nickser2002.github.io/dizio-studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#EFE9FE] px-4 py-2 text-[12px] font-medium text-[#6B3CF5] hover:bg-[#6B3CF5] hover:text-white transition flex items-center gap-2"
+          >
+            <Solar.User className="w-3.5 h-3.5" />
+            <span>Личный кабинет · Dizio Studio (С4) ↗</span>
+          </a>
 
           <button
             type="button"

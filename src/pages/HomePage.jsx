@@ -216,6 +216,26 @@ function QuickShowcaseCard({
   );
 }
 
+function SprintSectionBadge({ show, num, label, extra }) {
+  if (!show) return null;
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-2 text-[11.5px]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F4EE] px-3 py-1 font-medium text-[#1F6A4C]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#1F6A4C]" />
+        <span>Спринт 1 · Входит в базовую версию (156 000 ₽)</span>
+      </span>
+      <span className="text-[#69576F]">
+        Блок {num} — {label}
+      </span>
+      {extra && (
+        <span className="rounded-full bg-[#EFE9FE] px-2.5 py-1 font-medium text-[#6B3CF5]">
+          {extra}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function HomePage({
   onNavigate,
   onAddToCart,
@@ -224,6 +244,7 @@ export default function HomePage({
   onToast,
   favorites = [],
   onToggleFavorite,
+  showSprintScope = true,
 }) {
   // Block 02 Projects Slider
   const sliderProjects = PROJECTS.slice(0, 4);
@@ -265,7 +286,13 @@ export default function HomePage({
       {/* ====================================================== */}
       {/* 01 · HERO + OBVIOUS 6-CATEGORY GRID                    */}
       {/* ====================================================== */}
-      <section className="dizio-container pt-14 px-[10px]">
+      <section className="dizio-container pt-8 px-[10px]">
+        <SprintSectionBadge
+          show={showSprintScope}
+          num="01"
+          label="Первый экран и сетка категорий каталога"
+          extra="Кнопка «Личный кабинет» в шапке ведёт в сервис Dizio Studio (Спринт 4)"
+        />
         <div className="rounded-[24px] bg-[#F6F4F9] p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-center">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#3F2B46]">
@@ -390,6 +417,7 @@ export default function HomePage({
       {/* 02 · WHOLE VENUE PROJECTS IN HALLS                     */}
       {/* ====================================================== */}
       <section id="section-projects" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="02" label="Цельные проекты в открытых залах" />
         <div className="flex flex-wrap items-end justify-between px-4 pb-7 gap-4">
           <div>
             <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
@@ -542,6 +570,12 @@ export default function HomePage({
       {/* 03 · QUICK CART SHOWCASE (REPLACES REMOVED 3D BLOCK)   */}
       {/* ====================================================== */}
       <section id="section-quick-cart" className="dizio-container px-[10px]">
+        <SprintSectionBadge
+          show={showSprintScope}
+          num="03"
+          label="Живая витрина хитов и быстрый сбор в корзину (замена 3D-студии)"
+          extra="Раздел «Готовые подборки залов» → Спринт 2"
+        />
         <div className="rounded-[24px] bg-[#F6F4F9] p-7 lg:p-9">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
             <div>
@@ -629,6 +663,7 @@ export default function HomePage({
       {/* 04 · REWORKED CUSTOM ADAPTATION (NO QUIZ / NO UPLOAD)  */}
       {/* ====================================================== */}
       <section id="section-custom" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="04" label="Адаптация и нестандарт по эскизу через менеджера" />
         <div className="grid grid-cols-1 lg:grid-cols-[540px_1fr] gap-[10px]">
           {/* Left Visual: Sketch / Render -> Real Item in Hall */}
           <div className="rounded-[24px] bg-[#3F2B46] p-7 text-white flex flex-col justify-between">
@@ -756,6 +791,7 @@ export default function HomePage({
       {/* 05 · THREE ROLES — SHARPLY DIFFERENTIATED BENEFITS     */}
       {/* ====================================================== */}
       <section id="section-roles" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="05" label="Один процесс для дизайнера, комплектатора и владельца" />
         <div className="flex flex-wrap items-end justify-between px-4 pb-7 gap-4">
           <div>
             <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
@@ -846,6 +882,12 @@ export default function HomePage({
       {/* 06 · HONEST ECONOMY OF 3 FABRIC TIERS + 4 BEECH STAINS */}
       {/* ====================================================== */}
       <section id="section-fabrics" className="dizio-container px-[10px]">
+        <SprintSectionBadge
+          show={showSprintScope}
+          num="06"
+          label="Честная экономика 3 категорий ткани и 4 выкраса бука"
+          extra="Физический сэмпл-бокс и 3D-библиотека → Спринт 2 (/designers)"
+        />
         <div className="rounded-[24px] bg-[#F6F4F9] p-7 lg:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
             <div>
@@ -1041,6 +1083,7 @@ export default function HomePage({
       {/* 07 · NEW FACTORY ENGINEERING & PRECISION BLOCK         */}
       {/* ====================================================== */}
       <section id="section-factory-tech" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="07" label="Технологичность фабрики (задел каркасов, ЧПУ, м³, ОТК)" />
         <div className="flex flex-wrap items-end justify-between px-4 pb-7 gap-4">
           <div>
             <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
@@ -1089,6 +1132,12 @@ export default function HomePage({
       {/* 08 · 4 WORK STEPS + QR PRODUCTION TRACKER IN TELEGRAM  */}
       {/* ====================================================== */}
       <section id="section-steps" className="dizio-container px-[10px]">
+        <SprintSectionBadge
+          show={showSprintScope}
+          num="08"
+          label="4 понятных шага работы по договору"
+          extra="Интерактивный QR-трекер заказа и Telegram Mini App → Спринт 3"
+        />
         <div className="flex flex-wrap items-end justify-between px-4 pb-7 gap-4">
           <div>
             <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
@@ -1217,6 +1266,7 @@ export default function HomePage({
       {/* 09 · PODCAST & VENUE VIDEO REVIEWS (NO CUTOUT PORTRAIT)*/}
       {/* ====================================================== */}
       <section id="section-podcast" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="09" label="Подкаст, видеоотзывы из залов и соцсети" />
         <div className="flex flex-wrap items-end justify-between px-4 pb-7 gap-4">
           <div>
             <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
@@ -1343,6 +1393,7 @@ export default function HomePage({
       {/* 10 · REAL FAQ + LIVE MANAGER CARD + SIMPLE 3-FIELD FORM */}
       {/* ====================================================== */}
       <section id="section-faq" className="dizio-container px-[10px]">
+        <SprintSectionBadge show={showSprintScope} num="10" label="Реальный FAQ, карточка менеджера и простая форма (3 поля без квиза)" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-8 items-start">
           {/* Left: Real HoReCa FAQ */}
           <div>
