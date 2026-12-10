@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductPage from './pages/ProductPage';
@@ -6,71 +6,42 @@ import CartPage from './pages/CartPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import DesignersPage from './pages/DesignersPage';
-import CollectionsPage from './pages/CollectionsPage';
-import DeliveryWarrantyPage from './pages/DeliveryWarrantyPage';
-import MapObjectsPage from './pages/MapObjectsPage';
-import MediaBlogPage from './pages/MediaBlogPage';
-import OrderTrackerPage from './pages/OrderTrackerPage';
+import Footer from './components/Footer';
 import {
   PRODUCTS,
-  HERO_CATEGORIES,
   MANAGER_PROFILE,
-  SOCIAL_LINKS,
 } from './data/dizioData';
 import {
   MenuOverlay,
   SearchModal,
   FavoritesDrawer,
   ManagerModal,
-  MediaModal,
 } from './components/Overlays';
 import * as Solar from './components/SolarIcons';
 
-const INITIAL_CART = [
-  {
-    key: 'lilia__2__Букле Сливочный',
-    productId: 'lilia',
-    fabricCat: 2,
-    swatchName: 'Букле Сливочный',
-    swatchHex: '#ECE7DF',
-    qty: 12,
-  },
-  {
-    key: 'nora__2__Экокожа Эспрессо',
-    productId: 'nora',
-    fabricCat: 2,
-    swatchName: 'Экокожа Эспрессо',
-    swatchHex: '#6D5642',
-    qty: 16,
-  },
-  {
-    key: 'sona-800__2__Натуральный бук',
-    productId: 'sona-800',
-    fabricCat: 2,
-    swatchName: 'Натуральный бук',
-    swatchHex: '#C89B6E',
-    qty: 7,
-  },
-];
+// По умолчанию корзина пустая (как на живом сайте), чтобы не путать цифрой «35 в корзине» на старте
+const INITIAL_CART = [];
 
 export default function App() {
   const [route, setRoute] = useState({ page: 'home' });
   const [cart, setCart] = useState(INITIAL_CART);
-  const [favorites, setFavorites] = useState(['lilia', 'alto']);
+  const [favorites, setFavorites] = useState(['lilia', 'nora']);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [managerModal, setManagerModal] = useState(null);
-  const [mediaModal, setMediaModal] = useState(null);
   const [toast, setToast] = useState(null);
-  const [showSprintScope, setShowSprintScope] = useState(true);
+
+  // Мягкая плашка «вдогонку» при уводе курсора к закрытию вкладки (по идее Александра и Максима, максимум 1 раз)
+  const [exitBannerOpen, setExitBannerOpen] = useState(false);
+  const exitShownRef = useRef(false);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
     setTimeout(() => {
       setToast((prev) => (prev === msg ? null : prev));
-    }, 3200);
+    }, 3000);
   }, []);
 
   const navigate = useCallback((nextRoute) => {
@@ -81,11 +52,11 @@ export default function App() {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, []);
 
-  // Cmd+K / Ctrl+K quick search
+  // Поиск по Cmd+K / Ctrl+K
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -97,7 +68,28 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Shared contract: accepts single item OR array of items, merges productId + fabricCat + swatchName
+  // Деликатный exit-intent (срабатывает не раньше чем через 18 сек и только 1 раз за сессию)
+  useEffect(() => {
+    let ready = false;
+    const armTimer = setTimeout(() => {
+      ready = true;
+    }, 18000);
+
+    const onMouseLeave = (e) => {
+      if (!ready || exitShownRef.current) return;
+      if (e.clientY <= 4 && !managerModal && !menuOpen && !searchOpen) {
+        exitShownRef.current = true;
+        setExitBannerOpen(true);
+      }
+    };
+    document.addEventListener('mouseleave', onMouseLeave);
+    return () => {
+      clearTimeout(armTimer);
+      document.removeEventListener('mouseleave', onMouseLeave);
+    };
+  }, [managerModal, menuOpen, searchOpen]);
+
+  // Добавление одной позиции или комплекта зала
   const onAddToCart = useCallback(
     (itemOrArray) => {
       const incoming = Array.isArray(itemOrArray) ? itemOrArray : [itemOrArray];
@@ -110,10 +102,10 @@ export default function App() {
           const prod = PRODUCTS.find((p) => p.id === raw.productId);
           const fabricCat = [1, 2, 3].includes(Number(raw.fabricCat))
             ? Number(raw.fabricCat)
-            : 2;
+            : 1;
           const swatchName =
-            raw.swatchName || prod?.swatchNames?.[0] || 'Базовое исполнение';
-          const swatchHex = raw.swatchHex || prod?.swatches?.[0] || '#ECE7DF';
+            raw.swatchName || prod?.swatches?.[0]?.name || 'Базовый тон';
+          const swatchHex = raw.swatchHex || prod?.swatches?.[0]?.hex || '#ECE7DF';
           const qty = Math.max(1, Number(raw.qty) || 1);
           const matchIdx = next.findIndex(
             (r) =>
@@ -143,18 +135,59 @@ export default function App() {
       if (valid.length === 1) {
         const prod = PRODUCTS.find((p) => p.id === valid[0].productId);
         const q = Math.max(1, Number(valid[0].qty) || 1);
-        showToast(
-          `Добавлено в корзину: ${prod ? prod.name : 'Позиция'} (${q} шт.)`
-        );
+        showToast(`В корзине: ${prod ? prod.name : 'Модель'} (+${q} шт.)`);
       } else {
         const totalAdded = valid.reduce(
           (s, it) => s + Math.max(1, Number(it.qty) || 1),
           0
         );
-        showToast(
-          `Комплект добавлен в корзину: ${valid.length} поз. (${totalAdded} шт.)`
-        );
+        showToast(`Комплект зала добавлен в корзину (${totalAdded} шт.)`);
       }
+    },
+    [showToast]
+  );
+
+  // Прямое прибавление / убавление / удаление из карточки каталога («− [ N ] +»)
+  const onChangeProductQty = useCallback(
+    (productId, delta, fallbackMeta = {}) => {
+      setCart((prev) => {
+        const lastIdx = [...prev]
+          .map((r, i) => (r.productId === productId ? i : -1))
+          .filter((i) => i >= 0)
+          .pop();
+
+        if (lastIdx === undefined) {
+          if (delta <= 0) return prev;
+          const prod = PRODUCTS.find((p) => p.id === productId);
+          const fabricCat = fallbackMeta.fabricCat || 1;
+          const swatchName =
+            fallbackMeta.swatchName || prod?.swatches?.[0]?.name || 'Базовый тон';
+          const swatchHex =
+            fallbackMeta.swatchHex || prod?.swatches?.[0]?.hex || '#ECE7DF';
+          return [
+            ...prev,
+            {
+              key: `${productId}__${fabricCat}__${swatchName}`,
+              productId,
+              fabricCat,
+              swatchName,
+              swatchHex,
+              qty: delta,
+            },
+          ];
+        }
+
+        const next = [...prev];
+        const newQty = (Number(next[lastIdx].qty) || 0) + delta;
+        if (newQty <= 0) {
+          next.splice(lastIdx, 1);
+          const prod = PRODUCTS.find((p) => p.id === productId);
+          showToast(`${prod ? prod.name : 'Позиция'} убрана из корзины`);
+        } else {
+          next[lastIdx] = { ...next[lastIdx], qty: newQty };
+        }
+        return next;
+      });
     },
     [showToast]
   );
@@ -173,14 +206,14 @@ export default function App() {
   const onRemoveCartItem = useCallback(
     (idx) => {
       setCart((prev) => prev.filter((_, i) => i !== idx));
-      showToast('Позиция удалена из ведомости');
+      showToast('Позиция удалена из корзины');
     },
     [showToast]
   );
 
   const onClearCart = useCallback(() => {
     setCart([]);
-    showToast('Корзина-комплектация очищена');
+    showToast('Корзина очищена');
   }, [showToast]);
 
   const onToggleFavorite = useCallback(
@@ -192,7 +225,7 @@ export default function App() {
         showToast(
           exists
             ? `${prod ? prod.name : 'Модель'} убрана из избранного`
-            : `${prod ? prod.name : 'Модель'} сохранена в избранное`
+            : `${prod ? prod.name : 'Модель'} добавлена в избранное`
         );
         return exists ? prev.filter((id) => id !== productId) : [...prev, productId];
       });
@@ -201,16 +234,15 @@ export default function App() {
   );
 
   const onOpenManager = useCallback((payload = {}) => {
+    setExitBannerOpen(false);
     setManagerModal(payload || {});
   }, []);
 
-  const cartPositionsCount = cart.length;
   const cartUnitsCount = useMemo(
     () => cart.reduce((s, r) => s + (Number(r.qty) || 0), 0),
     [cart]
   );
 
-  // Exact shared props contract across ALL 12 routes
   const sharedPageProps = {
     route,
     productId: route.productId,
@@ -218,152 +250,40 @@ export default function App() {
     initialCategory: route.category,
     onNavigate: navigate,
     onAddToCart,
+    onChangeProductQty,
     onOpenManager,
     onToast: showToast,
     cart,
     favorites,
     onToggleFavorite,
-    showSprintScope,
   };
 
-  const ROUTE_SPRINT_META = {
-    home: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Основная главная страница (блоки 01–10). Подборки залов, 3D-раздел и трекер относятся к следующим спринтам.',
-    },
-    catalog: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Каталог моделей с живыми карточками (4 ракурса, смена обивки, наличие, корзина и избранное).',
-    },
-    product: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Карточка модели: 3 категории ткани с ценой за метр, параметры и добавление в корзину.',
-    },
-    cart: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Сбор нескольких позиций в одну заявку менеджеру с суммой с НДС и объёмом груза.',
-    },
-    projects: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Реализованные заведения с переходом в кейсы.',
-    },
-    project: {
-      sprint: 1,
-      badge: 'Входит в спринт 1',
-      short: 'С1',
-      desc: 'Кейс зала: цифры проекта, комментарий дизайнера, фото и модели в корзину.',
-    },
-    designers: {
-      sprint: 2,
-      badge: 'Спринт 2 · Следующий этап',
-      short: 'С2',
-      desc: 'Раздел для дизайнеров: 3D-модели, техпаспорта и заказ бокса материалов.',
-    },
-    collections: {
-      sprint: 2,
-      badge: 'Спринт 2 · Следующий этап',
-      short: 'С2',
-      desc: 'Готовые подборки мебели для кофеен, бистро, ресторанов и отелей.',
-    },
-    delivery: {
-      sprint: 3,
-      badge: 'Спринт 3 · Следующий этап',
-      short: 'С3',
-      desc: 'Страница со сроками производства, условиями оплаты с НДС, доставкой и гарантией 36 месяцев.',
-    },
-    map: {
-      sprint: 3,
-      badge: 'Спринт 3 · Следующий этап',
-      short: 'С3',
-      desc: 'Карта реализованных заведений по городам России.',
-    },
-    media: {
-      sprint: 3,
-      badge: 'Спринт 3 · Следующий этап',
-      short: 'С3',
-      desc: 'Статьи, разборы тканей и выпуски подкаста.',
-    },
-    tracker: {
-      sprint: 3,
-      badge: 'Спринт 3 · Следующий этап',
-      short: 'С3',
-      desc: 'Трекер этапов производства заказа и уведомления в Telegram.',
-    },
-  };
-
-  const currentSprintMeta = ROUTE_SPRINT_META[route.page] || ROUTE_SPRINT_META.home;
-
+  // Чистая шапка только с разделами Спринта 1 (быстрый доступ для повторных заходов дизайнера/комплектатора)
   const headerNav = [
-    { id: 'catalog', label: 'Каталог', sprint: 1, dest: { page: 'catalog', category: 'Все' }, match: ['catalog', 'product'] },
-    { id: 'projects', label: 'Проекты', sprint: 1, dest: { page: 'projects' }, match: ['projects', 'project'] },
-    { id: 'collections', label: 'Подборки', sprint: 2, dest: { page: 'collections' }, match: ['collections'] },
-    { id: 'designers', label: 'Дизайнерам', sprint: 2, dest: { page: 'designers' }, match: ['designers'] },
-    { id: 'delivery', label: 'Доставка', sprint: 3, dest: { page: 'delivery' }, match: ['delivery'] },
-    { id: 'media', label: 'Медиа', sprint: 3, dest: { page: 'media' }, match: ['media'] },
-    { id: 'tracker', label: 'Трекер', sprint: 3, dest: { page: 'tracker' }, match: ['tracker'] },
+    { id: 'catalog', label: 'Каталог', dest: { page: 'catalog', category: 'Все' }, match: ['catalog', 'product'] },
+    { id: 'projects', label: 'Проекты', dest: { page: 'projects' }, match: ['projects', 'project'] },
+    { id: 'designers', label: 'Дизайнерам', dest: { page: 'designers' }, match: ['designers'] },
+    { id: 'custom', label: 'На заказ', dest: { page: 'home', hash: 'section-custom' }, match: [] },
+    { id: 'contacts', label: 'Контакты', dest: { page: 'home', hash: 'section-faq' }, match: [] },
   ];
-
-  const STUDIO_URL = 'https://nickser2002.github.io/dizio-studio/';
 
   return (
     <div className="min-h-screen bg-[#FAF9FC] text-[#3F2B46] flex flex-col">
-      {/* Executive Sprint Scope Bar (helps stakeholders distinguish Sprint 1 base vs Sprint 2–4 growth) */}
-      <div className="bg-[#3F2B46] text-white text-[11.5px]">
-        <div className="dizio-container px-5 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-white/65 font-medium">Прототип многостраничника:</span>
-            <span
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
-                currentSprintMeta.sprint === 1
-                  ? 'bg-[#236B4E] text-white'
-                  : currentSprintMeta.sprint === 2
-                  ? 'bg-[#6B3CF5] text-white'
-                  : 'bg-white/15 text-[#E5D9FF]'
-              }`}
-            >
-              {currentSprintMeta.badge}
-            </span>
-            <span className="hidden lg:inline text-white/75 text-[11px]">
-              · С1 — основная версия · С2, С3, С4 — следующие этапы развития
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setShowSprintScope((v) => !v)}
-              className="px-2.5 py-0.5 rounded-full bg-white/12 hover:bg-white/20 text-white text-[11px] font-medium transition"
-            >
-              Метки спринтов: {showSprintScope ? 'ВКЛ' : 'ВЫКЛ'}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Multi-Page Functional Sticky Header */}
+      {/* Липкая шапка сайта — чистая, без меток спринтов и лишних вкладок */}
       <header className="sticky top-0 z-30 bg-[#FAF9FC]/92 backdrop-blur-md hairline-b">
-        <div className="dizio-container h-[60px] px-5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-5 min-w-0">
+        <div className="dizio-container h-[68px] px-4 sm:px-6 flex items-center justify-between gap-4">
+          {/* Логотип + навигация */}
+          <div className="flex items-center gap-8">
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
               className="flex items-center shrink-0"
               aria-label="На главную Dizio"
             >
-              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[17px] w-auto" />
+              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[20px] w-auto" />
             </button>
 
-            <nav className="hidden xl:flex items-center gap-3.5 text-[12px]">
+            <nav className="hidden lg:flex items-center gap-6 text-[13.5px]">
               {headerNav.map((item) => {
                 const isActive = item.match.includes(route.page);
                 return (
@@ -371,103 +291,86 @@ export default function App() {
                     key={item.id}
                     type="button"
                     onClick={() => navigate(item.dest)}
-                    className={`transition whitespace-nowrap inline-flex items-center gap-1 ${
+                    className={`transition ${
                       isActive
                         ? 'font-medium text-[#3F2B46]'
                         : 'text-[#69576F] hover:text-[#3F2B46]'
                     }`}
                   >
-                    <span>{item.label}</span>
-                    {showSprintScope && (
-                      <span
-                        className={`text-[9.5px] font-semibold px-1.5 py-[1px] rounded-full leading-tight ${
-                          item.sprint === 1
-                            ? 'bg-[#E7F4EE] text-[#1F6A4C]'
-                            : item.sprint === 2
-                            ? 'bg-[#EFE9FE] text-[#6B3CF5]'
-                            : 'bg-[#F0ECF7] text-[#69576F]'
-                        }`}
-                      >
-                        С{item.sprint}
-                      </span>
-                    )}
+                    {item.label}
                   </button>
                 );
               })}
             </nav>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* Quick Search */}
+          {/* Быстрые действия справа: телефон, поиск, избранное, корзина, 1 кнопка связи */}
+          <div className="flex items-center gap-2">
+            <a
+              href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
+              className="hidden xl:inline-block mr-2 text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition tabular-nums"
+            >
+              {MANAGER_PROFILE.phone}
+            </a>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-8 h-8 rounded-full bg-[#F6F4F9] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
-              aria-label="Поиск по каталогу и сайту"
-              title="Поиск по сайту (⌘K)"
+              className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              title="Поиск по каталогу (⌘K)"
+              aria-label="Поиск"
             >
-              <Solar.Search className="w-3.5 h-3.5" />
+              <Solar.Search className="w-4 h-4" />
             </button>
 
-            {/* Favorites Drawer Button */}
             <button
               type="button"
               onClick={() => setFavoritesOpen(true)}
-              className="rounded-full bg-[#F6F4F9] px-2.5 py-1.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-1 tabular-nums"
-              aria-label="Избранные модели"
+              className="relative w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              title="Избранное"
+              aria-label="Избранное"
             >
-              <Solar.Heart className="w-3.5 h-3.5 text-[#3F2B46]" />
-              <span>{favorites.length}</span>
+              <Solar.Heart className="w-4 h-4" />
+              {favorites.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] rounded-full bg-[#3F2B46] px-1 text-[10px] font-medium text-white flex items-center justify-center tabular-nums">
+                  {favorites.length}
+                </span>
+              )}
             </button>
 
-            {/* Cart / Multi-Item Specification Button */}
             <button
               type="button"
               onClick={() => navigate({ page: 'cart' })}
-              className={`rounded-full px-3 py-1.5 text-[12px] font-medium transition flex items-center gap-1.5 tabular-nums whitespace-nowrap ${
-                route.page === 'cart'
-                  ? 'bg-[#6B3CF5] text-white'
-                  : 'bg-[#EDE7F5] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white'
+              className={`rounded-full px-4 h-10 text-[13px] font-medium transition flex items-center gap-2 tabular-nums ${
+                cartUnitsCount > 0
+                  ? 'bg-[#EDE7F5] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white'
+                  : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
               }`}
+              aria-label="Корзина"
             >
-              <Solar.Cart className="w-3.5 h-3.5" />
-              <span>Корзина · {cartPositionsCount}</span>
+              <Solar.Cart className="w-4 h-4 text-[#6B3CF5] group-hover:text-current" />
+              <span className="hidden sm:inline">Корзина</span>
+              {cartUnitsCount > 0 && <span>· {cartUnitsCount}</span>}
             </button>
 
-            {/* Direct Link to Dizio Studio / Личный кабинет (visible right in Header!) */}
-            <a
-              href={STUDIO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#F6F4F9] hover:bg-[#EDE7F5] px-3 py-1.5 text-[12px] font-medium text-[#3F2B46] transition whitespace-nowrap"
-              title="Перейти в сервис комплектации Dizio Studio (Спринт 4)"
-            >
-              <Solar.User className="w-3.5 h-3.5 text-[#6B3CF5]" />
-              <span>Личный кабинет</span>
-              {showSprintScope && (
-                <span className="text-[9.5px] font-semibold px-1.5 py-[1px] rounded-full bg-[#3F2B46] text-white leading-tight">
-                  С4
-                </span>
-              )}
-              <Solar.ArrowUpRight className="w-3 h-3 text-[#9C90A2]" />
-            </a>
-
-            {/* Direct Manager Contact Button (NO Quiz on Main Path) */}
             <button
               type="button"
-              onClick={() => onOpenManager({ contextNote: `Страница: ${route.page}` })}
-              className="hidden md:flex rounded-full bg-[#3F2B46] px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#2d1d33] transition items-center gap-1.5 whitespace-nowrap"
+              onClick={() =>
+                onOpenManager({
+                  title: 'Связаться с менеджером',
+                  subtitle: 'Оставьте телефон — перезвоним или напишем в Telegram.',
+                })
+              }
+              className="hidden sm:inline-flex rounded-full bg-[#3F2B46] px-5 h-10 items-center text-[13px] font-medium text-white hover:bg-[#2d1d33] transition"
             >
-              <Solar.Chat className="w-3.5 h-3.5" />
-              <span>Менеджер</span>
+              Связаться
             </button>
 
-            {/* Full Sitemap Burger Menu */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="w-8 h-8 rounded-full bg-[#F6F4F9] hover:bg-[#EDE7F5] flex items-center justify-center text-[#3F2B46] transition"
-              aria-label="Открыть карту сайта"
+              className="lg:hidden w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              aria-label="Открыть меню"
             >
               <Solar.Menu className="w-4 h-4" />
             </button>
@@ -475,54 +378,11 @@ export default function App() {
         </div>
       </header>
 
-      {/* Active Route (All 12 Multi-Page Routes) */}
+      {/* Основной контент страницы */}
       <main className="flex-1">
-        {/* Contextual Page Sprint Banner for all non-home routes when Sprint Scope mode is ON */}
-        {showSprintScope && route.page !== 'home' && (
-          <div className="dizio-container px-[10px] pt-5">
-            <div
-              className={`rounded-[20px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 ${
-                currentSprintMeta.sprint === 1
-                  ? 'bg-[#EAF5F0] text-[#1D5B42]'
-                  : 'bg-[#EFE9FE] text-[#3F2B46]'
-              }`}
-            >
-              <div className="flex flex-wrap items-center gap-2.5 text-[12.5px]">
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                    currentSprintMeta.sprint === 1
-                      ? 'bg-[#1F6A4C] text-white'
-                      : 'bg-[#6B3CF5] text-white'
-                  }`}
-                >
-                  {currentSprintMeta.badge}
-                </span>
-                <span>{currentSprintMeta.desc}</span>
-              </div>
-            </div>
-          </div>
-        )}
-        {route.page === 'home' && (
-          <HomePage
-            {...sharedPageProps}
-            onOpenMediaModal={(m) => setMediaModal(m)}
-          />
-        )}
-
-        {route.page === 'catalog' && (
-          <CatalogPage
-            key={route.category || 'Все'}
-            {...sharedPageProps}
-          />
-        )}
-
-        {route.page === 'product' && (
-          <ProductPage
-            key={route.productId || 'lilia'}
-            {...sharedPageProps}
-          />
-        )}
-
+        {route.page === 'home' && <HomePage {...sharedPageProps} />}
+        {route.page === 'catalog' && <CatalogPage {...sharedPageProps} />}
+        {route.page === 'product' && <ProductPage {...sharedPageProps} />}
         {route.page === 'cart' && (
           <CartPage
             {...sharedPageProps}
@@ -531,177 +391,20 @@ export default function App() {
             onClearCart={onClearCart}
           />
         )}
-
         {route.page === 'projects' && <ProjectsPage {...sharedPageProps} />}
-
-        {route.page === 'project' && (
-          <ProjectDetailPage
-            key={route.projectId || 'terrace'}
-            {...sharedPageProps}
-          />
-        )}
-
+        {route.page === 'project' && <ProjectDetailPage {...sharedPageProps} />}
         {route.page === 'designers' && <DesignersPage {...sharedPageProps} />}
-
-        {route.page === 'collections' && <CollectionsPage {...sharedPageProps} />}
-
-        {route.page === 'delivery' && <DeliveryWarrantyPage {...sharedPageProps} />}
-
-        {route.page === 'map' && <MapObjectsPage {...sharedPageProps} />}
-
-        {route.page === 'media' && <MediaBlogPage {...sharedPageProps} />}
-
-        {route.page === 'tracker' && <OrderTrackerPage {...sharedPageProps} />}
       </main>
 
-      {/* Global Multi-Page Footer */}
-      <footer className="dizio-container mt-10 hairline-t px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Col 1: Brand + Socials */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <button
-                type="button"
-                onClick={() => navigate({ page: 'home' })}
-                className="flex items-center"
-              >
-                <img
-                  src="./images/dizio-logo-dark.svg"
-                  alt="DIZIO"
-                  className="h-[20px] w-auto"
-                />
-              </button>
-              <div className="mt-3 text-[13px] text-[#69576F]">
-                Мебель, которая держит слово
-              </div>
-              <p className="mt-2 text-[12px] text-[#9C90A2] leading-[1.45]">
-                Фабрика контрактной мебели для ресторанов, кафе и отелей. Ведём проект вместе с дизайнером и комплектатором.
-              </p>
+      <Footer onNavigate={navigate} onOpenManager={onOpenManager} />
 
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {SOCIAL_LINKS.map((soc) => (
-                  <a
-                    key={soc.id}
-                    href={soc.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[11px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-1"
-                  >
-                    <span>{soc.short}</span>
-                    <Solar.ArrowUpRight className="w-3 h-3 text-[#6B3CF5]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 text-[11px] text-[#9C90A2]">
-              © 2026 Dizio · Контрактная мебель для HoReCa
-            </div>
-          </div>
-
-          {/* Col 2: 6 Catalog Categories */}
-          <div>
-            <div className="text-[10px] font-medium tracking-[0.04em] text-[#9C90A2]">
-              КАТАЛОГ И ПОДБОРКИ
-            </div>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-[#3F2B46]">
-              {HERO_CATEGORIES.map((cat) => (
-                <li key={cat.id}>
-                  <button
-                    type="button"
-                    onClick={() => navigate({ page: 'catalog', category: cat.id })}
-                    className="hover:text-[#6B3CF5] transition text-left"
-                  >
-                    {cat.label}
-                  </button>
-                </li>
-              ))}
-              <li className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate({ page: 'collections' })}
-                  className="font-medium text-[#6B3CF5] hover:underline text-left"
-                >
-                  Готовые подборки залов под ключ →
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Multi-Page Sections */}
-          <div>
-            <div className="text-[10px] font-medium tracking-[0.04em] text-[#9C90A2]">
-              РАЗДЕЛЫ САЙТА
-            </div>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-[#3F2B46]">
-              {[
-                ['Выполненные проекты (10 залов)', { page: 'projects' }],
-                ['Карта объектов по России', { page: 'map' }],
-                ['Дизайнерам: 3D и сэмпл-бокс', { page: 'designers' }],
-                ['Доставка, оплата с НДС и гарантия', { page: 'delivery' }],
-                ['Медиа, статьи и подкаст', { page: 'media' }],
-                ['Трекер заказа по QR в Telegram', { page: 'tracker' }],
-                ['Корзина-комплектация', { page: 'cart' }],
-              ].map(([label, dest]) => (
-                <li key={label}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(dest)}
-                    className="hover:text-[#6B3CF5] transition text-left"
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Direct Project Manager */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <div className="text-[10px] font-medium tracking-[0.04em] text-[#9C90A2]">
-                ПРОЕКТНЫЙ ОТДЕЛ
-              </div>
-              <div className="mt-4 rounded-[20px] bg-[#F6F4F9] p-4 space-y-2 text-[12px]">
-                <div className="font-medium text-[#3F2B46]">{MANAGER_PROFILE.name}</div>
-                <div className="text-[#69576F]">{MANAGER_PROFILE.slaNote}</div>
-                <div className="pt-1 flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onOpenManager({ channel: 'telegram' })}
-                    className="self-start font-medium text-[#6B3CF5] hover:underline flex items-center gap-1"
-                  >
-                    <span>Telegram · {MANAGER_PROFILE.telegram}</span>
-                    <Solar.ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <a
-                    href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                    className="text-[#3F2B46] font-medium tabular-nums"
-                  >
-                    {MANAGER_PROFILE.phone}
-                  </a>
-                  <span className="text-[#69576F]">{MANAGER_PROFILE.email}</span>
-                </div>
-              </div>
-              <div className="mt-3 text-[11px] text-[#9C90A2]">
-                Счёт с НДС 20% и ЭДО · доставка по РФ и СНГ
-              </div>
-            </div>
-
-            <div className="mt-6 text-[11px] text-[#9C90A2]">
-              Политика конфиденциальности
-            </div>
-          </div>
-        </div>
-      </footer>
-
-      {/* Global Overlays */}
+      {/* Оверлеи */}
       {menuOpen && (
         <MenuOverlay
           onClose={() => setMenuOpen(false)}
           onNavigate={navigate}
           onOpenManager={onOpenManager}
-          cartCount={cartPositionsCount}
+          cartCount={cartUnitsCount}
           favoritesCount={favorites.length}
           onOpenFavorites={() => setFavoritesOpen(true)}
         />
@@ -725,7 +428,7 @@ export default function App() {
         />
       )}
 
-      {managerModal !== null && (
+      {managerModal && (
         <ManagerModal
           payload={managerModal}
           onClose={() => setManagerModal(null)}
@@ -733,17 +436,50 @@ export default function App() {
         />
       )}
 
-      {mediaModal && (
-        <MediaModal
-          media={mediaModal}
-          onClose={() => setMediaModal(null)}
-          onNavigate={navigate}
-        />
+      {/* Ненавязчивая карточка в правом нижнем углу при попытке закрыть вкладку */}
+      {exitBannerOpen && (
+        <div className="fixed right-5 bottom-5 z-40 w-[340px] rounded-[22px] bg-[#3F2B46] p-5 text-white shadow-2xl animate-fade-up">
+          <button
+            type="button"
+            onClick={() => setExitBannerOpen(false)}
+            className="absolute right-3.5 top-3.5 w-7 h-7 rounded-full bg-white/10 text-white/80 hover:bg-white/20 flex items-center justify-center"
+            aria-label="Закрыть подсказку"
+          >
+            <Solar.Close className="w-3.5 h-3.5" />
+          </button>
+          <div className="text-[15px] font-medium pr-6">
+            Не нашли нужную модель?
+          </div>
+          <p className="mt-1.5 text-[12.5px] text-[#D3CED6] leading-[1.45]">
+            Пришлём полный PDF-прайс или подберём мебель по фото вашего зала в Telegram.
+          </p>
+          <div className="mt-3.5 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenManager({
+                  title: 'Получить подборку и прайс в Telegram',
+                  channel: 'telegram',
+                })
+              }
+              className="flex-1 rounded-full bg-[#6B3CF5] py-2 text-[12px] font-medium text-white hover:bg-[#5c2ee8] transition"
+            >
+              Получить в Telegram
+            </button>
+            <button
+              type="button"
+              onClick={() => setExitBannerOpen(false)}
+              className="rounded-full bg-white/12 px-3.5 py-2 text-[12px] text-white/85 hover:bg-white/20 transition"
+            >
+              Позже
+            </button>
+          </div>
+        </div>
       )}
 
-      {/* Toast Notification */}
+      {/* Уведомления (Тосты) */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-full bg-[#3F2B46] text-white px-5 py-3 text-[12px] font-medium shadow-xl animate-fade-up flex items-center gap-2.5">
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 rounded-full bg-[#3F2B46] px-5 py-3 text-[13px] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
           <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
           <span>{toast}</span>
         </div>
