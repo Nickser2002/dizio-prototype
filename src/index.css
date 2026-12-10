@@ -1,15 +1,47 @@
 @import "tailwindcss";
 
+:root {
+  --background: #FAF9FC;
+  --foreground: #3F2B46;
+  --card: #FFFFFF;
+  --card-foreground: #3F2B46;
+  --surface-light: #F6F4F9;
+  --popover: #FFFFFF;
+  --popover-foreground: #3F2B46;
+  --primary: #6B3CF5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F6F4F9;
+  --secondary-foreground: #3F2B46;
+  --muted: #F6F4F9;
+  --muted-foreground: #69576F;
+  --stone: #9C90A2;
+  --line: #D3CED6;
+  --accent: #EDE7F5;
+  --accent-foreground: #3F2B46;
+  --twilight: #3F2B46;
+  --pattern-dusk: #4B3453;
+  --pattern-light: #EDE7F5;
+  --stage: #150A19;
+  --border: rgba(63, 43, 70, 0.09);
+  --ring: #6B3CF5;
+  --radius-card: 24px;
+}
+
 @layer base {
   html {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     scroll-behavior: smooth;
-    background-color: #FAF9FC;
-    color: #3F2B46;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
   }
 
   button {
     cursor: pointer;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -40,7 +72,7 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -49,5 +81,5 @@
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.35s ease-out both;
+  animation: fadeUp 0.24s ease-out both;
 }
