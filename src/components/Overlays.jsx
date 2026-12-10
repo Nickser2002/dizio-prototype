@@ -641,7 +641,7 @@ export function ManagerModal({ payload, onClose, onToast }) {
               Проектный менеджер Максим получил ваш запрос
             </h3>
             <p className="mt-2.5 text-[13px] text-[#69576F] max-w-[440px] mx-auto leading-[1.5]">
-              Проверим наличие сухих каркасов из бука, подберём категорию ткани под трафик зала и свяжемся с вами в рабочее время ({MANAGER_PROFILE.hours}).
+              Проверим наличие моделей, подберём ткань под нагрузку зала и напишем вам в рабочее время ({MANAGER_PROFILE.hours}).
             </p>
             <div className="mt-6 flex items-center justify-center gap-3">
               <a

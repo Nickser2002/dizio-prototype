@@ -222,10 +222,10 @@ function SprintSectionBadge({ show, num, label, extra }) {
     <div className="mb-3 flex flex-wrap items-center gap-2 text-[11.5px]">
       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F4EE] px-3 py-1 font-medium text-[#1F6A4C]">
         <span className="w-1.5 h-1.5 rounded-full bg-[#1F6A4C]" />
-        <span>Спринт 1 · Входит в базовую версию (156 000 ₽)</span>
+        <span>Входит в спринт 1</span>
       </span>
       <span className="text-[#69576F]">
-        Блок {num} — {label}
+        Блок {num} · {label}
       </span>
       {extra && (
         <span className="rounded-full bg-[#EFE9FE] px-2.5 py-1 font-medium text-[#6B3CF5]">
@@ -297,15 +297,15 @@ export default function HomePage({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#3F2B46]">
               <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
-              <span>Фабрика контрактной мебели для HoReCa · счёт с НДС 20%</span>
+              <span>Мебель для HoReCa · счёт с НДС 20%</span>
             </div>
 
             <h1 className="mt-5 text-[40px] lg:text-[46px] font-medium leading-[1.12] tracking-[-0.02em] text-[#3F2B46] max-w-[780px]">
               Мягкая мебель и столы для ресторанов, кафе и отелей
             </h1>
 
-            <p className="mt-4 text-[15px] leading-[1.5] text-[#69576F] max-w-[650px]">
-              Серийные модели со складским заделом каркасов из бука и адаптация под планировку зала. Открытые цены по 3 категориям контрактных тканей, сбор комплектации в корзину и фиксация даты отгрузки в договоре.
+            <p className="mt-4 text-[15px] leading-[1.5] text-[#69576F] max-w-[600px]">
+              73 модели с открытыми ценами и сроком от 18 рабочих дней. Соберите нужные позиции в корзину — подготовим расчёт и счёт с НДС в течение рабочего дня.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -583,10 +583,10 @@ export default function HomePage({
                 03 · БЫСТРЫЙ СБОР КОМПЛЕКТАЦИИ В КОРЗИНУ
               </div>
               <h2 className="mt-1.5 text-[30px] font-medium leading-[1.2] text-[#3F2B46]">
-                Хиты залов, новинки и складской задел
+                Популярные модели и наличие на складе
               </h2>
               <p className="mt-1.5 text-[13px] text-[#69576F]">
-                Наведите на карточку для просмотра 4 ракурсов, переключите обивку и соберите несколько позиций в единый счёт с НДС 20%.
+                Наведите на фото для просмотра 4 ракурсов, выберите ткань и добавьте позиции в корзину.
               </p>
             </div>
 
@@ -730,10 +730,10 @@ export default function HomePage({
           <div className="rounded-[24px] bg-[#F6F4F9] p-8 lg:p-10 flex flex-col justify-between">
             <div>
               <h2 className="text-[30px] font-medium leading-[1.2] text-[#3F2B46]">
-                Нет нужной модели в каталоге — адаптируем серийную или изготовим под ваш зал
+                Адаптируем модель или изготовим мебель по вашему проекту
               </h2>
-              <p className="mt-3 text-[14px] leading-[1.5] text-[#69576F] max-w-[640px]">
-                Без длинных анкет на сайте: пришлите кадр из визуализации или план расстановки проектному менеджеру в Telegram, и мы скажем, что выгоднее адаптировать из серии, а что собрать с нуля.
+              <p className="mt-3 text-[14px] leading-[1.5] text-[#69576F] max-w-[600px]">
+                Пришлите визуализацию или план зала менеджеру в Telegram. Посчитаем, какие модели подойдут из каталога, а какие сделаем по вашим размерам.
               </p>
 
               <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -895,10 +895,10 @@ export default function HomePage({
                 06 · ЧЕСТНАЯ ЭКОНОМИКА МАТЕРИАЛОВ
               </div>
               <h2 className="mt-1.5 text-[30px] font-medium leading-[1.2] text-[#3F2B46]">
-                От чего зависит цена: 3 категории ткани и массив бука в базе
+                3 категории тканей и 4 цвета массива бука
               </h2>
-              <p className="mt-2 text-[13px] text-[#69576F] max-w-[740px]">
-                Обивка составляет до половины себестоимости мягкого кресла или дивана. Поэтому мы открыто показываем закупочную вилку ткани за погонный метр, циклы Мартиндейла и сдвиг цены на живых моделях.
+              <p className="mt-2 text-[13px] text-[#69576F] max-w-[680px]">
+                Цена кресла и дивана зависит от выбранной ткани. Показываем стоимость ткани за метр и ресурс износа для каждой из 3 категорий.
               </p>
             </div>
 
@@ -1090,7 +1090,7 @@ export default function HomePage({
               07 · ПРОИЗВОДСТВО И ТОЧНОСТЬ РАСЧЁТА
             </div>
             <h2 className="mt-1.5 text-[32px] font-medium leading-[1.2] text-[#3F2B46]">
-              За счёт чего даём точный расчёт и держим срок в договоре
+              Почему мы держим сроки и точный расчёт
             </h2>
           </div>
           <button
@@ -1144,11 +1144,11 @@ export default function HomePage({
               08 · ПРОЗРАЧНЫЙ ХОД ЗАКАЗА
             </div>
             <h2 className="mt-1.5 text-[32px] font-medium leading-[1.2] text-[#3F2B46]">
-              4 шага работы и QR-трекер партии в Telegram
+              4 шага от расчёта до отгрузки
             </h2>
           </div>
-          <p className="text-[13px] text-[#69576F] max-w-[440px]">
-            Клиент и комплектатор видят, на каком участке цеха находится партия — от торцовки бука до фото готовых изделий на ОТК.
+          <p className="text-[13px] text-[#69576F] max-w-[420px]">
+            На каждом этапе вы знаете статус партии и дату отгрузки. Перед упаковкой присылаем фото готовой мебели из цеха.
           </p>
         </div>
 
@@ -1275,8 +1275,8 @@ export default function HomePage({
             <h2 className="mt-1.5 text-[32px] font-medium leading-[1.2] text-[#3F2B46]">
               Подкаст «Дизайн и общение» и видео из заведений
             </h2>
-            <p className="mt-2 text-[13px] text-[#69576F] max-w-[680px]">
-              Обсуждаем с архитекторами, комплектаторами и рестораторами реальную эксплуатацию мебели спустя 6–18 месяцев работы зала.
+            <p className="mt-2 text-[13px] text-[#69576F] max-w-[640px]">
+              Разговариваем с дизайнерами и рестораторами о работе залов и показываем, как выглядит наша мебель спустя 6–18 месяцев.
             </p>
           </div>
 
@@ -1402,7 +1402,7 @@ export default function HomePage({
                 10 · ЧАСТЫЕ ВОПРОСЫ И ПРЯМАЯ СВЯЗЬ
               </div>
               <h2 className="mt-1.5 text-[32px] font-medium leading-[1.2] text-[#3F2B46]">
-                Условия работы, счёт с НДС и сроки без оговорок
+                Частые вопросы и связь с менеджером
               </h2>
             </div>
 
