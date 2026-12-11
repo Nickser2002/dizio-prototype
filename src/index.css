@@ -104,17 +104,17 @@
 
 @keyframes dizioFurnitureFall {
   0% {
-    transform: translate3d(0, -24rem, 0) rotate(var(--rot-start, -6deg));
+    transform: translate3d(0, var(--fall-start, -28rem), 0) rotate(var(--rot-start, -6deg));
     opacity: 0;
   }
-  9% {
+  8% {
     opacity: var(--item-opacity, 0.96);
   }
-  88% {
+  90% {
     opacity: var(--item-opacity, 0.96);
   }
   100% {
-    transform: translate3d(var(--drift-x, 0.75rem), 66rem, 0) rotate(var(--rot-end, 8deg));
+    transform: translate3d(var(--drift-x, 0.75rem), var(--fall-end, 68rem), 0) rotate(var(--rot-end, 8deg));
     opacity: 0;
   }
 }

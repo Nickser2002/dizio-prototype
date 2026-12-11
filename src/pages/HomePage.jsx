@@ -882,35 +882,59 @@ export default function HomePage({
             />
           </div>
 
-          {/* Бесконечно падающая сверху вниз мебель внутри контейнера (равномерно слева и справа по тактам 12с) */}
+          {/* Бесконечно падающая сверху вниз мебель в 3 планах глубины (дальний, средний за текстом, и крупный передний план поверх надписи) */}
+
+          {/* ДАЛЬНИЙ ПЛАН (мелкие, медленные, лёгкий расфокус — создают перспективу) */}
+          <img
+            src="./images/v3/portal-item-4.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              animationDuration: '17s',
+              animationDelay: '-4.5s',
+              '--rot-start': '8deg',
+              '--rot-end': '-9deg',
+              '--drift-x': '0.9rem',
+              '--item-opacity': '0.62',
+              '--fall-start': '-18rem',
+              '--fall-end': '62rem',
+            }}
+            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute left-[24%] w-[9rem] lg:w-[10.5rem] h-auto blur-[1.2px] z-[1]"
+          />
+
+          <img
+            src="./images/v3/portal-item-4.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              animationDuration: '18.5s',
+              animationDelay: '-12.2s',
+              '--rot-start': '-12deg',
+              '--rot-end': '7deg',
+              '--drift-x': '-0.8rem',
+              '--item-opacity': '0.55',
+              '--fall-start': '-18rem',
+              '--fall-end': '62rem',
+            }}
+            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute right-[23%] w-[8.5rem] lg:w-[9.5rem] h-auto blur-[1.4px] z-[1]"
+          />
+
+          {/* СРЕДНИЙ ПЛАН (за текстом, разные пропорции) */}
           <img
             src="./images/v3/portal-item-1.png"
             alt=""
             aria-hidden="true"
             style={{
-              animationDuration: '12s',
-              animationDelay: '-1.5s',
-              '--rot-start': '-8deg',
-              '--rot-end': '7deg',
-              '--drift-x': '1.1rem',
-              '--item-opacity': '0.96',
-            }}
-            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -left-[1.75rem] w-[18.5rem] lg:w-[24rem] h-auto z-[2]"
-          />
-
-          <img
-            src="./images/v3/portal-item-2.png"
-            alt=""
-            aria-hidden="true"
-            style={{
-              animationDuration: '12s',
-              animationDelay: '-3.5s',
-              '--rot-start': '9deg',
-              '--rot-end': '-10deg',
-              '--drift-x': '-1.2rem',
+              animationDuration: '13s',
+              animationDelay: '-1.8s',
+              '--rot-start': '-9deg',
+              '--rot-end': '8deg',
+              '--drift-x': '1.2rem',
               '--item-opacity': '0.95',
+              '--fall-start': '-30rem',
+              '--fall-end': '66rem',
             }}
-            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute right-[1.75rem] w-[14rem] lg:w-[18.5rem] h-auto z-[2]"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -left-[2.5rem] w-[19rem] lg:w-[25.5rem] h-auto z-[3]"
           />
 
           <img
@@ -918,14 +942,16 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              animationDuration: '12s',
-              animationDelay: '-7.5s',
+              animationDuration: '14.5s',
+              animationDelay: '-8.2s',
               '--rot-start': '-5deg',
               '--rot-end': '9deg',
-              '--drift-x': '0.9rem',
-              '--item-opacity': '0.94',
+              '--drift-x': '1.4rem',
+              '--item-opacity': '0.92',
+              '--fall-start': '-30rem',
+              '--fall-end': '66rem',
             }}
-            className="dizio-falling-item pointer-events-none select-none hidden md:block absolute left-[4%] w-[18rem] lg:w-[23.5rem] h-auto z-[2]"
+            className="dizio-falling-item pointer-events-none select-none hidden md:block absolute left-[11%] w-[20rem] lg:w-[27.5rem] h-auto z-[3]"
           />
 
           <img
@@ -933,44 +959,35 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              animationDuration: '12s',
-              animationDelay: '-9.5s',
+              animationDuration: '12.5s',
+              animationDelay: '-5.8s',
               '--rot-start': '-7deg',
-              '--rot-end': '11deg',
-              '--drift-x': '-1rem',
+              '--rot-end': '12deg',
+              '--drift-x': '-1.3rem',
               '--item-opacity': '0.96',
+              '--fall-start': '-28rem',
+              '--fall-end': '66rem',
             }}
-            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -right-[1rem] w-[16rem] lg:w-[21.5rem] h-auto z-[2]"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -right-[1.5rem] w-[17rem] lg:w-[23rem] h-auto z-[3]"
           />
 
+          {/* ПЕРЕДНИЙ ПЛАН (z-20, ПОВЕРХ НАДПИСИ): крупный стул летит ближе к камере, задевая и перекрывая заголовок */}
           <img
-            src="./images/v3/portal-item-4.png"
+            src="./images/v3/portal-item-2.png"
             alt=""
             aria-hidden="true"
             style={{
-              animationDuration: '12s',
-              animationDelay: '-5.2s',
-              '--rot-start': '6deg',
-              '--rot-end': '-7deg',
-              '--drift-x': '0.8rem',
-              '--item-opacity': '0.82',
+              animationDuration: '10.5s',
+              animationDelay: '-3.4s',
+              '--rot-start': '11deg',
+              '--rot-end': '-14deg',
+              '--drift-x': '-2.2rem',
+              '--item-opacity': '0.98',
+              '--fall-start': '-38rem',
+              '--fall-end': '68rem',
+              filter: 'drop-shadow(0 32px 48px rgba(7, 2, 14, 0.68))',
             }}
-            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute left-[21%] w-[12rem] h-auto blur-[0.4px] z-[1]"
-          />
-
-          <img
-            src="./images/v3/portal-item-4.png"
-            alt=""
-            aria-hidden="true"
-            style={{
-              animationDuration: '12s',
-              animationDelay: '-11.2s',
-              '--rot-start': '-10deg',
-              '--rot-end': '6deg',
-              '--drift-x': '-0.7rem',
-              '--item-opacity': '0.78',
-            }}
-            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute right-[21%] w-[11.5rem] h-auto blur-[0.5px] z-[1]"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute left-[38%] lg:left-[42%] w-[25rem] lg:w-[35rem] h-auto z-[20]"
           />
 
           {/* Центральный контент */}
