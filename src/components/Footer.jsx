@@ -1,28 +1,35 @@
 import React from 'react';
 import { HERO_CATEGORIES, MANAGER_PROFILE, SOCIAL_LINKS } from '../data/dizioData';
 
-export default function Footer({ onNavigate, onOpenManager }) {
+export default function Footer({ onNavigate }) {
   return (
-    <footer className="dizio-container mt-14 hairline-t px-6 py-12">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer id="section-footer" className="dizio-container mt-[120px] px-[10px] pb-10">
+      <div className="h-[1px] w-full bg-[#3F2B46]/[0.09] mb-11" />
+      <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.1fr] gap-10">
         {/* Бренд */}
         <div className="flex flex-col justify-between">
           <div>
-            <button type="button" onClick={() => onNavigate({ page: 'home' })}>
-              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[22px] w-auto" />
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'home' })}
+              className="flex items-center"
+            >
+              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[23px] w-auto" />
             </button>
-            <div className="mt-3 text-[13.5px] text-[#69576F]">Мебель, которая держит слово</div>
-            <p className="mt-2 text-[12px] text-[#9C90A2] leading-[1.45]">
+            <div className="mt-3.5 text-[12px] font-medium text-[#3F2B46]">
+              Мебель, которая держит слово
+            </div>
+            <p className="mt-3 text-[12px] leading-[1.45] text-[#69576F] max-w-[280px]">
               Производство мягкой мебели и столов для ресторанов, кафе и отелей. Доставка по России и СНГ.
             </p>
           </div>
-          <div className="mt-8 text-[11.5px] text-[#9C90A2]">© 2026 Dizio</div>
+          <div className="mt-10 text-[12px] text-[#9C90A2]">© 2026 Dizio</div>
         </div>
 
-        {/* 5 разделов каталога */}
+        {/* Каталог */}
         <div>
-          <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
-          <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#3F2B46]">
+          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
+          <ul className="mt-4 space-y-2.5 text-[12px] text-[#3F2B46]">
             {HERO_CATEGORIES.map((cat) => (
               <li key={cat.id}>
                 <button
@@ -30,7 +37,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                   onClick={() => onNavigate({ page: 'catalog', category: cat.id })}
                   className="hover:text-[#6B3CF5] transition text-left"
                 >
-                  {cat.label}
+                  {cat.flatLabel || cat.label}
                 </button>
               </li>
             ))}
@@ -39,13 +46,13 @@ export default function Footer({ onNavigate, onOpenManager }) {
 
         {/* Разделы Спринта 1 */}
         <div>
-          <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
-          <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#3F2B46]">
+          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
+          <ul className="mt-4 space-y-2.5 text-[12px] text-[#3F2B46]">
             <li>
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'projects' })}
-                className="hover:text-[#6B3CF5] transition"
+                className="hover:text-[#6B3CF5] transition text-left"
               >
                 Реализованные проекты
               </button>
@@ -53,17 +60,17 @@ export default function Footer({ onNavigate, onOpenManager }) {
             <li>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'designers' })}
-                className="hover:text-[#6B3CF5] transition"
+                onClick={() => onNavigate({ page: 'home', hash: 'section-designers' })}
+                className="hover:text-[#6B3CF5] transition text-left"
               >
-                Дизайнерам и комплектаторам
+                Дизайнерам интерьера
               </button>
             </li>
             <li>
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'home', hash: 'section-custom' })}
-                className="hover:text-[#6B3CF5] transition"
+                className="hover:text-[#6B3CF5] transition text-left"
               >
                 Мебель по вашему проекту
               </button>
@@ -71,17 +78,17 @@ export default function Footer({ onNavigate, onOpenManager }) {
             <li>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'home', hash: 'section-fabrics' })}
-                className="hover:text-[#6B3CF5] transition"
+                onClick={() => onNavigate({ page: 'home', hash: 'section-sets' })}
+                className="hover:text-[#6B3CF5] transition text-left"
               >
-                Ткани и массив бука
+                Готовые подборки
               </button>
             </li>
             <li>
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'cart' })}
-                className="hover:text-[#6B3CF5] transition"
+                className="hover:text-[#6B3CF5] transition text-left"
               >
                 Корзина
               </button>
@@ -92,8 +99,8 @@ export default function Footer({ onNavigate, onOpenManager }) {
         {/* Контакты */}
         <div className="flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
-            <div className="mt-4 space-y-2 text-[13.5px]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
+            <div className="mt-4 space-y-2.5 text-[12px]">
               <div>
                 <a
                   href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
@@ -103,38 +110,25 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 </a>
               </div>
               <div className="text-[#69576F]">{MANAGER_PROFILE.email}</div>
-              <div className="text-[12px] text-[#9C90A2]">{MANAGER_PROFILE.hours}</div>
+              <div className="text-[#9C90A2]">{MANAGER_PROFILE.workLine}</div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex items-center gap-4">
                 {SOCIAL_LINKS.map((soc) => (
                   <a
                     key={soc.id}
                     href={soc.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[12.5px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                    className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
                   >
                     {soc.label} ↗
                   </a>
                 ))}
               </div>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenManager({
-                      title: 'Связаться с менеджером',
-                    })
-                  }
-                  className="rounded-full bg-[#F6F4F9] px-4 py-2 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-                >
-                  Заказать звонок
-                </button>
-              </div>
             </div>
           </div>
-          <div className="mt-8 text-[11.5px] text-[#9C90A2]">
+
+          <div className="mt-10 text-[12px] text-[#9C90A2]">
             Работаем по счёту с НДС 20% и ЭДО
           </div>
         </div>

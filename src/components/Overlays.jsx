@@ -1,16 +1,54 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   PRODUCTS,
   PROJECTS,
   HERO_CATEGORIES,
   MANAGER_PROFILE,
   SOCIAL_LINKS,
-  formatPrice,
+  findProduct,
+  formatRub,
 } from '../data/dizioData';
 import * as Solar from './SolarIcons';
 
 /**
- * Полноэкранное меню — строго по разделам Спринта 1 (без бэклога и «С1/С2/С3»)
+ * Прелоадер (1316:60): логотип DIZIO по центру, полоска 1.5px (0 → 100%) и слоган
+ */
+export function PreloaderOverlay({ onDone }) {
+  const [pct, setPct] = useState(12);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setPct(100), 50);
+    return () => clearTimeout(t1);
+  }, []);
+
+  return (
+    <div
+      onClick={onDone}
+      className="fixed inset-0 z-50 bg-[#FAF9FC] flex flex-col items-center justify-between py-12 px-6 select-none"
+    >
+      <div />
+      <div className="flex flex-col items-center">
+        <img
+          src="./images/dizio-logo-dark.svg"
+          alt="DIZIO"
+          className="h-[28px] w-auto"
+        />
+        <div className="mt-6 w-[180px] h-[1.5px] rounded-full bg-[#3F2B46]/10 overflow-hidden">
+          <div
+            style={{ width: `${pct}%` }}
+            className="h-full bg-[#6B3CF5] transition-all duration-700 ease-out"
+          />
+        </div>
+      </div>
+      <div className="text-[12px] text-[#9C90A2]">
+        Мебель, которая держит слово
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Полноэкранное меню — строго разделы Спринта 1
  */
 export function MenuOverlay({
   onClose,
@@ -21,17 +59,17 @@ export function MenuOverlay({
   onOpenFavorites,
 }) {
   const navItems = [
-    { num: '01', label: 'Каталог мебели', note: '5 разделов', dest: { page: 'catalog', category: 'Все' } },
-    { num: '02', label: 'Реализованные проекты', note: 'Готовые залы', dest: { page: 'projects' } },
-    { num: '03', label: 'Дизайнерам и комплектаторам', note: 'Условия и 3D', dest: { page: 'designers' } },
+    { num: '01', label: 'Каталог мебели', note: '73 модели', dest: { page: 'catalog', category: 'Все' } },
+    { num: '02', label: 'Реализованные проекты', note: '10 объектов', dest: { page: 'projects' } },
+    { num: '03', label: 'Дизайнерам интерьера', note: '10% и 3D', dest: { page: 'home', hash: 'section-designers' } },
     { num: '04', label: 'Мебель по вашему проекту', note: 'По фото и чертежу', dest: { page: 'home', hash: 'section-custom' } },
-    { num: '05', label: 'Ткани и массив бука', note: 'Визуальный разбор', dest: { page: 'home', hash: 'section-fabrics' } },
+    { num: '05', label: 'Готовые подборки', note: 'Комплекты залов', dest: { page: 'home', hash: 'section-sets' } },
     { num: '06', label: 'Частые вопросы и контакты', note: 'Связь с менеджером', dest: { page: 'home', hash: 'section-faq' } },
   ];
 
   return (
     <div className="fixed inset-0 z-40 bg-[#FAF9FC] flex flex-col animate-fade-up overflow-y-auto">
-      <div className="dizio-container h-[68px] px-6 flex items-center justify-between hairline-b shrink-0">
+      <div className="dizio-container h-[72px] px-6 flex items-center justify-between border-b border-[#3F2B46]/[0.09] shrink-0">
         <button
           type="button"
           onClick={() => {
@@ -50,10 +88,10 @@ export function MenuOverlay({
               onClose();
               if (onOpenFavorites) onOpenFavorites();
             }}
-            className="rounded-full bg-[#F6F4F9] px-4 py-2 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
+            className="h-[38px] rounded-full bg-[#F6F4F9] px-4 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
           >
             <Solar.Heart className="w-4 h-4" />
-            <span>Избранное · {favoritesCount}</span>
+            <span>Избранное ({favoritesCount})</span>
           </button>
 
           <button
@@ -62,16 +100,16 @@ export function MenuOverlay({
               onNavigate({ page: 'cart' });
               onClose();
             }}
-            className="rounded-full bg-[#F6F4F9] px-4 py-2 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
+            className="h-[38px] rounded-full bg-[#6B3CF5] px-4 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center gap-2 tabular-nums"
           >
-            <Solar.Cart className="w-4 h-4 text-[#6B3CF5]" />
-            <span>Корзина · {cartCount}</span>
+            <Solar.Cart className="w-4 h-4" />
+            <span>Корзина ({cartCount})</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+            className="w-[38px] h-[38px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
             aria-label="Закрыть меню"
           >
             <Solar.Close className="w-4 h-4" />
@@ -79,11 +117,10 @@ export function MenuOverlay({
         </div>
       </div>
 
-      <div className="dizio-container flex-1 grid grid-cols-1 lg:grid-cols-[1fr_480px]">
-        {/* Навигация */}
-        <div className="px-6 lg:px-10 py-10 flex flex-col justify-between hairline-r">
+      <div className="dizio-container flex-1 grid grid-cols-1 lg:grid-cols-[1fr_460px]">
+        <div className="px-6 lg:px-10 py-10 flex flex-col justify-between border-r border-[#3F2B46]/[0.09]">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
               РАЗДЕЛЫ САЙТА
             </div>
             <nav className="mt-6 space-y-3">
@@ -101,7 +138,7 @@ export function MenuOverlay({
                     <span className="text-[12px] font-medium text-[#9C90A2] tabular-nums">
                       {item.num}
                     </span>
-                    <span className="text-[24px] font-medium text-[#3F2B46]/90 group-hover:text-[#6B3CF5] transition">
+                    <span className="text-[24px] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
                       {item.label}
                     </span>
                   </div>
@@ -113,7 +150,7 @@ export function MenuOverlay({
             </nav>
           </div>
 
-          <div className="mt-10 pt-6 hairline-t flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-[#69576F]">
+          <div className="mt-10 pt-6 border-t border-[#3F2B46]/[0.09] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#69576F]">
             <span>Мебель, которая держит слово</span>
             <div className="flex items-center gap-5">
               {SOCIAL_LINKS.map((soc) => (
@@ -122,20 +159,18 @@ export function MenuOverlay({
                   href={soc.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition flex items-center gap-1"
+                  className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
                 >
-                  <span>{soc.label}</span>
-                  <Solar.ArrowUpRight className="w-3.5 h-3.5" />
+                  {soc.label} ↗
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* 5 категорий + быстрый контакт */}
         <div className="px-6 lg:px-10 py-10 flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
               КАТАЛОГ · 5 КАТЕГОРИЙ
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -149,8 +184,10 @@ export function MenuOverlay({
                   }}
                   className="rounded-[18px] bg-[#F6F4F9] px-4 py-3.5 text-left hover:bg-[#EDE7F5] transition"
                 >
-                  <div className="text-[13.5px] font-medium text-[#3F2B46]">{cat.label}</div>
-                  <div className="mt-0.5 text-[11.5px] text-[#69576F]">
+                  <div className="text-[16px] font-medium text-[#3F2B46]">
+                    {cat.flatLabel || cat.label}
+                  </div>
+                  <div className="mt-1 text-[12px] text-[#69576F]">
                     {cat.count} · {cat.priceFrom}
                   </div>
                 </button>
@@ -158,10 +195,10 @@ export function MenuOverlay({
             </div>
 
             <div className="mt-7 rounded-[24px] bg-[#3F2B46] p-7 text-white">
-              <div className="text-[18px] font-medium leading-[1.3]">
-                Нужна помощь с подбором мебели под зал?
+              <div className="text-[24px] font-medium leading-[1.25]">
+                Нужна помощь с подбором?
               </div>
-              <p className="mt-2 text-[13px] text-[#D3CED6]/90 leading-[1.45]">
+              <p className="mt-2 text-[12px] text-[#D3CED6] leading-[1.45]">
                 Менеджер {MANAGER_PROFILE.name} подскажет по наличию, пришлёт образцы тканей и посчитает заказ.
               </p>
 
@@ -170,9 +207,9 @@ export function MenuOverlay({
                   type="button"
                   onClick={() => {
                     onClose();
-                    onOpenManager({ title: 'Обсудить проект с менеджером' });
+                    onOpenManager({ title: 'Связаться с менеджером' });
                   }}
-                  className="rounded-full bg-[#6B3CF5] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#5c2ee8] transition"
+                  className="h-[42px] rounded-full bg-[#6B3CF5] px-5 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
                 >
                   Оставить телефон
                 </button>
@@ -180,14 +217,10 @@ export function MenuOverlay({
                   href={MANAGER_PROFILE.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-white/14 px-4 py-2.5 text-[12.5px] font-medium text-white hover:bg-white/22 transition"
+                  className="h-[42px] rounded-full bg-white/14 px-4 inline-flex items-center text-[12px] font-medium text-white hover:bg-white/22 transition"
                 >
-                  Написать в Telegram ↗
+                  Telegram ↗
                 </a>
-              </div>
-
-              <div className="mt-4 text-[12px] text-[#D3CED6]/75 tabular-nums">
-                {MANAGER_PROFILE.phone} · {MANAGER_PROFILE.hours}
               </div>
             </div>
           </div>
@@ -198,7 +231,7 @@ export function MenuOverlay({
 }
 
 /**
- * Быстрый поиск по каталогу и проектам
+ * Быстрый поиск по каталогу и проектам (⌘K)
  */
 export function SearchModal({ onClose, onNavigate, onAddToCart }) {
   const [query, setQuery] = useState('');
@@ -219,8 +252,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
-        (p.fabricTexture && p.fabricTexture.toLowerCase().includes(q))
+        p.sku.toLowerCase().includes(q)
     );
   }, [q]);
 
@@ -243,112 +275,86 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
         className="w-full max-w-[720px] rounded-[24px] bg-[#FAF9FC] p-6 shadow-2xl animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 rounded-[16px] bg-[#F6F4F9] px-4 py-3">
+        <div className="flex items-center gap-3 rounded-[16px] bg-[#F6F4F9] px-4 h-[48px]">
           <Solar.Search className="w-4 h-4 text-[#69576F] shrink-0" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Найти кресло, стул, стол или проект..."
-            className="w-full bg-transparent text-[14px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
+            placeholder="Поиск по моделям, артикулам и проектам..."
+            className="w-full bg-transparent text-[16px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className="text-[12px] text-[#9C90A2] hover:text-[#3F2B46]"
-            >
-              Очистить
-            </button>
-          )}
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white text-[#69576F] hover:text-[#3F2B46] flex items-center justify-center shrink-0"
-            aria-label="Закрыть поиск"
+            className="text-[12px] text-[#9C90A2] hover:text-[#3F2B46]"
           >
-            <Solar.Close className="w-4 h-4" />
+            Закрыть
           </button>
         </div>
 
-        <div className="mt-5 max-h-[60vh] overflow-y-auto space-y-5 pr-1">
+        <div className="mt-5 max-h-[420px] overflow-y-auto space-y-5 pr-1">
           <div>
-            <div className="text-[11px] font-medium text-[#9C90A2] px-2">
-              Модели в каталоге ({matchedProducts.length})
+            <div className="text-[12px] text-[#9C90A2] mb-2.5">
+              Модели каталога ({matchedProducts.length})
             </div>
-            {matchedProducts.length === 0 ? (
-              <div className="mt-2 px-2 text-[13px] text-[#69576F]">
-                По запросу «{query}» ничего не нашлось. Попробуйте название категории: кресла, стулья, диваны, столы.
-              </div>
-            ) : (
-              <div className="mt-2 space-y-1.5">
-                {matchedProducts.map((p) => (
-                  <div
-                    key={p.id}
-                    className="rounded-[18px] bg-white p-3 flex items-center justify-between gap-4 hover:bg-[#F6F4F9] transition"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {matchedProducts.map((p) => (
+                <div
+                  key={p.id}
+                  className="rounded-[18px] bg-white p-3 flex items-center justify-between gap-3"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate({ page: 'product', productId: p.id });
+                      onClose();
+                    }}
+                    className="flex items-center gap-3 min-w-0 text-left flex-1"
                   >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onNavigate({ page: 'product', productId: p.id });
-                        onClose();
-                      }}
-                      className="flex items-center gap-3.5 text-left flex-1 min-w-0"
-                    >
-                      <div className="w-12 h-12 rounded-[12px] bg-[#F6F4F9] overflow-hidden flex items-center justify-center shrink-0">
-                        <img
-                          src={p.image}
-                          alt={p.name}
-                          className={
-                            p.mode === 'FILL'
-                              ? 'w-full h-full object-cover'
-                              : 'w-10 h-10 object-contain'
-                          }
-                        />
+                    <div className="w-[48px] h-[48px] rounded-[12px] bg-[#F7F5F3] flex items-center justify-center shrink-0">
+                      <img
+                        src={p.fitImage || p.image}
+                        alt={p.name}
+                        className="w-[40px] h-[40px] object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[16px] font-medium text-[#3F2B46] truncate">
+                        {p.name}
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[13.5px] font-medium text-[#3F2B46] truncate">
-                            {p.name}
-                          </span>
-                          {p.stockQty > 0 && (
-                            <span className="rounded-full bg-[#EDE7F5] px-2 py-0.5 text-[10px] font-medium text-[#3F2B46] tabular-nums shrink-0">
-                              В наличии {p.stockQty}&nbsp;шт.
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11.5px] text-[#69576F] tabular-nums">
-                          {p.dims} · {p.weightKg}&nbsp;кг · {formatPrice(p.prices[1])}
-                        </div>
+                      <div className="text-[12px] text-[#9C90A2] tabular-nums">
+                        от {formatRub(p.prices[1])}
                       </div>
-                    </button>
+                    </div>
+                  </button>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onAddToCart({
-                          productId: p.id,
-                          fabricCat: 1,
-                          swatchName: p.swatches?.[0]?.name || 'Базовый тон',
-                          swatchHex: p.swatches?.[0]?.hex || '#ECE7DF',
-                          qty: 1,
-                        })
-                      }
-                      className="rounded-full bg-[#F6F4F9] px-3.5 py-2 text-[11.5px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition shrink-0"
-                    >
-                      + В корзину
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onAddToCart({
+                        productId: p.id,
+                        fabricCat: p.defaultCat || 1,
+                        qty: 1,
+                      })
+                    }
+                    className="w-[34px] h-[34px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[16px] shrink-0"
+                    title="В корзину"
+                  >
+                    +
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
           {matchedProjects.length > 0 && (
             <div>
-              <div className="text-[11px] font-medium text-[#9C90A2] px-2">Готовые залы</div>
-              <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="text-[12px] text-[#9C90A2] mb-2.5">
+                Реализованные проекты
+              </div>
+              <div className="space-y-2">
                 {matchedProjects.map((pr) => (
                   <button
                     key={pr.id}
@@ -357,12 +363,17 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                       onNavigate({ page: 'project', projectId: pr.id });
                       onClose();
                     }}
-                    className="rounded-[16px] bg-white p-3 text-left hover:bg-[#F6F4F9] transition"
+                    className="w-full rounded-[16px] bg-white p-3 flex items-center justify-between gap-3 text-left hover:bg-[#F6F4F9] transition"
                   >
-                    <div className="text-[12.5px] font-medium text-[#3F2B46]">
-                      {pr.shortTitle} · {pr.city}
+                    <div>
+                      <div className="text-[16px] font-medium text-[#3F2B46]">
+                        {pr.title}
+                      </div>
+                      <div className="text-[12px] text-[#69576F]">
+                        {pr.city} · {pr.designer}
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#69576F]">{pr.metrics}</div>
+                    <span className="text-[12px] text-[#6B3CF5]">Открыть →</span>
                   </button>
                 ))}
               </div>
@@ -375,7 +386,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
 }
 
 /**
- * Избранное — чистые и простые формулировки (без «перенести в корзину-комплектацию»)
+ * Панель «Избранное» (простые живые формулировки без нейрослопа)
  */
 export function FavoritesDrawer({
   favorites = [],
@@ -384,73 +395,60 @@ export function FavoritesDrawer({
   onNavigate,
   onClose,
 }) {
-  const favProducts = PRODUCTS.filter((p) => favorites.includes(p.id));
-
-  const handleAddAll = () => {
-    if (favProducts.length === 0) return;
-    onAddToCart(
-      favProducts.map((p) => ({
-        productId: p.id,
-        fabricCat: 1,
-        swatchName: p.swatches?.[0]?.name || 'Базовый тон',
-        swatchHex: p.swatches?.[0]?.hex || '#ECE7DF',
-        qty: 1,
-      }))
-    );
-    onClose();
-    onNavigate({ page: 'cart' });
-  };
+  const favItems = useMemo(
+    () => favorites.map((id) => findProduct(id)).filter(Boolean),
+    [favorites]
+  );
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#150A19]/45 backdrop-blur-[2px] flex justify-end"
       onClick={onClose}
+      className="fixed inset-0 z-50 bg-[#150A19]/45 backdrop-blur-[2px] flex justify-end"
     >
       <div
-        className="w-full max-w-[440px] h-full bg-[#FAF9FC] p-7 flex flex-col justify-between animate-fade-up shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[440px] h-full bg-[#FAF9FC] p-6 flex flex-col justify-between shadow-2xl animate-fade-up"
       >
-        <div>
-          <div className="flex items-center justify-between pb-5 hairline-b">
-            <div className="flex items-center gap-2.5">
-              <Solar.Heart className="w-4 h-4 text-[#6B3CF5]" />
-              <h3 className="text-[18px] font-medium text-[#3F2B46]">
-                Избранное · {favProducts.length}
-              </h3>
+        <div className="flex-1 overflow-y-auto">
+          <div className="flex items-center justify-between pb-4 border-b border-[#F0EDF1]">
+            <div className="text-[24px] font-medium text-[#3F2B46]">
+              Избранное{' '}
+              <span className="text-[16px] text-[#9C90A2] tabular-nums">
+                {favItems.length}
+              </span>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
-              aria-label="Закрыть избранное"
+              className="w-[36px] h-[36px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+              aria-label="Закрыть"
             >
-              <Solar.Close className="w-4 h-4" />
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              >
+                <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+              </svg>
             </button>
           </div>
 
-          {favProducts.length === 0 ? (
-            <div className="mt-14 text-center px-4">
-              <div className="mx-auto w-12 h-12 rounded-full bg-[#F6F4F9] flex items-center justify-center text-[#9C90A2]">
-                <Solar.Heart className="w-5 h-5" />
+          {favItems.length === 0 ? (
+            <div className="py-16 text-center">
+              <div className="text-[16px] font-medium text-[#3F2B46]">
+                Пока нет сохранённых моделей
               </div>
-              <div className="mt-4 text-[16px] font-medium text-[#3F2B46]">Пока пусто</div>
-              <p className="mt-2 text-[12.5px] text-[#69576F] leading-[1.45]">
-                Нажимайте на сердечко у понравившихся моделей, чтобы сохранить их и показать заказчику.
+              <p className="mt-2 text-[12px] text-[#69576F]">
+                Нажмите на сердечко на любой карточке в каталоге, чтобы отложить модель.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onNavigate({ page: 'catalog', category: 'Все' });
-                }}
-                className="mt-6 rounded-full bg-[#3F2B46] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#2d1d33] transition"
-              >
-                Открыть каталог
-              </button>
             </div>
           ) : (
-            <div className="mt-5 space-y-2.5 max-h-[68vh] overflow-y-auto pr-1">
-              {favProducts.map((p) => (
+            <div className="mt-4 space-y-3">
+              {favItems.map((p) => (
                 <div
                   key={p.id}
                   className="rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3"
@@ -458,29 +456,24 @@ export function FavoritesDrawer({
                   <button
                     type="button"
                     onClick={() => {
-                      onClose();
                       onNavigate({ page: 'product', productId: p.id });
+                      onClose();
                     }}
-                    className="flex items-center gap-3.5 text-left flex-1 min-w-0"
+                    className="flex items-center gap-3.5 min-w-0 text-left flex-1"
                   >
-                    <div className="w-14 h-14 rounded-[14px] bg-[#F6F4F9] overflow-hidden flex items-center justify-center shrink-0">
+                    <div className="w-[62px] h-[62px] rounded-[14px] bg-[#F7F5F3] flex items-center justify-center shrink-0">
                       <img
-                        src={p.image}
+                        src={p.fitImage || p.image}
                         alt={p.name}
-                        className={
-                          p.mode === 'FILL'
-                            ? 'w-full h-full object-cover'
-                            : 'w-11 h-11 object-contain'
-                        }
+                        className="w-[50px] h-[50px] object-contain"
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-medium text-[#3F2B46] truncate">
+                      <div className="text-[16px] font-medium text-[#3F2B46] truncate">
                         {p.name}
                       </div>
-                      <div className="text-[11.5px] text-[#69576F] tabular-nums">
-                        {formatPrice(p.prices[1])} ·{' '}
-                        {p.stockQty > 0 ? `в наличии ${p.stockQty} шт.` : `${p.leadDays} дн.`}
+                      <div className="mt-0.5 text-[12px] text-[#69576F] tabular-nums">
+                        от {formatRub(p.prices[1])}
                       </div>
                     </div>
                   </button>
@@ -491,23 +484,31 @@ export function FavoritesDrawer({
                       onClick={() =>
                         onAddToCart({
                           productId: p.id,
-                          fabricCat: 1,
-                          swatchName: p.swatches?.[0]?.name || 'Базовый тон',
-                          swatchHex: p.swatches?.[0]?.hex || '#ECE7DF',
+                          fabricCat: p.defaultCat || 1,
                           qty: 1,
                         })
                       }
-                      className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[11.5px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition"
+                      className="h-[34px] rounded-full bg-[#F6F4F9] px-3.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition"
                     >
-                      В корзину
+                      + В корзину
                     </button>
                     <button
                       type="button"
                       onClick={() => onToggleFavorite(p.id)}
-                      className="w-8 h-8 rounded-full bg-[#F6F4F9] text-[#9C90A2] hover:text-[#3F2B46] flex items-center justify-center"
-                      aria-label="Удалить из избранного"
+                      aria-label="Убрать из избранного"
+                      className="w-[34px] h-[34px] rounded-full bg-[#F6F4F9] text-[#69576F] hover:text-[#3F2B46] flex items-center justify-center"
                     >
-                      <Solar.Trash className="w-3.5 h-3.5" />
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      >
+                        <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+                      </svg>
                     </button>
                   </div>
                 </div>
@@ -516,14 +517,24 @@ export function FavoritesDrawer({
           )}
         </div>
 
-        {favProducts.length > 0 && (
-          <div className="pt-5 hairline-t">
+        {favItems.length > 0 && (
+          <div className="pt-4 border-t border-[#F0EDF1]">
             <button
               type="button"
-              onClick={handleAddAll}
-              className="w-full rounded-full bg-[#6B3CF5] py-3.5 text-[13px] font-medium text-white hover:bg-[#5c2ee8] transition"
+              onClick={() => {
+                onAddToCart(
+                  favItems.map((p) => ({
+                    productId: p.id,
+                    fabricCat: p.defaultCat || 1,
+                    qty: 1,
+                  }))
+                );
+                onClose();
+                onNavigate({ page: 'cart' });
+              }}
+              className="h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
             >
-              Добавить всё в корзину ({favProducts.length})
+              Добавить всё в корзину ({favItems.length})
             </button>
           </div>
         )}
@@ -533,180 +544,189 @@ export function FavoritesDrawer({
 }
 
 /**
- * Ультра-простое окно связи с менеджером (референс Артура: ПризываНет)
- * Минимум текста: Имя + Номер телефона + галочка согласия + Отправить (и быстрая ссылка в Telegram)
+ * Короткий поп-ап связи с менеджером (по макету 1470:885: Имя + Телефон + опциональный файл + галочка)
  */
-export function ManagerModal({ payload, onClose, onToast }) {
+export function ManagerModal({ payload = {}, onClose, onToast }) {
+  const [channel, setChannel] = useState(payload.channel || 'phone'); // 'phone' | 'telegram'
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [channel, setChannel] = useState(payload?.channel || 'phone'); // 'phone' | 'telegram'
-  const [fileName, setFileName] = useState('');
+  const [file, setFile] = useState(null);
   const [agreed, setAgreed] = useState(true);
-  const [submitted, setSubmitted] = useState(false);
+  const fileRef = useRef(null);
 
-  const allowFile = Boolean(payload?.withFile);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!agreed) return;
+    if (onToast) {
+      onToast(
+        `Заявка отправлена — ${MANAGER_PROFILE.name} свяжется с вами (${
+          channel === 'telegram' ? 'Telegram' : 'звонок'
+        })`
+      );
+    }
+    onClose();
+  };
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4"
       onClick={onClose}
+      className="fixed inset-0 z-50 bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4"
     >
       <div
-        className="relative w-full max-w-[440px] rounded-[24px] bg-[#FAF9FC] p-7 shadow-2xl animate-fade-up"
         onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[420px] rounded-[24px] bg-white p-7 shadow-2xl animate-fade-up"
       >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-5 top-5 w-8 h-8 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
-          aria-label="Закрыть окно"
-        >
-          <Solar.Close className="w-4 h-4" />
-        </button>
-
-        {submitted ? (
-          <div className="py-5 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-[#EDE7F5] text-[#6B3CF5] flex items-center justify-center">
-              <Solar.CheckCircle className="w-6 h-6" />
-            </div>
-            <h3 className="mt-4 text-[20px] font-medium text-[#3F2B46]">
-              Спасибо, заявка у менеджера
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="text-[24px] font-medium leading-[1.24] text-[#3F2B46]">
+              {payload.title || 'Связаться с менеджером'}
             </h3>
-            <p className="mt-2 text-[13px] text-[#69576F] leading-[1.45]">
-              {MANAGER_PROFILE.name} свяжется с вами по номеру {phone} в ближайшее время.
+            <p className="mt-1.5 text-[12px] leading-[1.42] text-[#69576F]">
+              {payload.subtitle ||
+                'Оставьте номер — перезвоним или напишем в Telegram.'}
             </p>
-            <div className="mt-6 flex flex-col gap-2">
-              <a
-                href={MANAGER_PROFILE.telegramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full rounded-full bg-[#3F2B46] py-3 text-[12.5px] font-medium text-white hover:bg-[#2d1d33] transition flex items-center justify-center gap-1.5"
-              >
-                <Solar.Telegram className="w-4 h-4" />
-                <span>Или напишите сразу в Telegram</span>
-              </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть окно"
+            className="w-[32px] h-[32px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center shrink-0"
+          >
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            >
+              <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Переключатель Позвонить / Telegram */}
+        <div className="mt-5 h-[40px] rounded-full bg-[#F6F4F9] p-1 grid grid-cols-2 gap-1">
+          <button
+            type="button"
+            onClick={() => setChannel('phone')}
+            className={`rounded-full text-[12px] font-medium transition ${
+              channel === 'phone'
+                ? 'bg-white text-[#3F2B46] shadow-xs'
+                : 'text-[#69576F] hover:text-[#3F2B46]'
+            }`}
+          >
+            Позвонить
+          </button>
+          <button
+            type="button"
+            onClick={() => setChannel('telegram')}
+            className={`rounded-full text-[12px] font-medium transition ${
+              channel === 'telegram'
+                ? 'bg-white text-[#3F2B46] shadow-xs'
+                : 'text-[#69576F] hover:text-[#3F2B46]'
+            }`}
+          >
+            Написать в Telegram
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-4">
+          <input
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Ваше имя"
+            className="h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+          />
+
+          <input
+            type="tel"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+7 (___) ___-__-__"
+            className="mt-2.5 h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+          />
+
+          {payload.withFile && (
+            <>
+              <input
+                ref={fileRef}
+                type="file"
+                className="hidden"
+                onChange={(e) => setFile(e.target.files?.[0] || null)}
+              />
               <button
                 type="button"
-                onClick={onClose}
-                className="w-full rounded-full bg-[#F6F4F9] py-2.5 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                onClick={() => fileRef.current?.click()}
+                className="mt-2.5 h-[44px] w-full rounded-[14px] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[12px] text-[#3F2B46] transition flex items-center justify-center gap-2"
               >
-                Закрыть
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!agreed) return;
-              setSubmitted(true);
-              if (onToast) onToast(`Заявка отправлена менеджеру ${MANAGER_PROFILE.name}`);
-            }}
-          >
-            <h3 className="text-[22px] font-medium leading-[1.2] text-[#3F2B46] pr-8">
-              {payload?.title || 'Связаться с менеджером'}
-            </h3>
-            <p className="mt-1.5 text-[13px] text-[#69576F]">
-              {payload?.subtitle || 'Оставьте номер — перезвоним или напишем в Telegram.'}
-            </p>
-
-            {/* Переключатель: Позвонить / Telegram */}
-            <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-full bg-[#F6F4F9] p-1">
-              {[
-                { id: 'phone', label: 'Позвонить' },
-                { id: 'telegram', label: 'Написать в Telegram' },
-              ].map((ch) => (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => setChannel(ch.id)}
-                  className={`rounded-full py-2 text-[12px] font-medium transition ${
-                    channel === ch.id
-                      ? 'bg-white text-[#3F2B46] shadow-xs'
-                      : 'text-[#69576F] hover:text-[#3F2B46]'
-                  }`}
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#6B3CF5"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  {ch.label}
-                </button>
-              ))}
-            </div>
+                  <path d="m15.5 7.5-6.8 6.8a2.2 2.2 0 0 0 3.1 3.1l7.2-7.2a4.4 4.4 0 0 0-6.2-6.2l-7.2 7.2a6.6 6.6 0 0 0 9.3 9.3l6.1-6.1" />
+                </svg>
+                <span className="truncate">
+                  {file ? file.name : 'Прикрепить фото или проект (необязательно)'}
+                </span>
+              </button>
+            </>
+          )}
 
-            <div className="mt-4 space-y-2.5">
-              <input
-                required
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Ваше имя"
-                className="w-full rounded-[14px] bg-[#F6F4F9] px-4 py-3 text-[13.5px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-2 focus:ring-[#6B3CF5]/30"
-              />
-
-              <input
-                required
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder={channel === 'telegram' ? 'Телефон или @telegram' : '+7 (___) ___-__-__'}
-                className="w-full rounded-[14px] bg-[#F6F4F9] px-4 py-3 text-[13.5px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-2 focus:ring-[#6B3CF5]/30 tabular-nums"
-              />
-
-              {allowFile && (
-                <label className="w-full rounded-[14px] bg-[#F6F4F9] px-4 py-2.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition cursor-pointer flex items-center gap-2">
-                  <Solar.Upload className="w-4 h-4 text-[#6B3CF5] shrink-0" />
-                  <span className="truncate">
-                    {fileName || 'Прикрепить фото, рендер или список мебели'}
-                  </span>
-                  <input
-                    type="file"
-                    className="hidden"
-                    onChange={(e) => setFileName(e.target.files?.[0]?.name || '')}
-                  />
-                </label>
-              )}
-            </div>
-
-            <label className="mt-3.5 flex items-start gap-2.5 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={agreed}
-                onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 accent-[#6B3CF5] w-4 h-4 rounded"
-              />
-              <span className="text-[11.5px] leading-[1.35] text-[#69576F]">
-                Согласен на обработку персональных данных
-              </span>
-            </label>
-
-            <button
-              type="submit"
-              disabled={!agreed}
-              className="mt-4 w-full rounded-full bg-[#6B3CF5] py-3.5 text-[13.5px] font-medium text-white hover:bg-[#5c2ee8] disabled:opacity-50 transition"
+          <label className="mt-4 flex items-center gap-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="sr-only"
+            />
+            <span
+              className={`w-[16px] h-[16px] rounded-[4px] flex items-center justify-center text-[11px] text-white transition ${
+                agreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
+              }`}
             >
-              Отправить
-            </button>
+              {agreed ? '✓' : ''}
+            </span>
+            <span className="text-[12px] text-[#69576F]">
+              Согласен на обработку персональных данных
+            </span>
+          </label>
 
-            <div className="mt-3.5 pt-3 hairline-t flex items-center justify-between text-[12px] text-[#69576F]">
-              <span className="tabular-nums">{MANAGER_PROFILE.phone}</span>
-              <a
-                href={MANAGER_PROFILE.telegramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition flex items-center gap-1"
-              >
-                <span>Открыть Telegram</span>
-                <Solar.ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </form>
-        )}
+          <button
+            type="submit"
+            className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+          >
+            Отправить
+          </button>
+        </form>
+
+        <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex items-center justify-between text-[12px]">
+          <a
+            href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
+            className="text-[#69576F] hover:text-[#3F2B46] tabular-nums"
+          >
+            {MANAGER_PROFILE.phone}
+          </a>
+          <a
+            href={MANAGER_PROFILE.telegramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-[#6B3CF5] hover:underline"
+          >
+            Открыть Telegram ↗
+          </a>
+        </div>
       </div>
     </div>
   );

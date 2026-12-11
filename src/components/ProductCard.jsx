@@ -3,12 +3,12 @@ import { formatRub } from '../data/dizioData';
 import * as Solar from './SolarIcons';
 
 /**
- * Единая карточка товара Dizio (Главная + Каталог)
- * - 4 ракурса при наведении курсора (без перехода в карточку)
- * - Живая перекраска фото при выборе цвета обивки / дерева
- * - Без непонятных «1к / 2к / 3к»
- * - Счётчик «− [ N ] +» прямо на карточке: можно добавить И убрать из корзины на месте
- * - Быстрая плашка «3D» при наведении (скачать в 1 клик)
+ * Эталонная карточка каталога Dizio (по макету 1431:2977 из Прототипа v3)
+ * - Шкала шрифтов строго 16 / 12
+ * - 4 ракурса при движении мыши + 4 полоски-пагинатора (2px высотой, 12px от краёв)
+ * - Плашки «Новинка», «В наличии N шт.», «3D» и круглая кнопка избранного ♡
+ * - Круглые свотчи обивки (18×18) с живой сменой оттенка и цены
+ * - Кнопка «+ В корзину» (44px) → счётчик «−  В корзине: N шт.  +» с круглыми кнопками 36×36
  */
 export default function ProductCard({
   item,
@@ -26,7 +26,7 @@ export default function ProductCard({
   const swatches = item.swatches || [];
   const activeSwatch = swatches[swatchIdx] || swatches[0] || {
     name: 'Базовый тон',
-    hex: '#ECE7DF',
+    hex: '#ECE8E1',
     filter: 'none',
     cat: 1,
   };
@@ -35,11 +35,9 @@ export default function ProductCard({
   const activeImg = angles[angleIdx] || item.image;
   const isFav = favorites.includes(item.id);
 
-  // Цена соответствует выбранному цвету/ткани (по умолчанию от базовой или выбранного свотча)
-  const priceCat = swatchIdx === 0 ? 1 : activeSwatch.cat || 2;
+  const priceCat = swatchIdx === 0 ? item.defaultCat || 1 : activeSwatch.cat || 2;
   const displayPrice = item.prices[priceCat] || item.prices[1];
 
-  // Сколько штук этой модели уже лежит в корзине
   const inCartQty = useMemo(
     () =>
       cart
@@ -79,36 +77,38 @@ export default function ProductCard({
     }
   };
 
+  const formattedWeight = String(item.weightKg).replace('.', ',');
+
   return (
-    <div className="card-lift rounded-[24px] bg-white p-4 flex flex-col justify-between">
+    <div className="card-lift rounded-[24px] bg-white p-[14px] flex flex-col justify-between">
       <div>
-        {/* Фото-сцена с 4 ракурсами при наведении */}
+        {/* Сцена 4 ракурса (313 × 250 в пропорции карточки) */}
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setAngleIdx(0)}
           onClick={() => onNavigate({ page: 'product', productId: item.id })}
-          className="group relative h-[276px] w-full rounded-[18px] bg-[#F6F4F9] overflow-hidden flex items-center justify-center cursor-pointer"
+          className="group relative h-[250px] w-full rounded-[18px] bg-[#F4F2F0] overflow-hidden cursor-pointer"
         >
-          {/* Верхние метки: Новинка + Наличие */}
-          <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
+          {/* Верхние плашки слева */}
+          <div className="absolute left-[10px] top-[10px] z-10 flex items-center gap-[4px]">
             {item.isNew && (
-              <span className="rounded-full bg-[#6B3CF5] px-2.5 py-1 text-[10.5px] font-medium text-white">
+              <span className="h-[26px] rounded-full bg-[#6B3CF5] px-[10px] inline-flex items-center text-[11px] font-medium text-white leading-none whitespace-nowrap">
                 Новинка
               </span>
             )}
             {item.stockQty > 0 ? (
-              <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-medium text-[#3F2B46] tabular-nums">
+              <span className="h-[26px] rounded-full bg-white/95 px-[10px] inline-flex items-center text-[11px] text-[#3F2B46] tabular-nums leading-none whitespace-nowrap">
                 В наличии {item.stockQty}&nbsp;шт.
               </span>
             ) : (
-              <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10.5px] font-medium text-[#69576F] tabular-nums">
-                Под заказ · {item.leadDays}&nbsp;дн.
+              <span className="h-[26px] rounded-full bg-white/95 px-[10px] inline-flex items-center text-[11px] text-[#69576F] tabular-nums leading-none whitespace-nowrap">
+                Под заказ {item.leadDays}&nbsp;дн.
               </span>
             )}
           </div>
 
-          {/* Избранное + быстрая кнопка 3D на наведении */}
-          <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
+          {/* Верхние кнопки справа: 3D + Сердечко */}
+          <div className="absolute right-[10px] top-[10px] z-10 flex items-center gap-[4px]">
             {item.has3d && (
               <button
                 type="button"
@@ -119,10 +119,9 @@ export default function ProductCard({
                   }
                 }}
                 title="Скачать 3D-модель"
-                className="opacity-0 group-hover:opacity-100 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center gap-1"
+                className="h-[26px] px-[8px] rounded-full bg-white/95 text-[11px] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center leading-none"
               >
-                <Solar.Download className="w-3 h-3" />
-                <span>3D</span>
+                3D
               </button>
             )}
 
@@ -133,81 +132,87 @@ export default function ProductCard({
                   e.stopPropagation();
                   onToggleFavorite(item.id);
                 }}
-                aria-label="Сохранить в избранное"
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition ${
+                aria-label="В избранное"
+                className={`w-[26px] h-[26px] rounded-full flex items-center justify-center transition ${
                   isFav
-                    ? 'bg-[#6B3CF5] text-white'
-                    : 'bg-white/95 text-[#69576F] hover:text-[#3F2B46]'
+                    ? 'bg-white text-[#6B3CF5]'
+                    : 'bg-white/95 text-[#3F2B46] hover:text-[#6B3CF5]'
                 }`}
               >
-                <Solar.Heart className="w-3.5 h-3.5" />
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill={isFav ? '#6B3CF5' : 'none'}
+                  stroke={isFav ? '#6B3CF5' : 'currentColor'}
+                  strokeWidth="1.8"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.6 1.1-1.5 2.7-2.6 4.7-2.6 3.7 0 5.9 3.5 4.6 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"
+                  />
+                </svg>
               </button>
             )}
           </div>
 
-          {/* Само изображение с живой перекраской на главном ракурсе */}
+          {/* Изображение модели */}
           <img
             src={activeImg}
             alt={item.name}
             style={{
               filter: angleIdx === 0 ? activeSwatch.filter || 'none' : 'none',
             }}
-            className={
-              angleIdx === 0 && item.mode !== 'FILL'
-                ? 'w-[214px] h-[214px] object-contain transition-all duration-300 group-hover:scale-[1.03]'
-                : 'w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02]'
-            }
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
           />
 
-          {/* Полоски 4 ракурсов внизу кадра */}
-          <div className="absolute inset-x-3 bottom-2.5 z-10 flex flex-col gap-1.5">
-            <div className="self-start rounded-full bg-[#150A19]/70 px-2.5 py-0.5 text-[10px] text-white opacity-0 group-hover:opacity-100 transition">
-              {item.angleLabels?.[angleIdx] || `Фото ${angleIdx + 1}`}
-            </div>
-            <div className="grid grid-cols-4 gap-1">
-              {angles.slice(0, 4).map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setAngleIdx(i);
-                  }}
-                  aria-label={`Ракурс ${i + 1}`}
-                  className={`h-[3px] rounded-full transition ${
-                    angleIdx === i
-                      ? 'bg-[#6B3CF5]'
-                      : 'bg-[#3F2B46]/18 hover:bg-[#3F2B46]/45'
-                  }`}
-                />
-              ))}
-            </div>
+          {/* 4 полоски-пагинатора: высота 2px, отступы снизу/слева/справа ровно 12px */}
+          <div className="absolute left-[12px] right-[12px] bottom-[12px] z-10 grid grid-cols-4 gap-[5px]">
+            {angles.slice(0, 4).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setAngleIdx(i);
+                }}
+                aria-label={`Ракурс ${i + 1}`}
+                className={`h-[2px] rounded-full transition ${
+                  angleIdx === i
+                    ? 'bg-[#6B3CF5]'
+                    : 'bg-[#3F2B46]/18 hover:bg-[#3F2B46]/40'
+                }`}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Название и цена */}
-        <div className="mt-4 px-0.5 flex items-baseline justify-between gap-2">
+        {/* Название и цена (16px) */}
+        <div className="mt-[16px] px-[2px] flex items-baseline justify-between gap-2">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'product', productId: item.id })}
-            className="text-[15.5px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition text-left"
+            className="text-[16px] font-medium leading-[1.32] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate"
           >
             {item.name}
           </button>
-          <span className="text-[15.5px] font-medium text-[#3F2B46] tabular-nums shrink-0">
-            {swatchIdx === 0 ? `от ${formatRub(item.prices[1])}` : formatRub(displayPrice)}
+          <span className="text-[16px] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
+            {swatchIdx === 0 && !item.exactCardPrice
+              ? `от ${formatRub(item.prices[1])}`
+              : formatRub(displayPrice)}
           </span>
         </div>
 
-        {/* Размеры и вес */}
-        <div className="mt-1 px-0.5 flex items-center justify-between text-[11.5px] text-[#9C90A2] tabular-nums">
+        {/* Габариты и вес (12px) */}
+        <div className="mt-[8px] px-[2px] flex items-center justify-between text-[12px] leading-[1.32] text-[#9C90A2] tabular-nums">
           <span className="truncate">{item.dims}</span>
-          <span className="shrink-0 ml-2">{item.weightKg}&nbsp;кг</span>
+          <span className="shrink-0 ml-2">{formattedWeight}&nbsp;кг</span>
         </div>
 
-        {/* Цвета обивки / дерева — клик реально перекрашивает модель */}
-        <div className="mt-3 px-0.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+        {/* Круглые свотчи (18×18) + название цвета */}
+        <div className="mt-[18px] px-[2px] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-[7px]">
             {swatches.map((sw, i) => (
               <button
                 key={sw.name}
@@ -222,70 +227,59 @@ export default function ProductCard({
                 }}
                 title={sw.name}
                 aria-label={`Цвет ${sw.name}`}
-                className={`w-4.5 h-4.5 rounded-full transition ${
+                className={`w-[18px] h-[18px] rounded-full transition ${
                   swatchIdx === i
-                    ? 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-white scale-105'
+                    ? 'ring-[1.6px] ring-[#6B3CF5] ring-offset-[2px] ring-offset-white'
                     : 'opacity-85 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: sw.hex }}
               />
             ))}
           </div>
-          <span className="text-[11.5px] text-[#69576F] truncate max-w-[140px]">
+          <span className="text-[12px] leading-[1.32] text-[#69576F] truncate max-w-[155px] text-right">
             {activeSwatch.name}
           </span>
         </div>
       </div>
 
-      {/* Действие: либо «В корзину», либо живой счётчик «− [ N ] +» с возможностью убрать */}
-      <div className="mt-4 pt-3 hairline-t flex items-center gap-2">
+      {/* Нижняя линия 1px + кнопка 44px / степпер с кругами 36×36 */}
+      <div className="mt-[18px] px-[2px]">
+        <div className="h-[1px] w-full bg-[#F0EDF1] mb-[16px]" />
         {inCartQty > 0 ? (
-          <div className="flex-1 rounded-full bg-[#EDE7F5] p-1 flex items-center justify-between">
+          <div className="h-[44px] w-full rounded-full bg-[#EFEAF8] p-[4px] flex items-center justify-between">
             <button
               type="button"
               onClick={(e) => handleDelta(e, -1)}
-              aria-label="Убавить или убрать из корзины"
-              className="w-8 h-8 rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+              aria-label="Убавить 1 шт."
+              className="w-[36px] h-[36px] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
             >
-              <Solar.Minus className="w-3.5 h-3.5" />
+              −
             </button>
             <button
               type="button"
               onClick={() => onNavigate({ page: 'cart' })}
               className="px-2 text-[12px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
-              title="Открыть корзину"
             >
               В корзине: {inCartQty}&nbsp;шт.
             </button>
             <button
               type="button"
               onClick={(e) => handleDelta(e, 1)}
-              aria-label="Добавить ещё 1 шт."
-              className="w-8 h-8 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5c2ee8] transition flex items-center justify-center"
+              aria-label="Добавить 1 шт."
+              className="w-[36px] h-[36px] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[16px] leading-none"
             >
-              <Solar.Plus className="w-3.5 h-3.5" />
+              +
             </button>
           </div>
         ) : (
           <button
             type="button"
             onClick={handleAddOne}
-            className="flex-1 rounded-full bg-[#F6F4F9] py-2.5 px-4 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1.5"
+            className="h-[44px] w-full rounded-full bg-[#F6F4F9] text-[12px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
           >
-            <Solar.Plus className="w-3.5 h-3.5" />
-            <span>В корзину</span>
+            <span>+ В корзину</span>
           </button>
         )}
-
-        <button
-          type="button"
-          onClick={() => onNavigate({ page: 'product', productId: item.id })}
-          className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#EDE7F5] hover:text-[#3F2B46] transition flex items-center justify-center shrink-0"
-          title="Открыть карточку модели"
-          aria-label="Открыть карточку модели"
-        >
-          <Solar.ArrowRight className="w-4 h-4" />
-        </button>
       </div>
     </div>
   );

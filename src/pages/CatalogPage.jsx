@@ -1,11 +1,27 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { PRODUCTS, HERO_CATEGORIES } from '../data/dizioData';
+import { PRODUCTS } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
-import * as Solar from '../components/SolarIcons';
 
 const CAT_TABS = [
-  { id: 'Все', label: 'Все модели' },
-  ...HERO_CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
+  { id: 'Все', label: 'Все 73' },
+  { id: 'Кресла', label: 'Кресла 24' },
+  { id: 'Стулья', label: 'Стулья 19' },
+  { id: 'Диваны', label: 'Диваны 18' },
+  { id: 'Столы', label: 'Столы 12' },
+  { id: 'Подстолья и столешницы', label: 'Подстолья и столешницы 14' },
+];
+
+const SEAT_OPTIONS = [
+  { id: 'all', label: 'Высота посадки: все' },
+  { id: 'dining', label: 'Обеденные (460 мм)' },
+  { id: 'semibar', label: 'Полубарные (650 мм)' },
+  { id: 'bar', label: 'Барные (750 мм)' },
+];
+
+const STOCK_OPTIONS = [
+  { id: 'all', label: 'Только в наличии' },
+  { id: 'instock', label: 'В наличии на складе' },
+  { id: 'preorder', label: 'Под заказ 14–18 дн.' },
 ];
 
 export default function CatalogPage({
@@ -20,12 +36,15 @@ export default function CatalogPage({
   onToggleFavorite,
 }) {
   const [category, setCategory] = useState(initialCategory || 'Все');
-  const [chairSubFilter, setChairSubFilter] = useState('all'); // 'all' | 'dining' | 'bar'
-  const [onlyInStock, setOnlyInStock] = useState(false);
+  const [seatFilter, setSeatFilter] = useState('all');
+  const [stockFilter, setStockFilter] = useState('all');
+  const [seatDropdownOpen, setSeatDropdownOpen] = useState(false);
+  const [stockDropdownOpen, setStockDropdownOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     setCategory(initialCategory || 'Все');
-    setChairSubFilter('all');
+    setSeatFilter('all');
   }, [initialCategory]);
 
   const filtered = useMemo(() => {
@@ -33,152 +52,213 @@ export default function CatalogPage({
     if (category !== 'Все') {
       items = items.filter((p) => p.category === category);
     }
-    if (category === 'Стулья' && chairSubFilter !== 'all') {
-      if (chairSubFilter === 'bar') {
-        items = items.filter((p) => p.name.toLowerCase().includes('полубар') || p.sku.startsWith('B-'));
-      } else {
-        items = items.filter((p) => !p.name.toLowerCase().includes('полубар') && !p.sku.startsWith('B-'));
-      }
+    if (seatFilter !== 'all') {
+      items = items.filter((p) => p.seatType === seatFilter);
     }
-    if (onlyInStock) {
+    if (stockFilter === 'instock') {
       items = items.filter((p) => p.stockQty > 0);
+    } else if (stockFilter === 'preorder') {
+      items = items.filter((p) => p.stockQty === 0);
     }
-    // Новинки показываем сверху (решение созвона 08.12)
-    items.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
     return items;
-  }, [category, chairSubFilter, onlyInStock]);
+  }, [category, seatFilter, stockFilter]);
 
-  const totalCartUnits = useMemo(
-    () => cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0),
-    [cart]
-  );
+  const visibleItems =
+    expanded || category !== 'Все' || seatFilter !== 'all' || stockFilter !== 'all'
+      ? filtered
+      : filtered.slice(0, 8);
+
+  const activeSeatLabel =
+    seatFilter === 'all'
+      ? 'Высота посадки'
+      : SEAT_OPTIONS.find((o) => o.id === seatFilter)?.label || 'Высота посадки';
+
+  const activeStockLabel =
+    stockFilter === 'all'
+      ? 'Только в наличии'
+      : STOCK_OPTIONS.find((o) => o.id === stockFilter)?.label || 'Только в наличии';
 
   return (
-    <div className="dizio-container pt-6 pb-14 animate-fade-up">
-      <div className="px-4 sm:px-6">
-        <div className="text-[12px] text-[#9C90A2]">
+    <div className="dizio-container px-[10px] pt-12 pb-6 animate-fade-up">
+      {/* Центральная шапка каталога (по макету 1470:23) */}
+      <div className="text-center max-w-[760px] mx-auto px-4">
+        <h1 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+          Каталог мебели
+        </h1>
+        <p className="mt-[16px] text-[16px] leading-[1.35] text-[#69576F]">
+          Наведите на фото, чтобы посмотреть ракурсы, или выберите цвет обивки прямо на карточке.
+        </p>
+      </div>
+
+      {/* Панель: слева «Высота посадки ▾», по центру текстовые табы, справа «Только в наличии ▾» */}
+      <div className="mt-[34px] pb-[14px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+        {/* Левый выпадающий фильтр «Высота посадки» */}
+        <div className="relative">
           <button
             type="button"
-            onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-[#3F2B46] transition"
-          >
-            Главная
-          </button>{' '}
-          / <span className="text-[#3F2B46]">Каталог</span>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-[34px] sm:text-[40px] font-medium leading-[1.12] text-[#3F2B46]">
-              {category === 'Все' ? 'Каталог мебели' : category}
-            </h1>
-            <p className="mt-1.5 text-[14px] text-[#69576F]">
-              Наведите на фото, чтобы посмотреть ракурсы, или выберите цвет обивки прямо на карточке.
-            </p>
-          </div>
-
-          {totalCartUnits > 0 && (
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'cart' })}
-              className="rounded-full bg-[#3F2B46] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#2d1d33] transition flex items-center gap-2 tabular-nums"
-            >
-              <Solar.Cart className="w-4 h-4 text-[#EDE7F5]" />
-              <span>Корзина · {totalCartUnits}&nbsp;шт.</span>
-            </button>
-          )}
-        </div>
-
-        {/* Чистая панель из 5 категорий + фильтр «В наличии» */}
-        <div className="mt-7 pb-4 hairline-b flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {CAT_TABS.map((t) => {
-              const isAct = category === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    setCategory(t.id);
-                    setChairSubFilter('all');
-                  }}
-                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition ${
-                    isAct
-                      ? 'bg-[#3F2B46] text-white'
-                      : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOnlyInStock((v) => !v)}
-            className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition flex items-center gap-2 ${
-              onlyInStock
-                ? 'bg-[#6B3CF5] text-white'
+            onClick={() => {
+              setSeatDropdownOpen((v) => !v);
+              setStockDropdownOpen(false);
+            }}
+            className={`h-[36px] rounded-full px-5 text-[12px] transition inline-flex items-center gap-2.5 ${
+              seatFilter !== 'all'
+                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
             }`}
           >
-            <span
-              className={`w-2 h-2 rounded-full ${
-                onlyInStock ? 'bg-white' : 'bg-[#6B3CF5]'
-              }`}
-            />
-            <span>Только в наличии</span>
+            <span>{activeSeatLabel}</span>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              className={`transition-transform ${seatDropdownOpen ? 'rotate-180' : ''}`}
+            >
+              <path
+                d="M2.5 4.5 6 8l3.5-3.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
+
+          {seatDropdownOpen && (
+            <div className="absolute left-0 mt-2 w-[220px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+              {SEAT_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setSeatFilter(opt.id);
+                    if (opt.id !== 'all' && category !== 'Все' && category !== 'Стулья') {
+                      setCategory('Стулья');
+                    }
+                    setSeatDropdownOpen(false);
+                  }}
+                  className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                    seatFilter === opt.id
+                      ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
+                      : 'text-[#69576F] hover:bg-[#FAF9FC]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Внутри «Стулья» — аккуратное разделение на обеденные и полубарные */}
-        {category === 'Стулья' && (
-          <div className="mt-3 flex items-center gap-2 text-[12px]">
-            <span className="text-[#9C90A2]">Высота посадки:</span>
-            {[
-              { id: 'all', label: 'Все стулья' },
-              { id: 'dining', label: 'Обеденные (460 мм)' },
-              { id: 'bar', label: 'Полубарные и барные (650–750 мм)' },
-            ].map((sub) => (
+        {/* Текстовые табы категорий с фиолетовым подчёркиванием */}
+        <div className="flex flex-wrap items-center justify-center gap-7">
+          {CAT_TABS.map((t) => {
+            const isAct = category === t.id;
+            return (
               <button
-                key={sub.id}
+                key={t.id}
                 type="button"
-                onClick={() => setChairSubFilter(sub.id)}
-                className={`rounded-full px-3 py-1 transition ${
-                  chairSubFilter === sub.id
-                    ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
-                    : 'text-[#69576F] hover:text-[#3F2B46]'
+                onClick={() => {
+                  setCategory(t.id);
+                  if (t.id !== 'Все' && t.id !== 'Стулья') {
+                    setSeatFilter('all');
+                  }
+                }}
+                className={`relative py-1 text-[12px] transition ${
+                  isAct
+                    ? 'font-medium text-[#3F2B46]'
+                    : 'text-[#9C90A2] hover:text-[#3F2B46]'
                 }`}
               >
-                {sub.label}
+                <span>{t.label}</span>
+                {isAct && (
+                  <span className="absolute left-0 right-0 -bottom-[15px] h-[1.5px] bg-[#6B3CF5]" />
+                )}
               </button>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
+
+        {/* Правый выпадающий фильтр «Только в наличии» */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setStockDropdownOpen((v) => !v);
+              setSeatDropdownOpen(false);
+            }}
+            className={`h-[36px] rounded-full px-5 text-[12px] transition inline-flex items-center gap-2.5 ${
+              stockFilter !== 'all'
+                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
+                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
+            }`}
+          >
+            <span>{activeStockLabel}</span>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              className={`transition-transform ${stockDropdownOpen ? 'rotate-180' : ''}`}
+            >
+              <path
+                d="M2.5 4.5 6 8l3.5-3.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+
+          {stockDropdownOpen && (
+            <div className="absolute right-0 mt-2 w-[220px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+              {STOCK_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setStockFilter(opt.id);
+                    setStockDropdownOpen(false);
+                  }}
+                  className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                    stockFilter === opt.id
+                      ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
+                      : 'text-[#69576F] hover:bg-[#FAF9FC]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Сетка товаров */}
-      <div className="mt-6 px-[10px]">
-        {filtered.length === 0 ? (
+      {/* Сетка карточек */}
+      <div className="mt-[34px]">
+        {visibleItems.length === 0 ? (
           <div className="rounded-[24px] bg-[#F6F4F9] p-12 text-center">
-            <div className="text-[18px] font-medium text-[#3F2B46]">
-              В этом разделе сейчас нет готовых моделей на складе
+            <div className="text-[24px] font-medium text-[#3F2B46]">
+              По выбранному фильтру позиций не найдено
             </div>
-            <p className="mt-2 text-[13.5px] text-[#69576F]">
-              Выключите фильтр «Только в наличии», чтобы посмотреть модели под заказ (14–22 рабочих дня).
+            <p className="mt-2 text-[16px] text-[#69576F]">
+              Сбросьте фильтр высоты посадки или наличия, чтобы увидеть весь раздел.
             </p>
             <button
               type="button"
-              onClick={() => setOnlyInStock(false)}
-              className="mt-5 rounded-full bg-[#3F2B46] px-5 py-2.5 text-[12.5px] font-medium text-white"
+              onClick={() => {
+                setSeatFilter('all');
+                setStockFilter('all');
+              }}
+              className="mt-6 w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white"
             >
-              Показать все модели
+              Сбросить фильтры
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
-            {filtered.map((item) => (
+            {visibleItems.map((item) => (
               <ProductCard
                 key={item.id}
                 item={item}
@@ -195,17 +275,31 @@ export default function CatalogPage({
         )}
       </div>
 
-      {/* Спокойный блок индивидуального заказа внизу каталога */}
-      <div className="mt-10 px-[10px]">
-        <div className="rounded-[24px] bg-[#3F2B46] p-7 sm:p-9 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-[640px]">
-            <h3 className="text-[22px] sm:text-[24px] font-medium">
+      {/* Кнопка «Показать ещё модели» 256 × 52 */}
+      {!expanded && filtered.length > visibleItems.length && (
+        <div className="mt-[42px] flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center tabular-nums"
+          >
+            Показать ещё модели ({visibleItems.length} из 73)
+          </button>
+        </div>
+      )}
+
+      {/* Баннер индивидуального заказа */}
+      <div className="mt-[60px]">
+        <div className="rounded-[24px] bg-[#3F2B46] px-8 sm:px-11 py-9 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-[680px]">
+            <h3 className="text-[24px] font-medium leading-[1.3]">
               Не нашли нужный размер или форму?
             </h3>
-            <p className="mt-2 text-[13.5px] text-[#D3CED6] leading-[1.48]">
-              Изготовим диваны, кресла и столы по вашей визуализации, чертежу или фото в один заказ со стандартными моделями.
+            <p className="mt-[10px] text-[16px] leading-[1.38] text-[#D3CED6]">
+              Изготовим диваны, кресла и столы по вашей визуализации, чертежу или фото.
             </p>
           </div>
+
           <button
             type="button"
             onClick={() =>
@@ -215,7 +309,7 @@ export default function CatalogPage({
                 withFile: true,
               })
             }
-            className="rounded-full bg-[#6B3CF5] px-7 py-3.5 text-[13.5px] font-medium text-white hover:bg-[#5c2ee8] transition shrink-0"
+            className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 flex items-center justify-center"
           >
             Прислать фото или проект
           </button>

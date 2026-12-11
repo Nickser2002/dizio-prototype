@@ -1,18 +1,263 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
+  HERO_CATEGORIES,
   PRODUCTS,
   PROJECTS,
-  HERO_CATEGORIES,
-  FABRIC_TIERS,
-  BEECH_STAINS,
-  ROLES,
+  CURATED_SETS,
   ORDER_STEPS,
   FAQS,
   MANAGER_PROFILE,
+  findProduct,
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
-import * as Solar from '../components/SolarIcons';
+
+// Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
+function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M14.2 2.1 1.6 7.1c-.6.2-.6.8 0 1l3.2 1.1 7.4-4.7c.4-.2.7 0 .4.3l-6 5.5-.2 2.7c.3 0 .5-.1.7-.3l1.6-1.6 3.3 2.4c.6.3 1 .1 1.2-.6l2-9.9c.2-.8-.3-1.1-1-.9Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// Иконки Solar Linear для 4 шагов заказа (Блок 09)
+function StepSolarIcon({ type }) {
+  if (type === 'bag') {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M6.3 9h11.4l.9 9.2c.1 1.5-1 2.8-2.6 2.8H8c-1.6 0-2.7-1.3-2.6-2.8L6.3 9Z"
+          stroke="#6B3CF5"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9 9V6.8C9 5.2 10.3 4 12 4s3 1.2 3 2.8V9"
+          stroke="#6B3CF5"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  if (type === 'doc') {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <rect x="5" y="3.5" width="14" height="17" rx="3" stroke="#6B3CF5" strokeWidth="1.6" />
+        <path
+          d="M9 8.5h6M9 12.5h6M9 16.5h3.5"
+          stroke="#6B3CF5"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  if (type === 'shield') {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 3.5 5.5 6.2v5.3c0 4.4 2.8 7.8 6.5 9 3.7-1.2 6.5-4.6 6.5-9V6.2L12 3.5Z"
+          stroke="#6B3CF5"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m9.3 12.2 1.9 1.9 3.6-3.8"
+          stroke="#6B3CF5"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M3.5 7.5A2.5 2.5 0 0 1 6 5h7.5v11.5h-10V7.5Z"
+        stroke="#6B3CF5"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.5 9h3.4c.7 0 1.4.4 1.8 1l1.8 2.8v3.7h-7V9Z"
+        stroke="#6B3CF5"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="7.5" cy="17.5" r="2" fill="#FFFFFF" stroke="#6B3CF5" strokeWidth="1.6" />
+      <circle cx="17" cy="17.5" r="2" fill="#FFFFFF" stroke="#6B3CF5" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+// Карточка готовой подборки (Блок 08 — по паттерну IKEA Shop the Room)
+function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
+  const defaultPinIdx = Math.max(
+    0,
+    set.pins.findIndex((p) => p.defaultOpen)
+  );
+  const [activePin, setActivePin] = useState(defaultPinIdx);
+
+  const enrichedItems = useMemo(() => {
+    return set.items.map((it) => {
+      const prod = findProduct(it.productId);
+      const unitPrice = prod.prices[it.fabricCat] || prod.prices[1];
+      return {
+        ...it,
+        prod,
+        unitPrice,
+        lineSum: unitPrice * it.qty,
+      };
+    });
+  }, [set]);
+
+  const totalSum = enrichedItems.reduce((acc, r) => acc + r.lineSum, 0);
+
+  return (
+    <div className="rounded-[24px] bg-[#F6F4F9] p-[14px] pb-[22px] flex flex-col justify-between">
+      <div>
+        {/* Фото интерьера с интерактивными точками мебели */}
+        <div className="relative h-[340px] sm:h-[404px] w-full rounded-[18px] overflow-hidden bg-white">
+          <img
+            src={set.image}
+            alt={set.title}
+            className="w-full h-full object-cover"
+          />
+
+          {/* Верхние плашки: Посадка и Срок */}
+          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3.5 h-[29px] inline-flex items-center text-[12px] text-[#3F2B46]">
+            {set.seatsBadge}
+          </div>
+          <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3.5 h-[29px] inline-flex items-center text-[12px] text-[#3F2B46] tabular-nums">
+            {set.leadBadge}
+          </div>
+
+          {/* Хотспоты (пины) как у IKEA */}
+          {set.pins.map((pin, idx) => {
+            const isOpen = activePin === idx;
+            return (
+              <div
+                key={pin.label}
+                style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+              >
+                {isOpen && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigate({ page: 'product', productId: pin.productId })
+                    }
+                    className="mb-2 -translate-x-1/2 left-1/2 relative whitespace-nowrap rounded-full bg-white px-3.5 h-[30px] inline-flex items-center text-[12px] font-medium text-[#3F2B46] shadow-md hover:text-[#6B3CF5] transition"
+                  >
+                    {pin.label}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onMouseEnter={() => setActivePin(idx)}
+                  onClick={() => setActivePin(idx)}
+                  aria-label={pin.label}
+                  className={`w-[26px] h-[26px] rounded-full bg-white/95 shadow-md flex items-center justify-center transition ${
+                    isOpen ? 'scale-110 ring-2 ring-[#6B3CF5]/40' : 'hover:scale-105'
+                  }`}
+                >
+                  <span
+                    className={`w-[8px] h-[8px] rounded-full ${
+                      isOpen ? 'bg-[#6B3CF5]' : 'bg-[#3F2B46]'
+                    }`}
+                  />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Заголовок + общая цена комплекта (воздух 20px до подписи) */}
+        <div className="mt-[24px] px-[8px] flex items-baseline justify-between gap-4">
+          <h3 className="text-[24px] font-medium leading-[1.32] text-[#3F2B46]">
+            {set.title}
+          </h3>
+          <span className="text-[24px] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
+            {formatRub(totalSum)}
+          </span>
+        </div>
+
+        <div className="mt-[12px] px-[8px] flex items-center justify-between gap-4 text-[12px] leading-[1.32] text-[#9C90A2]">
+          <span>{set.subtitle}</span>
+          <span className="shrink-0">за весь комплект</span>
+        </div>
+
+        {/* 3 мини-карточки мебели (FIT без обрезки ножек и спинок) */}
+        <div className="mt-[22px] px-[8px] grid grid-cols-1 sm:grid-cols-3 gap-[13px]">
+          {enrichedItems.map((item, idx) => {
+            const isHighlighted =
+              set.pins[activePin]?.productId === item.prod.id;
+            return (
+              <button
+                key={item.prod.id + idx}
+                type="button"
+                onMouseEnter={() => {
+                  const pIdx = set.pins.findIndex((p) => p.productId === item.prod.id);
+                  if (pIdx >= 0) setActivePin(pIdx);
+                }}
+                onClick={() =>
+                  onNavigate({ page: 'product', productId: item.prod.id })
+                }
+                className={`rounded-[18px] bg-white p-[8px] pb-[14px] text-left transition ${
+                  isHighlighted ? 'ring-1 ring-[#6B3CF5]/35' : 'hover:bg-white/90'
+                }`}
+              >
+                <div className="relative h-[138px] w-full rounded-[12px] bg-[#F7F5F3] flex items-center justify-center overflow-hidden">
+                  <img
+                    src={item.prod.fitImage || item.prod.image}
+                    alt={item.prod.name}
+                    className="w-[132px] h-[122px] object-contain"
+                  />
+                  <span className="absolute right-[6px] top-[6px] h-[24px] rounded-full bg-white px-2.5 inline-flex items-center text-[12px] text-[#3F2B46] tabular-nums">
+                    {item.qty}&nbsp;шт.
+                  </span>
+                </div>
+                <div className="mt-[12px] px-[6px] text-[12px] font-medium text-[#3F2B46] truncate">
+                  {item.prod.name}
+                </div>
+                <div className="mt-[4px] px-[6px] text-[12px] text-[#9C90A2] tabular-nums">
+                  {formatRub(item.unitPrice)} / шт.
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Разделитель 1px + акцентная кнопка #6B3CF5 «Открыть подборку в корзине» */}
+      <div className="mt-[24px] px-[8px]">
+        <div className="h-[1px] w-full bg-[#3F2B46]/[0.08] mb-[20px]" />
+        <button
+          type="button"
+          onClick={() => onOpenSetInCart(set)}
+          className="h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+        >
+          Открыть подборку в корзине
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage({
   onNavigate,
@@ -24,870 +269,1092 @@ export default function HomePage({
   favorites = [],
   onToggleFavorite,
 }) {
-  // Слайдер залов на первом экране
-  const heroSlides = PROJECTS.slice(0, 4);
-  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
-  const currentHeroProject = heroSlides[heroSlideIdx];
+  // 01 · Слайдер проектов на первом экране
+  const [heroIdx, setHeroIdx] = useState(0);
 
-  // Блок 02 · Популярные модели
-  const [showcaseTab, setShowcaseTab] = useState('hits');
-  const showcaseItems = useMemo(() => {
-    if (showcaseTab === 'new') return PRODUCTS.filter((p) => p.isNew).slice(0, 4);
-    if (showcaseTab === 'stock') return PRODUCTS.filter((p) => p.stockQty >= 10).slice(0, 4);
-    return PRODUCTS.filter((p) => p.isHit).slice(0, 4);
-  }, [showcaseTab]);
+  // 03 · Каталог на главной
+  const [homeCat, setHomeCat] = useState('Все');
+  const [homeSort, setHomeSort] = useState('popular'); // 'popular' | 'price' | 'stock'
+  const [homeSortOpen, setHomeSortOpen] = useState(false);
+  const [homeFabricHintOpen, setHomeFabricHintOpen] = useState(false);
+  const [homeFabricCat, setHomeFabricCat] = useState(0); // 0 = от 1 кат.
 
-  // Блок 03 · Проекты в залах
-  const [projIdx, setProjIdx] = useState(0);
-  const activeProj = PROJECTS[projIdx];
-  const nextProj = PROJECTS[(projIdx + 1) % PROJECTS.length];
+  // 04 · Скролл-параллакс падающей мебели в тёмном блоке
+  const portalRef = useRef(null);
+  const [portalOffset, setPortalOffset] = useState(0);
 
-  // Блок 05 · Визуальное сравнение 3 категорий ткани и 4 цветов бука
-  const [activeTierId, setActiveTierId] = useState(2);
-  const [demoModelId, setDemoModelId] = useState('lilia');
-  const [selectedStainId, setSelectedStainId] = useState('natural');
-  const demoModel = PRODUCTS.find((p) => p.id === demoModelId) || PRODUCTS[0];
-  const activeStain = BEECH_STAINS.find((s) => s.id === selectedStainId) || BEECH_STAINS[0];
+  // 06 · Модалка видео с производства
+  const [videoOpen, setVideoOpen] = useState(false);
 
-  // Блок 06 · Роли
-  const [activeRoleId, setActiveRoleId] = useState('designer');
+  // 08 · Готовые подборки
+  const [setsTab, setSetsTab] = useState('Все');
+  const [showAllSets, setShowAllSets] = useState(false);
 
-  // Блок 08 · Частые вопросы и простая форма
+  // 10 · Аккордеон FAQ и форма связи
   const [openFaq, setOpenFaq] = useState(0);
   const [leadName, setLeadName] = useState('');
   const [leadPhone, setLeadPhone] = useState('');
-  const [leadFile, setLeadFile] = useState('');
+  const [leadFile, setLeadFile] = useState(null);
   const [leadAgreed, setLeadAgreed] = useState(true);
   const [leadSent, setLeadSent] = useState(false);
+  const fileInputRef = useRef(null);
 
-  const handleAddProjectKit = (proj) => {
-    if (!proj?.kit) return;
-    onAddToCart(proj.kit);
+  // Плавная анимация падения мебели внутри тёмного контейнера при скролле
+  useEffect(() => {
+    let rafId = null;
+    const updateParallax = () => {
+      if (!portalRef.current) return;
+      const rect = portalRef.current.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      // Прогресс от -1 (ниже экрана) до +1 (выше экрана)
+      const centerDelta = (vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh * 0.85);
+      const clamped = Math.max(-1.1, Math.min(1.1, centerDelta));
+      setPortalOffset(clamped);
+    };
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateParallax);
+    };
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Слайды для 3D-галереи первого экрана (предыдущий, центральный, следующий)
+  const heroProjects = PROJECTS.slice(0, 6);
+  const activeHeroProj = heroProjects[heroIdx % heroProjects.length];
+  const prevHeroProj =
+    heroProjects[(heroIdx - 1 + heroProjects.length) % heroProjects.length];
+  const nextHeroProj = heroProjects[(heroIdx + 1) % heroProjects.length];
+
+  // Клик по плитке категории → переключает таб в Блоке 03 и плавно скроллит к каталогу на главной
+  const handleCategoryTileClick = (catId) => {
+    setHomeCat(catId);
+    const el = document.getElementById('section-home-catalog');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
-  const activeProjTotalUnits = useMemo(
-    () => (activeProj.kit || []).reduce((s, r) => s + (r.qty || 0), 0),
-    [activeProj]
-  );
+  // 12 карточек на главной
+  const homeProducts = useMemo(() => {
+    let list =
+      homeCat === 'Все'
+        ? PRODUCTS.slice(0, 12)
+        : PRODUCTS.filter((p) => p.category === homeCat);
+
+    if (homeSort === 'price') {
+      list = [...list].sort((a, b) => a.prices[1] - b.prices[1]);
+    } else if (homeSort === 'stock') {
+      list = [...list].sort((a, b) => b.stockQty - a.stockQty);
+    }
+    if (homeFabricCat > 0) {
+      list = list.map((p) => ({
+        ...p,
+        defaultCat: homeFabricCat,
+        exactCardPrice: true,
+      }));
+    }
+    return list.slice(0, 12);
+  }, [homeCat, homeSort, homeFabricCat]);
+
+  const filteredSets = useMemo(() => {
+    const base =
+      setsTab === 'Все'
+        ? CURATED_SETS
+        : CURATED_SETS.filter((s) => s.category === setsTab);
+    return showAllSets ? base : base.slice(0, 2);
+  }, [setsTab, showAllSets]);
+
+  // Скип лишнего шага: «Открыть подборку в корзине» сразу кладёт комплект и открывает /cart
+  const handleOpenSetInCart = (set) => {
+    onAddToCart(set.items, { silent: true });
+    if (onToast) {
+      const cnt = set.items.reduce((s, i) => s + i.qty, 0);
+      onToast(`Подборка «${set.title}» (${cnt} шт.) открыта в корзине`);
+    }
+    onNavigate({ page: 'cart' });
+  };
+
+  const handleLeadSubmit = (e) => {
+    e.preventDefault();
+    if (!leadAgreed) return;
+    setLeadSent(true);
+    if (onToast) {
+      onToast(`Заявка отправлена менеджеру ${MANAGER_PROFILE.name}`);
+    }
+  };
+
+  const homeCatTabs = [
+    { id: 'Все', label: 'Все 73' },
+    { id: 'Кресла', label: 'Кресла 24' },
+    { id: 'Стулья', label: 'Стулья 19' },
+    { id: 'Диваны', label: 'Диваны 18' },
+    { id: 'Столы', label: 'Столы 12' },
+    { id: 'Подстолья и столешницы', label: 'Подстолья 14' },
+  ];
+
+  const setsTabs = [
+    { id: 'Все', label: 'Все 12' },
+    { id: 'Рестораны', label: 'Рестораны 4' },
+    { id: 'Кофейни и бистро', label: 'Кофейни и бистро 3' },
+    { id: 'Отели и лобби', label: 'Отели и лобби 3' },
+    { id: 'Бары и лаунж', label: 'Бары и лаунж 2' },
+  ];
+
+  const sortLabels = {
+    popular: 'По популярности',
+    price: 'Сначала дешевле',
+    stock: 'По наличию',
+  };
+
+  const fabricFilterLabels = {
+    0: 'Категория ткани',
+    1: '1 кат. · Базовая',
+    2: '2 кат. · Easy Clean',
+    3: '3 кат. · 75 000',
+  };
 
   return (
-    <div className="space-y-[104px] lg:space-y-[128px] pb-14 animate-fade-up">
-      {/* ====================================================== */}
-      {/* 01 · ПЕРВЫЙ ЭКРАН (1 КНОПКА + СЛАЙДЕР ЗАЛОВ + 5 КАТЕГОРИЙ) */}
-      {/* ====================================================== */}
-      <section className="dizio-container pt-6 px-[10px]">
-        <div className="rounded-[24px] bg-[#F6F4F9] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-[1fr_470px] gap-8 lg:gap-12 items-center">
-          {/* Левая часть: простой оффер + ОДНА целевая кнопка */}
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-[#69576F]">
-              <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
-              <span>Собственное производство мебели</span>
+    <div className="overflow-x-hidden">
+      {/* ===================================================================== */}
+      {/* БЛОК 01 · ПЕРВЫЙ ЭКРАН + 3D-ГАЛЕРЕЯ РЕАЛИЗОВАННЫХ ПРОЕКТОВ           */}
+      {/* ===================================================================== */}
+      <section className="pt-12 sm:pt-14">
+        {/* Главный оффер по центру */}
+        <div className="dizio-container px-4 text-center max-w-[680px]">
+          <h1 className="text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+            Мебель для ресторанов,
+            <br />
+            кафе и отелей
+          </h1>
+          <p className="mt-[20px] text-[16px] leading-[1.32] text-[#69576F]">
+            Индивидуальное производство в России для коммерческих интерьеров
+          </p>
+
+          <div className="mt-[28px] flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenManager({
+                  title: 'Рассчитать проект',
+                  subtitle: 'Оставьте номер — перезвоним или напишем в Telegram.',
+                  withFile: true,
+                })
+              }
+              className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+            >
+              Рассчитать проект
+            </button>
+
+            <a
+              href={MANAGER_PROFILE.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-[20px] inline-flex items-center gap-[10px] text-[12px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+            >
+              <TelegramPaperPlane className="w-[16px] h-[16px] text-[#6B3CF5]" />
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Изогнутая 3D-галерея проектов с подложкой паспорта под центральным кадром */}
+        <div className="relative mx-auto max-w-[1440px] mt-4">
+          {/* Стрелки переключения над центральным слайдом */}
+          <div className="relative z-20 flex items-center justify-center gap-[6px] mb-2">
+            <button
+              type="button"
+              onClick={() =>
+                setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
+              }
+              aria-label="Предыдущий проект"
+              className="w-[32px] h-[32px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center text-[12px]"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
+              aria-label="Следующий проект"
+              className="w-[32px] h-[32px] rounded-full bg-[#3F2B46] text-white hover:bg-[#2c1d31] transition flex items-center justify-center text-[12px]"
+            >
+              →
+            </button>
+          </div>
+
+          {/* 3 кадра проектов в изогнутой панораме */}
+          <div className="relative overflow-hidden">
+            {/* Верхняя эллиптическая дуга холста (создаёт эффект вогнутой 3D-ленты) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 -top-[156px] w-[1560px] h-[230px] rounded-[100%] bg-[#FAF9FC] z-10"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_384px_1fr] gap-[18px] items-start px-3 md:px-0">
+              {/* Левый уходящий кадр */}
+              <button
+                type="button"
+                onClick={() =>
+                  setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
+                }
+                className="hidden md:block relative h-[430px] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
+                aria-label={`Предыдущий зал: ${prevHeroProj.title}`}
+              >
+                <img
+                  src={prevHeroProj.image}
+                  alt={prevHeroProj.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </button>
+
+              {/* Центральный проект + паспорт под фотографией */}
+              <div className="flex flex-col items-center z-20 md:pt-[58px]">
+                <div
+                  onClick={() =>
+                    onNavigate({ page: 'project', projectId: activeHeroProj.id })
+                  }
+                  className="w-full max-w-[384px] rounded-[24px] bg-[#F6F4F9] overflow-hidden cursor-pointer group"
+                >
+                  <div className="h-[268px] w-full overflow-hidden">
+                    <img
+                      src={activeHeroProj.image}
+                      alt={activeHeroProj.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  {/* Паспорт проекта под фото со скруглением 24px */}
+                  <div className="px-6 pt-5 pb-6 text-center bg-[#F6F4F9]">
+                    <div className="text-[12px] text-[#69576F] tabular-nums">
+                      {activeHeroProj.heroMeta}
+                    </div>
+                    <div className="mt-2 text-[24px] font-medium leading-[1.3] text-[#3F2B46]">
+                      {activeHeroProj.title}
+                    </div>
+                    <div className="mt-4">
+                      <span className="inline-flex h-[36px] rounded-full bg-[#3F2B46] px-6 items-center justify-center text-[12px] font-medium text-white group-hover:bg-[#6B3CF5] transition">
+                        Смотреть проект
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Правый уходящий кадр */}
+              <button
+                type="button"
+                onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
+                className="hidden md:block relative h-[430px] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
+                aria-label={`Следующий зал: ${nextHeroProj.title}`}
+              >
+                <img
+                  src={nextHeroProj.image}
+                  alt={nextHeroProj.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </button>
             </div>
 
-            <h1 className="mt-5 text-[36px] sm:text-[44px] lg:text-[48px] font-medium leading-[1.1] tracking-[-0.022em] text-[#3F2B46] max-w-[680px]">
-              Мебель для ресторанов, кафе и отелей
-            </h1>
+            {/* Нижняя эллиптическая дуга для боковых кадров */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-[352px] w-[1560px] h-[230px] rounded-[100%] bg-[#FAF9FC] z-10"
+            />
+          </div>
+        </div>
+      </section>
 
-            <p className="mt-4 text-[15.5px] leading-[1.52] text-[#69576F] max-w-[540px]">
-              Кресла, стулья, диваны и столы на каркасе из массива бука. Делаем под ваш интерьер от 14&nbsp;рабочих дней и доставляем по России и СНГ.
+      {/* ===================================================================== */}
+      {/* БЛОК 02 · 5 КАРТОЧЕК КАТЕГОРИЙ (СТУДИЙНАЯ МАКРО-СЪЁМКА НА #F6F4F9)   */}
+      {/* ===================================================================== */}
+      <section className="dizio-container px-[10px] mt-[88px] relative z-20">
+        {/* Верхний ряд: Кресла · Стулья · Столы */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[10px]">
+          {HERO_CATEGORIES.slice(0, 3).map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => handleCategoryTileClick(cat.id)}
+              className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px] flex flex-col justify-between"
+            >
+              <img
+                src={cat.img}
+                alt={cat.label}
+                className="pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-none object-contain object-right-bottom transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+
+              <div className="relative z-10 flex items-start justify-between w-full">
+                <div>
+                  <div className="text-[24px] font-medium leading-[1.2] text-[#3F2B46]">
+                    {cat.label}
+                  </div>
+                  <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+                    {cat.priceFrom}
+                  </div>
+                </div>
+                <span className="w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px] shrink-0">
+                  ↗
+                </span>
+              </div>
+
+              <div className="relative z-10 text-[12px] text-[#9C90A2]">
+                {cat.count}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Нижний ряд: Диваны (2/3) + Подстолья и столешницы (1/3) */}
+        <div className="mt-[10px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
+          {/* Широкая карточка Диваны */}
+          <button
+            type="button"
+            onClick={() => handleCategoryTileClick('Диваны')}
+            className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px]"
+          >
+            <img
+              src={HERO_CATEGORIES[3].img}
+              alt="Диваны"
+              className="pointer-events-none absolute left-0 bottom-0 w-full h-auto max-h-full object-contain object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+
+            {/* Текст Диваны и цена выровнены по верхней линии справа в чистой зоне циклорамы */}
+            <div className="relative z-10 sm:ml-[64%]">
+              <div className="text-[24px] font-medium leading-[1.2] text-[#3F2B46]">
+                Диваны
+              </div>
+              <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+                от 48 000 ₽
+              </div>
+            </div>
+
+            <span className="absolute right-[20px] top-[18px] z-10 w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px]">
+              ↗
+            </span>
+
+            <div className="absolute left-[20px] bottom-[20px] z-10 text-[12px] text-white/90">
+              18 моделей
+            </div>
+          </button>
+
+          {/* Подстолья и столешницы */}
+          <button
+            type="button"
+            onClick={() => handleCategoryTileClick('Подстолья и столешницы')}
+            className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px] flex flex-col justify-between"
+          >
+            <img
+              src={HERO_CATEGORIES[4].img}
+              alt="Подстолья и столешницы"
+              className="pointer-events-none absolute right-0 bottom-0 h-[96%] w-auto max-w-none object-contain object-right-bottom transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+
+            <div className="relative z-10 flex items-start justify-between w-full">
+              <div>
+                <div className="text-[24px] font-medium leading-[1.18] text-[#3F2B46] whitespace-pre-line">
+                  {HERO_CATEGORIES[4].label}
+                </div>
+                <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+                  {HERO_CATEGORIES[4].priceFrom}
+                </div>
+              </div>
+              <span className="w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px] shrink-0">
+                ↗
+              </span>
+            </div>
+
+            <div className="relative z-10 text-[12px] text-[#9C90A2]">
+              {HERO_CATEGORIES[4].count}
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* Крупный фоновый знак DIZIO между плитками и каталогом (1429:2821) */}
+      <div
+        aria-hidden="true"
+        className="dizio-container px-[10px] mt-[56px] mb-[40px] select-none pointer-events-none flex justify-center overflow-hidden"
+      >
+        <img
+          src="./images/dizio-logo-dark.svg"
+          alt=""
+          className="w-full max-w-[1400px] h-auto opacity-[0.03]"
+        />
+      </div>
+
+      {/* ===================================================================== */}
+      {/* БЛОК 03 · ВИТРИНА КАТАЛОГА НА ГЛАВНОЙ (12 МОДЕЛЕЙ)                   */}
+      {/* ===================================================================== */}
+      <section
+        id="section-home-catalog"
+        className="dizio-container px-[10px] scroll-mt-24"
+      >
+        {/* Заголовок Каталог 73 */}
+        <div className="flex items-start justify-center gap-1.5">
+          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+            Каталог
+          </h2>
+          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">73</span>
+        </div>
+
+        {/* Строка фильтров и текстовых табов над линией 1px */}
+        <div className="mt-[26px] pb-[14px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+          {/* Левый выпадающий фильтр */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setHomeSortOpen((v) => !v);
+                setHomeFabricHintOpen(false);
+              }}
+              className="h-[36px] rounded-full bg-[#F6F4F9] px-5 text-[12px] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+            >
+              <span>{sortLabels[homeSort]}</span>
+              <span className="text-[11px]">▾</span>
+            </button>
+
+            {homeSortOpen && (
+              <div className="absolute left-0 mt-2 w-[200px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+                {Object.entries(sortLabels).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => {
+                      setHomeSort(k);
+                      setHomeSortOpen(false);
+                    }}
+                    className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                      homeSort === k
+                        ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
+                        : 'text-[#69576F] hover:bg-[#FAF9FC]'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Центральные текстовые табы с подчёркиванием 1.5px #6B3CF5 */}
+          <div className="flex flex-wrap items-center justify-center gap-7">
+            {homeCatTabs.map((tab) => {
+              const isAct = homeCat === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setHomeCat(tab.id)}
+                  className={`relative py-1 text-[12px] transition ${
+                    isAct
+                      ? 'font-medium text-[#3F2B46]'
+                      : 'text-[#9C90A2] hover:text-[#3F2B46]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {isAct && (
+                    <span className="absolute left-0 right-0 -bottom-[15px] h-[1.5px] bg-[#6B3CF5]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Правый выпадающий фильтр категории ткани */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setHomeFabricHintOpen((v) => !v);
+                setHomeSortOpen(false);
+              }}
+              className="h-[36px] rounded-full bg-[#F6F4F9] px-5 text-[12px] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+            >
+              <span>{fabricFilterLabels[homeFabricCat]}</span>
+              <span className="text-[11px]">▾</span>
+            </button>
+
+            {homeFabricHintOpen && (
+              <div className="absolute right-0 mt-2 w-[210px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+                {Object.entries(fabricFilterLabels).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => {
+                      setHomeFabricCat(Number(k));
+                      setHomeFabricHintOpen(false);
+                    }}
+                    className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                      homeFabricCat === Number(k)
+                        ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
+                        : 'text-[#69576F] hover:bg-[#FAF9FC]'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Сетка карточек (3 ряда по 4 карточки) */}
+        <div className="mt-[30px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+          {homeProducts.map((item) => (
+            <ProductCard
+              key={item.id}
+              item={item}
+              onNavigate={onNavigate}
+              onAddToCart={onAddToCart}
+              onChangeProductQty={onChangeProductQty}
+              onToast={onToast}
+              cart={cart}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </div>
+
+        {/* Кнопка «Перейти к каталогу» 256 × 52 по центру */}
+        <div className="mt-[48px] flex justify-center">
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'catalog', category: homeCat })}
+            className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
+          >
+            Перейти к каталогу
+          </button>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* БЛОК 04 · ТЁМНЫЙ КОНТЕЙНЕР «ИЗГОТОВИМ МЕБЕЛЬ ПО ВАШЕМУ ПРОЕКТУ»      */}
+      {/* ===================================================================== */}
+      <section
+        id="section-custom"
+        ref={portalRef}
+        className="dizio-container px-[10px] mt-[140px] scroll-mt-24"
+      >
+        <div
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 50% 50%, rgba(12, 5, 18, 0.68) 0%, rgba(18, 7, 24, 0.14) 58%, rgba(12, 5, 18, 0.62) 100%), conic-gradient(from 215deg at 50% 50%, #120718 0deg, #2A1347 95deg, #442082 185deg, #230F3D 275deg, #120718 360deg)',
+          }}
+          className="relative h-[680px] sm:h-[820px] lg:h-[880px] w-full rounded-[24px] overflow-hidden flex items-center justify-center px-6"
+        >
+          {/* Падающая мебель внутри фрейма (скролл-параллакс с разной глубиной резкости) */}
+          <img
+            src="./images/v3/portal-item-1.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(0, ${portalOffset * 95}px, 0)`,
+            }}
+            className="pointer-events-none select-none hidden sm:block absolute -left-[40px] -top-[20px] w-[340px] lg:w-[470px] h-auto transition-transform duration-75 ease-out"
+          />
+
+          <img
+            src="./images/v3/portal-item-2.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(0, ${portalOffset * 125}px, 0)`,
+            }}
+            className="pointer-events-none select-none hidden sm:block absolute right-[20px] top-[18px] w-[250px] lg:w-[340px] h-auto transition-transform duration-75 ease-out"
+          />
+
+          <img
+            src="./images/v3/portal-item-3.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(0, ${portalOffset * 75}px, 0)`,
+            }}
+            className="pointer-events-none select-none hidden md:block absolute -left-[36px] -bottom-[44px] w-[340px] lg:w-[460px] h-auto transition-transform duration-75 ease-out"
+          />
+
+          <img
+            src="./images/v3/portal-item-4.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(0, ${portalOffset * 145}px, 0)`,
+            }}
+            className="pointer-events-none select-none hidden lg:block absolute left-[52%] bottom-[16px] w-[240px] h-auto opacity-90 transition-transform duration-75 ease-out"
+          />
+
+          <img
+            src="./images/v3/portal-item-5.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(0, ${portalOffset * 105}px, 0)`,
+            }}
+            className="pointer-events-none select-none hidden sm:block absolute -right-[24px] -bottom-[28px] w-[280px] lg:w-[390px] h-auto transition-transform duration-75 ease-out"
+          />
+
+          {/* Центральный контент */}
+          <div className="relative z-10 text-center max-w-[495px] flex flex-col items-center">
+            <h2 className="text-[36px] font-medium leading-[1.22] text-white">
+              Изготовим мебель
+              <br />
+              по вашему проекту
+            </h2>
+            <p className="mt-[22px] text-[16px] leading-[1.35] text-white/75">
+              По чертежу, 3D-модели или фото — расчёт за 1 рабочий день
             </p>
 
-            {/* Ровно ОДНА кнопка на первом экране + спокойная текстовая ссылка в Telegram */}
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenManager({
+                  title: 'Прислать фото или проект',
+                  subtitle: 'Оставьте телефон и прикрепите визуализацию, чертёж или список.',
+                  withFile: true,
+                })
+              }
+              className="mt-[30px] w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+            >
+              Прислать фото или проект
+            </button>
+
+            <a
+              href={MANAGER_PROFILE.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-[20px] inline-flex items-center gap-[10px] text-[12px] text-white/90 hover:text-white transition"
+            >
+              <TelegramPaperPlane className="w-[16px] h-[16px] text-[#9E7BFF]" />
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* БЛОК 05 · СДЕЛАНО ПОД НАГРУЗКУ ЗАЛА                                  */}
+      {/* ===================================================================== */}
+      <section className="dizio-container px-[10px] mt-[160px]">
+        <div className="text-center max-w-[580px] mx-auto">
+          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+            Сделано под нагрузку зала
+          </h2>
+          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
+            Крепкий каркас и износостойкие ткани. Мебель служит годами даже при ежедневной посадке зала.
+          </p>
+        </div>
+
+        {/* 2 крупные фото-карточки: Ткани Easy Clean (2/3) + Каркас (1/3) */}
+        <div className="mt-[44px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
+          <div className="relative h-[460px] sm:h-[580px] rounded-[24px] overflow-hidden bg-[#F6F4F9]">
+            <img
+              src="./images/v3/wine-boucle.png"
+              alt="Ткани Easy Clean"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute left-[28px] top-[24px] text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+              Ткани Easy Clean
+            </div>
+            <div className="absolute left-[24px] bottom-[24px] max-w-[392px] rounded-[18px] bg-white/95 p-[20px]">
+              <div className="text-[16px] font-medium text-[#3F2B46]">
+                Вино и кофе убираются салфеткой
+              </div>
+              <div className="mt-[8px] text-[12px] leading-[1.4] text-[#69576F]">
+                Пятна не впитываются в ткань · до 75 000 циклов истирания.
+              </div>
+            </div>
+          </div>
+
+          <div className="relative h-[460px] sm:h-[580px] rounded-[24px] overflow-hidden bg-[#3F2B46]">
+            <img
+              src="./images/v3/frame-detail.png"
+              alt="Каркас из бука и фанеры 18 мм"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-[280px] bg-gradient-to-t from-[#150A19]/80 via-[#150A19]/35 to-transparent" />
+            <div className="absolute left-[28px] right-[28px] bottom-[34px] text-white">
+              <div className="text-[36px] font-medium leading-[1.18]">
+                Каркас из бука
+                <br />и фанеры 18 мм
+              </div>
+              <p className="mt-[16px] text-[16px] leading-[1.35] text-white/85 max-w-[260px]">
+                Держит ежедневную посадку и не расшатывается со временем.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 4 карточки фактов с цифрами */}
+        <div className="mt-[12px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+          {[
+            ['3 года', 'Гарантия по договору', 'На каркас и пошив каждого изделия.'],
+            ['7+ лет', 'Срок службы в зале', 'При ежедневной посадке и уходе по инструкции.'],
+            ['75 000', 'Циклов истирания ткани', 'Три категории: 25, 50 и 75 тысяч циклов.'],
+            ['ОТК', 'Проверка каждого изделия', 'Мастер ставит подпись на бирке перед отгрузкой.'],
+          ].map(([num, ttl, sub]) => (
+            <div
+              key={num}
+              className="rounded-[24px] bg-[#F6F4F9] p-[24px] min-h-[186px] flex flex-col justify-between"
+            >
+              <div className="text-[36px] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
+                {num}
+              </div>
+              <div className="mt-4">
+                <div className="text-[16px] font-medium text-[#3F2B46]">{ttl}</div>
+                <div className="mt-[8px] text-[12px] leading-[1.38] text-[#69576F]">
+                  {sub}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* БЛОК 06 · СОБСТВЕННОЕ ПРОИЗВОДСТВО                                   */}
+      {/* ===================================================================== */}
+      <section className="dizio-container px-[10px] mt-[160px]">
+        <div className="text-center max-w-[680px] mx-auto">
+          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+            Собственное производство
+          </h2>
+          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
+            Каркас, пошив и сборка в своём цеху. Поэтому за срок и качество отвечаем сами.
+          </p>
+        </div>
+
+        <div className="mt-[44px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
+          {/* Видео из цеха */}
+          <button
+            type="button"
+            onClick={() => setVideoOpen(true)}
+            className="group relative h-[440px] sm:h-[600px] rounded-[24px] overflow-hidden bg-[#3F2B46] text-left"
+          >
+            <img
+              src="./images/v3/workshop-ceh.png"
+              alt="Цех Dizio"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
+
+            {/* Круглая белая кнопка Play 84×84 */}
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[84px] h-[84px] rounded-full bg-white text-[#3F2B46] shadow-xl group-hover:scale-105 transition flex items-center justify-center">
+              <svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor">
+                <path d="M4 2.8v18.4c0 1.1 1.2 1.8 2.2 1.2l14.2-9.2c.9-.6.9-1.9 0-2.4L6.2 1.6C5.2 1 4 1.7 4 2.8Z" />
+              </svg>
+            </span>
+
+            <div className="absolute left-[30px] bottom-[30px] max-w-[340px] text-[24px] font-medium leading-[1.28] text-white">
+              Как мы собираем кресло от каркаса до обивки
+            </div>
+          </button>
+
+          {/* Правая колонка: Массив бука + карточка срока от 14 дней */}
+          <div className="grid grid-rows-2 gap-[12px]">
+            <div className="relative h-[294px] rounded-[24px] overflow-hidden bg-[#F6F4F9]">
+              <img
+                src="./images/v3/beech-macro.png"
+                alt="Раскрой и каркас"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-[130px] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
+              <div className="absolute left-[28px] bottom-[26px] max-w-[260px] text-[24px] font-medium leading-[1.28] text-white">
+                Раскрой и каркас делаем сами
+              </div>
+            </div>
+
+            <div className="h-[294px] rounded-[24px] bg-[#3F2B46] p-[24px] text-white flex flex-col justify-between">
+              <div>
+                <div className="text-[36px] font-medium leading-[1.2] tabular-nums">
+                  от 14 дней
+                </div>
+                <p className="mt-[14px] text-[16px] leading-[1.35] text-white/75 max-w-[360px]">
+                  От подписания договора до отгрузки серийной партии из цеха.
+                </p>
+              </div>
+              <div>
+                <div className="h-[1px] w-full bg-white/15 mb-[18px]" />
+                <div className="text-[12px] text-white/90">
+                  Дату отгрузки фиксируем в договоре
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 швейцарские колонки внизу блока производства */}
+        <div className="mt-[36px] grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[
+            [
+              '01',
+              'Свои мастера',
+              'Мебель делают наши мастера в нашем цеху. В цене нет наценки посредника.',
+            ],
+            [
+              '02',
+              'Срок в договоре',
+              'О любых изменениях по сроку предупреждаем сами и заранее.',
+            ],
+            [
+              '03',
+              'Доставка по России и СНГ',
+              'Отправляем готовую мебель до вашего зала.',
+            ],
+          ].map(([n, ttl, txt]) => (
+            <div key={n} className="pt-[14px] border-t border-[#3F2B46]/[0.09]">
+              <div className="text-[12px] text-[#9C90A2] tabular-nums">{n}</div>
+              <div className="mt-[8px] text-[16px] font-medium text-[#3F2B46]">{ttl}</div>
+              <p className="mt-[6px] text-[12px] leading-[1.42] text-[#69576F] max-w-[300px]">
+                {txt}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* БЛОК 07 · ДИЗАЙНЕРАМ ИНТЕРЬЕРА (КОМПЛЕКТУЙТЕ ПРОЕКТЫ С DIZIO)        */}
+      {/* ===================================================================== */}
+      <section
+        id="section-designers"
+        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+      >
+        <div className="rounded-[24px] bg-[#F6F4F9] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-[1fr_676px] gap-6 items-stretch">
+          <div className="p-4 sm:p-9 flex flex-col justify-between">
+            <div>
+              <h2 className="text-[36px] font-medium leading-[1.22] text-[#3F2B46]">
+                Комплектуйте проекты с Dizio
+              </h2>
+              <p className="mt-[18px] text-[16px] leading-[1.36] text-[#69576F] max-w-[450px]">
+                Закрепляем проект за вами, платим вознаграждение и указываем ваше имя в каждом кейсе.
+              </p>
+
+              {/* 4 белые карточки выгод */}
+              <div className="mt-[32px] grid grid-cols-1 sm:grid-cols-2 gap-[12px] max-w-[612px]">
+                {[
+                  ['10%', 'вознаграждение от суммы заказа'],
+                  ['90 дней', 'защита вашего клиента в нашей базе'],
+                  ['3D', 'модели и техпаспорта бесплатно'],
+                  ['Бокс', 'образцы тканей и выкрасов курьером'],
+                ].map(([big, cap]) => (
+                  <div
+                    key={big}
+                    className="rounded-[20px] bg-white p-[20px] min-h-[126px] flex flex-col justify-between"
+                  >
+                    <div className="text-[24px] font-medium text-[#3F2B46] tabular-nums">
+                      {big}
+                    </div>
+                    <div className="mt-3 text-[12px] text-[#69576F]">{cap}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-[28px] flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() =>
                   onOpenManager({
-                    title: 'Обсудить мебель для вашего зала',
-                    subtitle: 'Оставьте телефон — менеджер Максим перезвонит или напишет в Telegram.',
+                    title: 'Условия для дизайнеров и комплектаторов',
+                    subtitle: 'Закрепим проект за вами, пришлём образцы тканей и 3D-библиотеку.',
                   })
                 }
-                className="rounded-full bg-[#6B3CF5] px-8 py-4 text-[14px] font-medium text-white hover:bg-[#5c2ee8] transition shadow-[0_10px_24px_rgba(107,60,245,0.22)]"
+                className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
-                Связаться с менеджером
+                Условия для дизайнеров
               </button>
 
               <a
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[13.5px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition flex items-center gap-1.5"
+                className="inline-flex items-center gap-[10px] text-[12px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
               >
-                <Solar.Telegram className="w-4 h-4 text-[#6B3CF5]" />
+                <TelegramPaperPlane className="w-[16px] h-[16px] text-[#6B3CF5]" />
                 <span>Написать в Telegram</span>
               </a>
             </div>
           </div>
 
-          {/* Правая часть: живой слайдер реализованных проектов */}
-          <div className="relative h-[320px] sm:h-[360px] rounded-[20px] overflow-hidden bg-[#3F2B46] group">
+          <div className="h-[380px] lg:h-[568px] rounded-[18px] overflow-hidden bg-white">
             <img
-              src={currentHeroProject.image}
-              alt={currentHeroProject.title}
-              onClick={() => onNavigate({ page: 'project', projectId: currentHeroProject.id })}
-              className="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-[1.03]"
+              src="./images/interior-white-boucle-hall.jpg"
+              alt="Интерьер с мебелью Dizio"
+              className="w-full h-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#150A19]/85 via-[#150A19]/15 to-transparent" />
-
-            {/* Верхняя плашка и стрелки слайдера */}
-            <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-              <span className="rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-[#3F2B46]">
-                Наши проекты · {heroSlideIdx + 1}/{heroSlides.length}
-              </span>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHeroSlideIdx((heroSlideIdx - 1 + heroSlides.length) % heroSlides.length)
-                  }
-                  aria-label="Предыдущий зал"
-                  className="w-8 h-8 rounded-full bg-white/90 text-[#3F2B46] hover:bg-white transition flex items-center justify-center"
-                >
-                  <Solar.ArrowLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroSlideIdx((heroSlideIdx + 1) % heroSlides.length)}
-                  aria-label="Следующий зал"
-                  className="w-8 h-8 rounded-full bg-white/90 text-[#3F2B46] hover:bg-white transition flex items-center justify-center"
-                >
-                  <Solar.ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Подпись проекта внизу слайда */}
-            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">
-              <div>
-                <div className="text-[11px] text-white/75">
-                  {currentHeroProject.city} · {currentHeroProject.metrics}
-                </div>
-                <div className="mt-0.5 text-[17px] font-medium leading-[1.25]">
-                  {currentHeroProject.title}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'project', projectId: currentHeroProject.id })}
-                className="rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition shrink-0"
-              >
-                Смотреть зал →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* 5 категорий каталога сразу под первым экраном */}
-        <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-[10px]">
-          {HERO_CATEGORIES.map((tile) => (
-            <button
-              key={tile.id}
-              type="button"
-              onClick={() => onNavigate({ page: 'catalog', category: tile.id })}
-              className="card-lift group h-[248px] rounded-[24px] bg-[#F6F4F9] p-5 flex flex-col justify-between text-left hover:bg-[#EDE7F5]/75"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-[15.5px] font-medium leading-[1.25] text-[#3F2B46]">
-                    {tile.label}
-                  </div>
-                  <div className="mt-0.5 text-[12px] text-[#69576F] tabular-nums">
-                    {tile.priceFrom}
-                  </div>
-                </div>
-                <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition shrink-0">
-                  <Solar.ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-
-              <div className="my-1 h-[120px] w-full rounded-[16px] overflow-hidden flex items-center justify-center">
-                <img
-                  src={tile.img}
-                  alt={tile.label}
-                  className={
-                    tile.mode === 'FILL'
-                      ? 'w-full h-full object-cover rounded-[14px] transition-transform duration-300 group-hover:scale-[1.04]'
-                      : 'w-[116px] h-[116px] object-contain transition-transform duration-300 group-hover:scale-[1.06]'
-                  }
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-[11.5px] text-[#9C90A2]">
-                <span>{tile.count}</span>
-                <span className="text-[#69576F] opacity-0 group-hover:opacity-100 transition">
-                  Открыть
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* ====================================================== */}
-      {/* 02 · ПОПУЛЯРНЫЕ МОДЕЛИ И НАЛИЧИЕ (БЫСТРЫЙ ВХОД В КАТАЛОГ) */}
-      {/* ====================================================== */}
-      <section id="section-popular" className="dizio-container px-[10px]">
-        <div className="rounded-[24px] bg-[#F6F4F9] p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
-            <div>
-              <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
-                Популярные модели
-              </h2>
-              <p className="mt-1.5 text-[13.5px] text-[#69576F]">
-                Наведите на карточку, чтобы полистать ракурсы, или нажмите на кружок цвета для примерки оттенка.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 rounded-full bg-white p-1">
-                {[
-                  { id: 'hits', label: 'Часто берут в залы' },
-                  { id: 'new', label: 'Новинки' },
-                  { id: 'stock', label: 'В наличии' },
-                ].map((tb) => (
-                  <button
-                    key={tb.id}
-                    type="button"
-                    onClick={() => setShowcaseTab(tb.id)}
-                    className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition ${
-                      showcaseTab === tb.id
-                        ? 'bg-[#3F2B46] text-white'
-                        : 'text-[#69576F] hover:text-[#3F2B46]'
-                    }`}
-                  >
-                    {tb.label}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="rounded-full bg-white px-4 py-2.5 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-              >
-                Весь каталог →
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[12px]">
-            {showcaseItems.map((item) => (
-              <ProductCard
-                key={item.id}
-                item={item}
-                onNavigate={onNavigate}
-                onAddToCart={onAddToCart}
-                onChangeProductQty={onChangeProductQty}
-                onToast={onToast}
-                cart={cart}
-                favorites={favorites}
-                onToggleFavorite={onToggleFavorite}
-              />
-            ))}
           </div>
         </div>
       </section>
 
-      {/* ====================================================== */}
-      {/* 03 · МЕБЕЛЬ В ГОТОВЫХ ЗАЛАХ (+ КОМПЛЕКТ ЗАЛА В КОРЗИНУ) */}
-      {/* ====================================================== */}
-      <section id="section-projects" className="dizio-container px-[10px]">
-        <div className="flex flex-wrap items-end justify-between px-3 pb-7 gap-4">
-          <div>
-            <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
-              Мебель в готовых залах
-            </h2>
-            <p className="mt-1.5 text-[13.5px] text-[#69576F]">
-              Реальные рестораны, бистро и отели — понравившийся комплект мебели можно сразу добавить в корзину.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'projects' })}
-              className="rounded-full bg-[#F6F4F9] px-5 py-2.5 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-            >
-              Все проекты →
-            </button>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setProjIdx((projIdx - 1 + PROJECTS.length) % PROJECTS.length)}
-                className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
-                aria-label="Предыдущий проект"
-              >
-                <Solar.ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setProjIdx((projIdx + 1) % PROJECTS.length)}
-                className="w-10 h-10 rounded-full bg-[#3F2B46] text-white hover:bg-[#2d1d33] transition flex items-center justify-center"
-                aria-label="Следующий проект"
-              >
-                <Solar.ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+      {/* ===================================================================== */}
+      {/* БЛОК 08 · ГОТОВЫЕ ПОДБОРКИ ПОД ФОРМАТ ЗАЛА (ПАТТЕРН IKEA)            */}
+      {/* ===================================================================== */}
+      <section
+        id="section-sets"
+        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+      >
+        <div className="flex items-start justify-center gap-1.5">
+          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+            Готовые подборки
+          </h2>
+          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">12</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[370px_1fr_280px] gap-[12px] items-stretch">
-          {/* Паспорт зала + кнопка «Добавить комплект зала» */}
-          <div className="rounded-[24px] bg-[#F6F4F9] p-7 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#3F2B46]">
-                <span>{activeProj.badge}</span>
-                <span className="text-[#9C90A2]">·</span>
-                <span>{activeProj.city}</span>
-              </div>
-
-              <h3 className="mt-3.5 text-[25px] font-medium leading-[1.2] text-[#3F2B46]">
-                {activeProj.title}
-              </h3>
-              <p className="mt-2.5 text-[13.5px] leading-[1.48] text-[#69576F]">
-                {activeProj.summary}
-              </p>
-            </div>
-
-            <div className="mt-6 space-y-2.5 text-[12.5px]">
-              <div className="hairline-t pt-2.5 flex justify-between gap-3">
-                <span className="text-[#9C90A2]">Посадка</span>
-                <span className="font-medium text-[#3F2B46] tabular-nums">{activeProj.area}</span>
-              </div>
-              <div className="hairline-t pt-2.5 flex justify-between gap-3">
-                <span className="text-[#9C90A2]">Срок изготовления</span>
-                <span className="font-medium text-[#3F2B46] tabular-nums">{activeProj.leadTime}</span>
-              </div>
-              <div className="hairline-t pt-2.5 flex justify-between gap-3">
-                <span className="text-[#9C90A2]">Дизайнер</span>
-                <span className="font-medium text-[#3F2B46] text-right">{activeProj.designer}</span>
-              </div>
-              <div className="hairline-t pt-2.5 flex justify-between gap-3">
-                <span className="text-[#9C90A2]">Модели</span>
-                <span className="font-medium text-[#3F2B46] text-right max-w-[200px]">
-                  {activeProj.modelsText}
-                </span>
-              </div>
-
-              <div className="pt-4 flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleAddProjectKit(activeProj)}
-                  className="w-full rounded-full bg-[#6B3CF5] py-3 px-4 text-[12.5px] font-medium text-white hover:bg-[#5c2ee8] transition flex items-center justify-center gap-2 tabular-nums"
-                >
-                  <Solar.Cart className="w-4 h-4" />
-                  <span>Добавить комплект зала в корзину ({activeProjTotalUnits}&nbsp;шт.)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'project', projectId: activeProj.id })}
-                  className="w-full rounded-full bg-white py-2.5 px-4 text-[12.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-                >
-                  Подробнее о проекте →
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Главное фото зала */}
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'project', projectId: activeProj.id })}
-            className="group relative min-h-[420px] rounded-[24px] overflow-hidden bg-[#F6F4F9] text-left"
-          >
-            <img
-              src={activeProj.image}
-              alt={activeProj.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#150A19]/70 to-transparent" />
-            <div className="absolute left-5 bottom-5 rounded-full bg-white/95 px-4 py-1.5 text-[12px] font-medium text-[#3F2B46]">
-              Открыть фото зала и список мебели →
-            </div>
-          </button>
-
-          {/* Превью следующего зала */}
-          <button
-            type="button"
-            onClick={() => setProjIdx((projIdx + 1) % PROJECTS.length)}
-            className="card-lift group rounded-[24px] bg-[#F6F4F9] p-4 text-left flex flex-col justify-between hover:bg-[#EDE7F5]/70"
-          >
-            <div>
-              <div className="text-[11.5px] font-medium text-[#9C90A2]">
-                Следующий проект · {nextProj.num}
-              </div>
-              <div className="mt-3 h-[286px] w-full rounded-[18px] overflow-hidden bg-white">
-                <img
-                  src={nextProj.image}
-                  alt={nextProj.title}
-                  className="w-full h-full object-cover transition duration-300 group-hover:scale-[1.04]"
-                />
-              </div>
-            </div>
-            <div className="pt-3 px-1">
-              <div className="text-[15px] font-medium text-[#3F2B46]">
-                {nextProj.shortTitle} · {nextProj.city}
-              </div>
-              <div className="mt-0.5 text-[12px] text-[#69576F]">{nextProj.metrics}</div>
-            </div>
-          </button>
-        </div>
-      </section>
-
-      {/* ====================================================== */}
-      {/* 04 · ИЗГОТОВИМ МЕБЕЛЬ ПО ВАШЕМУ ПРОЕКТУ (ПОНЯТНЫЙ БЛОК) */}
-      {/* ====================================================== */}
-      <section id="section-custom" className="dizio-container px-[10px]">
-        <div className="rounded-[24px] bg-[#3F2B46] p-7 sm:p-10 lg:p-12 text-white grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-8 lg:gap-12 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-[11.5px] font-medium text-[#EDE7F5]">
-              <span>Индивидуальный заказ и адаптация размеров</span>
-            </div>
-
-            <h2 className="mt-4 text-[30px] sm:text-[36px] font-medium leading-[1.16] text-white">
-              Изготовим мебель по вашему проекту
-            </h2>
-
-            <p className="mt-3.5 text-[15px] leading-[1.52] text-[#D3CED6] max-w-[580px]">
-              Если в каталоге не нашлось нужной модели или размера — сделаем диваны, кресла и столы по вашей визуализации, чертежу или фотографии.
-            </p>
-
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {[
-                {
-                  title: 'Нужная длина и радиус',
-                  desc: 'Подгоняем диваны и банкетки под стены, ниши и колонны вашего зала.',
-                },
-                {
-                  title: 'Цвет дерева и ткани в тон',
-                  desc: 'Подбираем обивку и выкрас бука под ваш пол, столы или барную стойку.',
-                },
-                {
-                  title: 'Расчёт за 1 рабочий день',
-                  desc: 'По фото или проекту назовём точную стоимость, расход ткани и срок.',
-                },
-              ].map((card) => (
-                <div key={card.title} className="rounded-[18px] bg-white/10 p-4">
-                  <div className="text-[14px] font-medium text-white">{card.title}</div>
-                  <p className="mt-1.5 text-[12.5px] leading-[1.45] text-[#D3CED6]/90">
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+        {/* Текстовые табы форматов заведений */}
+        <div className="mt-[26px] pb-[16px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
+          {setsTabs.map((t) => {
+            const isAct = setsTab === t.id;
+            return (
               <button
+                key={t.id}
                 type="button"
-                onClick={() =>
-                  onOpenManager({
-                    title: 'Рассчитать мебель по вашему проекту',
-                    subtitle: 'Оставьте телефон и при желании прикрепите фото, рендер или план зала.',
-                    withFile: true,
-                  })
-                }
-                className="rounded-full bg-[#6B3CF5] px-7 py-3.5 text-[13.5px] font-medium text-white hover:bg-[#5c2ee8] transition"
-              >
-                Прислать фото или проект
-              </button>
-              <span className="text-[12.5px] text-[#D3CED6]/80">
-                Ответит менеджер {MANAGER_PROFILE.name} вместе с технологом цеха
-              </span>
-            </div>
-          </div>
-
-          {/* Наглядная фото-пара без непонятных технических схем */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="relative h-[300px] sm:h-[340px] rounded-[20px] overflow-hidden bg-white/10">
-              <img
-                src="./images/boucle-wine-corner.jpg"
-                alt="Радиусный диван из букле по размерам зала"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#150A19]/80 via-transparent to-transparent" />
-              <div className="absolute left-3.5 right-3.5 bottom-3.5">
-                <span className="inline-block rounded-full bg-white/92 px-2.5 py-0.5 text-[10.5px] font-medium text-[#3F2B46]">
-                  Радиусные диваны
-                </span>
-                <div className="mt-1.5 text-[12px] text-white/95 leading-[1.35]">
-                  По лекалам стен и эркеров из любого букле и велюра
-                </div>
-              </div>
-            </div>
-
-            <div className="relative h-[300px] sm:h-[340px] rounded-[20px] overflow-hidden bg-white/10">
-              <img
-                src="./images/evening-restaurant-candle.jpg"
-                alt="Кресло и стол в вечернем зале ресторана"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#150A19]/80 via-transparent to-transparent" />
-              <div className="absolute left-3.5 right-3.5 bottom-3.5">
-                <span className="inline-block rounded-full bg-white/92 px-2.5 py-0.5 text-[10.5px] font-medium text-[#3F2B46]">
-                  Кресла и столы в зал
-                </span>
-                <div className="mt-1.5 text-[12px] text-white/95 leading-[1.35]">
-                  В один заказ и один цвет вместе со стандартными моделями
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================== */}
-      {/* 05 · ВИЗУАЛЬНОЕ ОБЪЯСНЕНИЕ 3 КАТЕГОРИЙ ТКАНЕЙ И 4 ЦВЕТОВ БУКА */}
-      {/* ====================================================== */}
-      <section id="section-fabrics" className="dizio-container px-[10px]">
-        <div className="rounded-[24px] bg-[#F6F4F9] p-6 sm:p-9 lg:p-11">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
-            <div>
-              <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
-                Ткани и цвета массива бука
-              </h2>
-              <p className="mt-2 text-[14px] text-[#69576F] max-w-[660px]">
-                Деревянный каркас и его тонировка уже входят в стоимость. Цена модели меняется только от выбранной ткани — посмотрите разницу вблизи на примере{' '}
-                <span className="font-medium text-[#3F2B46]">{demoModel.name.toLowerCase()}</span>:
-              </p>
-            </div>
-
-            {/* Переключатель модели для живого сравнения цен */}
-            <div className="flex items-center gap-1 rounded-full bg-white p-1">
-              {['lilia', 'nora', 'alto'].map((mId) => {
-                const m = PRODUCTS.find((p) => p.id === mId);
-                if (!m) return null;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setDemoModelId(m.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                      demoModelId === m.id
-                        ? 'bg-[#3F2B46] text-white'
-                        : 'text-[#69576F] hover:text-[#3F2B46]'
-                    }`}
-                  >
-                    {m.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3 крупные визуальные карточки с макро-фото фактур */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-[12px]">
-            {FABRIC_TIERS.map((tier) => {
-              const isAct = tier.id === activeTierId;
-              return (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => setActiveTierId(tier.id)}
-                  className={`rounded-[22px] p-4 text-left transition flex flex-col justify-between ${
-                    isAct
-                      ? 'bg-[#3F2B46] text-white shadow-[0_16px_36px_rgba(63,43,70,0.16)]'
-                      : 'bg-white text-[#3F2B46] hover:bg-[#FAF9FC]'
-                  }`}
-                >
-                  <div>
-                    {/* Крупное фото фактуры глазами */}
-                    <div className="relative h-[184px] w-full rounded-[16px] overflow-hidden">
-                      <img
-                        src={tier.macroImage}
-                        alt={tier.label}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.04]"
-                      />
-                      <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#3F2B46]">
-                        {tier.label}
-                      </span>
-                      <span className="absolute left-3 bottom-3 rounded-full bg-[#150A19]/75 px-3 py-1 text-[11px] text-white">
-                        {tier.visualTag}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 px-1">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[12px] text-[#9C90A2]">
-                          {demoModel.name}:
-                        </span>
-                        <span className="text-[22px] font-medium tabular-nums">
-                          {formatRub(demoModel.prices[tier.id])}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-2.5 text-[16px] font-medium leading-[1.3]">
-                        {tier.headline}
-                      </h3>
-                      <p
-                        className={`mt-1.5 text-[12.5px] leading-[1.48] ${
-                          isAct ? 'text-[#D3CED6]' : 'text-[#69576F]'
-                        }`}
-                      >
-                        {tier.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`mt-4 pt-3 px-1 flex items-center justify-between text-[11.5px] ${
-                      isAct
-                        ? 'border-t border-white/15 text-[#EDE7F5]'
-                        : 'hairline-t text-[#69576F]'
-                    }`}
-                  >
-                    <span>Стоимость ткани: {tier.pricePerMeter}</span>
-                    <span className="font-medium">{isAct ? 'Выбрано' : 'Сравнить'}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* 4 базовых цвета массива бука — с РЕАЛЬНОЙ сменой крупного фото узла дерева */}
-          <div className="mt-5 rounded-[22px] bg-white p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6 items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h3 className="text-[20px] font-medium text-[#3F2B46]">
-                  4 цвета массива бука — без доплаты
-                </h3>
-                <span className="rounded-full bg-[#EDE7F5] px-3 py-1 text-[11px] font-medium text-[#3F2B46]">
-                  Входит в цену модели
-                </span>
-              </div>
-              <p className="mt-1.5 text-[13px] text-[#69576F]">
-                Нажмите на оттенок дерева, чтобы посмотреть, как выглядит готовый каркас и лаковое покрытие вблизи.
-              </p>
-
-              <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {BEECH_STAINS.map((st) => {
-                  const isSel = st.id === selectedStainId;
-                  return (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setSelectedStainId(st.id)}
-                      className={`rounded-[16px] p-3.5 text-left transition ${
-                        isSel
-                          ? 'bg-[#3F2B46] text-white'
-                          : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
-                      }`}
-                    >
-                      <span
-                        className={`block w-9 h-9 rounded-full ${
-                          isSel ? 'ring-2 ring-white/80' : ''
-                        }`}
-                        style={{ backgroundColor: st.hex }}
-                      />
-                      <div className="mt-2.5 text-[13px] font-medium leading-[1.25]">
-                        {st.name}
-                      </div>
-                      <div
-                        className={`mt-0.5 text-[11px] ${
-                          isSel ? 'text-[#D3CED6]' : 'text-[#69576F]'
-                        }`}
-                      >
-                        0&nbsp;₽ к цене
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4 text-[13px] text-[#69576F] leading-[1.48]">
-                <span className="font-medium text-[#3F2B46]">{activeStain.name}:</span>{' '}
-                {activeStain.desc}
-              </div>
-            </div>
-
-            {/* Живое фото выбранного выкраса дерева */}
-            <div className="relative h-[236px] rounded-[18px] overflow-hidden bg-[#F6F4F9]">
-              <img
-                key={activeStain.id}
-                src={activeStain.image}
-                alt={activeStain.name}
-                className="w-full h-full object-cover animate-fade-up"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#150A19]/75 to-transparent" />
-              <div className="absolute left-4 bottom-3.5 right-4 flex items-center justify-between text-white">
-                <div>
-                  <div className="text-[13px] font-medium">{activeStain.name}</div>
-                  <div className="text-[11px] text-white/80">{activeStain.finish}</div>
-                </div>
-                <span
-                  className="w-6 h-6 rounded-full ring-2 ring-white/80 shrink-0"
-                  style={{ backgroundColor: activeStain.hex }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================== */}
-      {/* 06 · ДЛЯ ДИЗАЙНЕРОВ, КОМПЛЕКТАТОРОВ И ВЛАДЕЛЬЦЕВ        */}
-      {/* ====================================================== */}
-      <section id="section-roles" className="dizio-container px-[10px]">
-        <div className="flex flex-wrap items-end justify-between px-3 pb-7 gap-4">
-          <div>
-            <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
-              С кем мы работаем
-            </h2>
-            <p className="mt-1.5 text-[13.5px] text-[#69576F]">
-              Понятные условия для дизайнеров интерьера, комплектаторов и владельцев заведений.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1.5 rounded-full bg-[#F6F4F9] p-1.5">
-            {ROLES.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => setActiveRoleId(r.id)}
-                className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition ${
-                  activeRoleId === r.id
-                    ? 'bg-[#3F2B46] text-white'
-                    : 'text-[#69576F] hover:text-[#3F2B46]'
+                onClick={() => setSetsTab(t.id)}
+                className={`relative py-1 text-[12px] transition ${
+                  isAct
+                    ? 'font-medium text-[#3F2B46]'
+                    : 'text-[#9C90A2] hover:text-[#3F2B46]'
                 }`}
               >
-                {r.label}
+                <span>{t.label}</span>
+                {isAct && (
+                  <span className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#6B3CF5]" />
+                )}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        {ROLES.filter((r) => r.id === activeRoleId).map((role) => (
-          <div
-            key={role.id}
-            className="rounded-[24px] bg-[#F6F4F9] p-7 sm:p-9 lg:p-10 animate-fade-up"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 hairline-b">
-              <h3 className="text-[22px] sm:text-[25px] font-medium leading-[1.25] text-[#3F2B46] max-w-[720px]">
-                {role.headline}
-              </h3>
-              <button
-                type="button"
-                onClick={() => onNavigate(role.ctaRoute)}
-                className="rounded-full bg-[#3F2B46] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#2d1d33] transition"
-              >
-                {role.ctaLabel}
-              </button>
-            </div>
+        {/* По 2 крупные карточки подборок в ряд */}
+        <div className="mt-[30px] grid grid-cols-1 lg:grid-cols-2 gap-[12px]">
+          {filteredSets.map((set) => (
+            <CuratedSetCard
+              key={set.id}
+              set={set}
+              onOpenSetInCart={handleOpenSetInCart}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
 
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {role.points.map(([title, desc], idx) => (
-                <div key={title} className="rounded-[20px] bg-white p-5">
-                  <div className="text-[11px] font-medium text-[#6B3CF5] tabular-nums">
-                    0{idx + 1}
-                  </div>
-                  <div className="mt-2 text-[15px] font-medium text-[#3F2B46] leading-[1.3]">
-                    {title}
-                  </div>
-                  <p className="mt-2 text-[12.5px] leading-[1.48] text-[#69576F]">{desc}</p>
-                </div>
-              ))}
-            </div>
+        {setsTab === 'Все' && (
+          <div className="mt-[40px] flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllSets((v) => !v)}
+              className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
+            >
+              {showAllSets ? 'Свернуть подборки' : 'Показать ещё подборки'}
+            </button>
           </div>
-        ))}
+        )}
       </section>
 
-      {/* ====================================================== */}
-      {/* 07 · КАК ПРОХОДИТ ЗАКАЗ (4 ПРОСТЫХ ШАГА)               */}
-      {/* ====================================================== */}
-      <section id="section-steps" className="dizio-container px-[10px]">
-        <div className="px-3 pb-7">
-          <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
+      {/* ===================================================================== */}
+      {/* БЛОК 09 · КАК ПРОХОДИТ ЗАКАЗ (4 ШАГА С ИКОНКАМИ SOLAR LINEAR)        */}
+      {/* ===================================================================== */}
+      <section className="dizio-container px-[10px] mt-[160px]">
+        <div className="text-center max-w-[740px] mx-auto">
+          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
             Как проходит заказ
           </h2>
-          <p className="mt-1.5 text-[13.5px] text-[#69576F]">
+          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
             Фиксируем дату отгрузки в договоре и присылаем фото готовой мебели из цеха перед отправкой.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
-          {ORDER_STEPS.map((st) => (
+        <div className="mt-[40px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+          {ORDER_STEPS.map((step) => (
             <div
-              key={st.num}
-              className="rounded-[24px] bg-[#F6F4F9] p-7 flex flex-col justify-between min-h-[224px]"
+              key={step.num}
+              className="rounded-[24px] bg-[#F6F4F9] p-[24px] min-h-[278px] flex flex-col justify-between"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-white px-3 py-1 text-[11.5px] font-medium text-[#6B3CF5]">
-                    {st.time}
-                  </span>
-                  <span className="text-[12px] font-medium text-[#9C90A2] tabular-nums">
-                    {st.num}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-[17px] font-medium leading-[1.28] text-[#3F2B46]">
-                  {st.title}
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center shrink-0">
+                  <StepSolarIcon type={step.icon} />
+                </span>
+                <span className="h-[30px] rounded-full bg-white px-3.5 inline-flex items-center text-[12px] text-[#6B3CF5] tabular-nums">
+                  {step.time}
+                </span>
+              </div>
+
+              <div className="mt-6">
+                <div className="text-[12px] text-[#9C90A2] tabular-nums">{step.num}</div>
+                <h3 className="mt-[8px] text-[24px] font-medium leading-[1.24] text-[#3F2B46]">
+                  {step.title}
                 </h3>
-                <p className="mt-2 text-[13px] leading-[1.48] text-[#69576F]">{st.desc}</p>
+                <p className="mt-[14px] text-[12px] leading-[1.42] text-[#69576F]">
+                  {step.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ====================================================== */}
-      {/* 08 · ЧАСТЫЕ ВОПРОСЫ + ПРОСТАЯ ФОРМА СВЯЗИ              */}
-      {/* ====================================================== */}
-      <section id="section-faq" className="dizio-container px-[10px]">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_450px] gap-8 items-start">
-          {/* Частые вопросы */}
+      {/* ===================================================================== */}
+      {/* БЛОК 10 · ЧАСТЫЕ ВОПРОСЫ + ПРОСТАЯ ФОРМА СВЯЗИ (2 ПОЛЯ + ДРОПЗОНА)   */}
+      {/* ===================================================================== */}
+      <section
+        id="section-faq"
+        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_456px] gap-7 items-start">
+          {/* Левая колонка: 6 вопросов */}
           <div>
-            <div className="px-3 pb-6">
-              <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.18] text-[#3F2B46]">
-                Частые вопросы
-              </h2>
-            </div>
+            <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+              Частые вопросы
+            </h2>
 
-            <div className="space-y-1">
-              {FAQS.map((item, idx) => {
+            <div className="mt-[28px]">
+              {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div
-                    key={item.num}
-                    className={`transition-all ${
+                    key={faq.num}
+                    className={
                       isOpen
-                        ? 'rounded-[20px] bg-[#F6F4F9] px-6 py-5 my-1.5'
-                        : 'hairline-b px-6 py-5'
-                    }`}
+                        ? 'rounded-[20px] bg-[#F6F4F9] p-[22px] mb-2'
+                        : 'border-b border-[#3F2B46]/[0.09]'
+                    }
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="w-full flex items-center justify-between text-left gap-4"
+                      className={`w-full flex items-center justify-between gap-4 text-left ${
+                        isOpen ? '' : 'py-[20px] px-[22px]'
+                      }`}
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-baseline gap-[22px]">
                         <span
-                          className={`text-[11.5px] font-medium tabular-nums ${
-                            isOpen ? 'text-[#6B3CF5]' : 'text-[#9C90A2]'
+                          className={`text-[12px] tabular-nums shrink-0 ${
+                            isOpen ? 'font-medium text-[#6B3CF5]' : 'text-[#9C90A2]'
                           }`}
                         >
-                          {item.num}
+                          {faq.num}
                         </span>
-                        <span className="text-[15.5px] font-medium text-[#3F2B46]">
-                          {item.q}
+                        <span className="text-[16px] font-medium leading-[1.35] text-[#3F2B46]">
+                          {faq.q}
                         </span>
                       </div>
+
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                          isOpen ? 'bg-white text-[#3F2B46]' : 'bg-[#F6F4F9] text-[#3F2B46]'
+                        className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] shrink-0 transition ${
+                          isOpen
+                            ? 'bg-white text-[#3F2B46]'
+                            : 'bg-[#F6F4F9] text-[#3F2B46]'
                         }`}
                       >
-                        {isOpen ? (
-                          <Solar.Minus className="w-3.5 h-3.5" />
-                        ) : (
-                          <Solar.Plus className="w-3.5 h-3.5" />
-                        )}
+                        {isOpen ? '−' : '+'}
                       </span>
                     </button>
+
                     {isOpen && (
-                      <p className="mt-3 pl-[32px] pr-4 text-[13.5px] leading-[1.52] text-[#69576F] animate-fade-up">
-                        {item.a}
+                      <p className="mt-[14px] pl-[38px] pr-8 text-[12px] leading-[1.48] text-[#69576F]">
+                        {faq.a}
                       </p>
                     )}
                   </div>
@@ -896,136 +1363,198 @@ export default function HomePage({
             </div>
           </div>
 
-          {/* Простая карточка связи с менеджером */}
-          <div className="rounded-[24px] bg-[#F6F4F9] p-7 space-y-5">
-            <div className="rounded-[20px] bg-[#3F2B46] p-6 text-white">
+          {/* Правая колонка: Карточка Максима + простая форма с пунктирной дропзоной */}
+          <div className="rounded-[24px] bg-[#F6F4F9] p-[24px]">
+            {/* Карточка Максима */}
+            <div className="rounded-[20px] bg-[#3F2B46] p-[20px] text-white">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-[15px] font-medium text-white shrink-0">
+                <span className="w-[44px] h-[44px] rounded-full bg-white/15 flex items-center justify-center text-[16px] font-medium shrink-0">
                   {MANAGER_PROFILE.avatarInitials}
-                </div>
+                </span>
                 <div>
-                  <div className="text-[16px] font-medium text-white">
+                  <div className="text-[16px] font-medium leading-[1.3]">
                     {MANAGER_PROFILE.fullName}
                   </div>
-                  <div className="text-[12px] text-[#D3CED6]/85">{MANAGER_PROFILE.hours}</div>
+                  <div className="mt-0.5 text-[12px] text-[#D3CED6]">
+                    {MANAGER_PROFILE.hours}
+                  </div>
                 </div>
               </div>
 
-              <p className="mt-3.5 text-[13px] leading-[1.48] text-[#D3CED6]/95">
+              <p className="mt-[14px] text-[12px] leading-[1.42] text-[#D3CED6]">
                 Помогу подобрать мебель под зал, пришлю образцы тканей и посчитаю заказ.
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-[16px] flex flex-wrap items-center gap-2.5">
                 <a
                   href={MANAGER_PROFILE.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-[#6B3CF5] px-4 py-2.5 text-[12px] font-medium text-white hover:bg-[#5c2ee8] transition flex items-center gap-1.5"
+                  className="h-[36px] rounded-full bg-[#6B3CF5] px-5 inline-flex items-center justify-center text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
                 >
-                  <Solar.Telegram className="w-3.5 h-3.5" />
-                  <span>Написать в Telegram</span>
+                  Написать в Telegram
                 </a>
                 <a
                   href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                  className="rounded-full bg-white/14 px-4 py-2.5 text-[12px] font-medium text-white hover:bg-white/22 transition tabular-nums"
+                  className="h-[36px] rounded-full bg-white/14 px-4 inline-flex items-center justify-center text-[12px] text-white hover:bg-white/20 transition tabular-nums"
                 >
                   {MANAGER_PROFILE.phone}
                 </a>
               </div>
             </div>
 
-            {leadSent ? (
-              <div className="rounded-[20px] bg-white p-6 text-center animate-fade-up">
-                <div className="mx-auto w-11 h-11 rounded-full bg-[#EDE7F5] text-[#6B3CF5] flex items-center justify-center">
-                  <Solar.CheckCircle className="w-5 h-5" />
+            {/* Простая форма (2 поля + пунктирная загрузка файла) */}
+            <div className="mt-[16px] rounded-[20px] bg-white p-[22px]">
+              {leadSent ? (
+                <div className="py-6 text-center">
+                  <div className="text-[24px] font-medium text-[#3F2B46]">
+                    Заявка принята
+                  </div>
+                  <p className="mt-2 text-[12px] leading-[1.45] text-[#69576F]">
+                    Менеджер {MANAGER_PROFILE.name} свяжется с вами по номеру{' '}
+                    <span className="font-medium text-[#3F2B46]">{leadPhone}</span>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLeadSent(false);
+                      setLeadName('');
+                      setLeadPhone('');
+                      setLeadFile(null);
+                    }}
+                    className="mt-5 text-[12px] font-medium text-[#6B3CF5] hover:underline"
+                  >
+                    Отправить ещё один запрос
+                  </button>
                 </div>
-                <div className="mt-3 text-[17px] font-medium text-[#3F2B46]">
-                  Заявка отправлена
-                </div>
-                <p className="mt-1.5 text-[13px] text-[#69576F]">
-                  {MANAGER_PROFILE.name} свяжется с вами в рабочее время.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLeadSent(false);
-                    setLeadName('');
-                    setLeadPhone('');
-                    setLeadFile('');
-                  }}
-                  className="mt-4 rounded-full bg-[#F6F4F9] px-4 py-2 text-[12px] font-medium text-[#3F2B46]"
-                >
-                  Отправить ещё раз
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!leadAgreed) return;
-                  setLeadSent(true);
-                  if (onToast) onToast(`Заявка отправлена менеджеру ${MANAGER_PROFILE.name}`);
-                }}
-                className="rounded-[20px] bg-white p-6 space-y-3"
-              >
-                <div className="text-[17px] font-medium text-[#3F2B46]">
-                  Оставить телефон для расчёта
-                </div>
+              ) : (
+                <form onSubmit={handleLeadSubmit}>
+                  <h3 className="text-[24px] font-medium leading-[1.25] text-[#3F2B46]">
+                    Оставить телефон для расчёта
+                  </h3>
 
-                <input
-                  required
-                  type="text"
-                  value={leadName}
-                  onChange={(e) => setLeadName(e.target.value)}
-                  placeholder="Ваше имя"
-                  className="w-full rounded-[14px] bg-[#F6F4F9] px-4 py-3 text-[13.5px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
-                />
-
-                <input
-                  required
-                  type="tel"
-                  value={leadPhone}
-                  onChange={(e) => setLeadPhone(e.target.value)}
-                  placeholder="+7 (___) ___-__-__"
-                  className="w-full rounded-[14px] bg-[#F6F4F9] px-4 py-3 text-[13.5px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none tabular-nums"
-                />
-
-                <label className="inline-flex items-center gap-2 rounded-full bg-[#F6F4F9] px-3.5 py-2 text-[11.5px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition cursor-pointer">
-                  <Solar.Upload className="w-3.5 h-3.5 text-[#6B3CF5]" />
-                  <span className="truncate max-w-[260px]">
-                    {leadFile || 'Прикрепить проект или список (необязательно)'}
-                  </span>
                   <input
+                    type="text"
+                    required
+                    value={leadName}
+                    onChange={(e) => setLeadName(e.target.value)}
+                    placeholder="Ваше имя"
+                    className="mt-[16px] h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                  />
+
+                  <input
+                    type="tel"
+                    required
+                    value={leadPhone}
+                    onChange={(e) => setLeadPhone(e.target.value)}
+                    placeholder="+7 (___) ___-__-__"
+                    className="mt-[12px] h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                  />
+
+                  {/* Пунктирная дропзона со скрепкой */}
+                  <input
+                    ref={fileInputRef}
                     type="file"
                     className="hidden"
-                    onChange={(e) => setLeadFile(e.target.files?.[0]?.name || '')}
+                    onChange={(e) => setLeadFile(e.target.files?.[0] || null)}
                   />
-                </label>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="mt-[12px] h-[46px] w-full rounded-[14px] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[12px] text-[#3F2B46] transition flex items-center justify-center gap-2"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#6B3CF5"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m15.5 7.5-6.8 6.8a2.2 2.2 0 0 0 3.1 3.1l7.2-7.2a4.4 4.4 0 0 0-6.2-6.2l-7.2 7.2a6.6 6.6 0 0 0 9.3 9.3l6.1-6.1" />
+                    </svg>
+                    <span className="truncate">
+                      {leadFile
+                        ? `Файл: ${leadFile.name}`
+                        : 'Прикрепить проект или список (необязательно)'}
+                    </span>
+                  </button>
 
-                <label className="pt-1 flex items-start gap-2.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={leadAgreed}
-                    onChange={(e) => setLeadAgreed(e.target.checked)}
-                    className="mt-0.5 accent-[#6B3CF5] w-4 h-4"
-                  />
-                  <span className="text-[11.5px] text-[#69576F]">
-                    Согласен на обработку персональных данных
-                  </span>
-                </label>
+                  <label className="mt-[16px] flex items-center gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={leadAgreed}
+                      onChange={(e) => setLeadAgreed(e.target.checked)}
+                      className="sr-only"
+                    />
+                    <span
+                      className={`w-[16px] h-[16px] rounded-[4px] flex items-center justify-center text-[11px] text-white transition ${
+                        leadAgreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
+                      }`}
+                    >
+                      {leadAgreed ? '✓' : ''}
+                    </span>
+                    <span className="text-[12px] text-[#69576F]">
+                      Согласен на обработку персональных данных
+                    </span>
+                  </label>
 
-                <button
-                  type="submit"
-                  disabled={!leadAgreed}
-                  className="w-full rounded-full bg-[#6B3CF5] py-3.5 text-[13.5px] font-medium text-white hover:bg-[#5c2ee8] disabled:opacity-50 transition"
-                >
-                  Отправить
-                </button>
-              </form>
-            )}
+                  <button
+                    type="submit"
+                    className="mt-[18px] h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  >
+                    Отправить
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Модалка просмотра видео из цеха */}
+      {videoOpen && (
+        <div
+          onClick={() => setVideoOpen(false)}
+          className="fixed inset-0 z-50 bg-[#150A19]/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[880px] rounded-[24px] bg-[#150A19] p-4 text-white animate-fade-up"
+          >
+            <div className="flex items-center justify-between px-2 pb-3">
+              <span className="text-[16px] font-medium">
+                Производство Dizio · от каркаса из бука и фанеры до проверки ОТК
+              </span>
+              <button
+                type="button"
+                onClick={() => setVideoOpen(false)}
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+                aria-label="Закрыть видео"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="relative h-[460px] rounded-[18px] overflow-hidden">
+              <img
+                src="./images/v3/workshop-ceh.png"
+                alt="Цех Dizio"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#150A19]/35 flex flex-col items-center justify-center text-center p-6">
+                <div className="rounded-full bg-white/95 px-5 py-2 text-[12px] font-medium text-[#3F2B46]">
+                  Слот под живое видео с производства Dizio (30–45 сек)
+                </div>
+                <p className="mt-3 max-w-[440px] text-[12px] text-white/85">
+                  Раскрой фанеры 18 мм и массива бука, пошив обивки Easy Clean, сборка и личная подпись мастера ОТК на бирке.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
