@@ -775,7 +775,7 @@ export const PROJECTS = [
       '«В дневном бистро столы сдвигают по несколько раз за смену. Полукресла Дольче на шиповом буковом каркасе встали идеально под высоту столов 750 мм и приехали без единой задержки.»',
     summary:
       'Стулья из массива бука и компактные столы HPL под плотный дневной поток.',
-    image: './images/interior-cafe-bistro.jpg',
+    image: './images/v3/hero-left-boucle.png',
     beforeImage: './images/chair-walnut-bistro.jpg',
     kit: [
       { productId: 'dolce', qty: 22, fabricCat: 2, swatchName: 'Эспрессо', swatchHex: '#4B364C' },

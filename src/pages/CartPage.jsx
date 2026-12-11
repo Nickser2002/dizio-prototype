@@ -115,7 +115,7 @@ export default function CartPage({
   const fmtM3 = summary.totalM3.toFixed(1).replace('.', ',');
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
       {/* Хлебные крошки */}
       <div className="px-3 text-[0.75rem] text-[#9C90A2]">
         <button

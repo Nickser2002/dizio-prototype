@@ -266,10 +266,10 @@ export default function App() {
         <PreloaderOverlay onDone={() => setPreloaderVisible(false)} />
       )}
 
-      {/* Шапка сайта — точная композиция Прототипа v3: меню слева, логотип DIZIO по центру, действия справа */}
-      <header className="sticky top-0 z-30 bg-[#FAF9FC]/92 backdrop-blur-md">
-        <div className="dizio-container px-[0.625rem]">
-          <div className="relative h-[4.5rem] rounded-b-[1.5rem] bg-white/95 px-5 sm:px-7 flex items-center justify-between gap-4">
+      {/* Шапка сайта на всю ширину экрана — единый чистый фон холста без отдельной белой подложки */}
+      <header className="sticky top-0 z-30 w-full bg-[#FAF9FC]/92 backdrop-blur-md">
+        <div className="w-full px-4 sm:px-8 lg:px-[3.5rem]">
+          <div className="relative h-[4.5rem] flex items-center justify-between gap-4">
             {/* Левое меню */}
             <nav className="hidden lg:flex items-center gap-7 text-[0.75rem]">
               {headerNav.map((item) => {

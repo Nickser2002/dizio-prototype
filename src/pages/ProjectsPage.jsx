@@ -30,7 +30,7 @@ export default function ProjectsPage({
   }, [filtered]);
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-12 pb-8 animate-fade-up">
+    <div className="dizio-container max-w-[86rem] px-[0.625rem] pt-10 pb-8 animate-fade-up">
       {/* Центральная шапка по аналогии с Каталогом (по макету 1470:615) */}
       <div className="text-center max-w-[47.5rem] mx-auto px-4">
         <div className="inline-flex items-start justify-center gap-1.5">
@@ -102,7 +102,7 @@ export default function ProjectsPage({
                         onClick={() =>
                           onNavigate({ page: 'project', projectId: proj.id })
                         }
-                        className="group relative h-[20rem] sm:h-[21.75rem] w-full rounded-[1.125rem] overflow-hidden bg-white block text-left"
+                        className="group relative h-[18rem] sm:h-[19.5rem] w-full rounded-[1.125rem] overflow-hidden bg-white block text-left"
                       >
                         <img
                           src={proj.image}

@@ -47,7 +47,7 @@ export default function ProjectDetailPage({
   };
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
       {/* Хлебные крошки + Следующий проект */}
       <div className="px-3 flex flex-wrap items-center justify-between gap-4 text-[0.75rem] text-[#9C90A2]">
         <div>
@@ -82,8 +82,8 @@ export default function ProjectDetailPage({
       </div>
 
       {/* Главное фото зала + Паспорт объекта (по макету 1470:753) */}
-      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[796px_1fr] gap-[0.75rem]">
-        <div className="relative h-[23.75rem] sm:h-[27.875rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1.34fr_1fr] gap-[0.75rem]">
+        <div className="relative h-[21.5rem] sm:h-[25rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
           <img
             src={project.image}
             alt={project.title}

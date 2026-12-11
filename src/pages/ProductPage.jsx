@@ -60,7 +60,7 @@ export default function ProductPage({
   };
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
       {/* Хлебные крошки + Артикул (12px) */}
       <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9C90A2]">
         <div>
@@ -86,11 +86,11 @@ export default function ProductPage({
         <span className="tabular-nums">Артикул: {product.sku}</span>
       </div>
 
-      {/* Основная сетка по макету 1470:336: слева 700px галерея, справа конфигуратор */}
-      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[700px_1fr] gap-8 items-start">
+      {/* Основная сетка по макету 1470:336: слева галерея, справа конфигуратор */}
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1.06fr_1fr] gap-7 items-start">
         {/* Левая колонка: Главный кадр + 4 миниатюры + Файлы 3D/PDF */}
         <div>
-          <div className="relative h-[27.5rem] sm:h-[30rem] rounded-[1.5rem] bg-[#F4F2F0] overflow-hidden flex items-center justify-center">
+          <div className="relative h-[23.5rem] sm:h-[26.5rem] rounded-[1.5rem] bg-[#F4F2EE] overflow-hidden flex items-center justify-center">
             {/* Переключатель Фотографии / Размеры (мм) */}
             <div className="absolute left-5 top-5 z-20 flex items-center gap-2">
               <button
@@ -159,7 +159,11 @@ export default function ProductPage({
                 style={{
                   filter: activeThumb === 0 ? activeSwatch.filter || 'none' : 'none',
                 }}
-                className="w-full h-full object-cover transition-all duration-300"
+                className={
+                  activeThumb === 0
+                    ? 'w-[92%] h-[92%] object-contain mix-blend-multiply transition-all duration-300'
+                    : 'w-full h-full object-cover transition-all duration-300'
+                }
               />
             ) : (
               <div className="flex flex-col items-center px-6 text-center">

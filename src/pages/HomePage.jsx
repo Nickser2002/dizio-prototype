@@ -269,8 +269,8 @@ export default function HomePage({
   favorites = [],
   onToggleFavorite,
 }) {
-  // 01 · Слайдер проектов на первом экране
-  const [heroIdx, setHeroIdx] = useState(0);
+  // 01 · Виртуальный курсор 3D-слайдера проектов на первом экране (бесконечная плавная лента)
+  const [heroCursor, setHeroCursor] = useState(0);
 
   // 03 · Каталог на главной
   const [homeCat, setHomeCat] = useState('Все');
@@ -278,10 +278,6 @@ export default function HomePage({
   const [homeSortOpen, setHomeSortOpen] = useState(false);
   const [homeFabricHintOpen, setHomeFabricHintOpen] = useState(false);
   const [homeFabricCat, setHomeFabricCat] = useState(0); // 0 = от 1 кат.
-
-  // 04 · Скролл-параллакс падающей мебели в тёмном блоке
-  const portalRef = useRef(null);
-  const [portalOffset, setPortalOffset] = useState(0);
 
   // 06 · Модалка видео с производства
   const [videoOpen, setVideoOpen] = useState(false);
@@ -299,36 +295,27 @@ export default function HomePage({
   const [leadSent, setLeadSent] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Плавная анимация падения мебели внутри тёмного контейнера при скролле
-  useEffect(() => {
-    let rafId = null;
-    const updateParallax = () => {
-      if (!portalRef.current) return;
-      const rect = portalRef.current.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      // Прогресс от -1 (ниже экрана) до +1 (выше экрана)
-      const centerDelta = (vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh * 0.85);
-      const clamped = Math.max(-1.1, Math.min(1.1, centerDelta));
-      setPortalOffset(clamped);
-    };
-    const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateParallax);
-    };
-    updateParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
+  // 6 широкоформатных проектов в высоком разрешении для 3D-слайдера первого экрана
+  // В стартовой позиции (heroCursor = 0): слева Ботаника (-1), в центре Терраса (0), справа Светлый зал (+1) — 1-в-1 как в Figma 1424:2513
+  const heroProjects = useMemo(() => {
+    const orderedIds = ['terrace', 'white-hall', 'atrium', 'sosny', 'vecher', 'botanika'];
+    return orderedIds
+      .map((id) => PROJECTS.find((p) => p.id === id))
+      .filter(Boolean);
   }, []);
 
-  // Слайды для 3D-галереи первого экрана (предыдущий, центральный, следующий)
-  const heroProjects = PROJECTS.slice(0, 6);
-  const activeHeroProj = heroProjects[heroIdx % heroProjects.length];
-  const prevHeroProj =
-    heroProjects[(heroIdx - 1 + heroProjects.length) % heroProjects.length];
-  const nextHeroProj = heroProjects[(heroIdx + 1) % heroProjects.length];
+  const getHeroProjAt = (virtualIdx) => {
+    const len = heroProjects.length;
+    const mod = ((virtualIdx % len) + len) % len;
+    return heroProjects[mod];
+  };
+
+  const activeHeroProj = getHeroProjAt(heroCursor);
+
+  // Движение слайдера слева направо (левое фото плавно въезжает в центральную карточку)
+  const slideHeroLeftToRight = () => setHeroCursor((c) => c - 1);
+  // Движение справа налево
+  const slideHeroRightToLeft = () => setHeroCursor((c) => c + 1);
 
   // Клик по плитке категории → переключает таб в Блоке 03 и плавно скроллит к каталогу на главной
   const handleCategoryTileClick = (catId) => {
@@ -421,11 +408,11 @@ export default function HomePage({
   return (
     <div className="overflow-x-hidden">
       {/* ===================================================================== */}
-      {/* БЛОК 01 · ПЕРВЫЙ ЭКРАН + 3D-ГАЛЕРЕЯ РЕАЛИЗОВАННЫХ ПРОЕКТОВ           */}
+      {/* БЛОК 01 · ПЕРВЫЙ ЭКРАН + ИЗОГНУТЫЙ 3D-СЛАЙДЕР ПРОЕКТОВ ВО ВСЮ ШИРИНУ  */}
       {/* ===================================================================== */}
-      <section className="pt-12 sm:pt-14">
+      <section className="pt-10 sm:pt-12">
         {/* Главный оффер по центру */}
-        <div className="dizio-container px-4 text-center max-w-[42.5rem]">
+        <div className="mx-auto px-4 text-center max-w-[42.5rem]">
           <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
             Мебель для ресторанов,
             <br />
@@ -454,116 +441,132 @@ export default function HomePage({
               href={MANAGER_PROFILE.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-[1.25rem] inline-flex items-center gap-[0.625rem] text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+              className="mt-[1.125rem] w-[16rem] text-center inline-flex items-center justify-center text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
             >
-              <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#6B3CF5]" />
-              <span>Написать в Telegram</span>
+              Написать в Telegram
             </a>
           </div>
         </div>
 
-        {/* Изогнутая 3D-галерея проектов во всю ширину экрана без боковых полей */}
-        <div className="relative w-full mt-4">
-          {/* Стрелки переключения над центральным слайдом */}
-          <div className="relative z-20 flex items-center justify-center gap-[0.375rem] mb-2">
-            <button
-              type="button"
-              onClick={() =>
-                setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
-              }
-              aria-label="Предыдущий проект"
-              className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center text-[0.75rem]"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
-              aria-label="Следующий проект"
-              className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#2c1d31] transition flex items-center justify-center text-[0.75rem]"
-            >
-              →
-            </button>
-          </div>
-
-          {/* 3 кадра проектов в изогнутой панораме */}
-          <div className="relative overflow-hidden">
-            {/* Верхняя эллиптическая дуга холста (создаёт эффект вогнутой 3D-ленты) */}
+        {/* Изогнутая 3D-панорама проектов на 100% ширины экрана (точные овалы Ellipse 1 & 2 и 2 перегородки 20px из Figma 1424:2513) */}
+        <div className="relative w-full mt-2 select-none">
+          {/* Полотно фотографий под верхним и нижним овалом */}
+          <div className="relative w-full h-[20rem] sm:h-[25rem] md:h-[28.875rem] overflow-hidden bg-[#FAF9FC]">
+            {/* Верхний овал (экватор строго по y=0 -> идеальное бесшовное соприкосновение по всей ширине) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 -top-[9.75rem] w-[112%] h-[14.375rem] rounded-[100%] bg-[#FAF9FC] z-10"
+              className="pointer-events-none hidden md:block absolute -left-[0.5%] w-[101%] top-0 -translate-y-1/2 h-[14.4375rem] rounded-[50%] bg-[#FAF9FC] z-20"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_384px_1fr] gap-[1.125rem] items-start px-3 md:px-0">
-              {/* Левый уходящий кадр */}
+            {/* Стрелки переключения внутри верхней вогнутой дуги (y=410 в макете) */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-30 flex items-center gap-[0.375rem]">
               <button
                 type="button"
-                onClick={() =>
-                  setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
-                }
-                className="hidden md:block relative h-[26.875rem] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
-                aria-label={`Предыдущий зал: ${prevHeroProj.title}`}
+                onClick={slideHeroRightToLeft}
+                aria-label="Сдвинуть проекты влево"
+                className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.75rem]"
               >
-                <img
-                  src={prevHeroProj.image}
-                  alt={prevHeroProj.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+                ←
               </button>
-
-              {/* Центральный проект + паспорт под фотографией */}
-              <div className="flex flex-col items-center z-20 md:pt-[3.625rem]">
-                <div
-                  onClick={() =>
-                    onNavigate({ page: 'project', projectId: activeHeroProj.id })
-                  }
-                  className="w-full max-w-[24rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden cursor-pointer group"
-                >
-                  <div className="h-[16.75rem] w-full overflow-hidden">
-                    <img
-                      src={activeHeroProj.image}
-                      alt={activeHeroProj.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-
-                  {/* Паспорт проекта под фото со скруглением 24px */}
-                  <div className="px-6 pt-5 pb-6 text-center bg-[#F6F4F9]">
-                    <div className="text-[0.75rem] text-[#69576F] tabular-nums">
-                      {activeHeroProj.heroMeta}
-                    </div>
-                    <div className="mt-2 text-[1.5rem] font-medium leading-[1.3] text-[#3F2B46]">
-                      {activeHeroProj.title}
-                    </div>
-                    <div className="mt-4">
-                      <span className="inline-flex h-[2.25rem] rounded-full bg-[#3F2B46] px-6 items-center justify-center text-[0.75rem] font-medium text-white group-hover:bg-[#6B3CF5] transition">
-                        Смотреть проект
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Правый уходящий кадр */}
               <button
                 type="button"
-                onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
-                className="hidden md:block relative h-[26.875rem] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
-                aria-label={`Следующий зал: ${nextHeroProj.title}`}
+                onClick={slideHeroLeftToRight}
+                aria-label="Сдвинуть проекты слева направо"
+                className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.75rem]"
               >
-                <img
-                  src={nextHeroProj.image}
-                  alt={nextHeroProj.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+                →
               </button>
             </div>
 
-            {/* Нижняя эллиптическая дуга для боковых кадров */}
+            {/* Живая скользящая лента из 5 слотов (-2 .. +2) с постоянными перегородками 20px (1.3889%) */}
+            <div className="hidden md:block relative w-full h-full">
+              {[-2, -1, 0, 1, 2].map((offset) => {
+                const vIdx = heroCursor + offset;
+                const proj = getHeroProjAt(vIdx);
+
+                // Точная геометрия слотов из Figma (508 : 20 : 384 : 20 : 508 на 1440px):
+                // При любом сдвиге зазор между соседними кадрами остаётся ровно 1.3889% (20px) в каждую миллисекунду!
+                const slotStyles = {
+                  '-2': { left: '-36.6667%', width: '35.2778%' },
+                  '-1': { left: '0%', width: '35.2778%' },
+                  0: { left: '36.6667%', width: '26.6667%' },
+                  1: { left: '64.7222%', width: '35.2778%' },
+                  2: { left: '101.3889%', width: '35.2778%' },
+                }[String(offset)];
+
+                const handleSlideClick = () => {
+                  if (offset === -1) slideHeroLeftToRight();
+                  else if (offset === 1) slideHeroRightToLeft();
+                  else if (offset === 0) {
+                    onNavigate({ page: 'project', projectId: proj.id });
+                  }
+                };
+
+                return (
+                  <div
+                    key={vIdx}
+                    onClick={handleSlideClick}
+                    style={{
+                      left: slotStyles.left,
+                      width: slotStyles.width,
+                      transition:
+                        'left 680ms cubic-bezier(0.22, 1, 0.36, 1), width 680ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
+                    className="absolute top-0 bottom-0 overflow-hidden bg-[#EAE6EE] cursor-pointer group"
+                  >
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Мобильная версия (<768px) */}
+            <div
+              onClick={() =>
+                onNavigate({ page: 'project', projectId: activeHeroProj.id })
+              }
+              className="md:hidden w-full h-full px-3 cursor-pointer"
+            >
+              <img
+                src={activeHeroProj.image}
+                alt={activeHeroProj.title}
+                className="w-full h-full rounded-[1.25rem] object-cover"
+              />
+            </div>
+
+            {/* Нижний овал (экватор строго по bottom=0 -> единая чистая дуга по низу всех 3 фотографий) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-[22rem] w-[112%] h-[14.375rem] rounded-[100%] bg-[#FAF9FC] z-10"
+              className="pointer-events-none hidden md:block absolute -left-[0.5%] w-[101%] bottom-0 translate-y-1/2 h-[14.4375rem] rounded-[50%] bg-[#FAF9FC] z-20"
             />
+          </div>
+
+          {/* Подпись активного проекта внутри нижней вогнутой дуги (точно по координатам y=744..858 из Figma 1424:2513) */}
+          <div className="relative z-30 mt-4 md:-mt-[4.625rem] flex flex-col items-center text-center px-4">
+            <div
+              key={activeHeroProj.id}
+              className="animate-fade-up flex flex-col items-center"
+            >
+              <div className="text-[0.75rem] text-[#69576F] tabular-nums">
+                {activeHeroProj.heroMeta}
+              </div>
+              <div className="mt-[0.5rem] text-[1.5rem] font-medium leading-[1.25] text-[#3F2B46]">
+                {activeHeroProj.title}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate({ page: 'project', projectId: activeHeroProj.id })
+                }
+                className="mt-[0.875rem] h-[2.25rem] rounded-full bg-[#3F2B46] px-[1.5rem] inline-flex items-center justify-center text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition"
+              >
+                Смотреть проект
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -674,15 +677,15 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Крупный фоновый знак DIZIO между плитками и каталогом (1429:2821) */}
+      {/* Крупный фоновый знак DIZIO — наполовину заходит под нижний ряд карточек категорий (как в Figma y=1444 при низе карточек y=1595) */}
       <div
         aria-hidden="true"
-        className="dizio-container px-[0.625rem] mt-[3.5rem] mb-[2.5rem] select-none pointer-events-none flex justify-center overflow-hidden"
+        className="dizio-container px-[0.625rem] relative z-0 -mt-[7.5rem] sm:-mt-[9.4rem] mb-[3.25rem] select-none pointer-events-none flex justify-center overflow-hidden"
       >
         <img
           src="./images/dizio-logo-dark.svg"
           alt=""
-          className="w-full h-auto opacity-[0.03]"
+          className="w-full h-auto opacity-[0.035]"
         />
       </div>
 
@@ -836,25 +839,63 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-custom"
-        ref={portalRef}
         className="dizio-container px-[0.625rem] mt-[8.75rem] scroll-mt-24"
       >
-        <div
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 50% 50%, rgba(12, 5, 18, 0.68) 0%, rgba(18, 7, 24, 0.14) 58%, rgba(12, 5, 18, 0.62) 100%), conic-gradient(from 215deg at 50% 50%, #120718 0deg, #2A1347 95deg, #442082 185deg, #230F3D 275deg, #120718 360deg)',
-          }}
-          className="relative h-[42.5rem] sm:h-[51.25rem] lg:h-[55rem] w-full rounded-[1.5rem] overflow-hidden flex items-center justify-center px-6"
-        >
-          {/* Падающая мебель внутри фрейма (скролл-параллакс с разной глубиной резкости) */}
+        <div className="relative h-[42.5rem] sm:h-[49rem] lg:h-[53rem] w-full rounded-[1.5rem] overflow-hidden bg-[#0D0514] flex items-center justify-center px-6">
+          {/* Живой переливающийся mesh/aurora градиент в фирменных глубоких фиолетовых тонах */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {/* Вращающееся коническое шелковое поле */}
+            <div
+              className="dizio-aurora-conic absolute -inset-[38%]"
+              style={{
+                background:
+                  'conic-gradient(from 180deg at 50% 50%, #0D0514 0deg, #321266 72deg, #6B3CF5 142deg, #240D47 215deg, #5223C4 288deg, #0D0514 360deg)',
+                filter: 'blur(68px)',
+                opacity: 0.88,
+              }}
+            />
+            {/* Плавающее пятно электрик-индиго */}
+            <div
+              className="dizio-aurora-blob-a absolute left-[8%] top-[6%] w-[56%] h-[62%] rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(107, 60, 245, 0.62) 0%, rgba(76, 29, 149, 0.28) 48%, rgba(13, 5, 20, 0) 76%)',
+                filter: 'blur(54px)',
+              }}
+            />
+            {/* Второе пятно в противофазе (глубокий сливово-фиолетовый) */}
+            <div
+              className="dizio-aurora-blob-b absolute right-[4%] bottom-[4%] w-[60%] h-[64%] rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(139, 92, 246, 0.48) 0%, rgba(63, 25, 130, 0.32) 45%, rgba(13, 5, 20, 0) 74%)',
+                filter: 'blur(60px)',
+              }}
+            />
+            {/* Мягкое затемнение к центру и краям для идеальной читаемости текста и кнопки */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 50%, rgba(15, 6, 24, 0.56) 0%, rgba(15, 6, 24, 0.16) 52%, rgba(10, 4, 16, 0.68) 100%)',
+              }}
+            />
+          </div>
+
+          {/* Бесконечно падающая сверху вниз мебель внутри контейнера (равномерно слева и справа по тактам 12с) */}
           <img
             src="./images/v3/portal-item-1.png"
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${(portalOffset * 5.9375).toFixed(3)}rem, 0)`,
+              animationDuration: '12s',
+              animationDelay: '-1.5s',
+              '--rot-start': '-8deg',
+              '--rot-end': '7deg',
+              '--drift-x': '1.1rem',
+              '--item-opacity': '0.96',
             }}
-            className="pointer-events-none select-none hidden sm:block absolute -left-[2.5rem] -top-[1.25rem] w-[21.25rem] lg:w-[29.375rem] h-auto transition-transform duration-75 ease-out"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -left-[1.75rem] w-[18.5rem] lg:w-[24rem] h-auto z-[2]"
           />
 
           <img
@@ -862,9 +903,14 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${(portalOffset * 7.8125).toFixed(3)}rem, 0)`,
+              animationDuration: '12s',
+              animationDelay: '-3.5s',
+              '--rot-start': '9deg',
+              '--rot-end': '-10deg',
+              '--drift-x': '-1.2rem',
+              '--item-opacity': '0.95',
             }}
-            className="pointer-events-none select-none hidden sm:block absolute right-[1.25rem] top-[1.125rem] w-[15.625rem] lg:w-[21.25rem] h-auto transition-transform duration-75 ease-out"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute right-[1.75rem] w-[14rem] lg:w-[18.5rem] h-auto z-[2]"
           />
 
           <img
@@ -872,19 +918,14 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${(portalOffset * 4.6875).toFixed(3)}rem, 0)`,
+              animationDuration: '12s',
+              animationDelay: '-7.5s',
+              '--rot-start': '-5deg',
+              '--rot-end': '9deg',
+              '--drift-x': '0.9rem',
+              '--item-opacity': '0.94',
             }}
-            className="pointer-events-none select-none hidden md:block absolute -left-[2.25rem] -bottom-[2.75rem] w-[21.25rem] lg:w-[28.75rem] h-auto transition-transform duration-75 ease-out"
-          />
-
-          <img
-            src="./images/v3/portal-item-4.png"
-            alt=""
-            aria-hidden="true"
-            style={{
-              transform: `translate3d(0, ${(portalOffset * 9.0625).toFixed(3)}rem, 0)`,
-            }}
-            className="pointer-events-none select-none hidden lg:block absolute left-[52%] bottom-[1rem] w-[15rem] h-auto opacity-90 transition-transform duration-75 ease-out"
+            className="dizio-falling-item pointer-events-none select-none hidden md:block absolute left-[4%] w-[18rem] lg:w-[23.5rem] h-auto z-[2]"
           />
 
           <img
@@ -892,9 +933,44 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${(portalOffset * 6.5625).toFixed(3)}rem, 0)`,
+              animationDuration: '12s',
+              animationDelay: '-9.5s',
+              '--rot-start': '-7deg',
+              '--rot-end': '11deg',
+              '--drift-x': '-1rem',
+              '--item-opacity': '0.96',
             }}
-            className="pointer-events-none select-none hidden sm:block absolute -right-[1.5rem] -bottom-[1.75rem] w-[17.5rem] lg:w-[24.375rem] h-auto transition-transform duration-75 ease-out"
+            className="dizio-falling-item pointer-events-none select-none hidden sm:block absolute -right-[1rem] w-[16rem] lg:w-[21.5rem] h-auto z-[2]"
+          />
+
+          <img
+            src="./images/v3/portal-item-4.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              animationDuration: '12s',
+              animationDelay: '-5.2s',
+              '--rot-start': '6deg',
+              '--rot-end': '-7deg',
+              '--drift-x': '0.8rem',
+              '--item-opacity': '0.82',
+            }}
+            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute left-[21%] w-[12rem] h-auto blur-[0.4px] z-[1]"
+          />
+
+          <img
+            src="./images/v3/portal-item-4.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              animationDuration: '12s',
+              animationDelay: '-11.2s',
+              '--rot-start': '-10deg',
+              '--rot-end': '6deg',
+              '--drift-x': '-0.7rem',
+              '--item-opacity': '0.78',
+            }}
+            className="dizio-falling-item pointer-events-none select-none hidden lg:block absolute right-[21%] w-[11.5rem] h-auto blur-[0.5px] z-[1]"
           />
 
           {/* Центральный контент */}
@@ -926,10 +1002,9 @@ export default function HomePage({
               href={MANAGER_PROFILE.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-[1.25rem] inline-flex items-center gap-[0.625rem] text-[0.75rem] text-white/90 hover:text-white transition"
+              className="mt-[1.125rem] w-[16rem] text-center inline-flex items-center justify-center text-[0.75rem] text-white/85 hover:text-white transition"
             >
-              <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#9E7BFF]" />
-              <span>Написать в Telegram</span>
+              Написать в Telegram
             </a>
           </div>
         </div>
@@ -1172,10 +1247,9 @@ export default function HomePage({
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-[0.625rem] text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                className="inline-flex items-center justify-center text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
               >
-                <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#6B3CF5]" />
-                <span>Написать в Telegram</span>
+                Написать в Telegram
               </a>
             </div>
           </div>

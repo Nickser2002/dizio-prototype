@@ -37,10 +37,10 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Резиновая пропорциональная вёрстка без боковых полей: базовый макет 1440px = 90rem */
+  /* Сбалансированный масштаб: 16px на 1440px и аккуратные ~18.1px на 1920px (без гигантских карточек) */
   @media (min-width: 1024px) {
     html {
-      font-size: calc(100vw / 90);
+      font-size: clamp(14px, calc(9.6px + 0.444vw), 19.5px);
     }
   }
 
@@ -58,11 +58,85 @@
   }
 }
 
+/* Контентный контейнер: боковые поля ~в 2 раза меньше классических 1400px (на 1920px ~126px вместо 260px),
+   при этом шапка и 3D-слайдер первого экрана идут на 100% ширины без полей */
 .dizio-container {
   width: 100%;
-  max-width: none;
+  max-width: 92rem;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Анимации живого переливающегося градиента и бесконечного падения мебели (Блок 04) */
+@keyframes dizioAuroraSpin {
+  0% {
+    transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) rotate(180deg) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) rotate(360deg) scale(1.08);
+  }
+}
+
+@keyframes dizioAuroraDriftA {
+  0%, 100% {
+    transform: translate3d(-18%, -14%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(20%, 16%, 0) scale(1.24);
+    opacity: 1;
+  }
+}
+
+@keyframes dizioAuroraDriftB {
+  0%, 100% {
+    transform: translate3d(18%, 14%, 0) scale(1.16);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-22%, -12%, 0) scale(0.94);
+    opacity: 0.62;
+  }
+}
+
+@keyframes dizioFurnitureFall {
+  0% {
+    transform: translate3d(0, -24rem, 0) rotate(var(--rot-start, -6deg));
+    opacity: 0;
+  }
+  9% {
+    opacity: var(--item-opacity, 0.96);
+  }
+  88% {
+    opacity: var(--item-opacity, 0.96);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 0.75rem), 66rem, 0) rotate(var(--rot-end, 8deg));
+    opacity: 0;
+  }
+}
+
+.dizio-aurora-conic {
+  animation: dizioAuroraSpin 16s linear infinite;
+}
+
+.dizio-aurora-blob-a {
+  animation: dizioAuroraDriftA 11s ease-in-out infinite;
+}
+
+.dizio-aurora-blob-b {
+  animation: dizioAuroraDriftB 14s ease-in-out infinite;
+}
+
+.dizio-falling-item {
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: dizioFurnitureFall;
+  animation-timing-function: cubic-bezier(0.32, 0.04, 0.68, 0.96);
+  animation-iteration-count: infinite;
 }
 
 .hairline-t {
