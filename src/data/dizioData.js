@@ -954,7 +954,7 @@ export const PROJECTS = [
       '«Удобно, что и ресторанную посадку, и глубокие лаунж-диваны у камина заказали на одном производстве в единой палитре дуба и тканей.»',
     summary:
       'Комплексная поставка мягких диванов, лаунж-кресел и обеденных столов в панорамный ресторан и каминную гостиную клуба.',
-    image: './images/v3/proj-sosny.png',
+    image: './images/interior-cafe-bistro.jpg',
     beforeImage: './images/v3/clay-render-terrasa.png',
     kit: [
       { productId: 'golum', qty: 12, fabricCat: 2, swatchName: 'Молочное букле', swatchHex: '#E6E0D6' },
