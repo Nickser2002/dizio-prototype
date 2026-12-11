@@ -47,9 +47,9 @@ export default function ProjectDetailPage({
   };
 
   return (
-    <div className="dizio-container px-[10px] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
       {/* Хлебные крошки + Следующий проект */}
-      <div className="px-3 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#9C90A2]">
+      <div className="px-3 flex flex-wrap items-center justify-between gap-4 text-[0.75rem] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -75,41 +75,41 @@ export default function ProjectDetailPage({
             setSliderPos(50);
             onNavigate({ page: 'project', projectId: nextProject.id });
           }}
-          className="text-[12px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
+          className="text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
         >
           Следующий проект: {nextProject.shortTitle} →
         </button>
       </div>
 
       {/* Главное фото зала + Паспорт объекта (по макету 1470:753) */}
-      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[796px_1fr] gap-[12px]">
-        <div className="relative h-[380px] sm:h-[446px] rounded-[24px] overflow-hidden bg-[#F6F4F9]">
+      <div className="mt-4 grid grid-cols-1 lg:grid-cols-[796px_1fr] gap-[0.75rem]">
+        <div className="relative h-[23.75rem] sm:h-[27.875rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
           <img
             src={project.image}
             alt={project.title}
             className="w-full h-full object-cover"
           />
           <div className="absolute left-5 top-5 flex items-center gap-2">
-            <span className="h-[30px] rounded-full bg-white/95 px-3.5 inline-flex items-center text-[12px] text-[#3F2B46]">
+            <span className="h-[1.875rem] rounded-full bg-white/95 px-3.5 inline-flex items-center text-[0.75rem] text-[#3F2B46]">
               {project.badge} · {project.city}
             </span>
-            <span className="h-[30px] rounded-full bg-[#150A19]/75 px-3.5 inline-flex items-center text-[12px] text-white tabular-nums">
+            <span className="h-[1.875rem] rounded-full bg-[#150A19]/75 px-3.5 inline-flex items-center text-[0.75rem] text-white tabular-nums">
               {project.seats}
             </span>
           </div>
         </div>
 
-        <div className="rounded-[24px] bg-[#F6F4F9] p-7 flex flex-col justify-between">
+        <div className="rounded-[1.5rem] bg-[#F6F4F9] p-7 flex flex-col justify-between">
           <div>
-            <h1 className="text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+            <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
               {project.title}
             </h1>
-            <p className="mt-[14px] text-[12px] leading-[1.45] text-[#69576F]">
+            <p className="mt-[0.875rem] text-[0.75rem] leading-[1.45] text-[#69576F]">
               {project.summary}
             </p>
           </div>
 
-          <div className="my-5 text-[12px]">
+          <div className="my-5 text-[0.75rem]">
             {[
               ['Площадь и посадка', project.area],
               ['Объём поставки', project.volume],
@@ -130,7 +130,7 @@ export default function ProjectDetailPage({
             <button
               type="button"
               onClick={() => handleAddWholeKit(true)}
-              className="h-[52px] w-full rounded-full bg-[#6B3CF5] px-5 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center tabular-nums"
+              className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center tabular-nums"
             >
               Добавить весь комплект зала ({totalKitUnits}&nbsp;шт. ·{' '}
               {formatRub(totalKitSum)})
@@ -144,7 +144,7 @@ export default function ProjectDetailPage({
                   withFile: true,
                 })
               }
-              className="h-[42px] w-full rounded-full bg-white px-5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+              className="h-[2.625rem] w-full rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
             >
               Рассчитать похожий зал под мою площадь
             </button>
@@ -153,23 +153,23 @@ export default function ProjectDetailPage({
       </div>
 
       {/* Блок «Комментарий дизайнера проекта» (1473:23) */}
-      <section className="mt-[36px] rounded-[24px] bg-[#F6F4F9] p-5 grid grid-cols-1 lg:grid-cols-[396px_1fr] gap-8 items-center">
-        <div className="rounded-[20px] bg-white p-6 flex flex-col justify-between min-h-[250px]">
+      <section className="mt-[2.25rem] rounded-[1.5rem] bg-[#F6F4F9] p-5 grid grid-cols-1 lg:grid-cols-[396px_1fr] gap-8 items-center">
+        <div className="rounded-[1.25rem] bg-white p-6 flex flex-col justify-between min-h-[15.625rem]">
           <div className="flex items-center gap-4">
-            <span className="w-[52px] h-[52px] rounded-full bg-[#EDE7F5] text-[#6B3CF5] text-[16px] font-medium flex items-center justify-center shrink-0">
+            <span className="w-[3.25rem] h-[3.25rem] rounded-full bg-[#EDE7F5] text-[#6B3CF5] text-[1rem] font-medium flex items-center justify-center shrink-0">
               {project.designerInitials}
             </span>
             <div>
-              <div className="text-[24px] font-medium leading-[1.2] text-[#3F2B46]">
+              <div className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46]">
                 {project.designerName}
               </div>
-              <div className="mt-1 text-[12px] text-[#9C90A2]">
+              <div className="mt-1 text-[0.75rem] text-[#9C90A2]">
                 {project.designerStudio}
               </div>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#F0EDF1] space-y-2 text-[12px]">
+          <div className="mt-6 pt-4 border-t border-[#F0EDF1] space-y-2 text-[0.75rem]">
             <div className="flex justify-between">
               <span className="text-[#9C90A2]">Объект</span>
               <span className="text-[#3F2B46] font-medium">{project.title}</span>
@@ -184,16 +184,16 @@ export default function ProjectDetailPage({
         </div>
 
         <div className="px-2 sm:px-4 py-2">
-          <div className="text-[12px] text-[#9C90A2]">
+          <div className="text-[0.75rem] text-[#9C90A2]">
             Комментарий дизайнера проекта
           </div>
-          <blockquote className="mt-4 text-[16px] leading-[1.48] text-[#3F2B46] max-w-[860px]">
+          <blockquote className="mt-4 text-[1rem] leading-[1.48] text-[#3F2B46] max-w-[53.75rem]">
             {project.designerQuote}
           </blockquote>
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home', hash: 'section-designers' })}
-            className="mt-8 text-[12px] font-medium text-[#6B3CF5] hover:underline"
+            className="mt-8 text-[0.75rem] font-medium text-[#6B3CF5] hover:underline"
           >
             Условия сотрудничества для дизайнеров интерьера →
           </button>
@@ -201,8 +201,8 @@ export default function ProjectDetailPage({
       </section>
 
       {/* Блок «До и после» (интерактивный слайдер сравнения 1-в-1, 1473:41) */}
-      <section className="mt-[44px]">
-        <h2 className="px-3 text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+      <section className="mt-[2.75rem]">
+        <h2 className="px-3 text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
           До и после
         </h2>
 
@@ -223,7 +223,7 @@ export default function ProjectDetailPage({
           onPointerCancel={() => {
             draggingRef.current = false;
           }}
-          className="mt-[22px] relative h-[360px] sm:h-[520px] w-full rounded-[24px] overflow-hidden select-none cursor-ew-resize bg-[#150A19]"
+          className="mt-[1.375rem] relative h-[22.5rem] sm:h-[32.5rem] w-full rounded-[1.5rem] overflow-hidden select-none cursor-ew-resize bg-[#150A19]"
         >
           {/* Правый слой: После (реальный зал) */}
           <img
@@ -232,7 +232,7 @@ export default function ProjectDetailPage({
             draggable="false"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <span className="absolute right-5 top-5 z-10 h-[32px] rounded-full bg-[#3F2B46]/90 px-4 inline-flex items-center text-[12px] font-medium text-white">
+          <span className="absolute right-5 top-5 z-10 h-[2rem] rounded-full bg-[#3F2B46]/90 px-4 inline-flex items-center text-[0.75rem] font-medium text-white">
             После · Готовый зал
           </span>
 
@@ -247,7 +247,7 @@ export default function ProjectDetailPage({
               draggable="false"
               className="w-full h-full object-cover"
             />
-            <span className="absolute left-5 top-5 z-10 h-[32px] rounded-full bg-white/95 px-4 inline-flex items-center text-[12px] font-medium text-[#3F2B46]">
+            <span className="absolute left-5 top-5 z-10 h-[2rem] rounded-full bg-white/95 px-4 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46]">
               До · 3D-проект дизайнера
             </span>
           </div>
@@ -257,7 +257,7 @@ export default function ProjectDetailPage({
             style={{ left: `${sliderPos}%` }}
             className="pointer-events-none absolute inset-y-0 -translate-x-1/2 w-[2px] bg-white shadow-md z-20"
           >
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[46px] h-[46px] rounded-full bg-white text-[#3F2B46] shadow-xl flex items-center justify-center text-[12px] font-medium tracking-widest">
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2.875rem] h-[2.875rem] rounded-full bg-white text-[#3F2B46] shadow-xl flex items-center justify-center text-[0.75rem] font-medium tracking-widest">
               ‹ ›
             </div>
           </div>
@@ -265,26 +265,26 @@ export default function ProjectDetailPage({
       </section>
 
       {/* Блок «Мебель в этом проекте» (1470:821) */}
-      <section className="mt-[48px] rounded-[24px] bg-[#F6F4F9] p-6 sm:p-8">
+      <section className="mt-[3rem] rounded-[1.5rem] bg-[#F6F4F9] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
-          <h2 className="text-[24px] font-medium text-[#3F2B46]">
+          <h2 className="text-[1.5rem] font-medium text-[#3F2B46]">
             Мебель в этом проекте
           </h2>
 
           <button
             type="button"
             onClick={() => handleAddWholeKit(false)}
-            className="h-[42px] rounded-full bg-[#3F2B46] px-5 text-[12px] font-medium text-white hover:bg-[#6B3CF5] transition tabular-nums"
+            className="h-[2.625rem] rounded-full bg-[#3F2B46] px-5 text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition tabular-nums"
           >
             Добавить все {totalKitUnits}&nbsp;шт. в корзину
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[14px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[0.875rem]">
           {kitRows.map((row) => (
             <div
               key={row.prod.id}
-              className="rounded-[20px] bg-white p-5 flex flex-col justify-between"
+              className="rounded-[1.25rem] bg-white p-5 flex flex-col justify-between"
             >
               <div>
                 <button
@@ -292,12 +292,12 @@ export default function ProjectDetailPage({
                   onClick={() =>
                     onNavigate({ page: 'product', productId: row.prod.id })
                   }
-                  className="h-[180px] w-full rounded-[16px] bg-[#F7F5F3] overflow-hidden flex items-center justify-center"
+                  className="h-[11.25rem] w-full rounded-[1rem] bg-[#F7F5F3] overflow-hidden flex items-center justify-center"
                 >
                   <img
                     src={row.prod.fitImage || row.prod.image}
                     alt={row.prod.name}
-                    className="w-[152px] h-[142px] object-contain"
+                    className="w-[9.5rem] h-[8.875rem] object-contain"
                   />
                 </button>
 
@@ -307,16 +307,16 @@ export default function ProjectDetailPage({
                     onClick={() =>
                       onNavigate({ page: 'product', productId: row.prod.id })
                     }
-                    className="text-[16px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] text-left"
+                    className="text-[1rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] text-left"
                   >
                     {row.prod.name}
                   </button>
-                  <span className="text-[12px] font-medium text-[#6B3CF5] tabular-nums">
+                  <span className="text-[0.75rem] font-medium text-[#6B3CF5] tabular-nums">
                     {row.qty}&nbsp;шт. в зале
                   </span>
                 </div>
 
-                <div className="mt-1.5 flex items-center gap-2 text-[12px] text-[#69576F]">
+                <div className="mt-1.5 flex items-center gap-2 text-[0.75rem] text-[#69576F]">
                   <span
                     className="w-3.5 h-3.5 rounded-full shrink-0"
                     style={{ backgroundColor: row.swatchHex }}
@@ -326,7 +326,7 @@ export default function ProjectDetailPage({
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#F0EDF1] flex items-center justify-between gap-2">
-                <span className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
+                <span className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
                   {formatRub(row.unitPrice)}
                 </span>
                 <button
@@ -340,7 +340,7 @@ export default function ProjectDetailPage({
                       qty: row.qty,
                     })
                   }
-                  className="h-[36px] rounded-full bg-[#F6F4F9] px-4 text-[12px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition"
+                  className="h-[2.25rem] rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition"
                 >
                   + В корзину ({row.qty}&nbsp;шт.)
                 </button>

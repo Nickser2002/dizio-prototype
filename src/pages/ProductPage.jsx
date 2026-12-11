@@ -60,9 +60,9 @@ export default function ProductPage({
   };
 
   return (
-    <div className="dizio-container px-[10px] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
       {/* Хлебные крошки + Артикул (12px) */}
-      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
+      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -90,13 +90,13 @@ export default function ProductPage({
       <div className="mt-4 grid grid-cols-1 lg:grid-cols-[700px_1fr] gap-8 items-start">
         {/* Левая колонка: Главный кадр + 4 миниатюры + Файлы 3D/PDF */}
         <div>
-          <div className="relative h-[440px] sm:h-[480px] rounded-[24px] bg-[#F4F2F0] overflow-hidden flex items-center justify-center">
+          <div className="relative h-[27.5rem] sm:h-[30rem] rounded-[1.5rem] bg-[#F4F2F0] overflow-hidden flex items-center justify-center">
             {/* Переключатель Фотографии / Размеры (мм) */}
             <div className="absolute left-5 top-5 z-20 flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setViewMode('photo')}
-                className={`h-[32px] rounded-full px-4 text-[12px] font-medium transition ${
+                className={`h-[2rem] rounded-full px-4 text-[0.75rem] font-medium transition ${
                   viewMode === 'photo'
                     ? 'bg-[#3F2B46] text-white'
                     : 'bg-white/95 text-[#3F2B46] hover:bg-white'
@@ -107,7 +107,7 @@ export default function ProductPage({
               <button
                 type="button"
                 onClick={() => setViewMode('blueprint')}
-                className={`h-[32px] rounded-full px-4 text-[12px] font-medium transition ${
+                className={`h-[2rem] rounded-full px-4 text-[0.75rem] font-medium transition ${
                   viewMode === 'blueprint'
                     ? 'bg-[#3F2B46] text-white'
                     : 'bg-white/95 text-[#3F2B46] hover:bg-white'
@@ -120,11 +120,11 @@ export default function ProductPage({
             {/* Наличие + Избранное */}
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
               {product.stockQty > 0 ? (
-                <span className="h-[32px] rounded-full bg-white/95 px-4 inline-flex items-center text-[12px] text-[#3F2B46] tabular-nums">
+                <span className="h-[2rem] rounded-full bg-white/95 px-4 inline-flex items-center text-[0.75rem] text-[#3F2B46] tabular-nums">
                   В наличии {product.stockQty}&nbsp;шт.
                 </span>
               ) : (
-                <span className="h-[32px] rounded-full bg-white/95 px-4 inline-flex items-center text-[12px] text-[#69576F] tabular-nums">
+                <span className="h-[2rem] rounded-full bg-white/95 px-4 inline-flex items-center text-[0.75rem] text-[#69576F] tabular-nums">
                   Под заказ {product.leadDays}&nbsp;дн.
                 </span>
               )}
@@ -134,11 +134,9 @@ export default function ProductPage({
                   type="button"
                   onClick={() => onToggleFavorite(product.id)}
                   aria-label="В избранное"
-                  className="w-[32px] h-[32px] rounded-full bg-white/95 flex items-center justify-center text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                  className="w-[2rem] h-[2rem] rounded-full bg-white/95 flex items-center justify-center text-[#3F2B46] hover:text-[#6B3CF5] transition"
                 >
-                  <svg
-                    width="15"
-                    height="15"
+                  <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
                     viewBox="0 0 24 24"
                     fill={isFav ? '#6B3CF5' : 'none'}
                     stroke={isFav ? '#6B3CF5' : 'currentColor'}
@@ -165,7 +163,7 @@ export default function ProductPage({
               />
             ) : (
               <div className="flex flex-col items-center px-6 text-center">
-                <svg width="390" height="250" viewBox="0 0 420 280" fill="none">
+                <svg style={{ width: "24.375rem", maxWidth: "100%", height: "auto" }} viewBox="0 0 420 280" fill="none">
                   <line x1="40" y1="236" x2="380" y2="236" stroke="#3F2B46" strokeOpacity="0.2" />
                   <path
                     d="M130 104 C130 62, 160 44, 210 44 C260 44, 290 62, 290 104 L290 162 C290 174, 280 182, 266 182 L154 182 C140 182, 130 174, 130 162 Z"
@@ -193,10 +191,10 @@ export default function ProductPage({
                     strokeDasharray="4 4"
                   />
                 </svg>
-                <div className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
+                <div className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
                   {product.dims} · посадка {product.seatHeight}
                 </div>
-                <div className="mt-1.5 text-[12px] text-[#69576F]">
+                <div className="mt-1.5 text-[0.75rem] text-[#69576F]">
                   Ортогональный чертёж в масштабе доступен в техпаспорте PDF
                 </div>
               </div>
@@ -204,7 +202,7 @@ export default function ProductPage({
           </div>
 
           {/* 4 миниатюры ракурсов */}
-          <div className="mt-[12px] grid grid-cols-4 gap-[12px]">
+          <div className="mt-[0.75rem] grid grid-cols-4 gap-[0.75rem]">
             {angles.slice(0, 4).map((src, idx) => {
               const isSelected = activeThumb === idx && viewMode === 'photo';
               return (
@@ -215,7 +213,7 @@ export default function ProductPage({
                     setViewMode('photo');
                     setActiveThumb(idx);
                   }}
-                  className={`relative h-[116px] rounded-[18px] overflow-hidden bg-[#F4F2F0] transition ${
+                  className={`relative h-[7.25rem] rounded-[1.125rem] overflow-hidden bg-[#F4F2F0] transition ${
                     isSelected
                       ? 'ring-2 ring-[#6B3CF5]'
                       : 'opacity-85 hover:opacity-100'
@@ -229,7 +227,7 @@ export default function ProductPage({
                     }}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute left-2 bottom-2 h-[22px] rounded-full bg-[#150A19]/75 px-2.5 inline-flex items-center text-[12px] text-white">
+                  <span className="absolute left-2 bottom-2 h-[1.375rem] rounded-full bg-[#150A19]/75 px-2.5 inline-flex items-center text-[0.75rem] text-white">
                     {product.angleLabels?.[idx] || `Фото ${idx + 1}`}
                   </span>
                 </button>
@@ -238,8 +236,8 @@ export default function ProductPage({
           </div>
 
           {/* Файлы 3D и PDF */}
-          <div className="mt-[14px] h-auto sm:h-[62px] rounded-[20px] bg-[#F6F4F9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[12px] text-[#69576F]">
+          <div className="mt-[0.875rem] h-auto sm:h-[3.875rem] rounded-[1.25rem] bg-[#F6F4F9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[0.75rem] text-[#69576F]">
               Файлы модели для проекта:
             </span>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -249,7 +247,7 @@ export default function ProductPage({
                   onToast &&
                   onToast(`3D-модель «${product.name}» (3ds Max / OBJ) скачивается`)
                 }
-                className="h-[36px] rounded-full bg-white px-5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[2.25rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 ↓ Скачать 3D (max / obj)
               </button>
@@ -258,7 +256,7 @@ export default function ProductPage({
                 onClick={() =>
                   onToast && onToast(`Техпаспорт PDF для «${product.name}» открыт`)
                 }
-                className="h-[36px] rounded-full bg-white px-5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[2.25rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Техпаспорт PDF
               </button>
@@ -268,30 +266,30 @@ export default function ProductPage({
 
         {/* Правая колонка */}
         <div className="pt-2">
-          <h1 className="text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+          <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
             {product.name}
           </h1>
 
           {/* Цена 24px + вес */}
-          <div className="mt-[18px] flex flex-wrap items-baseline gap-4">
-            <span className="text-[24px] font-medium text-[#3F2B46] tabular-nums">
+          <div className="mt-[1.125rem] flex flex-wrap items-baseline gap-4">
+            <span className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
               {formatRub(unitPrice)}
             </span>
-            <span className="text-[12px] text-[#69576F] tabular-nums">
+            <span className="text-[0.75rem] text-[#69576F] tabular-nums">
               за 1 шт. с НДС · вес {formattedWeight}&nbsp;кг
             </span>
           </div>
 
-          <div className="mt-[20px] h-[1px] w-full bg-[#F0EDF1]" />
+          <div className="mt-[1.25rem] h-[1px] w-full bg-[#F0EDF1]" />
 
           {/* Круглые свотчи цвета обивки (24×24 с кольцом #6B3CF5) */}
-          <div className="mt-[16px]">
-            <div className="text-[12px] text-[#3F2B46]">
+          <div className="mt-[1rem]">
+            <div className="text-[0.75rem] text-[#3F2B46]">
               Цвет обивки:{' '}
               <span className="font-medium">{activeSwatch.name}</span>
             </div>
 
-            <div className="mt-[14px] flex items-center gap-[14px]">
+            <div className="mt-[0.875rem] flex items-center gap-[0.875rem]">
               {swatches.map((sw, idx) => {
                 const isAct = swatchIdx === idx;
                 return (
@@ -304,9 +302,9 @@ export default function ProductPage({
                     }}
                     title={sw.name}
                     aria-label={sw.name}
-                    className={`w-[24px] h-[24px] rounded-full transition ${
+                    className={`w-[1.5rem] h-[1.5rem] rounded-full transition ${
                       isAct
-                        ? 'ring-[1.8px] ring-[#6B3CF5] ring-offset-[3px] ring-offset-[#FAF9FC]'
+                        ? 'ring-[1.8px] ring-[#6B3CF5] ring-offset-[0.1875rem] ring-offset-[#FAF9FC]'
                         : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: sw.hex }}
@@ -316,11 +314,11 @@ export default function ProductPage({
             </div>
           </div>
 
-          <div className="mt-[20px] h-[1px] w-full bg-[#F0EDF1]" />
+          <div className="mt-[1.25rem] h-[1px] w-full bg-[#F0EDF1]" />
 
           {/* 3 наглядные карточки вариантов ткани */}
-          <div className="mt-[16px]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+          <div className="mt-[1rem]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem]">
               <span className="text-[#3F2B46]">Вариант ткани (влияет на цену)</span>
               <button
                 type="button"
@@ -336,7 +334,7 @@ export default function ProductPage({
               </button>
             </div>
 
-            <div className="mt-[14px] grid grid-cols-1 sm:grid-cols-3 gap-[10px]">
+            <div className="mt-[0.875rem] grid grid-cols-1 sm:grid-cols-3 gap-[0.625rem]">
               {FABRIC_TIERS.map((tier) => {
                 const isAct = fabricCat === tier.id;
                 const tPrice = product.prices[tier.id] || product.prices[1];
@@ -345,13 +343,13 @@ export default function ProductPage({
                     key={tier.id}
                     type="button"
                     onClick={() => setFabricCat(tier.id)}
-                    className={`rounded-[18px] p-[10px] pb-[14px] text-left transition ${
+                    className={`rounded-[1.125rem] p-[0.625rem] pb-[0.875rem] text-left transition ${
                       isAct
                         ? 'bg-[#3F2B46] text-white'
                         : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
                     }`}
                   >
-                    <div className="h-[58px] w-full rounded-[12px] overflow-hidden bg-white/20">
+                    <div className="h-[3.625rem] w-full rounded-[0.75rem] overflow-hidden bg-white/20">
                       <img
                         src={tier.macroImage}
                         alt={tier.shortLabel}
@@ -359,13 +357,13 @@ export default function ProductPage({
                       />
                     </div>
                     <div
-                      className={`mt-[10px] px-[2px] text-[12px] truncate ${
+                      className={`mt-[0.625rem] px-[2px] text-[0.75rem] truncate ${
                         isAct ? 'text-white/90' : 'text-[#3F2B46]'
                       }`}
                     >
                       {tier.shortLabel}
                     </div>
-                    <div className="mt-[8px] px-[2px] text-[16px] font-medium tabular-nums">
+                    <div className="mt-[0.5rem] px-[2px] text-[1rem] font-medium tabular-nums">
                       {formatRub(tPrice)}
                     </div>
                   </button>
@@ -375,27 +373,27 @@ export default function ProductPage({
           </div>
 
           {/* Блок покупки партии: степпер с круглыми кнопками + пресеты 12/24/48/96 + одна кнопка Добавить в корзину */}
-          <div className="mt-[18px] rounded-[22px] bg-[#F6F4F9] p-[20px]">
+          <div className="mt-[1.125rem] rounded-[1.375rem] bg-[#F6F4F9] p-[1.25rem]">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-[8px]">
+              <div className="flex flex-wrap items-center gap-[0.5rem]">
                 {/* Степпер − 12 шт. + */}
-                <div className="h-[44px] w-[152px] rounded-full bg-white p-[4px] flex items-center justify-between">
+                <div className="h-[2.75rem] w-[9.5rem] rounded-full bg-white p-[0.25rem] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Уменьшить количество"
-                    className="w-[36px] h-[36px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
+                    className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
                   >
                     −
                   </button>
-                  <span className="text-[12px] font-medium text-[#3F2B46] tabular-nums">
+                  <span className="text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
                     {qty}&nbsp;шт.
                   </span>
                   <button
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label="Увеличить количество"
-                    className="w-[36px] h-[36px] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[16px] leading-none"
+                    className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1rem] leading-none"
                   >
                     +
                   </button>
@@ -407,7 +405,7 @@ export default function ProductPage({
                     key={preset}
                     type="button"
                     onClick={() => setQty(preset)}
-                    className={`h-[34px] rounded-full px-3.5 text-[12px] tabular-nums transition ${
+                    className={`h-[2.125rem] rounded-full px-3.5 text-[0.75rem] tabular-nums transition ${
                       qty === preset
                         ? 'bg-[#3F2B46] font-medium text-white'
                         : 'bg-white text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -418,7 +416,7 @@ export default function ProductPage({
                 ))}
               </div>
 
-              <div className="text-[24px] font-medium text-[#3F2B46] tabular-nums">
+              <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
                 {formatRub(lineTotal)}
               </div>
             </div>
@@ -426,14 +424,14 @@ export default function ProductPage({
             <button
               type="button"
               onClick={handleAddBatch}
-              className="mt-[18px] h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+              className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
             >
               Добавить в корзину
             </button>
           </div>
 
           {/* 3 строки характеристик */}
-          <div className="mt-[18px] text-[12px]">
+          <div className="mt-[1.125rem] text-[0.75rem]">
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Размеры и посадка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">

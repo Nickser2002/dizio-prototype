@@ -79,19 +79,19 @@ export default function CatalogPage({
       : STOCK_OPTIONS.find((o) => o.id === stockFilter)?.label || 'Только в наличии';
 
   return (
-    <div className="dizio-container px-[10px] pt-12 pb-6 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-12 pb-6 animate-fade-up">
       {/* Центральная шапка каталога (по макету 1470:23) */}
-      <div className="text-center max-w-[760px] mx-auto px-4">
-        <h1 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+      <div className="text-center max-w-[47.5rem] mx-auto px-4">
+        <h1 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
           Каталог мебели
         </h1>
-        <p className="mt-[16px] text-[16px] leading-[1.35] text-[#69576F]">
+        <p className="mt-[1rem] text-[1rem] leading-[1.35] text-[#69576F]">
           Наведите на фото, чтобы посмотреть ракурсы, или выберите цвет обивки прямо на карточке.
         </p>
       </div>
 
       {/* Панель: слева «Высота посадки ▾», по центру текстовые табы, справа «Только в наличии ▾» */}
-      <div className="mt-[34px] pb-[14px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-[2.125rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
         {/* Левый выпадающий фильтр «Высота посадки» */}
         <div className="relative">
           <button
@@ -100,16 +100,14 @@ export default function CatalogPage({
               setSeatDropdownOpen((v) => !v);
               setStockDropdownOpen(false);
             }}
-            className={`h-[36px] rounded-full px-5 text-[12px] transition inline-flex items-center gap-2.5 ${
+            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
               seatFilter !== 'all'
                 ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
             }`}
           >
             <span>{activeSeatLabel}</span>
-            <svg
-              width="12"
-              height="12"
+            <svg style={{ width: "0.75rem", height: "0.75rem" }}
               viewBox="0 0 12 12"
               fill="none"
               className={`transition-transform ${seatDropdownOpen ? 'rotate-180' : ''}`}
@@ -125,7 +123,7 @@ export default function CatalogPage({
           </button>
 
           {seatDropdownOpen && (
-            <div className="absolute left-0 mt-2 w-[220px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+            <div className="absolute left-0 mt-2 w-[13.75rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
               {SEAT_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -137,7 +135,7 @@ export default function CatalogPage({
                     }
                     setSeatDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
                     seatFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -164,7 +162,7 @@ export default function CatalogPage({
                     setSeatFilter('all');
                   }
                 }}
-                className={`relative py-1 text-[12px] transition ${
+                className={`relative py-1 text-[0.75rem] transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -172,7 +170,7 @@ export default function CatalogPage({
               >
                 <span>{t.label}</span>
                 {isAct && (
-                  <span className="absolute left-0 right-0 -bottom-[15px] h-[1.5px] bg-[#6B3CF5]" />
+                  <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[1.5px] bg-[#6B3CF5]" />
                 )}
               </button>
             );
@@ -187,16 +185,14 @@ export default function CatalogPage({
               setStockDropdownOpen((v) => !v);
               setSeatDropdownOpen(false);
             }}
-            className={`h-[36px] rounded-full px-5 text-[12px] transition inline-flex items-center gap-2.5 ${
+            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
               stockFilter !== 'all'
                 ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
             }`}
           >
             <span>{activeStockLabel}</span>
-            <svg
-              width="12"
-              height="12"
+            <svg style={{ width: "0.75rem", height: "0.75rem" }}
               viewBox="0 0 12 12"
               fill="none"
               className={`transition-transform ${stockDropdownOpen ? 'rotate-180' : ''}`}
@@ -212,7 +208,7 @@ export default function CatalogPage({
           </button>
 
           {stockDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[220px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+            <div className="absolute right-0 mt-2 w-[13.75rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
               {STOCK_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -221,7 +217,7 @@ export default function CatalogPage({
                     setStockFilter(opt.id);
                     setStockDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
                     stockFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -236,13 +232,13 @@ export default function CatalogPage({
       </div>
 
       {/* Сетка карточек */}
-      <div className="mt-[34px]">
+      <div className="mt-[2.125rem]">
         {visibleItems.length === 0 ? (
-          <div className="rounded-[24px] bg-[#F6F4F9] p-12 text-center">
-            <div className="text-[24px] font-medium text-[#3F2B46]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-12 text-center">
+            <div className="text-[1.5rem] font-medium text-[#3F2B46]">
               По выбранному фильтру позиций не найдено
             </div>
-            <p className="mt-2 text-[16px] text-[#69576F]">
+            <p className="mt-2 text-[1rem] text-[#69576F]">
               Сбросьте фильтр высоты посадки или наличия, чтобы увидеть весь раздел.
             </p>
             <button
@@ -251,13 +247,13 @@ export default function CatalogPage({
                 setSeatFilter('all');
                 setStockFilter('all');
               }}
-              className="mt-6 w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white"
+              className="mt-6 w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white"
             >
               Сбросить фильтры
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
             {visibleItems.map((item) => (
               <ProductCard
                 key={item.id}
@@ -277,11 +273,11 @@ export default function CatalogPage({
 
       {/* Кнопка «Показать ещё модели» 256 × 52 */}
       {!expanded && filtered.length > visibleItems.length && (
-        <div className="mt-[42px] flex justify-center">
+        <div className="mt-[2.625rem] flex justify-center">
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center tabular-nums"
+            className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center tabular-nums"
           >
             Показать ещё модели ({visibleItems.length} из 73)
           </button>
@@ -289,13 +285,13 @@ export default function CatalogPage({
       )}
 
       {/* Баннер индивидуального заказа */}
-      <div className="mt-[60px]">
-        <div className="rounded-[24px] bg-[#3F2B46] px-8 sm:px-11 py-9 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-[680px]">
-            <h3 className="text-[24px] font-medium leading-[1.3]">
+      <div className="mt-[3.75rem]">
+        <div className="rounded-[1.5rem] bg-[#3F2B46] px-8 sm:px-11 py-9 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-[42.5rem]">
+            <h3 className="text-[1.5rem] font-medium leading-[1.3]">
               Не нашли нужный размер или форму?
             </h3>
-            <p className="mt-[10px] text-[16px] leading-[1.38] text-[#D3CED6]">
+            <p className="mt-[0.625rem] text-[1rem] leading-[1.38] text-[#D3CED6]">
               Изготовим диваны, кресла и столы по вашей визуализации, чертежу или фото.
             </p>
           </div>
@@ -309,7 +305,7 @@ export default function CatalogPage({
                 withFile: true,
               })
             }
-            className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 flex items-center justify-center"
+            className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 flex items-center justify-center"
           >
             Прислать фото или проект
           </button>

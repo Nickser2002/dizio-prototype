@@ -3,7 +3,7 @@ import { HERO_CATEGORIES, MANAGER_PROFILE, SOCIAL_LINKS } from '../data/dizioDat
 
 export default function Footer({ onNavigate }) {
   return (
-    <footer id="section-footer" className="dizio-container mt-[120px] px-[10px] pb-10">
+    <footer id="section-footer" className="dizio-container mt-[7.5rem] px-[0.625rem] pb-10">
       <div className="h-[1px] w-full bg-[#3F2B46]/[0.09] mb-11" />
       <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.1fr] gap-10">
         {/* Бренд */}
@@ -14,22 +14,22 @@ export default function Footer({ onNavigate }) {
               onClick={() => onNavigate({ page: 'home' })}
               className="flex items-center"
             >
-              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[23px] w-auto" />
+              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[1.4375rem] w-auto" />
             </button>
-            <div className="mt-3.5 text-[12px] font-medium text-[#3F2B46]">
+            <div className="mt-3.5 text-[0.75rem] font-medium text-[#3F2B46]">
               Мебель, которая держит слово
             </div>
-            <p className="mt-3 text-[12px] leading-[1.45] text-[#69576F] max-w-[280px]">
+            <p className="mt-3 text-[0.75rem] leading-[1.45] text-[#69576F] max-w-[17.5rem]">
               Производство мягкой мебели и столов для ресторанов, кафе и отелей. Доставка по России и СНГ.
             </p>
           </div>
-          <div className="mt-10 text-[12px] text-[#9C90A2]">© 2026 Dizio</div>
+          <div className="mt-10 text-[0.75rem] text-[#9C90A2]">© 2026 Dizio</div>
         </div>
 
         {/* Каталог */}
         <div>
-          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
-          <ul className="mt-4 space-y-2.5 text-[12px] text-[#3F2B46]">
+          <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
+          <ul className="mt-4 space-y-2.5 text-[0.75rem] text-[#3F2B46]">
             {HERO_CATEGORIES.map((cat) => (
               <li key={cat.id}>
                 <button
@@ -46,8 +46,8 @@ export default function Footer({ onNavigate }) {
 
         {/* Разделы Спринта 1 */}
         <div>
-          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
-          <ul className="mt-4 space-y-2.5 text-[12px] text-[#3F2B46]">
+          <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
+          <ul className="mt-4 space-y-2.5 text-[0.75rem] text-[#3F2B46]">
             <li>
               <button
                 type="button"
@@ -99,8 +99,8 @@ export default function Footer({ onNavigate }) {
         {/* Контакты */}
         <div className="flex flex-col justify-between">
           <div>
-            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
-            <div className="mt-4 space-y-2.5 text-[12px]">
+            <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
+            <div className="mt-4 space-y-2.5 text-[0.75rem]">
               <div>
                 <a
                   href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
@@ -128,7 +128,7 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          <div className="mt-10 text-[12px] text-[#9C90A2]">
+          <div className="mt-10 text-[0.75rem] text-[#9C90A2]">
             Работаем по счёту с НДС 20% и ЭДО
           </div>
         </div>

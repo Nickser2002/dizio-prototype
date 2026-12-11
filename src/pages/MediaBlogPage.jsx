@@ -244,8 +244,8 @@ export default function MediaBlogPage({
     return (
       <div className="dizio-container pt-6 pb-14 animate-fade-up">
         {/* Top Breadcrumbs & Back to Hub */}
-        <div className="px-6 flex flex-wrap items-center justify-between gap-4 text-[12px]">
-          <div className="text-[11px] text-[#9C90A2]">
+        <div className="px-6 flex flex-wrap items-center justify-between gap-4 text-[0.75rem]">
+          <div className="text-[0.6875rem] text-[#9C90A2]">
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
@@ -267,7 +267,7 @@ export default function MediaBlogPage({
           <button
             type="button"
             onClick={() => setOpenArticleId(null)}
-            className="rounded-full bg-[#F6F4F9] px-4 py-1.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center gap-1.5"
+            className="rounded-full bg-[#F6F4F9] px-4 py-1.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center gap-1.5"
           >
             <ArrowLeft size={13} />
             <span>Ко всем материалам ({MEDIA_ARTICLES.length})</span>
@@ -275,31 +275,31 @@ export default function MediaBlogPage({
         </div>
 
         {/* Article Hero Banner */}
-        <article className="mt-5 px-[10px]">
-          <div className="rounded-[24px] bg-[#F6F4F9] p-7 lg:p-10 grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-8 items-center">
+        <article className="mt-5 px-[0.625rem]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-7 lg:p-10 grid grid-cols-1 lg:grid-cols-[1fr_30rem] gap-8 items-center">
             <div>
-              <div className="flex flex-wrap items-center gap-2.5 text-[11px]">
+              <div className="flex flex-wrap items-center gap-2.5 text-[0.6875rem]">
                 <span className="rounded-full bg-white px-3 py-1 font-medium text-[#6B3CF5]">
                   {activeArticle.formatBadge}
                 </span>
                 <span className="text-[#9C90A2]">{activeArticle.category} · {activeArticle.date}</span>
               </div>
 
-              <h1 className="mt-4 text-[32px] lg:text-[36px] font-medium leading-[1.18] tracking-[-0.02em] text-[#3F2B46]">
+              <h1 className="mt-4 text-[2rem] lg:text-[2.25rem] font-medium leading-[1.18] tracking-[-0.02em] text-[#3F2B46]">
                 {activeArticle.title}
               </h1>
 
-              <p className="mt-4 text-[15px] leading-[1.52] text-[#69576F]">
+              <p className="mt-4 text-[0.9375rem] leading-[1.52] text-[#69576F]">
                 {activeArticle.lead}
               </p>
 
-              <div className="mt-6 pt-4 hairline-t flex flex-wrap items-center justify-between gap-4 text-[12px]">
+              <div className="mt-6 pt-4 hairline-t flex flex-wrap items-center justify-between gap-4 text-[0.75rem]">
                 <span className="font-medium text-[#3F2B46]">{activeArticle.author}</span>
                 {activeArticle.isPodcast && (
                   <button
                     type="button"
                     onClick={() => notify('Открытие видеовыпуска на официальном YouTube-канале Dizio')}
-                    className="rounded-full bg-[#3F2B46] px-4 py-2 text-[12px] font-medium text-white hover:bg-[#2d1d33] transition inline-flex items-center gap-1.5"
+                    className="rounded-full bg-[#3F2B46] px-4 py-2 text-[0.75rem] font-medium text-white hover:bg-[#2d1d33] transition inline-flex items-center gap-1.5"
                   >
                     <Play size={13} />
                     <span>Смотреть выпуск на YouTube</span>
@@ -308,7 +308,7 @@ export default function MediaBlogPage({
               </div>
             </div>
 
-            <div className="relative h-[320px] rounded-[20px] overflow-hidden bg-white">
+            <div className="relative h-[20rem] rounded-[1.25rem] overflow-hidden bg-white">
               <img
                 src={activeArticle.image}
                 alt={activeArticle.title}
@@ -328,15 +328,15 @@ export default function MediaBlogPage({
           </div>
 
           {/* 2-Column Article Body + Sticky Sidebar with Embedded Product Cards */}
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-[10px] items-start">
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_25rem] gap-[0.625rem] items-start">
             {/* Main Structured B2B Guide Body */}
-            <div className="rounded-[24px] bg-white p-8 lg:p-10 space-y-8">
+            <div className="rounded-[1.5rem] bg-white p-8 lg:p-10 space-y-8">
               {/* Key Takeaways Box */}
-              <div className="rounded-[20px] bg-[#F6F4F9] p-6">
-                <div className="text-[10px] font-medium tracking-[0.05em] text-[#6B3CF5]">
+              <div className="rounded-[1.25rem] bg-[#F6F4F9] p-6">
+                <div className="text-[0.625rem] font-medium tracking-[0.05em] text-[#6B3CF5]">
                   КОРОТКО ДЛЯ ПРОЕКТА · ГЛАВНЫЕ ВЫВОДЫ
                 </div>
-                <ul className="mt-3 space-y-2.5 text-[13px] leading-[1.5] text-[#3F2B46]">
+                <ul className="mt-3 space-y-2.5 text-[0.8125rem] leading-[1.5] text-[#3F2B46]">
                   {activeArticle.takeaways.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#6B3CF5] mt-2 shrink-0" />
@@ -349,21 +349,21 @@ export default function MediaBlogPage({
               {/* Editorial Sections */}
               {activeArticle.sections.map((sec) => (
                 <div key={sec.heading} className="space-y-3">
-                  <h2 className="text-[21px] font-medium text-[#3F2B46]">{sec.heading}</h2>
-                  <p className="text-[14px] leading-[1.65] text-[#69576F]">{sec.body}</p>
+                  <h2 className="text-[1.3125rem] font-medium text-[#3F2B46]">{sec.heading}</h2>
+                  <p className="text-[0.875rem] leading-[1.65] text-[#69576F]">{sec.body}</p>
                 </div>
               ))}
 
               {/* Structured Reference Table */}
               <div className="pt-4 hairline-t">
-                <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2] mb-3">
+                <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2] mb-3">
                   СПРАВОЧНАЯ СВОДКА ПО МАТЕРИАЛУ
                 </div>
                 <div className="space-y-2">
                   {activeArticle.specRows.map((row) => (
                     <div
                       key={row[0]}
-                      className="rounded-[14px] bg-[#F6F4F9] px-4 py-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-[12px]"
+                      className="rounded-[0.875rem] bg-[#F6F4F9] px-4 py-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-[0.75rem]"
                     >
                       <span className="font-medium text-[#3F2B46]">{row[0]}</span>
                       <span className="text-[#3F2B46] tabular-nums">{row[1]}</span>
@@ -379,7 +379,7 @@ export default function MediaBlogPage({
                 <button
                   type="button"
                   onClick={() => setOpenArticleId(null)}
-                  className="text-[13px] font-medium text-[#69576F] hover:text-[#3F2B46] transition"
+                  className="text-[0.8125rem] font-medium text-[#69576F] hover:text-[#3F2B46] transition"
                 >
                   ← Вернуться в список статей
                 </button>
@@ -389,7 +389,7 @@ export default function MediaBlogPage({
                     setOpenArticleId(nextArticle.id);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-[13px] font-medium text-[#6B3CF5] hover:underline"
+                  className="text-[0.8125rem] font-medium text-[#6B3CF5] hover:underline"
                 >
                   Следующий материал: {nextArticle.title.slice(0, 48)}... →
                 </button>
@@ -397,12 +397,12 @@ export default function MediaBlogPage({
             </div>
 
             {/* Right Sidebar: Embedded Product Links & Manager Consultation */}
-            <aside className="space-y-[10px]">
-              <div className="rounded-[24px] bg-[#F6F4F9] p-6">
-                <div className="text-[10px] font-medium tracking-[0.05em] text-[#6B3CF5]">
+            <aside className="space-y-[0.625rem]">
+              <div className="rounded-[1.5rem] bg-[#F6F4F9] p-6">
+                <div className="text-[0.625rem] font-medium tracking-[0.05em] text-[#6B3CF5]">
                   МОДЕЛИ Dizio ИЗ ЭТОГО РАЗБОРА
                 </div>
-                <div className="mt-1 text-[13px] text-[#69576F]">
+                <div className="mt-1 text-[0.8125rem] text-[#69576F]">
                   Откройте карточку с 3 категориями ткани или сразу добавьте позицию в корзину:
                 </div>
 
@@ -419,7 +419,7 @@ export default function MediaBlogPage({
                           onNavigate({ page: 'product', productId: prod.id });
                         }
                       }}
-                      className="group rounded-[18px] bg-white p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FAF9FC] transition"
+                      className="group rounded-[1.125rem] bg-white p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FAF9FC] transition"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <img
@@ -428,13 +428,13 @@ export default function MediaBlogPage({
                           className="w-14 h-14 object-contain shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="text-[14px] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition truncate">
+                          <div className="text-[0.875rem] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition truncate">
                             {prod.name}
                           </div>
-                          <div className="text-[11px] text-[#9C90A2] tabular-nums">
+                          <div className="text-[0.6875rem] text-[#9C90A2] tabular-nums">
                             {prod.dims}
                           </div>
-                          <div className="text-[12px] font-medium text-[#3F2B46] mt-0.5 tabular-nums">
+                          <div className="text-[0.75rem] font-medium text-[#3F2B46] mt-0.5 tabular-nums">
                             от {formatRub(prod.prices[1])}
                           </div>
                         </div>
@@ -456,7 +456,7 @@ export default function MediaBlogPage({
                             notify(`${prod.name} добавлен в корзину`);
                           }
                         }}
-                        className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[11px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition shrink-0 inline-flex items-center gap-1"
+                        className="rounded-full bg-[#F6F4F9] px-3 py-1.5 text-[0.6875rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition shrink-0 inline-flex items-center gap-1"
                       >
                         <Cart size={12} />
                         <span>В корзину</span>
@@ -466,14 +466,14 @@ export default function MediaBlogPage({
                 </div>
               </div>
 
-              <div className="rounded-[24px] bg-[#3F2B46] p-6 text-white">
-                <div className="text-[10px] font-medium tracking-[0.05em] text-[#D3CED6]/75">
+              <div className="rounded-[1.5rem] bg-[#3F2B46] p-6 text-white">
+                <div className="text-[0.625rem] font-medium tracking-[0.05em] text-[#D3CED6]/75">
                   ВОПРОС ПО ВАШЕМУ ОБЪЕКТУ
                 </div>
-                <div className="mt-2 text-[18px] font-medium leading-[1.3]">
+                <div className="mt-2 text-[1.125rem] font-medium leading-[1.3]">
                   Подберём категорию ткани и проверим посадку под ваш план зала
                 </div>
-                <p className="mt-2 text-[12px] leading-[1.45] text-[#D3CED6]/80">
+                <p className="mt-2 text-[0.75rem] leading-[1.45] text-[#D3CED6]/80">
                   Проектный менеджер Максим рассчитает смету в 3 категориях обивки в течение рабочего дня.
                 </p>
                 <button
@@ -483,7 +483,7 @@ export default function MediaBlogPage({
                       context: `Консультация после чтения статьи «${activeArticle.title}»`,
                     })
                   }
-                  className="mt-4 w-full rounded-full bg-[#6B3CF5] py-3 text-[12px] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center justify-center gap-2"
+                  className="mt-4 w-full rounded-full bg-[#6B3CF5] py-3 text-[0.75rem] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center justify-center gap-2"
                 >
                   <Telegram size={15} />
                   <span>Написать менеджеру Максиму</span>
@@ -503,7 +503,7 @@ export default function MediaBlogPage({
     <div className="dizio-container pt-6 pb-14 animate-fade-up">
       {/* Breadcrumbs & Header */}
       <div className="px-6">
-        <div className="text-[11px] text-[#9C90A2]">
+        <div className="text-[0.6875rem] text-[#9C90A2]">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
@@ -516,25 +516,25 @@ export default function MediaBlogPage({
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.04em] text-[#6B3CF5]">
+            <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#6B3CF5]">
               БАЗА ЗНАНИЙ ПО КОНТРАКТНОЙ МЕБЕЛИ · СТАТЬИ И ПОДКАСТ «ДИЗАЙН И ОБЩЕНИЕ»
             </div>
             <div className="mt-1.5 flex items-baseline gap-3">
-              <h1 className="text-[38px] font-medium tracking-[-0.02em] text-[#3F2B46]">
+              <h1 className="text-[2.375rem] font-medium tracking-[-0.02em] text-[#3F2B46]">
                 Медиа, разборы и подкаст
               </h1>
-              <span className="text-[18px] text-[#9C90A2] tabular-nums">{MEDIA_ARTICLES.length}</span>
+              <span className="text-[1.125rem] text-[#9C90A2] tabular-nums">{MEDIA_ARTICLES.length}</span>
             </div>
           </div>
 
-          <p className="max-w-[490px] text-[13px] leading-[1.48] text-[#69576F]">
+          <p className="max-w-[30.625rem] text-[0.8125rem] leading-[1.48] text-[#69576F]">
             Практические руководства для архитекторов, комплектаторов и управляющих ресторанами: экономика тканей, сушка массива бука, чек-листы приёмки и разговоры с авторами залов.
           </p>
         </div>
 
         {/* Filter Tabs */}
         <div className="mt-8 pb-4 hairline-b flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-[13px]">
+          <div className="flex flex-wrap items-center gap-6 text-[0.8125rem]">
             {MEDIA_TABS.map((tab) => (
               <button
                 key={tab}
@@ -551,14 +551,14 @@ export default function MediaBlogPage({
             ))}
           </div>
 
-          <span className="text-[12px] text-[#9C90A2]">
+          <span className="text-[0.75rem] text-[#9C90A2]">
             Нажмите на любую карточку, чтобы открыть полный шаблон статьи с моделями
           </span>
         </div>
       </div>
 
       {/* 6 Editorial Cards Grid */}
-      <section className="mt-6 px-[10px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[10px]">
+      <section className="mt-6 px-[0.625rem] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[0.625rem]">
         {filteredList.map((art) => {
           const linkedModels = art.relatedProductIds
             .map((id) => PRODUCTS.find((p) => p.id === id))
@@ -580,16 +580,16 @@ export default function MediaBlogPage({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
-              className="group rounded-[24px] bg-[#F6F4F9] p-4 flex flex-col justify-between text-left cursor-pointer hover:bg-[#EFEBF5] transition"
+              className="group rounded-[1.5rem] bg-[#F6F4F9] p-4 flex flex-col justify-between text-left cursor-pointer hover:bg-[#EFEBF5] transition"
             >
               <div>
-                <div className="relative h-[220px] w-full rounded-[18px] overflow-hidden bg-white">
+                <div className="relative h-[13.75rem] w-full rounded-[1.125rem] overflow-hidden bg-white">
                   <img
                     src={art.image}
                     alt={art.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3 py-1 text-[10px] font-medium text-[#3F2B46]">
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3 py-1 text-[0.625rem] font-medium text-[#3F2B46]">
                     {art.formatBadge}
                   </span>
                   {art.isPodcast && (
@@ -600,17 +600,17 @@ export default function MediaBlogPage({
                 </div>
 
                 <div className="mt-4 px-2">
-                  <div className="text-[11px] font-medium text-[#6B3CF5]">{art.category}</div>
-                  <h2 className="mt-1.5 text-[18px] font-medium leading-[1.3] text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
+                  <div className="text-[0.6875rem] font-medium text-[#6B3CF5]">{art.category}</div>
+                  <h2 className="mt-1.5 text-[1.125rem] font-medium leading-[1.3] text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
                     {art.title}
                   </h2>
-                  <p className="mt-2 text-[13px] leading-[1.46] text-[#69576F] line-clamp-3">
+                  <p className="mt-2 text-[0.8125rem] leading-[1.46] text-[#69576F] line-clamp-3">
                     {art.lead}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 mx-2 pt-3.5 hairline-t flex items-center justify-between gap-3 text-[12px]">
+              <div className="mt-5 mx-2 pt-3.5 hairline-t flex items-center justify-between gap-3 text-[0.75rem]">
                 <span className="text-[#9C90A2] truncate">
                   Модели: {linkedModels.map((m) => m.name).join(' · ')}
                 </span>
@@ -625,16 +625,16 @@ export default function MediaBlogPage({
       </section>
 
       {/* Channels & Podcast Strip (No founder cutout photo per 08.12 call) */}
-      <section className="mt-10 px-[10px]">
-        <div className="rounded-[24px] bg-[#3F2B46] p-8 text-white grid grid-cols-1 lg:grid-cols-[1fr_auto] items-center gap-8">
+      <section className="mt-10 px-[0.625rem]">
+        <div className="rounded-[1.5rem] bg-[#3F2B46] p-8 text-white grid grid-cols-1 lg:grid-cols-[1fr_auto] items-center gap-8">
           <div>
-            <div className="text-[10px] font-medium tracking-[0.05em] text-[#D3CED6]/75">
+            <div className="text-[0.625rem] font-medium tracking-[0.05em] text-[#D3CED6]/75">
               ОФИЦИАЛЬНЫЕ КАНАЛЫ И СОЦСЕТИ Dizio
             </div>
-            <h3 className="mt-2 text-[24px] font-medium leading-[1.25]">
+            <h3 className="mt-2 text-[1.5rem] font-medium leading-[1.25]">
               Подкаст «Дизайн и общение» и живые хроники столярного цеха
             </h3>
-            <p className="mt-2 text-[13px] leading-[1.48] text-[#D3CED6]/85 max-w-[680px]">
+            <p className="mt-2 text-[0.8125rem] leading-[1.48] text-[#D3CED6]/85 max-w-[42.5rem]">
               Публикуем видеообзоры сданных ресторанов спустя год посадки, краш-тесты светлых тканей с вином и эспрессо, а также новые выпуски подкаста с практикующими архитекторами HoReCa.
             </p>
           </div>
@@ -649,7 +649,7 @@ export default function MediaBlogPage({
                 key={lbl}
                 type="button"
                 onClick={() => notify(toastMsg)}
-                className="rounded-full bg-white/12 px-5 py-3 text-[12px] font-medium text-white hover:bg-white/22 transition inline-flex items-center gap-1.5"
+                className="rounded-full bg-white/12 px-5 py-3 text-[0.75rem] font-medium text-white hover:bg-white/22 transition inline-flex items-center gap-1.5"
               >
                 <span>{lbl}</span>
                 <ExternalLink size={13} />

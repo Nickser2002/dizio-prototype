@@ -13,19 +13,19 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
   };
 
   return (
-    <section id="section-custom" className="dizio-container px-[10px]">
+    <section id="section-custom" className="dizio-container px-[0.625rem]">
       {/* Airy Header */}
       <div className="flex items-end justify-between px-4 pb-8">
         <div>
-          <div className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
+          <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
             04 · ПРОИЗВОДСТВО ПО ЭСКИЗАМ
           </div>
-          <h2 className="mt-2 text-[32px] font-medium leading-[1.22] text-[#3F2B46]">
+          <h2 className="mt-2 text-[2rem] font-medium leading-[1.22] text-[#3F2B46]">
             Нет нужной модели —<br />
             разработаем под ваш объект
           </h2>
         </div>
-        <p className="max-w-[400px] text-right text-[13px] leading-[1.45] text-[#9C90A2]">
+        <p className="max-w-[25rem] text-right text-[0.8125rem] leading-[1.45] text-[#9C90A2]">
           От вашего эскиза или рендера до готовой партии в зал — потяните ползунок, чтобы увидеть переход.
         </p>
       </div>
@@ -33,7 +33,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
       {/* Interactive Before / After Stage (R 24, borderless) */}
       <div
         ref={stageRef}
-        className="relative h-[430px] w-full rounded-[24px] bg-[#F6F4F9] overflow-hidden select-none cursor-ew-resize"
+        className="relative h-[26.875rem] w-full rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden select-none cursor-ew-resize"
         onPointerDown={(e) => {
           dragging.current = true;
           updateFromClientX(e.clientX);
@@ -54,12 +54,12 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             src="./images/prod-lilia.png"
             alt="Готовый образец Кресло Лилия"
             draggable={false}
-            className="w-[340px] h-[340px] object-contain"
+            className="w-[21.25rem] h-[21.25rem] object-contain"
           />
-          <div className="absolute right-7 top-6 text-[11px] font-medium text-[#3F2B46]">
+          <div className="absolute right-7 top-6 text-[0.6875rem] font-medium text-[#3F2B46]">
             ПОСЛЕ · ГОТОВЫЙ ОБРАЗЕЦ
           </div>
-          <div className="absolute right-7 bottom-6 text-[12px] text-[#69576F]">
+          <div className="absolute right-7 bottom-6 text-[0.75rem] text-[#69576F]">
             От 20 рабочих дней в любой ткани
           </div>
         </div>
@@ -80,12 +80,12 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           />
 
           {/* Ghost photo + crisp SVG wireframe aligned 1:1 with the real armchair */}
-          <div className="relative w-[340px] h-[340px] flex items-center justify-center">
+          <div className="relative w-[21.25rem] h-[21.25rem] flex items-center justify-center">
             <img
               src="./images/prod-lilia.png"
               alt=""
               draggable={false}
-              className="w-[340px] h-[340px] object-contain opacity-[0.09] grayscale"
+              className="w-[21.25rem] h-[21.25rem] object-contain opacity-[0.09] grayscale"
             />
             <svg
               viewBox="0 0 340 340"
@@ -138,10 +138,10 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             </svg>
           </div>
 
-          <div className="absolute left-7 top-6 text-[11px] font-medium text-[#9C90A2]">
+          <div className="absolute left-7 top-6 text-[0.6875rem] font-medium text-[#9C90A2]">
             ДО · ВАШ ЭСКИЗ ИЛИ РЕНДЕР
           </div>
-          <div className="absolute left-7 bottom-6 text-[12px] text-[#9C90A2]">
+          <div className="absolute left-7 bottom-6 text-[0.75rem] text-[#9C90A2]">
             Габариты, посадка и узлы под ваш план
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           className="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#6B3CF5]"
           style={{ left: `${splitPct}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[46px] h-[46px] rounded-full bg-white shadow-[0_8px_22px_rgba(63,43,70,0.18)] flex items-center justify-center text-[15px] font-medium text-[#3F2B46]">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[2.875rem] h-[2.875rem] rounded-full bg-white shadow-[0_8px_22px_rgba(63,43,70,0.18)] flex items-center justify-center text-[0.9375rem] font-medium text-[#3F2B46]">
             ‹ &nbsp;›
           </div>
         </div>
@@ -166,10 +166,10 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             ['03', 'Аналог в бюджет', 'сохраняем силуэт референса'],
           ].map(([num, title, sub], idx) => (
             <div key={num} className={`flex items-start gap-3 ${idx > 0 ? 'hairline-l pl-8' : ''}`}>
-              <span className="text-[11px] font-medium text-[#9C90A2] mt-0.5">{num}</span>
+              <span className="text-[0.6875rem] font-medium text-[#9C90A2] mt-0.5">{num}</span>
               <div>
-                <div className="text-[14px] font-medium text-[#3F2B46]">{title}</div>
-                <div className="text-[12px] text-[#9C90A2] mt-0.5">{sub}</div>
+                <div className="text-[0.875rem] font-medium text-[#3F2B46]">{title}</div>
+                <div className="text-[0.75rem] text-[#9C90A2] mt-0.5">{sub}</div>
               </div>
             </div>
           ))}
@@ -179,11 +179,11 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           <button
             type="button"
             onClick={() => onOpenQuiz({ task: 'Изготовить по эскизу' })}
-            className="rounded-full bg-[#3F2B46] px-6 py-3.5 text-[13px] font-medium text-white hover:bg-[#2f1e35] transition"
+            className="rounded-full bg-[#3F2B46] px-6 py-3.5 text-[0.8125rem] font-medium text-white hover:bg-[#2f1e35] transition"
           >
             Прислать рендер или чертёж →
           </button>
-          <span className="mt-2 text-[11px] text-[#9C90A2]">Вернёмся с расчётом за 2 часа</span>
+          <span className="mt-2 text-[0.6875rem] text-[#9C90A2]">Вернёмся с расчётом за 2 часа</span>
         </div>
       </div>
     </section>

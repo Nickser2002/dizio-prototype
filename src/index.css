@@ -24,7 +24,7 @@
   --stage: #150A19;
   --border: rgba(63, 43, 70, 0.09);
   --ring: #6B3CF5;
-  --radius-card: 24px;
+  --radius-card: 1.5rem;
 }
 
 @layer base {
@@ -35,6 +35,13 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Резиновая пропорциональная вёрстка без боковых полей: базовый макет 1440px = 90rem */
+  @media (min-width: 1024px) {
+    html {
+      font-size: calc(100vw / 90);
+    }
   }
 
   button,
@@ -53,7 +60,7 @@
 
 .dizio-container {
   width: 100%;
-  max-width: 1400px;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
 }

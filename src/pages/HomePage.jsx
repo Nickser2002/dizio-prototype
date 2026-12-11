@@ -36,7 +36,7 @@ function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
 function StepSolarIcon({ type }) {
   if (type === 'bag') {
     return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <svg style={{ width: "1.375rem", height: "1.375rem" }} viewBox="0 0 24 24" fill="none">
         <path
           d="M6.3 9h11.4l.9 9.2c.1 1.5-1 2.8-2.6 2.8H8c-1.6 0-2.7-1.3-2.6-2.8L6.3 9Z"
           stroke="#6B3CF5"
@@ -55,7 +55,7 @@ function StepSolarIcon({ type }) {
   }
   if (type === 'doc') {
     return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <svg style={{ width: "1.375rem", height: "1.375rem" }} viewBox="0 0 24 24" fill="none">
         <rect x="5" y="3.5" width="14" height="17" rx="3" stroke="#6B3CF5" strokeWidth="1.6" />
         <path
           d="M9 8.5h6M9 12.5h6M9 16.5h3.5"
@@ -68,7 +68,7 @@ function StepSolarIcon({ type }) {
   }
   if (type === 'shield') {
     return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <svg style={{ width: "1.375rem", height: "1.375rem" }} viewBox="0 0 24 24" fill="none">
         <path
           d="M12 3.5 5.5 6.2v5.3c0 4.4 2.8 7.8 6.5 9 3.7-1.2 6.5-4.6 6.5-9V6.2L12 3.5Z"
           stroke="#6B3CF5"
@@ -86,7 +86,7 @@ function StepSolarIcon({ type }) {
     );
   }
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+    <svg style={{ width: "1.375rem", height: "1.375rem" }} viewBox="0 0 24 24" fill="none">
       <path
         d="M3.5 7.5A2.5 2.5 0 0 1 6 5h7.5v11.5h-10V7.5Z"
         stroke="#6B3CF5"
@@ -129,10 +129,10 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
   const totalSum = enrichedItems.reduce((acc, r) => acc + r.lineSum, 0);
 
   return (
-    <div className="rounded-[24px] bg-[#F6F4F9] p-[14px] pb-[22px] flex flex-col justify-between">
+    <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[0.875rem] pb-[1.375rem] flex flex-col justify-between">
       <div>
         {/* Фото интерьера с интерактивными точками мебели */}
-        <div className="relative h-[340px] sm:h-[404px] w-full rounded-[18px] overflow-hidden bg-white">
+        <div className="relative h-[21.25rem] sm:h-[25.25rem] w-full rounded-[1.125rem] overflow-hidden bg-white">
           <img
             src={set.image}
             alt={set.title}
@@ -140,10 +140,10 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
           />
 
           {/* Верхние плашки: Посадка и Срок */}
-          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3.5 h-[29px] inline-flex items-center text-[12px] text-[#3F2B46]">
+          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3.5 h-[1.8125rem] inline-flex items-center text-[0.75rem] text-[#3F2B46]">
             {set.seatsBadge}
           </div>
-          <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3.5 h-[29px] inline-flex items-center text-[12px] text-[#3F2B46] tabular-nums">
+          <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3.5 h-[1.8125rem] inline-flex items-center text-[0.75rem] text-[#3F2B46] tabular-nums">
             {set.leadBadge}
           </div>
 
@@ -162,7 +162,7 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                     onClick={() =>
                       onNavigate({ page: 'product', productId: pin.productId })
                     }
-                    className="mb-2 -translate-x-1/2 left-1/2 relative whitespace-nowrap rounded-full bg-white px-3.5 h-[30px] inline-flex items-center text-[12px] font-medium text-[#3F2B46] shadow-md hover:text-[#6B3CF5] transition"
+                    className="mb-2 -translate-x-1/2 left-1/2 relative whitespace-nowrap rounded-full bg-white px-3.5 h-[1.875rem] inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] shadow-md hover:text-[#6B3CF5] transition"
                   >
                     {pin.label}
                   </button>
@@ -172,12 +172,12 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                   onMouseEnter={() => setActivePin(idx)}
                   onClick={() => setActivePin(idx)}
                   aria-label={pin.label}
-                  className={`w-[26px] h-[26px] rounded-full bg-white/95 shadow-md flex items-center justify-center transition ${
+                  className={`w-[1.625rem] h-[1.625rem] rounded-full bg-white/95 shadow-md flex items-center justify-center transition ${
                     isOpen ? 'scale-110 ring-2 ring-[#6B3CF5]/40' : 'hover:scale-105'
                   }`}
                 >
                   <span
-                    className={`w-[8px] h-[8px] rounded-full ${
+                    className={`w-[0.5rem] h-[0.5rem] rounded-full ${
                       isOpen ? 'bg-[#6B3CF5]' : 'bg-[#3F2B46]'
                     }`}
                   />
@@ -188,22 +188,22 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
         </div>
 
         {/* Заголовок + общая цена комплекта (воздух 20px до подписи) */}
-        <div className="mt-[24px] px-[8px] flex items-baseline justify-between gap-4">
-          <h3 className="text-[24px] font-medium leading-[1.32] text-[#3F2B46]">
+        <div className="mt-[1.5rem] px-[0.5rem] flex items-baseline justify-between gap-4">
+          <h3 className="text-[1.5rem] font-medium leading-[1.32] text-[#3F2B46]">
             {set.title}
           </h3>
-          <span className="text-[24px] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[1.5rem] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
             {formatRub(totalSum)}
           </span>
         </div>
 
-        <div className="mt-[12px] px-[8px] flex items-center justify-between gap-4 text-[12px] leading-[1.32] text-[#9C90A2]">
+        <div className="mt-[0.75rem] px-[0.5rem] flex items-center justify-between gap-4 text-[0.75rem] leading-[1.32] text-[#9C90A2]">
           <span>{set.subtitle}</span>
           <span className="shrink-0">за весь комплект</span>
         </div>
 
         {/* 3 мини-карточки мебели (FIT без обрезки ножек и спинок) */}
-        <div className="mt-[22px] px-[8px] grid grid-cols-1 sm:grid-cols-3 gap-[13px]">
+        <div className="mt-[1.375rem] px-[0.5rem] grid grid-cols-1 sm:grid-cols-3 gap-[0.8125rem]">
           {enrichedItems.map((item, idx) => {
             const isHighlighted =
               set.pins[activePin]?.productId === item.prod.id;
@@ -218,24 +218,24 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                 onClick={() =>
                   onNavigate({ page: 'product', productId: item.prod.id })
                 }
-                className={`rounded-[18px] bg-white p-[8px] pb-[14px] text-left transition ${
+                className={`rounded-[1.125rem] bg-white p-[0.5rem] pb-[0.875rem] text-left transition ${
                   isHighlighted ? 'ring-1 ring-[#6B3CF5]/35' : 'hover:bg-white/90'
                 }`}
               >
-                <div className="relative h-[138px] w-full rounded-[12px] bg-[#F7F5F3] flex items-center justify-center overflow-hidden">
+                <div className="relative h-[8.625rem] w-full rounded-[0.75rem] bg-[#F7F5F3] flex items-center justify-center overflow-hidden">
                   <img
                     src={item.prod.fitImage || item.prod.image}
                     alt={item.prod.name}
-                    className="w-[132px] h-[122px] object-contain"
+                    className="w-[8.25rem] h-[7.625rem] object-contain"
                   />
-                  <span className="absolute right-[6px] top-[6px] h-[24px] rounded-full bg-white px-2.5 inline-flex items-center text-[12px] text-[#3F2B46] tabular-nums">
+                  <span className="absolute right-[0.375rem] top-[0.375rem] h-[1.5rem] rounded-full bg-white px-2.5 inline-flex items-center text-[0.75rem] text-[#3F2B46] tabular-nums">
                     {item.qty}&nbsp;шт.
                   </span>
                 </div>
-                <div className="mt-[12px] px-[6px] text-[12px] font-medium text-[#3F2B46] truncate">
+                <div className="mt-[0.75rem] px-[0.375rem] text-[0.75rem] font-medium text-[#3F2B46] truncate">
                   {item.prod.name}
                 </div>
-                <div className="mt-[4px] px-[6px] text-[12px] text-[#9C90A2] tabular-nums">
+                <div className="mt-[0.25rem] px-[0.375rem] text-[0.75rem] text-[#9C90A2] tabular-nums">
                   {formatRub(item.unitPrice)} / шт.
                 </div>
               </button>
@@ -245,12 +245,12 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
       </div>
 
       {/* Разделитель 1px + акцентная кнопка #6B3CF5 «Открыть подборку в корзине» */}
-      <div className="mt-[24px] px-[8px]">
-        <div className="h-[1px] w-full bg-[#3F2B46]/[0.08] mb-[20px]" />
+      <div className="mt-[1.5rem] px-[0.5rem]">
+        <div className="h-[1px] w-full bg-[#3F2B46]/[0.08] mb-[1.25rem]" />
         <button
           type="button"
           onClick={() => onOpenSetInCart(set)}
-          className="h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+          className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
         >
           Открыть подборку в корзине
         </button>
@@ -425,17 +425,17 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section className="pt-12 sm:pt-14">
         {/* Главный оффер по центру */}
-        <div className="dizio-container px-4 text-center max-w-[680px]">
-          <h1 className="text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+        <div className="dizio-container px-4 text-center max-w-[42.5rem]">
+          <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
             Мебель для ресторанов,
             <br />
             кафе и отелей
           </h1>
-          <p className="mt-[20px] text-[16px] leading-[1.32] text-[#69576F]">
+          <p className="mt-[1.25rem] text-[1rem] leading-[1.32] text-[#69576F]">
             Индивидуальное производство в России для коммерческих интерьеров
           </p>
 
-          <div className="mt-[28px] flex flex-col items-center">
+          <div className="mt-[1.75rem] flex flex-col items-center">
             <button
               type="button"
               onClick={() =>
@@ -445,7 +445,7 @@ export default function HomePage({
                   withFile: true,
                 })
               }
-              className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+              className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
             >
               Рассчитать проект
             </button>
@@ -454,25 +454,25 @@ export default function HomePage({
               href={MANAGER_PROFILE.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-[20px] inline-flex items-center gap-[10px] text-[12px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+              className="mt-[1.25rem] inline-flex items-center gap-[0.625rem] text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
             >
-              <TelegramPaperPlane className="w-[16px] h-[16px] text-[#6B3CF5]" />
+              <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#6B3CF5]" />
               <span>Написать в Telegram</span>
             </a>
           </div>
         </div>
 
-        {/* Изогнутая 3D-галерея проектов с подложкой паспорта под центральным кадром */}
-        <div className="relative mx-auto max-w-[1440px] mt-4">
+        {/* Изогнутая 3D-галерея проектов во всю ширину экрана без боковых полей */}
+        <div className="relative w-full mt-4">
           {/* Стрелки переключения над центральным слайдом */}
-          <div className="relative z-20 flex items-center justify-center gap-[6px] mb-2">
+          <div className="relative z-20 flex items-center justify-center gap-[0.375rem] mb-2">
             <button
               type="button"
               onClick={() =>
                 setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
               }
               aria-label="Предыдущий проект"
-              className="w-[32px] h-[32px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center text-[12px]"
+              className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center text-[0.75rem]"
             >
               ←
             </button>
@@ -480,7 +480,7 @@ export default function HomePage({
               type="button"
               onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
               aria-label="Следующий проект"
-              className="w-[32px] h-[32px] rounded-full bg-[#3F2B46] text-white hover:bg-[#2c1d31] transition flex items-center justify-center text-[12px]"
+              className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#2c1d31] transition flex items-center justify-center text-[0.75rem]"
             >
               →
             </button>
@@ -491,17 +491,17 @@ export default function HomePage({
             {/* Верхняя эллиптическая дуга холста (создаёт эффект вогнутой 3D-ленты) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 -top-[156px] w-[1560px] h-[230px] rounded-[100%] bg-[#FAF9FC] z-10"
+              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 -top-[9.75rem] w-[112%] h-[14.375rem] rounded-[100%] bg-[#FAF9FC] z-10"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_384px_1fr] gap-[18px] items-start px-3 md:px-0">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_384px_1fr] gap-[1.125rem] items-start px-3 md:px-0">
               {/* Левый уходящий кадр */}
               <button
                 type="button"
                 onClick={() =>
                   setHeroIdx((i) => (i - 1 + heroProjects.length) % heroProjects.length)
                 }
-                className="hidden md:block relative h-[430px] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
+                className="hidden md:block relative h-[26.875rem] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
                 aria-label={`Предыдущий зал: ${prevHeroProj.title}`}
               >
                 <img
@@ -512,14 +512,14 @@ export default function HomePage({
               </button>
 
               {/* Центральный проект + паспорт под фотографией */}
-              <div className="flex flex-col items-center z-20 md:pt-[58px]">
+              <div className="flex flex-col items-center z-20 md:pt-[3.625rem]">
                 <div
                   onClick={() =>
                     onNavigate({ page: 'project', projectId: activeHeroProj.id })
                   }
-                  className="w-full max-w-[384px] rounded-[24px] bg-[#F6F4F9] overflow-hidden cursor-pointer group"
+                  className="w-full max-w-[24rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden cursor-pointer group"
                 >
-                  <div className="h-[268px] w-full overflow-hidden">
+                  <div className="h-[16.75rem] w-full overflow-hidden">
                     <img
                       src={activeHeroProj.image}
                       alt={activeHeroProj.title}
@@ -529,14 +529,14 @@ export default function HomePage({
 
                   {/* Паспорт проекта под фото со скруглением 24px */}
                   <div className="px-6 pt-5 pb-6 text-center bg-[#F6F4F9]">
-                    <div className="text-[12px] text-[#69576F] tabular-nums">
+                    <div className="text-[0.75rem] text-[#69576F] tabular-nums">
                       {activeHeroProj.heroMeta}
                     </div>
-                    <div className="mt-2 text-[24px] font-medium leading-[1.3] text-[#3F2B46]">
+                    <div className="mt-2 text-[1.5rem] font-medium leading-[1.3] text-[#3F2B46]">
                       {activeHeroProj.title}
                     </div>
                     <div className="mt-4">
-                      <span className="inline-flex h-[36px] rounded-full bg-[#3F2B46] px-6 items-center justify-center text-[12px] font-medium text-white group-hover:bg-[#6B3CF5] transition">
+                      <span className="inline-flex h-[2.25rem] rounded-full bg-[#3F2B46] px-6 items-center justify-center text-[0.75rem] font-medium text-white group-hover:bg-[#6B3CF5] transition">
                         Смотреть проект
                       </span>
                     </div>
@@ -548,7 +548,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => setHeroIdx((i) => (i + 1) % heroProjects.length)}
-                className="hidden md:block relative h-[430px] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
+                className="hidden md:block relative h-[26.875rem] w-full overflow-hidden bg-[#F6F4F9] group cursor-pointer"
                 aria-label={`Следующий зал: ${nextHeroProj.title}`}
               >
                 <img
@@ -562,7 +562,7 @@ export default function HomePage({
             {/* Нижняя эллиптическая дуга для боковых кадров */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-[352px] w-[1560px] h-[230px] rounded-[100%] bg-[#FAF9FC] z-10"
+              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-[22rem] w-[112%] h-[14.375rem] rounded-[100%] bg-[#FAF9FC] z-10"
             />
           </div>
         </div>
@@ -571,15 +571,15 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 02 · 5 КАРТОЧЕК КАТЕГОРИЙ (СТУДИЙНАЯ МАКРО-СЪЁМКА НА #F6F4F9)   */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[10px] mt-[88px] relative z-20">
+      <section className="dizio-container px-[0.625rem] mt-[5.5rem] relative z-20">
         {/* Верхний ряд: Кресла · Стулья · Столы */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[10px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[0.625rem]">
           {HERO_CATEGORIES.slice(0, 3).map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => handleCategoryTileClick(cat.id)}
-              className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px] flex flex-col justify-between"
+              className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
             >
               <img
                 src={cat.img}
@@ -589,19 +589,19 @@ export default function HomePage({
 
               <div className="relative z-10 flex items-start justify-between w-full">
                 <div>
-                  <div className="text-[24px] font-medium leading-[1.2] text-[#3F2B46]">
+                  <div className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46]">
                     {cat.label}
                   </div>
-                  <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+                  <div className="mt-[0.625rem] text-[0.75rem] text-[#69576F] tabular-nums">
                     {cat.priceFrom}
                   </div>
                 </div>
-                <span className="w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px] shrink-0">
+                <span className="w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[0.75rem] shrink-0">
                   ↗
                 </span>
               </div>
 
-              <div className="relative z-10 text-[12px] text-[#9C90A2]">
+              <div className="relative z-10 text-[0.75rem] text-[#9C90A2]">
                 {cat.count}
               </div>
             </button>
@@ -609,12 +609,12 @@ export default function HomePage({
         </div>
 
         {/* Нижний ряд: Диваны (2/3) + Подстолья и столешницы (1/3) */}
-        <div className="mt-[10px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
+        <div className="mt-[0.625rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
           {/* Широкая карточка Диваны */}
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Диваны')}
-            className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px]"
+            className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem]"
           >
             <img
               src={HERO_CATEGORIES[3].img}
@@ -624,19 +624,19 @@ export default function HomePage({
 
             {/* Текст Диваны и цена выровнены по верхней линии справа в чистой зоне циклорамы */}
             <div className="relative z-10 sm:ml-[64%]">
-              <div className="text-[24px] font-medium leading-[1.2] text-[#3F2B46]">
+              <div className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46]">
                 Диваны
               </div>
-              <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+              <div className="mt-[0.625rem] text-[0.75rem] text-[#69576F] tabular-nums">
                 от 48 000 ₽
               </div>
             </div>
 
-            <span className="absolute right-[20px] top-[18px] z-10 w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px]">
+            <span className="absolute right-[1.25rem] top-[1.125rem] z-10 w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[0.75rem]">
               ↗
             </span>
 
-            <div className="absolute left-[20px] bottom-[20px] z-10 text-[12px] text-white/90">
+            <div className="absolute left-[1.25rem] bottom-[1.25rem] z-10 text-[0.75rem] text-white/90">
               18 моделей
             </div>
           </button>
@@ -645,7 +645,7 @@ export default function HomePage({
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Подстолья и столешницы')}
-            className="card-lift group relative h-[282px] rounded-[24px] bg-[#F6F4F9] overflow-hidden text-left p-[20px] flex flex-col justify-between"
+            className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
           >
             <img
               src={HERO_CATEGORIES[4].img}
@@ -655,19 +655,19 @@ export default function HomePage({
 
             <div className="relative z-10 flex items-start justify-between w-full">
               <div>
-                <div className="text-[24px] font-medium leading-[1.18] text-[#3F2B46] whitespace-pre-line">
+                <div className="text-[1.5rem] font-medium leading-[1.18] text-[#3F2B46] whitespace-pre-line">
                   {HERO_CATEGORIES[4].label}
                 </div>
-                <div className="mt-[10px] text-[12px] text-[#69576F] tabular-nums">
+                <div className="mt-[0.625rem] text-[0.75rem] text-[#69576F] tabular-nums">
                   {HERO_CATEGORIES[4].priceFrom}
                 </div>
               </div>
-              <span className="w-[34px] h-[34px] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[12px] shrink-0">
+              <span className="w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[0.75rem] shrink-0">
                 ↗
               </span>
             </div>
 
-            <div className="relative z-10 text-[12px] text-[#9C90A2]">
+            <div className="relative z-10 text-[0.75rem] text-[#9C90A2]">
               {HERO_CATEGORIES[4].count}
             </div>
           </button>
@@ -677,12 +677,12 @@ export default function HomePage({
       {/* Крупный фоновый знак DIZIO между плитками и каталогом (1429:2821) */}
       <div
         aria-hidden="true"
-        className="dizio-container px-[10px] mt-[56px] mb-[40px] select-none pointer-events-none flex justify-center overflow-hidden"
+        className="dizio-container px-[0.625rem] mt-[3.5rem] mb-[2.5rem] select-none pointer-events-none flex justify-center overflow-hidden"
       >
         <img
           src="./images/dizio-logo-dark.svg"
           alt=""
-          className="w-full max-w-[1400px] h-auto opacity-[0.03]"
+          className="w-full h-auto opacity-[0.03]"
         />
       </div>
 
@@ -691,18 +691,18 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-home-catalog"
-        className="dizio-container px-[10px] scroll-mt-24"
+        className="dizio-container px-[0.625rem] scroll-mt-24"
       >
         {/* Заголовок Каталог 73 */}
         <div className="flex items-start justify-center gap-1.5">
-          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Каталог
           </h2>
-          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">73</span>
+          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">73</span>
         </div>
 
         {/* Строка фильтров и текстовых табов над линией 1px */}
-        <div className="mt-[26px] pb-[14px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-[1.625rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
           {/* Левый выпадающий фильтр */}
           <div className="relative">
             <button
@@ -711,14 +711,14 @@ export default function HomePage({
                 setHomeSortOpen((v) => !v);
                 setHomeFabricHintOpen(false);
               }}
-              className="h-[36px] rounded-full bg-[#F6F4F9] px-5 text-[12px] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+              className="h-[2.25rem] rounded-full bg-[#F6F4F9] px-5 text-[0.75rem] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
             >
               <span>{sortLabels[homeSort]}</span>
-              <span className="text-[11px]">▾</span>
+              <span className="text-[0.6875rem]">▾</span>
             </button>
 
             {homeSortOpen && (
-              <div className="absolute left-0 mt-2 w-[200px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+              <div className="absolute left-0 mt-2 w-[12.5rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
                 {Object.entries(sortLabels).map(([k, lbl]) => (
                   <button
                     key={k}
@@ -727,7 +727,7 @@ export default function HomePage({
                       setHomeSort(k);
                       setHomeSortOpen(false);
                     }}
-                    className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                    className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
                       homeSort === k
                         ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                         : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -749,7 +749,7 @@ export default function HomePage({
                   key={tab.id}
                   type="button"
                   onClick={() => setHomeCat(tab.id)}
-                  className={`relative py-1 text-[12px] transition ${
+                  className={`relative py-1 text-[0.75rem] transition ${
                     isAct
                       ? 'font-medium text-[#3F2B46]'
                       : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -757,7 +757,7 @@ export default function HomePage({
                 >
                   <span>{tab.label}</span>
                   {isAct && (
-                    <span className="absolute left-0 right-0 -bottom-[15px] h-[1.5px] bg-[#6B3CF5]" />
+                    <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[1.5px] bg-[#6B3CF5]" />
                   )}
                 </button>
               );
@@ -772,14 +772,14 @@ export default function HomePage({
                 setHomeFabricHintOpen((v) => !v);
                 setHomeSortOpen(false);
               }}
-              className="h-[36px] rounded-full bg-[#F6F4F9] px-5 text-[12px] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+              className="h-[2.25rem] rounded-full bg-[#F6F4F9] px-5 text-[0.75rem] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
             >
               <span>{fabricFilterLabels[homeFabricCat]}</span>
-              <span className="text-[11px]">▾</span>
+              <span className="text-[0.6875rem]">▾</span>
             </button>
 
             {homeFabricHintOpen && (
-              <div className="absolute right-0 mt-2 w-[210px] rounded-[18px] bg-white p-1.5 shadow-xl z-20">
+              <div className="absolute right-0 mt-2 w-[13.125rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
                 {Object.entries(fabricFilterLabels).map(([k, lbl]) => (
                   <button
                     key={k}
@@ -788,7 +788,7 @@ export default function HomePage({
                       setHomeFabricCat(Number(k));
                       setHomeFabricHintOpen(false);
                     }}
-                    className={`w-full rounded-[12px] px-3.5 py-2 text-left text-[12px] transition ${
+                    className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
                       homeFabricCat === Number(k)
                         ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                         : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -803,7 +803,7 @@ export default function HomePage({
         </div>
 
         {/* Сетка карточек (3 ряда по 4 карточки) */}
-        <div className="mt-[30px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+        <div className="mt-[1.875rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {homeProducts.map((item) => (
             <ProductCard
               key={item.id}
@@ -820,11 +820,11 @@ export default function HomePage({
         </div>
 
         {/* Кнопка «Перейти к каталогу» 256 × 52 по центру */}
-        <div className="mt-[48px] flex justify-center">
+        <div className="mt-[3rem] flex justify-center">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'catalog', category: homeCat })}
-            className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
+            className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
           >
             Перейти к каталогу
           </button>
@@ -837,14 +837,14 @@ export default function HomePage({
       <section
         id="section-custom"
         ref={portalRef}
-        className="dizio-container px-[10px] mt-[140px] scroll-mt-24"
+        className="dizio-container px-[0.625rem] mt-[8.75rem] scroll-mt-24"
       >
         <div
           style={{
             backgroundImage:
               'radial-gradient(circle at 50% 50%, rgba(12, 5, 18, 0.68) 0%, rgba(18, 7, 24, 0.14) 58%, rgba(12, 5, 18, 0.62) 100%), conic-gradient(from 215deg at 50% 50%, #120718 0deg, #2A1347 95deg, #442082 185deg, #230F3D 275deg, #120718 360deg)',
           }}
-          className="relative h-[680px] sm:h-[820px] lg:h-[880px] w-full rounded-[24px] overflow-hidden flex items-center justify-center px-6"
+          className="relative h-[42.5rem] sm:h-[51.25rem] lg:h-[55rem] w-full rounded-[1.5rem] overflow-hidden flex items-center justify-center px-6"
         >
           {/* Падающая мебель внутри фрейма (скролл-параллакс с разной глубиной резкости) */}
           <img
@@ -852,9 +852,9 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${portalOffset * 95}px, 0)`,
+              transform: `translate3d(0, ${(portalOffset * 5.9375).toFixed(3)}rem, 0)`,
             }}
-            className="pointer-events-none select-none hidden sm:block absolute -left-[40px] -top-[20px] w-[340px] lg:w-[470px] h-auto transition-transform duration-75 ease-out"
+            className="pointer-events-none select-none hidden sm:block absolute -left-[2.5rem] -top-[1.25rem] w-[21.25rem] lg:w-[29.375rem] h-auto transition-transform duration-75 ease-out"
           />
 
           <img
@@ -862,9 +862,9 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${portalOffset * 125}px, 0)`,
+              transform: `translate3d(0, ${(portalOffset * 7.8125).toFixed(3)}rem, 0)`,
             }}
-            className="pointer-events-none select-none hidden sm:block absolute right-[20px] top-[18px] w-[250px] lg:w-[340px] h-auto transition-transform duration-75 ease-out"
+            className="pointer-events-none select-none hidden sm:block absolute right-[1.25rem] top-[1.125rem] w-[15.625rem] lg:w-[21.25rem] h-auto transition-transform duration-75 ease-out"
           />
 
           <img
@@ -872,9 +872,9 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${portalOffset * 75}px, 0)`,
+              transform: `translate3d(0, ${(portalOffset * 4.6875).toFixed(3)}rem, 0)`,
             }}
-            className="pointer-events-none select-none hidden md:block absolute -left-[36px] -bottom-[44px] w-[340px] lg:w-[460px] h-auto transition-transform duration-75 ease-out"
+            className="pointer-events-none select-none hidden md:block absolute -left-[2.25rem] -bottom-[2.75rem] w-[21.25rem] lg:w-[28.75rem] h-auto transition-transform duration-75 ease-out"
           />
 
           <img
@@ -882,9 +882,9 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${portalOffset * 145}px, 0)`,
+              transform: `translate3d(0, ${(portalOffset * 9.0625).toFixed(3)}rem, 0)`,
             }}
-            className="pointer-events-none select-none hidden lg:block absolute left-[52%] bottom-[16px] w-[240px] h-auto opacity-90 transition-transform duration-75 ease-out"
+            className="pointer-events-none select-none hidden lg:block absolute left-[52%] bottom-[1rem] w-[15rem] h-auto opacity-90 transition-transform duration-75 ease-out"
           />
 
           <img
@@ -892,19 +892,19 @@ export default function HomePage({
             alt=""
             aria-hidden="true"
             style={{
-              transform: `translate3d(0, ${portalOffset * 105}px, 0)`,
+              transform: `translate3d(0, ${(portalOffset * 6.5625).toFixed(3)}rem, 0)`,
             }}
-            className="pointer-events-none select-none hidden sm:block absolute -right-[24px] -bottom-[28px] w-[280px] lg:w-[390px] h-auto transition-transform duration-75 ease-out"
+            className="pointer-events-none select-none hidden sm:block absolute -right-[1.5rem] -bottom-[1.75rem] w-[17.5rem] lg:w-[24.375rem] h-auto transition-transform duration-75 ease-out"
           />
 
           {/* Центральный контент */}
-          <div className="relative z-10 text-center max-w-[495px] flex flex-col items-center">
-            <h2 className="text-[36px] font-medium leading-[1.22] text-white">
+          <div className="relative z-10 text-center max-w-[30.9375rem] flex flex-col items-center">
+            <h2 className="text-[2.25rem] font-medium leading-[1.22] text-white">
               Изготовим мебель
               <br />
               по вашему проекту
             </h2>
-            <p className="mt-[22px] text-[16px] leading-[1.35] text-white/75">
+            <p className="mt-[1.375rem] text-[1rem] leading-[1.35] text-white/75">
               По чертежу, 3D-модели или фото — расчёт за 1 рабочий день
             </p>
 
@@ -917,7 +917,7 @@ export default function HomePage({
                   withFile: true,
                 })
               }
-              className="mt-[30px] w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+              className="mt-[1.875rem] w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
             >
               Прислать фото или проект
             </button>
@@ -926,9 +926,9 @@ export default function HomePage({
               href={MANAGER_PROFILE.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-[20px] inline-flex items-center gap-[10px] text-[12px] text-white/90 hover:text-white transition"
+              className="mt-[1.25rem] inline-flex items-center gap-[0.625rem] text-[0.75rem] text-white/90 hover:text-white transition"
             >
-              <TelegramPaperPlane className="w-[16px] h-[16px] text-[#9E7BFF]" />
+              <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#9E7BFF]" />
               <span>Написать в Telegram</span>
             </a>
           </div>
@@ -938,50 +938,50 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 05 · СДЕЛАНО ПОД НАГРУЗКУ ЗАЛА                                  */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[10px] mt-[160px]">
-        <div className="text-center max-w-[580px] mx-auto">
-          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+        <div className="text-center max-w-[36.25rem] mx-auto">
+          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Сделано под нагрузку зала
           </h2>
-          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
+          <p className="mt-[0.875rem] text-[1rem] leading-[1.35] text-[#69576F]">
             Крепкий каркас и износостойкие ткани. Мебель служит годами даже при ежедневной посадке зала.
           </p>
         </div>
 
         {/* 2 крупные фото-карточки: Ткани Easy Clean (2/3) + Каркас (1/3) */}
-        <div className="mt-[44px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
-          <div className="relative h-[460px] sm:h-[580px] rounded-[24px] overflow-hidden bg-[#F6F4F9]">
+        <div className="mt-[2.75rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
+          <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
             <img
               src="./images/v3/wine-boucle.png"
               alt="Ткани Easy Clean"
               className="w-full h-full object-cover"
             />
-            <div className="absolute left-[28px] top-[24px] text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+            <div className="absolute left-[1.75rem] top-[1.5rem] text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
               Ткани Easy Clean
             </div>
-            <div className="absolute left-[24px] bottom-[24px] max-w-[392px] rounded-[18px] bg-white/95 p-[20px]">
-              <div className="text-[16px] font-medium text-[#3F2B46]">
+            <div className="absolute left-[1.5rem] bottom-[1.5rem] max-w-[24.5rem] rounded-[1.125rem] bg-white/95 p-[1.25rem]">
+              <div className="text-[1rem] font-medium text-[#3F2B46]">
                 Вино и кофе убираются салфеткой
               </div>
-              <div className="mt-[8px] text-[12px] leading-[1.4] text-[#69576F]">
+              <div className="mt-[0.5rem] text-[0.75rem] leading-[1.4] text-[#69576F]">
                 Пятна не впитываются в ткань · до 75 000 циклов истирания.
               </div>
             </div>
           </div>
 
-          <div className="relative h-[460px] sm:h-[580px] rounded-[24px] overflow-hidden bg-[#3F2B46]">
+          <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46]">
             <img
               src="./images/v3/frame-detail.png"
               alt="Каркас из бука и фанеры 18 мм"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 h-[280px] bg-gradient-to-t from-[#150A19]/80 via-[#150A19]/35 to-transparent" />
-            <div className="absolute left-[28px] right-[28px] bottom-[34px] text-white">
-              <div className="text-[36px] font-medium leading-[1.18]">
+            <div className="absolute inset-x-0 bottom-0 h-[17.5rem] bg-gradient-to-t from-[#150A19]/80 via-[#150A19]/35 to-transparent" />
+            <div className="absolute left-[1.75rem] right-[1.75rem] bottom-[2.125rem] text-white">
+              <div className="text-[2.25rem] font-medium leading-[1.18]">
                 Каркас из бука
                 <br />и фанеры 18 мм
               </div>
-              <p className="mt-[16px] text-[16px] leading-[1.35] text-white/85 max-w-[260px]">
+              <p className="mt-[1rem] text-[1rem] leading-[1.35] text-white/85 max-w-[16.25rem]">
                 Держит ежедневную посадку и не расшатывается со временем.
               </p>
             </div>
@@ -989,7 +989,7 @@ export default function HomePage({
         </div>
 
         {/* 4 карточки фактов с цифрами */}
-        <div className="mt-[12px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+        <div className="mt-[0.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {[
             ['3 года', 'Гарантия по договору', 'На каркас и пошив каждого изделия.'],
             ['7+ лет', 'Срок службы в зале', 'При ежедневной посадке и уходе по инструкции.'],
@@ -998,14 +998,14 @@ export default function HomePage({
           ].map(([num, ttl, sub]) => (
             <div
               key={num}
-              className="rounded-[24px] bg-[#F6F4F9] p-[24px] min-h-[186px] flex flex-col justify-between"
+              className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] min-h-[11.625rem] flex flex-col justify-between"
             >
-              <div className="text-[36px] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
+              <div className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
                 {num}
               </div>
               <div className="mt-4">
-                <div className="text-[16px] font-medium text-[#3F2B46]">{ttl}</div>
-                <div className="mt-[8px] text-[12px] leading-[1.38] text-[#69576F]">
+                <div className="text-[1rem] font-medium text-[#3F2B46]">{ttl}</div>
+                <div className="mt-[0.5rem] text-[0.75rem] leading-[1.38] text-[#69576F]">
                   {sub}
                 </div>
               </div>
@@ -1017,68 +1017,68 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 06 · СОБСТВЕННОЕ ПРОИЗВОДСТВО                                   */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[10px] mt-[160px]">
-        <div className="text-center max-w-[680px] mx-auto">
-          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+        <div className="text-center max-w-[42.5rem] mx-auto">
+          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Собственное производство
           </h2>
-          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
+          <p className="mt-[0.875rem] text-[1rem] leading-[1.35] text-[#69576F]">
             Каркас, пошив и сборка в своём цеху. Поэтому за срок и качество отвечаем сами.
           </p>
         </div>
 
-        <div className="mt-[44px] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[10px]">
+        <div className="mt-[2.75rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
           {/* Видео из цеха */}
           <button
             type="button"
             onClick={() => setVideoOpen(true)}
-            className="group relative h-[440px] sm:h-[600px] rounded-[24px] overflow-hidden bg-[#3F2B46] text-left"
+            className="group relative h-[27.5rem] sm:h-[37.5rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46] text-left"
           >
             <img
               src="./images/v3/workshop-ceh.png"
               alt="Цех Dizio"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-[16.25rem] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
 
             {/* Круглая белая кнопка Play 84×84 */}
-            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[84px] h-[84px] rounded-full bg-white text-[#3F2B46] shadow-xl group-hover:scale-105 transition flex items-center justify-center">
-              <svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor">
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5.25rem] h-[5.25rem] rounded-full bg-white text-[#3F2B46] shadow-xl group-hover:scale-105 transition flex items-center justify-center">
+              <svg style={{ width: "1.375rem", height: "1.5rem" }} viewBox="0 0 22 24" fill="currentColor">
                 <path d="M4 2.8v18.4c0 1.1 1.2 1.8 2.2 1.2l14.2-9.2c.9-.6.9-1.9 0-2.4L6.2 1.6C5.2 1 4 1.7 4 2.8Z" />
               </svg>
             </span>
 
-            <div className="absolute left-[30px] bottom-[30px] max-w-[340px] text-[24px] font-medium leading-[1.28] text-white">
+            <div className="absolute left-[1.875rem] bottom-[1.875rem] max-w-[21.25rem] text-[1.5rem] font-medium leading-[1.28] text-white">
               Как мы собираем кресло от каркаса до обивки
             </div>
           </button>
 
           {/* Правая колонка: Массив бука + карточка срока от 14 дней */}
-          <div className="grid grid-rows-2 gap-[12px]">
-            <div className="relative h-[294px] rounded-[24px] overflow-hidden bg-[#F6F4F9]">
+          <div className="grid grid-rows-2 gap-[0.75rem]">
+            <div className="relative h-[18.375rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
               <img
                 src="./images/v3/beech-macro.png"
                 alt="Раскрой и каркас"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 h-[130px] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
-              <div className="absolute left-[28px] bottom-[26px] max-w-[260px] text-[24px] font-medium leading-[1.28] text-white">
+              <div className="absolute inset-x-0 bottom-0 h-[8.125rem] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
+              <div className="absolute left-[1.75rem] bottom-[1.625rem] max-w-[16.25rem] text-[1.5rem] font-medium leading-[1.28] text-white">
                 Раскрой и каркас делаем сами
               </div>
             </div>
 
-            <div className="h-[294px] rounded-[24px] bg-[#3F2B46] p-[24px] text-white flex flex-col justify-between">
+            <div className="h-[18.375rem] rounded-[1.5rem] bg-[#3F2B46] p-[1.5rem] text-white flex flex-col justify-between">
               <div>
-                <div className="text-[36px] font-medium leading-[1.2] tabular-nums">
+                <div className="text-[2.25rem] font-medium leading-[1.2] tabular-nums">
                   от 14 дней
                 </div>
-                <p className="mt-[14px] text-[16px] leading-[1.35] text-white/75 max-w-[360px]">
+                <p className="mt-[0.875rem] text-[1rem] leading-[1.35] text-white/75 max-w-[22.5rem]">
                   От подписания договора до отгрузки серийной партии из цеха.
                 </p>
               </div>
               <div>
-                <div className="h-[1px] w-full bg-white/15 mb-[18px]" />
-                <div className="text-[12px] text-white/90">
+                <div className="h-[1px] w-full bg-white/15 mb-[1.125rem]" />
+                <div className="text-[0.75rem] text-white/90">
                   Дату отгрузки фиксируем в договоре
                 </div>
               </div>
@@ -1087,7 +1087,7 @@ export default function HomePage({
         </div>
 
         {/* 3 швейцарские колонки внизу блока производства */}
-        <div className="mt-[36px] grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-10">
           {[
             [
               '01',
@@ -1105,10 +1105,10 @@ export default function HomePage({
               'Отправляем готовую мебель до вашего зала.',
             ],
           ].map(([n, ttl, txt]) => (
-            <div key={n} className="pt-[14px] border-t border-[#3F2B46]/[0.09]">
-              <div className="text-[12px] text-[#9C90A2] tabular-nums">{n}</div>
-              <div className="mt-[8px] text-[16px] font-medium text-[#3F2B46]">{ttl}</div>
-              <p className="mt-[6px] text-[12px] leading-[1.42] text-[#69576F] max-w-[300px]">
+            <div key={n} className="pt-[0.875rem] border-t border-[#3F2B46]/[0.09]">
+              <div className="text-[0.75rem] text-[#9C90A2] tabular-nums">{n}</div>
+              <div className="mt-[0.5rem] text-[1rem] font-medium text-[#3F2B46]">{ttl}</div>
+              <p className="mt-[0.375rem] text-[0.75rem] leading-[1.42] text-[#69576F] max-w-[18.75rem]">
                 {txt}
               </p>
             </div>
@@ -1121,20 +1121,20 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-designers"
-        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="rounded-[24px] bg-[#F6F4F9] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-[1fr_676px] gap-6 items-stretch">
+        <div className="rounded-[1.5rem] bg-[#F6F4F9] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-[1fr_42.25rem] gap-6 items-stretch">
           <div className="p-4 sm:p-9 flex flex-col justify-between">
             <div>
-              <h2 className="text-[36px] font-medium leading-[1.22] text-[#3F2B46]">
+              <h2 className="text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46]">
                 Комплектуйте проекты с Dizio
               </h2>
-              <p className="mt-[18px] text-[16px] leading-[1.36] text-[#69576F] max-w-[450px]">
+              <p className="mt-[1.125rem] text-[1rem] leading-[1.36] text-[#69576F] max-w-[28.125rem]">
                 Закрепляем проект за вами, платим вознаграждение и указываем ваше имя в каждом кейсе.
               </p>
 
               {/* 4 белые карточки выгод */}
-              <div className="mt-[32px] grid grid-cols-1 sm:grid-cols-2 gap-[12px] max-w-[612px]">
+              <div className="mt-[2rem] grid grid-cols-1 sm:grid-cols-2 gap-[0.75rem] max-w-[38.25rem]">
                 {[
                   ['10%', 'вознаграждение от суммы заказа'],
                   ['90 дней', 'защита вашего клиента в нашей базе'],
@@ -1143,18 +1143,18 @@ export default function HomePage({
                 ].map(([big, cap]) => (
                   <div
                     key={big}
-                    className="rounded-[20px] bg-white p-[20px] min-h-[126px] flex flex-col justify-between"
+                    className="rounded-[1.25rem] bg-white p-[1.25rem] min-h-[7.875rem] flex flex-col justify-between"
                   >
-                    <div className="text-[24px] font-medium text-[#3F2B46] tabular-nums">
+                    <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
                       {big}
                     </div>
-                    <div className="mt-3 text-[12px] text-[#69576F]">{cap}</div>
+                    <div className="mt-3 text-[0.75rem] text-[#69576F]">{cap}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-[28px] flex flex-wrap items-center gap-6">
+            <div className="mt-[1.75rem] flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() =>
@@ -1163,7 +1163,7 @@ export default function HomePage({
                     subtitle: 'Закрепим проект за вами, пришлём образцы тканей и 3D-библиотеку.',
                   })
                 }
-                className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+                className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
                 Условия для дизайнеров
               </button>
@@ -1172,15 +1172,15 @@ export default function HomePage({
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-[10px] text-[12px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                className="inline-flex items-center gap-[0.625rem] text-[0.75rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
               >
-                <TelegramPaperPlane className="w-[16px] h-[16px] text-[#6B3CF5]" />
+                <TelegramPaperPlane className="w-[1rem] h-[1rem] text-[#6B3CF5]" />
                 <span>Написать в Telegram</span>
               </a>
             </div>
           </div>
 
-          <div className="h-[380px] lg:h-[568px] rounded-[18px] overflow-hidden bg-white">
+          <div className="h-[23.75rem] lg:h-[35.5rem] rounded-[1.125rem] overflow-hidden bg-white">
             <img
               src="./images/interior-white-boucle-hall.jpg"
               alt="Интерьер с мебелью Dizio"
@@ -1195,17 +1195,17 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-sets"
-        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
         <div className="flex items-start justify-center gap-1.5">
-          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Готовые подборки
           </h2>
-          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">12</span>
+          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">12</span>
         </div>
 
         {/* Текстовые табы форматов заведений */}
-        <div className="mt-[26px] pb-[16px] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
+        <div className="mt-[1.625rem] pb-[1rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
           {setsTabs.map((t) => {
             const isAct = setsTab === t.id;
             return (
@@ -1213,7 +1213,7 @@ export default function HomePage({
                 key={t.id}
                 type="button"
                 onClick={() => setSetsTab(t.id)}
-                className={`relative py-1 text-[12px] transition ${
+                className={`relative py-1 text-[0.75rem] transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -1221,7 +1221,7 @@ export default function HomePage({
               >
                 <span>{t.label}</span>
                 {isAct && (
-                  <span className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#6B3CF5]" />
+                  <span className="absolute left-0 right-0 -bottom-[1.0625rem] h-[1.5px] bg-[#6B3CF5]" />
                 )}
               </button>
             );
@@ -1229,7 +1229,7 @@ export default function HomePage({
         </div>
 
         {/* По 2 крупные карточки подборок в ряд */}
-        <div className="mt-[30px] grid grid-cols-1 lg:grid-cols-2 gap-[12px]">
+        <div className="mt-[1.875rem] grid grid-cols-1 lg:grid-cols-2 gap-[0.75rem]">
           {filteredSets.map((set) => (
             <CuratedSetCard
               key={set.id}
@@ -1241,11 +1241,11 @@ export default function HomePage({
         </div>
 
         {setsTab === 'Все' && (
-          <div className="mt-[40px] flex justify-center">
+          <div className="mt-[2.5rem] flex justify-center">
             <button
               type="button"
               onClick={() => setShowAllSets((v) => !v)}
-              className="w-[256px] h-[52px] rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
+              className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
             >
               {showAllSets ? 'Свернуть подборки' : 'Показать ещё подборки'}
             </button>
@@ -1256,37 +1256,37 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 09 · КАК ПРОХОДИТ ЗАКАЗ (4 ШАГА С ИКОНКАМИ SOLAR LINEAR)        */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[10px] mt-[160px]">
-        <div className="text-center max-w-[740px] mx-auto">
-          <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+        <div className="text-center max-w-[46.25rem] mx-auto">
+          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Как проходит заказ
           </h2>
-          <p className="mt-[14px] text-[16px] leading-[1.35] text-[#69576F]">
+          <p className="mt-[0.875rem] text-[1rem] leading-[1.35] text-[#69576F]">
             Фиксируем дату отгрузки в договоре и присылаем фото готовой мебели из цеха перед отправкой.
           </p>
         </div>
 
-        <div className="mt-[40px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
+        <div className="mt-[2.5rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {ORDER_STEPS.map((step) => (
             <div
               key={step.num}
-              className="rounded-[24px] bg-[#F6F4F9] p-[24px] min-h-[278px] flex flex-col justify-between"
+              className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] min-h-[17.375rem] flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center shrink-0">
+                <span className="w-[2.75rem] h-[2.75rem] rounded-full bg-white flex items-center justify-center shrink-0">
                   <StepSolarIcon type={step.icon} />
                 </span>
-                <span className="h-[30px] rounded-full bg-white px-3.5 inline-flex items-center text-[12px] text-[#6B3CF5] tabular-nums">
+                <span className="h-[1.875rem] rounded-full bg-white px-3.5 inline-flex items-center text-[0.75rem] text-[#6B3CF5] tabular-nums">
                   {step.time}
                 </span>
               </div>
 
               <div className="mt-6">
-                <div className="text-[12px] text-[#9C90A2] tabular-nums">{step.num}</div>
-                <h3 className="mt-[8px] text-[24px] font-medium leading-[1.24] text-[#3F2B46]">
+                <div className="text-[0.75rem] text-[#9C90A2] tabular-nums">{step.num}</div>
+                <h3 className="mt-[0.5rem] text-[1.5rem] font-medium leading-[1.24] text-[#3F2B46]">
                   {step.title}
                 </h3>
-                <p className="mt-[14px] text-[12px] leading-[1.42] text-[#69576F]">
+                <p className="mt-[0.875rem] text-[0.75rem] leading-[1.42] text-[#69576F]">
                   {step.desc}
                 </p>
               </div>
@@ -1300,16 +1300,16 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-faq"
-        className="dizio-container px-[10px] mt-[160px] scroll-mt-24"
+        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_456px] gap-7 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_28.5rem] gap-7 items-start">
           {/* Левая колонка: 6 вопросов */}
           <div>
-            <h2 className="text-[36px] font-medium leading-[1.32] text-[#3F2B46]">
+            <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
               Частые вопросы
             </h2>
 
-            <div className="mt-[28px]">
+            <div className="mt-[1.75rem]">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -1317,7 +1317,7 @@ export default function HomePage({
                     key={faq.num}
                     className={
                       isOpen
-                        ? 'rounded-[20px] bg-[#F6F4F9] p-[22px] mb-2'
+                        ? 'rounded-[1.25rem] bg-[#F6F4F9] p-[1.375rem] mb-2'
                         : 'border-b border-[#3F2B46]/[0.09]'
                     }
                   >
@@ -1325,24 +1325,24 @@ export default function HomePage({
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       className={`w-full flex items-center justify-between gap-4 text-left ${
-                        isOpen ? '' : 'py-[20px] px-[22px]'
+                        isOpen ? '' : 'py-[1.25rem] px-[1.375rem]'
                       }`}
                     >
-                      <div className="flex items-baseline gap-[22px]">
+                      <div className="flex items-baseline gap-[1.375rem]">
                         <span
-                          className={`text-[12px] tabular-nums shrink-0 ${
+                          className={`text-[0.75rem] tabular-nums shrink-0 ${
                             isOpen ? 'font-medium text-[#6B3CF5]' : 'text-[#9C90A2]'
                           }`}
                         >
                           {faq.num}
                         </span>
-                        <span className="text-[16px] font-medium leading-[1.35] text-[#3F2B46]">
+                        <span className="text-[1rem] font-medium leading-[1.35] text-[#3F2B46]">
                           {faq.q}
                         </span>
                       </div>
 
                       <span
-                        className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] shrink-0 transition ${
+                        className={`w-[2rem] h-[2rem] rounded-full flex items-center justify-center text-[1rem] shrink-0 transition ${
                           isOpen
                             ? 'bg-white text-[#3F2B46]'
                             : 'bg-[#F6F4F9] text-[#3F2B46]'
@@ -1353,7 +1353,7 @@ export default function HomePage({
                     </button>
 
                     {isOpen && (
-                      <p className="mt-[14px] pl-[38px] pr-8 text-[12px] leading-[1.48] text-[#69576F]">
+                      <p className="mt-[0.875rem] pl-[2.375rem] pr-8 text-[0.75rem] leading-[1.48] text-[#69576F]">
                         {faq.a}
                       </p>
                     )}
@@ -1364,39 +1364,39 @@ export default function HomePage({
           </div>
 
           {/* Правая колонка: Карточка Максима + простая форма с пунктирной дропзоной */}
-          <div className="rounded-[24px] bg-[#F6F4F9] p-[24px]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem]">
             {/* Карточка Максима */}
-            <div className="rounded-[20px] bg-[#3F2B46] p-[20px] text-white">
+            <div className="rounded-[1.25rem] bg-[#3F2B46] p-[1.25rem] text-white">
               <div className="flex items-center gap-3.5">
-                <span className="w-[44px] h-[44px] rounded-full bg-white/15 flex items-center justify-center text-[16px] font-medium shrink-0">
+                <span className="w-[2.75rem] h-[2.75rem] rounded-full bg-white/15 flex items-center justify-center text-[1rem] font-medium shrink-0">
                   {MANAGER_PROFILE.avatarInitials}
                 </span>
                 <div>
-                  <div className="text-[16px] font-medium leading-[1.3]">
+                  <div className="text-[1rem] font-medium leading-[1.3]">
                     {MANAGER_PROFILE.fullName}
                   </div>
-                  <div className="mt-0.5 text-[12px] text-[#D3CED6]">
+                  <div className="mt-0.5 text-[0.75rem] text-[#D3CED6]">
                     {MANAGER_PROFILE.hours}
                   </div>
                 </div>
               </div>
 
-              <p className="mt-[14px] text-[12px] leading-[1.42] text-[#D3CED6]">
+              <p className="mt-[0.875rem] text-[0.75rem] leading-[1.42] text-[#D3CED6]">
                 Помогу подобрать мебель под зал, пришлю образцы тканей и посчитаю заказ.
               </p>
 
-              <div className="mt-[16px] flex flex-wrap items-center gap-2.5">
+              <div className="mt-[1rem] flex flex-wrap items-center gap-2.5">
                 <a
                   href={MANAGER_PROFILE.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="h-[36px] rounded-full bg-[#6B3CF5] px-5 inline-flex items-center justify-center text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  className="h-[2.25rem] rounded-full bg-[#6B3CF5] px-5 inline-flex items-center justify-center text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
                 >
                   Написать в Telegram
                 </a>
                 <a
                   href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                  className="h-[36px] rounded-full bg-white/14 px-4 inline-flex items-center justify-center text-[12px] text-white hover:bg-white/20 transition tabular-nums"
+                  className="h-[2.25rem] rounded-full bg-white/14 px-4 inline-flex items-center justify-center text-[0.75rem] text-white hover:bg-white/20 transition tabular-nums"
                 >
                   {MANAGER_PROFILE.phone}
                 </a>
@@ -1404,13 +1404,13 @@ export default function HomePage({
             </div>
 
             {/* Простая форма (2 поля + пунктирная загрузка файла) */}
-            <div className="mt-[16px] rounded-[20px] bg-white p-[22px]">
+            <div className="mt-[1rem] rounded-[1.25rem] bg-white p-[1.375rem]">
               {leadSent ? (
                 <div className="py-6 text-center">
-                  <div className="text-[24px] font-medium text-[#3F2B46]">
+                  <div className="text-[1.5rem] font-medium text-[#3F2B46]">
                     Заявка принята
                   </div>
-                  <p className="mt-2 text-[12px] leading-[1.45] text-[#69576F]">
+                  <p className="mt-2 text-[0.75rem] leading-[1.45] text-[#69576F]">
                     Менеджер {MANAGER_PROFILE.name} свяжется с вами по номеру{' '}
                     <span className="font-medium text-[#3F2B46]">{leadPhone}</span>.
                   </p>
@@ -1422,14 +1422,14 @@ export default function HomePage({
                       setLeadPhone('');
                       setLeadFile(null);
                     }}
-                    className="mt-5 text-[12px] font-medium text-[#6B3CF5] hover:underline"
+                    className="mt-5 text-[0.75rem] font-medium text-[#6B3CF5] hover:underline"
                   >
                     Отправить ещё один запрос
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleLeadSubmit}>
-                  <h3 className="text-[24px] font-medium leading-[1.25] text-[#3F2B46]">
+                  <h3 className="text-[1.5rem] font-medium leading-[1.25] text-[#3F2B46]">
                     Оставить телефон для расчёта
                   </h3>
 
@@ -1439,7 +1439,7 @@ export default function HomePage({
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
                     placeholder="Ваше имя"
-                    className="mt-[16px] h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                    className="mt-[1rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
                   />
 
                   <input
@@ -1448,7 +1448,7 @@ export default function HomePage({
                     value={leadPhone}
                     onChange={(e) => setLeadPhone(e.target.value)}
                     placeholder="+7 (___) ___-__-__"
-                    className="mt-[12px] h-[46px] w-full rounded-[14px] bg-[#F6F4F9] px-4 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                    className="mt-[0.75rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
                   />
 
                   {/* Пунктирная дропзона со скрепкой */}
@@ -1461,11 +1461,9 @@ export default function HomePage({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="mt-[12px] h-[46px] w-full rounded-[14px] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[12px] text-[#3F2B46] transition flex items-center justify-center gap-2"
+                    className="mt-[0.75rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[0.75rem] text-[#3F2B46] transition flex items-center justify-center gap-2"
                   >
-                    <svg
-                      width="15"
-                      height="15"
+                    <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="#6B3CF5"
@@ -1482,7 +1480,7 @@ export default function HomePage({
                     </span>
                   </button>
 
-                  <label className="mt-[16px] flex items-center gap-2.5 cursor-pointer select-none">
+                  <label className="mt-[1rem] flex items-center gap-2.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={leadAgreed}
@@ -1490,20 +1488,20 @@ export default function HomePage({
                       className="sr-only"
                     />
                     <span
-                      className={`w-[16px] h-[16px] rounded-[4px] flex items-center justify-center text-[11px] text-white transition ${
+                      className={`w-[1rem] h-[1rem] rounded-[0.25rem] flex items-center justify-center text-[0.6875rem] text-white transition ${
                         leadAgreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
                       }`}
                     >
                       {leadAgreed ? '✓' : ''}
                     </span>
-                    <span className="text-[12px] text-[#69576F]">
+                    <span className="text-[0.75rem] text-[#69576F]">
                       Согласен на обработку персональных данных
                     </span>
                   </label>
 
                   <button
                     type="submit"
-                    className="mt-[18px] h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                    className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
                   >
                     Отправить
                   </button>
@@ -1522,10 +1520,10 @@ export default function HomePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[880px] rounded-[24px] bg-[#150A19] p-4 text-white animate-fade-up"
+            className="w-full max-w-[55rem] rounded-[1.5rem] bg-[#150A19] p-4 text-white animate-fade-up"
           >
             <div className="flex items-center justify-between px-2 pb-3">
-              <span className="text-[16px] font-medium">
+              <span className="text-[1rem] font-medium">
                 Производство Dizio · от каркаса из бука и фанеры до проверки ОТК
               </span>
               <button
@@ -1537,17 +1535,17 @@ export default function HomePage({
                 ✕
               </button>
             </div>
-            <div className="relative h-[460px] rounded-[18px] overflow-hidden">
+            <div className="relative h-[28.75rem] rounded-[1.125rem] overflow-hidden">
               <img
                 src="./images/v3/workshop-ceh.png"
                 alt="Цех Dizio"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-[#150A19]/35 flex flex-col items-center justify-center text-center p-6">
-                <div className="rounded-full bg-white/95 px-5 py-2 text-[12px] font-medium text-[#3F2B46]">
+                <div className="rounded-full bg-white/95 px-5 py-2 text-[0.75rem] font-medium text-[#3F2B46]">
                   Слот под живое видео с производства Dizio (30–45 сек)
                 </div>
-                <p className="mt-3 max-w-[440px] text-[12px] text-white/85">
+                <p className="mt-3 max-w-[27.5rem] text-[0.75rem] text-white/85">
                   Раскрой фанеры 18 мм и массива бука, пошив обивки Easy Clean, сборка и личная подпись мастера ОТК на бирке.
                 </p>
               </div>

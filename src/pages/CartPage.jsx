@@ -115,9 +115,9 @@ export default function CartPage({
   const fmtM3 = summary.totalM3.toFixed(1).replace('.', ',');
 
   return (
-    <div className="dizio-container px-[10px] pt-8 pb-8 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-8 pb-8 animate-fade-up">
       {/* Хлебные крошки */}
-      <div className="px-3 text-[12px] text-[#9C90A2]">
+      <div className="px-3 text-[0.75rem] text-[#9C90A2]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
@@ -139,11 +139,11 @@ export default function CartPage({
       {/* Заголовок Корзина + счётчик + Очистить */}
       <div className="mt-3 px-3 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-baseline gap-4">
-          <h1 className="text-[36px] font-medium leading-[1.2] text-[#3F2B46]">
+          <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
             Корзина
           </h1>
           {summary.totalUnits > 0 && (
-            <span className="text-[16px] text-[#9C90A2] tabular-nums">
+            <span className="text-[1rem] text-[#9C90A2] tabular-nums">
               {summary.totalUnits}&nbsp;шт.
             </span>
           )}
@@ -153,7 +153,7 @@ export default function CartPage({
           <button
             type="button"
             onClick={onClearCart}
-            className="h-[42px] rounded-full bg-[#F6F4F9] px-7 text-[12px] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+            className="h-[2.625rem] rounded-full bg-[#F6F4F9] px-7 text-[0.75rem] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition"
           >
             Очистить
           </button>
@@ -162,16 +162,16 @@ export default function CartPage({
 
       {submittedOrder ? (
         <div className="mt-7">
-          <div className="rounded-[24px] bg-[#F6F4F9] p-8 sm:p-10 max-w-[760px]">
-            <span className="inline-flex h-[30px] items-center rounded-full bg-white px-4 text-[12px] font-medium text-[#6B3CF5]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-8 sm:p-10 max-w-[47.5rem]">
+            <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-4 text-[0.75rem] font-medium text-[#6B3CF5]">
               Заявка № {submittedOrder.code} отправлена
             </span>
 
-            <h2 className="mt-4 text-[24px] font-medium leading-[1.3] text-[#3F2B46]">
+            <h2 className="mt-4 text-[1.5rem] font-medium leading-[1.3] text-[#3F2B46]">
               Спасибо, {submittedOrder.clientName}. Менеджер {MANAGER_PROFILE.name} уже получил ваш заказ
             </h2>
 
-            <p className="mt-2.5 text-[16px] leading-[1.45] text-[#69576F]">
+            <p className="mt-2.5 text-[1rem] leading-[1.45] text-[#69576F]">
               Проверим наличие на складе и свяжемся по номеру{' '}
               <span className="font-medium text-[#3F2B46]">
                 {submittedOrder.clientPhone}
@@ -183,7 +183,7 @@ export default function CartPage({
               <button
                 type="button"
                 onClick={() => setShowPdfModal(true)}
-                className="h-[52px] rounded-full bg-[#3F2B46] px-7 text-[12px] font-medium text-white hover:bg-[#2c1d31] transition"
+                className="h-[3.25rem] rounded-full bg-[#3F2B46] px-7 text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition"
               >
                 Сохранить корзину в PDF с картинками
               </button>
@@ -191,14 +191,14 @@ export default function CartPage({
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="h-[52px] rounded-full bg-white px-6 inline-flex items-center text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[3.25rem] rounded-full bg-white px-6 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Написать в Telegram ↗
               </a>
               <button
                 type="button"
                 onClick={() => setSubmittedOrder(null)}
-                className="px-3 text-[12px] font-medium text-[#6B3CF5] hover:underline"
+                className="px-3 text-[0.75rem] font-medium text-[#6B3CF5] hover:underline"
               >
                 Вернуться к списку
               </button>
@@ -207,25 +207,25 @@ export default function CartPage({
         </div>
       ) : enrichedRows.length === 0 ? (
         <div className="mt-7">
-          <div className="rounded-[24px] bg-[#F6F4F9] p-12 text-center">
-            <h2 className="text-[24px] font-medium text-[#3F2B46]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-12 text-center">
+            <h2 className="text-[1.5rem] font-medium text-[#3F2B46]">
               В корзине пока пусто
             </h2>
-            <p className="mt-2 text-[16px] text-[#69576F] max-w-[480px] mx-auto">
+            <p className="mt-2 text-[1rem] text-[#69576F] max-w-[30rem] mx-auto">
               Добавьте модели из каталога или выберите одну из готовых подборок зала на главной странице.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="w-[256px] h-[52px] rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
               >
                 Перейти в каталог
               </button>
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="h-[52px] rounded-full bg-white px-7 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[3.25rem] rounded-full bg-white px-7 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Загрузить пример на 36 шт.
               </button>
@@ -233,9 +233,9 @@ export default function CartPage({
           </div>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_416px] gap-[20px] items-start">
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-[1.25rem] items-start">
           {/* Левая колонка: строки корзины */}
-          <div className="space-y-[12px]">
+          <div className="space-y-[0.75rem]">
             {enrichedRows.map((row) => {
               const tierText =
                 row.product.specType === 'table'
@@ -246,21 +246,21 @@ export default function CartPage({
               return (
                 <div
                   key={`${row.product.id}-${row.idx}`}
-                  className="rounded-[24px] bg-white p-[18px] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="rounded-[1.5rem] bg-white p-[1.125rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   {/* Фото + Название и обивка */}
-                  <div className="flex items-center gap-[18px] min-w-0 flex-1">
+                  <div className="flex items-center gap-[1.125rem] min-w-0 flex-1">
                     <button
                       type="button"
                       onClick={() =>
                         onNavigate({ page: 'product', productId: row.product.id })
                       }
-                      className="w-[86px] h-[86px] rounded-[18px] bg-[#F7F5F3] overflow-hidden flex items-center justify-center shrink-0"
+                      className="w-[5.375rem] h-[5.375rem] rounded-[1.125rem] bg-[#F7F5F3] overflow-hidden flex items-center justify-center shrink-0"
                     >
                       <img
                         src={row.product.fitImage || row.product.image}
                         alt={row.product.name}
-                        className="w-[68px] h-[68px] object-contain"
+                        className="w-[4.25rem] h-[4.25rem] object-contain"
                       />
                     </button>
 
@@ -270,11 +270,11 @@ export default function CartPage({
                         onClick={() =>
                           onNavigate({ page: 'product', productId: row.product.id })
                         }
-                        className="text-[16px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate block"
+                        className="text-[1rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate block"
                       >
                         {row.product.name}
                       </button>
-                      <div className="mt-[6px] text-[12px] text-[#69576F] truncate">
+                      <div className="mt-[0.375rem] text-[0.75rem] text-[#69576F] truncate">
                         {row.swatchName} · {tierText} · {wStr}&nbsp;кг
                       </div>
                     </div>
@@ -283,7 +283,7 @@ export default function CartPage({
                   {/* Правая часть строки: степпер с кругами 36×36 + цена + ровный круг удаления 36×36 */}
                   <div className="flex items-center justify-between sm:justify-end gap-6">
                     {/* Степпер 132 × 44 */}
-                    <div className="h-[44px] w-[132px] rounded-full bg-[#F6F4F9] p-[4px] flex items-center justify-between shrink-0">
+                    <div className="h-[2.75rem] w-[8.25rem] rounded-full bg-[#F6F4F9] p-[0.25rem] flex items-center justify-between shrink-0">
                       <button
                         type="button"
                         onClick={() => {
@@ -294,11 +294,11 @@ export default function CartPage({
                           }
                         }}
                         aria-label="Убавить 1 шт."
-                        className="w-[36px] h-[36px] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
+                        className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
                       >
                         −
                       </button>
-                      <span className="text-[12px] font-medium text-[#3F2B46] tabular-nums">
+                      <span className="text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
                         {row.qty}
                       </span>
                       <button
@@ -307,18 +307,18 @@ export default function CartPage({
                           onUpdateCartItem(row.idx, { qty: row.qty + 1 })
                         }
                         aria-label="Добавить 1 шт."
-                        className="w-[36px] h-[36px] rounded-full bg-white text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
+                        className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
                       >
                         +
                       </button>
                     </div>
 
                     {/* Сумма и цена за шт. */}
-                    <div className="text-right min-w-[116px]">
-                      <div className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
+                    <div className="text-right min-w-[7.25rem]">
+                      <div className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
                         {formatRub(row.lineTotal)}
                       </div>
-                      <div className="mt-0.5 text-[12px] text-[#9C90A2] tabular-nums">
+                      <div className="mt-0.5 text-[0.75rem] text-[#9C90A2] tabular-nums">
                         {formatRub(row.unitPrice)} / шт.
                       </div>
                     </div>
@@ -328,11 +328,9 @@ export default function CartPage({
                       type="button"
                       onClick={() => onRemoveCartItem(row.idx)}
                       aria-label="Удалить позицию"
-                      className="w-[36px] h-[36px] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center shrink-0"
+                      className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center shrink-0"
                     >
-                      <svg
-                        width="12"
-                        height="12"
+                      <svg style={{ width: "0.75rem", height: "0.75rem" }}
                         viewBox="0 0 12 12"
                         fill="none"
                         stroke="currentColor"
@@ -349,11 +347,11 @@ export default function CartPage({
           </div>
 
           {/* Правая колонка: Ваш заказ (по макету 1470:567) */}
-          <div className="rounded-[24px] bg-[#F6F4F9] p-[20px]">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.25rem]">
             <div className="px-1">
-              <div className="text-[16px] font-medium text-[#3F2B46]">Ваш заказ</div>
+              <div className="text-[1rem] font-medium text-[#3F2B46]">Ваш заказ</div>
 
-              <div className="mt-4 space-y-2.5 text-[12px]">
+              <div className="mt-4 space-y-2.5 text-[0.75rem]">
                 <div className="flex justify-between gap-3">
                   <span className="text-[#69576F]">
                     Товары ({summary.totalUnits}&nbsp;шт.)
@@ -386,8 +384,8 @@ export default function CartPage({
               <div className="my-4 h-[1px] w-full bg-[#3F2B46]/[0.09]" />
 
               <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[16px] font-medium text-[#3F2B46]">Итого</span>
-                <span className="text-[24px] font-medium text-[#3F2B46] tabular-nums">
+                <span className="text-[1rem] font-medium text-[#3F2B46]">Итого</span>
+                <span className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
                   {formatRub(summary.totalRub)}
                 </span>
               </div>
@@ -396,9 +394,9 @@ export default function CartPage({
             {/* Белая форма отправки менеджеру */}
             <form
               onSubmit={handleSubmit}
-              className="mt-5 rounded-[20px] bg-white p-[20px]"
+              className="mt-5 rounded-[1.25rem] bg-white p-[1.25rem]"
             >
-              <div className="text-[12px] font-medium text-[#3F2B46]">
+              <div className="text-[0.75rem] font-medium text-[#3F2B46]">
                 Отправить на расчёт и счёт
               </div>
 
@@ -408,7 +406,7 @@ export default function CartPage({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Ваше имя"
-                className="mt-3.5 h-[42px] w-full rounded-[12px] bg-[#F6F4F9] px-3.5 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                className="mt-3.5 h-[2.625rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
               />
 
               <input
@@ -417,12 +415,12 @@ export default function CartPage({
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
                 placeholder="+7 (___) ___-__-__"
-                className="mt-2.5 h-[42px] w-full rounded-[12px] bg-[#F6F4F9] px-3.5 text-[12px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                className="mt-2.5 h-[2.625rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
               />
 
               <button
                 type="submit"
-                className="mt-4 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                className="mt-4 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
               >
                 Отправить заказ менеджеру
               </button>
@@ -432,7 +430,7 @@ export default function CartPage({
             <button
               type="button"
               onClick={() => setShowPdfModal(true)}
-              className="mt-3 h-[46px] w-full rounded-full bg-white text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              className="mt-3 h-[2.875rem] w-full rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
             >
               Сохранить корзину в PDF с картинками
             </button>
@@ -448,16 +446,16 @@ export default function CartPage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[872px] rounded-[24px] bg-white p-7 shadow-2xl animate-fade-up"
+            className="w-full max-w-[54.5rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F0EDF1]">
               <div className="flex items-center gap-4">
                 <img
                   src="./images/dizio-logo-dark.svg"
                   alt="DIZIO"
-                  className="h-[19px] w-auto"
+                  className="h-[1.1875rem] w-auto"
                 />
-                <span className="text-[12px] text-[#69576F]">
+                <span className="text-[0.75rem] text-[#69576F]">
                   Предварительная комплектация с фотографиями
                 </span>
               </div>
@@ -466,7 +464,7 @@ export default function CartPage({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="h-[36px] rounded-full bg-[#6B3CF5] px-5 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  className="h-[2.25rem] rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
                 >
                   ↓ Скачать PDF
                 </button>
@@ -474,11 +472,9 @@ export default function CartPage({
                   type="button"
                   onClick={() => setShowPdfModal(false)}
                   aria-label="Закрыть"
-                  className="w-[32px] h-[32px] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                  className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
                 >
-                  <svg
-                    width="11"
-                    height="11"
+                  <svg style={{ width: "0.6875rem", height: "0.6875rem" }}
                     viewBox="0 0 12 12"
                     fill="none"
                     stroke="currentColor"
@@ -491,35 +487,35 @@ export default function CartPage({
               </div>
             </div>
 
-            <div className="mt-4 space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <div className="mt-4 space-y-2.5 max-h-[26.25rem] overflow-y-auto pr-1">
               {enrichedRows.map((row) => (
                 <div
                   key={`pdf-${row.product.id}-${row.idx}`}
-                  className="rounded-[16px] bg-[#FAF9FC] p-3 flex items-center justify-between gap-4"
+                  className="rounded-[1rem] bg-[#FAF9FC] p-3 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-[54px] h-[54px] rounded-[12px] bg-[#F7F5F3] flex items-center justify-center shrink-0">
+                    <div className="w-[3.375rem] h-[3.375rem] rounded-[0.75rem] bg-[#F7F5F3] flex items-center justify-center shrink-0">
                       <img
                         src={row.product.fitImage || row.product.image}
                         alt={row.product.name}
-                        className="w-[44px] h-[44px] object-contain"
+                        className="w-[2.75rem] h-[2.75rem] object-contain"
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[16px] font-medium text-[#3F2B46] truncate">
+                      <div className="text-[1rem] font-medium text-[#3F2B46] truncate">
                         {row.product.name}
                       </div>
-                      <div className="text-[12px] text-[#69576F] truncate">
+                      <div className="text-[0.75rem] text-[#69576F] truncate">
                         {row.swatchName} · {row.product.dims}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-6 shrink-0 tabular-nums">
-                    <span className="text-[12px] text-[#69576F]">
+                    <span className="text-[0.75rem] text-[#69576F]">
                       {row.qty}&nbsp;шт. × {formatRub(row.unitPrice)}
                     </span>
-                    <span className="text-[16px] font-medium text-[#3F2B46] min-w-[104px] text-right">
+                    <span className="text-[1rem] font-medium text-[#3F2B46] min-w-[6.5rem] text-right">
                       {formatRub(row.lineTotal)}
                     </span>
                   </div>
@@ -528,11 +524,11 @@ export default function CartPage({
             </div>
 
             <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
-              <span className="text-[12px] text-[#69576F]">
+              <span className="text-[0.75rem] text-[#69576F]">
                 {MANAGER_PROFILE.name} · {MANAGER_PROFILE.phone} ·{' '}
                 {MANAGER_PROFILE.email}
               </span>
-              <span className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
+              <span className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
                 Итого с НДС 20%: {formatRub(summary.totalRub)} ({summary.totalUnits}
                 &nbsp;шт., {fmtKg}&nbsp;кг)
               </span>

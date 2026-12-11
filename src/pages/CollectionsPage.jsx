@@ -248,7 +248,7 @@ export default function CollectionsPage({
     <div className="dizio-container pt-6 pb-14 animate-fade-up">
       {/* Breadcrumbs & Page Title */}
       <div className="px-6">
-        <div className="text-[11px] text-[#9C90A2]">
+        <div className="text-[0.6875rem] text-[#9C90A2]">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
@@ -261,22 +261,22 @@ export default function CollectionsPage({
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[11px] font-medium tracking-[0.04em] text-[#6B3CF5]">
+            <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#6B3CF5]">
               КОМПЛЕКТАЦИЯ ЗАЛА В ОДИН КЛИК · СОГЛАСОВАННЫЕ ВЫСОТЫ СТОЛОВ И ПОСАДКИ
             </div>
-            <h1 className="mt-1.5 text-[38px] font-medium tracking-[-0.02em] text-[#3F2B46]">
+            <h1 className="mt-1.5 text-[2.375rem] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Готовые подборки под ключ
             </h1>
           </div>
 
-          <p className="max-w-[490px] text-[13px] leading-[1.48] text-[#69576F]">
+          <p className="max-w-[30.625rem] text-[0.8125rem] leading-[1.48] text-[#69576F]">
             Проверенные комплекты стульев, кресел, диванов и столов Dizio под типовые площади заведений. Добавьте всю подборку в корзину одним нажатием и скорректируйте точное число мест перед отправкой менеджеру.
           </p>
         </div>
 
         {/* Filter Tabs */}
         <div className="mt-8 pb-4 hairline-b flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-[13px]">
+          <div className="flex flex-wrap items-center gap-6 text-[0.8125rem]">
             {COLLECTION_TABS.map((tab) => (
               <button
                 key={tab}
@@ -293,14 +293,14 @@ export default function CollectionsPage({
             ))}
           </div>
 
-          <span className="text-[12px] text-[#9C90A2]">
+          <span className="text-[0.75rem] text-[#9C90A2]">
             Все цены включают НДС 20% и коммерческую гарантию 36 месяцев
           </span>
         </div>
       </div>
 
       {/* Venue Packages List */}
-      <div className="mt-6 px-[10px] space-y-6">
+      <div className="mt-6 px-[0.625rem] space-y-6">
         {visibleCollections.map((col) => {
           const selectedCat = tierByCol[col.id] || col.defaultFabricCat;
           const resolvedRows = col.items
@@ -324,35 +324,35 @@ export default function CollectionsPage({
           return (
             <article
               key={col.id}
-              className="rounded-[24px] bg-[#F6F4F9] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-8"
+              className="rounded-[1.5rem] bg-[#F6F4F9] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-8"
             >
               {/* Left Column: Interior Photo & Venue Metrics */}
               <div className="flex flex-col justify-between gap-5">
                 <div>
-                  <div className="relative h-[290px] w-full rounded-[18px] overflow-hidden bg-white">
+                  <div className="relative h-[18.125rem] w-full rounded-[1.125rem] overflow-hidden bg-white">
                     <img
                       src={col.image}
                       alt={col.title}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3.5 py-1 text-[10px] font-medium tracking-[0.04em] text-[#3F2B46]">
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3.5 py-1 text-[0.625rem] font-medium tracking-[0.04em] text-[#3F2B46]">
                       {col.badge}
                     </span>
-                    <span className="absolute right-3.5 bottom-3.5 rounded-full bg-[#150A19]/78 backdrop-blur px-3.5 py-1 text-[11px] font-medium text-white tabular-nums">
+                    <span className="absolute right-3.5 bottom-3.5 rounded-full bg-[#150A19]/78 backdrop-blur px-3.5 py-1 text-[0.6875rem] font-medium text-white tabular-nums">
                       ~{formatRub(perSeatRub)} / посадочное место
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-[22px] font-medium leading-[1.25] text-[#3F2B46]">
+                  <h2 className="mt-4 text-[1.375rem] font-medium leading-[1.25] text-[#3F2B46]">
                     {col.title}
                   </h2>
-                  <p className="mt-2 text-[13px] leading-[1.48] text-[#69576F]">
+                  <p className="mt-2 text-[0.8125rem] leading-[1.48] text-[#69576F]">
                     {col.desc}
                   </p>
                 </div>
 
                 {/* 4 Venue KPIs */}
-                <div className="rounded-[18px] bg-white p-4 grid grid-cols-2 gap-y-3 gap-x-4 text-[12px]">
+                <div className="rounded-[1.125rem] bg-white p-4 grid grid-cols-2 gap-y-3 gap-x-4 text-[0.75rem]">
                   <div>
                     <div className="text-[#9C90A2]">Посадка зала</div>
                     <div className="font-medium text-[#3F2B46] mt-0.5 tabular-nums">
@@ -381,7 +381,7 @@ export default function CollectionsPage({
                 <div>
                   {/* Fabric Tier Switcher */}
                   <div className="pb-4 hairline-b flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] font-medium tracking-[0.04em] text-[#9C90A2]">
+                    <span className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
                       СОСТАВ КОМПЛЕКТА ({totalPieces} ПРЕДМЕТОВ)
                     </span>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -392,7 +392,7 @@ export default function CollectionsPage({
                           onClick={() =>
                             setTierByCol((prev) => ({ ...prev, [col.id]: catNum }))
                           }
-                          className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                          className={`rounded-full px-3 py-1 text-[0.6875rem] font-medium transition ${
                             selectedCat === catNum
                               ? 'bg-[#3F2B46] text-white'
                               : 'bg-white text-[#69576F] hover:text-[#3F2B46]'
@@ -404,7 +404,7 @@ export default function CollectionsPage({
                     </div>
                   </div>
 
-                  <div className="mt-2 text-[11px] text-[#69576F]">
+                  <div className="mt-2 text-[0.6875rem] text-[#69576F]">
                     Расчёт в обивке: <span className="font-medium text-[#3F2B46]">{FABRIC_TIER_LABELS[selectedCat]}</span>
                   </div>
 
@@ -422,23 +422,23 @@ export default function CollectionsPage({
                             onNavigate({ page: 'product', productId: row.prod.id });
                           }
                         }}
-                        className="group rounded-[16px] bg-white p-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF9FC] transition"
+                        className="group rounded-[1rem] bg-white p-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF9FC] transition"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
                           <img
                             src={row.prod.image}
                             alt={row.prod.name}
-                            className="w-14 h-14 object-contain shrink-0 bg-[#F6F4F9] rounded-[12px] p-1.5"
+                            className="w-14 h-14 object-contain shrink-0 bg-[#F6F4F9] rounded-[0.75rem] p-1.5"
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-[14px] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
+                              <span className="text-[0.875rem] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
                                 {row.prod.name}
                               </span>
-                              <span className="text-[11px] text-[#9C90A2]">{row.prod.sku}</span>
+                              <span className="text-[0.6875rem] text-[#9C90A2]">{row.prod.sku}</span>
                             </div>
-                            <div className="text-[12px] text-[#69576F] truncate">{row.role}</div>
-                            <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#9C90A2]">
+                            <div className="text-[0.75rem] text-[#69576F] truncate">{row.role}</div>
+                            <div className="mt-0.5 flex items-center gap-1.5 text-[0.6875rem] text-[#9C90A2]">
                               <span
                                 className="w-2.5 h-2.5 rounded-full shrink-0"
                                 style={{ backgroundColor: row.swatchHex }}
@@ -450,10 +450,10 @@ export default function CollectionsPage({
 
                         <div className="flex items-center gap-6 shrink-0 ml-auto tabular-nums">
                           <div className="text-right">
-                            <div className="text-[12px] text-[#9C90A2]">
+                            <div className="text-[0.75rem] text-[#9C90A2]">
                               {row.qty} шт. × {formatRub(row.unitPrice)}
                             </div>
-                            <div className="text-[14px] font-medium text-[#3F2B46]">
+                            <div className="text-[0.875rem] font-medium text-[#3F2B46]">
                               {formatRub(row.lineTotal)}
                             </div>
                           </div>
@@ -467,10 +467,10 @@ export default function CollectionsPage({
                 {/* Package Total & 1-Click Add Whole Set to Cart */}
                 <div className="mt-6 pt-5 hairline-t flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <div className="text-[11px] text-[#9C90A2]">
+                    <div className="text-[0.6875rem] text-[#9C90A2]">
                       Итого комплект на {col.seats} места с НДС 20%
                     </div>
-                    <div className="text-[26px] font-semibold text-[#3F2B46] tabular-nums">
+                    <div className="text-[1.625rem] font-semibold text-[#3F2B46] tabular-nums">
                       {formatRub(totalRub)}
                     </div>
                   </div>
@@ -483,7 +483,7 @@ export default function CollectionsPage({
                           context: `Адаптация готовой подборки «${col.tab}» (${formatRub(totalRub)}) под план зала`,
                         })
                       }
-                      className="rounded-full bg-white px-5 py-3.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center gap-1.5"
+                      className="rounded-full bg-white px-5 py-3.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center gap-1.5"
                     >
                       <Telegram size={14} className="text-[#6B3CF5]" />
                       <span>Пересчитать под мой зал</span>
@@ -491,7 +491,7 @@ export default function CollectionsPage({
                     <button
                       type="button"
                       onClick={() => handleAddPackage(col)}
-                      className="rounded-full bg-[#6B3CF5] px-6 py-3.5 text-[13px] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center gap-2"
+                      className="rounded-full bg-[#6B3CF5] px-6 py-3.5 text-[0.8125rem] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center gap-2"
                     >
                       <Cart size={16} />
                       <span>Добавить всю подборку в корзину</span>

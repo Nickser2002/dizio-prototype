@@ -80,35 +80,35 @@ export default function ProductCard({
   const formattedWeight = String(item.weightKg).replace('.', ',');
 
   return (
-    <div className="card-lift rounded-[24px] bg-white p-[14px] flex flex-col justify-between">
+    <div className="card-lift rounded-[1.5rem] bg-white p-[0.875rem] flex flex-col justify-between">
       <div>
         {/* Сцена 4 ракурса (313 × 250 в пропорции карточки) */}
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setAngleIdx(0)}
           onClick={() => onNavigate({ page: 'product', productId: item.id })}
-          className="group relative h-[250px] w-full rounded-[18px] bg-[#F4F2F0] overflow-hidden cursor-pointer"
+          className="group relative h-[15.625rem] w-full rounded-[1.125rem] bg-[#F4F2F0] overflow-hidden cursor-pointer"
         >
           {/* Верхние плашки слева */}
-          <div className="absolute left-[10px] top-[10px] z-10 flex items-center gap-[4px]">
+          <div className="absolute left-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.25rem]">
             {item.isNew && (
-              <span className="h-[26px] rounded-full bg-[#6B3CF5] px-[10px] inline-flex items-center text-[11px] font-medium text-white leading-none whitespace-nowrap">
+              <span className="h-[1.625rem] rounded-full bg-[#6B3CF5] px-[0.625rem] inline-flex items-center text-[0.6875rem] font-medium text-white leading-none whitespace-nowrap">
                 Новинка
               </span>
             )}
             {item.stockQty > 0 ? (
-              <span className="h-[26px] rounded-full bg-white/95 px-[10px] inline-flex items-center text-[11px] text-[#3F2B46] tabular-nums leading-none whitespace-nowrap">
+              <span className="h-[1.625rem] rounded-full bg-white/95 px-[0.625rem] inline-flex items-center text-[0.6875rem] text-[#3F2B46] tabular-nums leading-none whitespace-nowrap">
                 В наличии {item.stockQty}&nbsp;шт.
               </span>
             ) : (
-              <span className="h-[26px] rounded-full bg-white/95 px-[10px] inline-flex items-center text-[11px] text-[#69576F] tabular-nums leading-none whitespace-nowrap">
+              <span className="h-[1.625rem] rounded-full bg-white/95 px-[0.625rem] inline-flex items-center text-[0.6875rem] text-[#69576F] tabular-nums leading-none whitespace-nowrap">
                 Под заказ {item.leadDays}&nbsp;дн.
               </span>
             )}
           </div>
 
           {/* Верхние кнопки справа: 3D + Сердечко */}
-          <div className="absolute right-[10px] top-[10px] z-10 flex items-center gap-[4px]">
+          <div className="absolute right-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.25rem]">
             {item.has3d && (
               <button
                 type="button"
@@ -119,7 +119,7 @@ export default function ProductCard({
                   }
                 }}
                 title="Скачать 3D-модель"
-                className="h-[26px] px-[8px] rounded-full bg-white/95 text-[11px] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center leading-none"
+                className="h-[1.625rem] px-[0.5rem] rounded-full bg-white/95 text-[0.6875rem] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center leading-none"
               >
                 3D
               </button>
@@ -133,15 +133,13 @@ export default function ProductCard({
                   onToggleFavorite(item.id);
                 }}
                 aria-label="В избранное"
-                className={`w-[26px] h-[26px] rounded-full flex items-center justify-center transition ${
+                className={`w-[1.625rem] h-[1.625rem] rounded-full flex items-center justify-center transition ${
                   isFav
                     ? 'bg-white text-[#6B3CF5]'
                     : 'bg-white/95 text-[#3F2B46] hover:text-[#6B3CF5]'
                 }`}
               >
-                <svg
-                  width="14"
-                  height="14"
+                <svg style={{ width: "0.875rem", height: "0.875rem" }}
                   viewBox="0 0 24 24"
                   fill={isFav ? '#6B3CF5' : 'none'}
                   stroke={isFav ? '#6B3CF5' : 'currentColor'}
@@ -168,7 +166,7 @@ export default function ProductCard({
           />
 
           {/* 4 полоски-пагинатора: высота 2px, отступы снизу/слева/справа ровно 12px */}
-          <div className="absolute left-[12px] right-[12px] bottom-[12px] z-10 grid grid-cols-4 gap-[5px]">
+          <div className="absolute left-[0.75rem] right-[0.75rem] bottom-[0.75rem] z-10 grid grid-cols-4 gap-[0.3125rem]">
             {angles.slice(0, 4).map((_, i) => (
               <button
                 key={i}
@@ -189,15 +187,15 @@ export default function ProductCard({
         </div>
 
         {/* Название и цена (16px) */}
-        <div className="mt-[16px] px-[2px] flex items-baseline justify-between gap-2">
+        <div className="mt-[1rem] px-[2px] flex items-baseline justify-between gap-2">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'product', productId: item.id })}
-            className="text-[16px] font-medium leading-[1.32] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate"
+            className="text-[1rem] font-medium leading-[1.32] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate"
           >
             {item.name}
           </button>
-          <span className="text-[16px] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[1rem] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
             {swatchIdx === 0 && !item.exactCardPrice
               ? `от ${formatRub(item.prices[1])}`
               : formatRub(displayPrice)}
@@ -205,14 +203,14 @@ export default function ProductCard({
         </div>
 
         {/* Габариты и вес (12px) */}
-        <div className="mt-[8px] px-[2px] flex items-center justify-between text-[12px] leading-[1.32] text-[#9C90A2] tabular-nums">
+        <div className="mt-[0.5rem] px-[2px] flex items-center justify-between text-[0.75rem] leading-[1.32] text-[#9C90A2] tabular-nums">
           <span className="truncate">{item.dims}</span>
           <span className="shrink-0 ml-2">{formattedWeight}&nbsp;кг</span>
         </div>
 
         {/* Круглые свотчи (18×18) + название цвета */}
-        <div className="mt-[18px] px-[2px] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-[7px]">
+        <div className="mt-[1.125rem] px-[2px] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-[0.4375rem]">
             {swatches.map((sw, i) => (
               <button
                 key={sw.name}
@@ -227,7 +225,7 @@ export default function ProductCard({
                 }}
                 title={sw.name}
                 aria-label={`Цвет ${sw.name}`}
-                className={`w-[18px] h-[18px] rounded-full transition ${
+                className={`w-[1.125rem] h-[1.125rem] rounded-full transition ${
                   swatchIdx === i
                     ? 'ring-[1.6px] ring-[#6B3CF5] ring-offset-[2px] ring-offset-white'
                     : 'opacity-85 hover:opacity-100'
@@ -236,29 +234,29 @@ export default function ProductCard({
               />
             ))}
           </div>
-          <span className="text-[12px] leading-[1.32] text-[#69576F] truncate max-w-[155px] text-right">
+          <span className="text-[0.75rem] leading-[1.32] text-[#69576F] truncate max-w-[9.6875rem] text-right">
             {activeSwatch.name}
           </span>
         </div>
       </div>
 
       {/* Нижняя линия 1px + кнопка 44px / степпер с кругами 36×36 */}
-      <div className="mt-[18px] px-[2px]">
-        <div className="h-[1px] w-full bg-[#F0EDF1] mb-[16px]" />
+      <div className="mt-[1.125rem] px-[2px]">
+        <div className="h-[1px] w-full bg-[#F0EDF1] mb-[1rem]" />
         {inCartQty > 0 ? (
-          <div className="h-[44px] w-full rounded-full bg-[#EFEAF8] p-[4px] flex items-center justify-between">
+          <div className="h-[2.75rem] w-full rounded-full bg-[#EFEAF8] p-[0.25rem] flex items-center justify-between">
             <button
               type="button"
               onClick={(e) => handleDelta(e, -1)}
               aria-label="Убавить 1 шт."
-              className="w-[36px] h-[36px] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
+              className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
             >
               −
             </button>
             <button
               type="button"
               onClick={() => onNavigate({ page: 'cart' })}
-              className="px-2 text-[12px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+              className="px-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
             >
               В корзине: {inCartQty}&nbsp;шт.
             </button>
@@ -266,7 +264,7 @@ export default function ProductCard({
               type="button"
               onClick={(e) => handleDelta(e, 1)}
               aria-label="Добавить 1 шт."
-              className="w-[36px] h-[36px] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[16px] leading-none"
+              className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1rem] leading-none"
             >
               +
             </button>
@@ -275,7 +273,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={handleAddOne}
-            className="h-[44px] w-full rounded-full bg-[#F6F4F9] text-[12px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
+            className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
           >
             <span>+ В корзину</span>
           </button>
