@@ -16,20 +16,33 @@ export default function Footer({ onNavigate }) {
             >
               <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[1.4375rem] w-auto" />
             </button>
-            <div className="mt-3.5 text-[0.75rem] font-medium text-[#3F2B46]">
+            <div className="mt-3.5 text-[0.875rem] font-medium text-[#3F2B46]">
               Мебель, которая держит слово
             </div>
-            <p className="mt-3 text-[0.75rem] leading-[1.45] text-[#69576F] max-w-[17.5rem]">
+            <p className="mt-3 text-[0.875rem] leading-[1.5] text-[#69576F] max-w-[18.5rem]">
               Производство мягкой мебели и столов для ресторанов, кафе и отелей. Доставка по России и СНГ.
             </p>
           </div>
-          <div className="mt-10 text-[0.75rem] text-[#9C90A2]">© 2026 Dizio</div>
+          <div className="mt-10 space-y-1.5 text-[0.8125rem] text-[#9C90A2]">
+            <div>© 2026 Dizio</div>
+            <div>
+              <a
+                href="#privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                }}
+                className="hover:text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/25 transition"
+              >
+                Политика обработки персональных данных
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Каталог */}
         <div>
-          <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
-          <ul className="mt-4 space-y-2.5 text-[0.75rem] text-[#3F2B46]">
+          <div className="text-[0.8125rem] font-medium tracking-[0.04em] text-[#9C90A2]">КАТАЛОГ</div>
+          <ul className="mt-4 space-y-2.5 text-[0.875rem] text-[#3F2B46]">
             {HERO_CATEGORIES.map((cat) => (
               <li key={cat.id}>
                 <button
@@ -46,8 +59,8 @@ export default function Footer({ onNavigate }) {
 
         {/* Разделы Спринта 1 */}
         <div>
-          <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
-          <ul className="mt-4 space-y-2.5 text-[0.75rem] text-[#3F2B46]">
+          <div className="text-[0.8125rem] font-medium tracking-[0.04em] text-[#9C90A2]">РАЗДЕЛЫ</div>
+          <ul className="mt-4 space-y-2.5 text-[0.875rem] text-[#3F2B46]">
             <li>
               <button
                 type="button"
@@ -99,20 +112,27 @@ export default function Footer({ onNavigate }) {
         {/* Контакты */}
         <div className="flex flex-col justify-between">
           <div>
-            <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
-            <div className="mt-4 space-y-2.5 text-[0.75rem]">
+            <div className="text-[0.8125rem] font-medium tracking-[0.04em] text-[#9C90A2]">КОНТАКТЫ</div>
+            <div className="mt-4 space-y-2.5 text-[0.875rem]">
               <div>
                 <a
                   href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                  className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums"
+                  className="text-[1rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums transition"
                 >
                   {MANAGER_PROFILE.phone}
                 </a>
               </div>
-              <div className="text-[#69576F]">{MANAGER_PROFILE.email}</div>
+              <div>
+                <a
+                  href={`mailto:${MANAGER_PROFILE.email}`}
+                  className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] underline underline-offset-4 decoration-[#3F2B46]/25 transition"
+                >
+                  {MANAGER_PROFILE.email}
+                </a>
+              </div>
               <div className="text-[#9C90A2]">{MANAGER_PROFILE.workLine}</div>
 
-              <div className="pt-1 flex items-center gap-4">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 {SOCIAL_LINKS.map((soc) => (
                   <a
                     key={soc.id}
@@ -128,7 +148,7 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          <div className="mt-10 text-[0.75rem] text-[#9C90A2]">
+          <div className="mt-10 text-[0.8125rem] text-[#9C90A2]">
             Работаем по счёту с НДС 20% и ЭДО
           </div>
         </div>

@@ -577,7 +577,7 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
             <h3 className="text-[1.5rem] font-medium leading-[1.24] text-[#3F2B46]">
               {payload.title || 'Связаться с менеджером'}
             </h3>
-            <p className="mt-1.5 text-[0.75rem] leading-[1.42] text-[#69576F]">
+            <p className="mt-1.5 text-[0.875rem] leading-[1.45] text-[#69576F]">
               {payload.subtitle ||
                 'Оставьте номер — перезвоним или напишем в Telegram.'}
             </p>
@@ -601,40 +601,14 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
           </button>
         </div>
 
-        {/* Переключатель Позвонить / Telegram */}
-        <div className="mt-5 h-[2.5rem] rounded-full bg-[#F6F4F9] p-1 grid grid-cols-2 gap-1">
-          <button
-            type="button"
-            onClick={() => setChannel('phone')}
-            className={`rounded-full text-[0.75rem] font-medium transition ${
-              channel === 'phone'
-                ? 'bg-white text-[#3F2B46] shadow-xs'
-                : 'text-[#69576F] hover:text-[#3F2B46]'
-            }`}
-          >
-            Позвонить
-          </button>
-          <button
-            type="button"
-            onClick={() => setChannel('telegram')}
-            className={`rounded-full text-[0.75rem] font-medium transition ${
-              channel === 'telegram'
-                ? 'bg-white text-[#3F2B46] shadow-xs'
-                : 'text-[#69576F] hover:text-[#3F2B46]'
-            }`}
-          >
-            Написать в Telegram
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="mt-4">
+        <form onSubmit={handleSubmit} className="mt-5">
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ваше имя"
-            className="h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+            className="h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
           />
 
           <input
@@ -643,8 +617,24 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+7 (___) ___-__-__"
-            className="mt-2.5 h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+            className="mt-2.5 h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
           />
+
+          {/* 3-й инпут: выпадающий список выбора способа связи (вместо верхнего свитча) */}
+          <div className="relative mt-2.5">
+            <select
+              value={channel}
+              onChange={(e) => setChannel(e.target.value)}
+              aria-label="Способ связи"
+              className="h-[2.875rem] w-full appearance-none rounded-[0.875rem] bg-[#F6F4F9] pl-4 pr-10 text-[0.875rem] text-[#3F2B46] outline-none focus:ring-1 focus:ring-[#6B3CF5] cursor-pointer"
+            >
+              <option value="phone">Позвонить</option>
+              <option value="telegram">Написать в Telegram</option>
+            </select>
+            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.75rem] text-[#69576F]">
+              ▾
+            </span>
+          </div>
 
           {payload.withFile && (
             <>
@@ -657,9 +647,9 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="mt-2.5 h-[2.75rem] w-full rounded-[0.875rem] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[0.75rem] text-[#3F2B46] transition flex items-center justify-center gap-2"
+                className="mt-2.5 h-[2.875rem] w-full rounded-[0.875rem] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[0.875rem] text-[#3F2B46] transition flex items-center justify-center gap-2"
               >
-                <svg style={{ width: "0.875rem", height: "0.875rem" }}
+                <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#6B3CF5"
@@ -684,26 +674,26 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
               className="sr-only"
             />
             <span
-              className={`w-[1rem] h-[1rem] rounded-[0.25rem] flex items-center justify-center text-[0.6875rem] text-white transition ${
+              className={`w-[1rem] h-[1rem] rounded-[0.25rem] flex items-center justify-center text-[0.6875rem] text-white transition shrink-0 ${
                 agreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
               }`}
             >
               {agreed ? '✓' : ''}
             </span>
-            <span className="text-[0.75rem] text-[#69576F]">
+            <span className="text-[0.8125rem] text-[#69576F]">
               Согласен на обработку персональных данных
             </span>
           </label>
 
           <button
             type="submit"
-            className="mt-5 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+            className="mt-5 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition"
           >
             Отправить
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex items-center justify-between text-[0.75rem]">
+        <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex items-center justify-between text-[0.875rem]">
           <a
             href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
             className="text-[#69576F] hover:text-[#3F2B46] tabular-nums"

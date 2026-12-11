@@ -100,7 +100,7 @@ export default function CatalogPage({
               setSeatDropdownOpen((v) => !v);
               setStockDropdownOpen(false);
             }}
-            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
+            className={`h-[2.25rem] rounded-full px-5 text-[0.875rem] transition inline-flex items-center gap-2.5 ${
               seatFilter !== 'all'
                 ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -135,7 +135,7 @@ export default function CatalogPage({
                     }
                     setSeatDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.875rem] transition ${
                     seatFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -162,7 +162,7 @@ export default function CatalogPage({
                     setSeatFilter('all');
                   }
                 }}
-                className={`relative py-1 text-[0.75rem] transition ${
+                className={`relative py-1 text-[0.875rem] transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -185,7 +185,7 @@ export default function CatalogPage({
               setStockDropdownOpen((v) => !v);
               setSeatDropdownOpen(false);
             }}
-            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
+            className={`h-[2.25rem] rounded-full px-5 text-[0.875rem] transition inline-flex items-center gap-2.5 ${
               stockFilter !== 'all'
                 ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -217,7 +217,7 @@ export default function CatalogPage({
                     setStockFilter(opt.id);
                     setStockDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.75rem] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.875rem] transition ${
                     stockFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -247,7 +247,7 @@ export default function CatalogPage({
                 setSeatFilter('all');
                 setStockFilter('all');
               }}
-              className="mt-6 w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white"
+              className="mt-6 w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.875rem] font-medium text-white"
             >
               Сбросить фильтры
             </button>
@@ -277,7 +277,7 @@ export default function CatalogPage({
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center tabular-nums"
+            className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.875rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center tabular-nums"
           >
             Показать ещё модели ({visibleItems.length} из 73)
           </button>
@@ -305,7 +305,7 @@ export default function CatalogPage({
                 withFile: true,
               })
             }
-            className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 flex items-center justify-center"
+            className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 flex items-center justify-center"
           >
             Прислать фото или проект
           </button>

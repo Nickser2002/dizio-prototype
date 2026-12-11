@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   FABRIC_TIERS,
   findProduct,
@@ -9,8 +9,10 @@ export default function ProductPage({
   productId = 'k120',
   onNavigate,
   onAddToCart,
+  onChangeProductQty,
   onOpenManager,
   onToast,
+  cart = [],
   favorites = [],
   onToggleFavorite,
 }) {
@@ -21,14 +23,12 @@ export default function ProductPage({
   const [activeThumb, setActiveThumb] = useState(0);
   const [swatchIdx, setSwatchIdx] = useState(0);
   const [fabricCat, setFabricCat] = useState(2);
-  const [qty, setQty] = useState(12);
 
   useEffect(() => {
     setViewMode('photo');
     setActiveThumb(0);
     setSwatchIdx(0);
     setFabricCat(product.swatches?.[0]?.cat || 2);
-    setQty(12);
   }, [productId, product]);
 
   const swatches = product.swatches || [];
@@ -39,30 +39,74 @@ export default function ProductPage({
     cat: 2,
   };
 
+  const inCartQty = useMemo(
+    () =>
+      cart
+        .filter((c) => c.productId === product.id)
+        .reduce((sum, c) => sum + (Number(c.qty) || 0), 0),
+    [cart, product.id]
+  );
+
   const angles = product.angles || [product.image];
   const unitPrice = product.prices[fabricCat] || product.prices[2] || product.prices[1];
-  const lineTotal = unitPrice * qty;
+  const displayQty = inCartQty > 0 ? inCartQty : 1;
+  const lineTotal = unitPrice * displayQty;
   const isFav = favorites.includes(product.id);
   const formattedWeight = String(product.weightKg).replace('.', ',');
   const formattedVolume = String(product.cargoM3).replace('.', ',');
 
-  const handleAddBatch = () => {
-    const tierLabel = isTable
+  const getTierLabel = () =>
+    isTable
       ? activeSwatch.name
       : `${activeSwatch.name} · ${FABRIC_TIERS[fabricCat - 1]?.shortLabel || ''}`;
+
+  const handleAddOne = () => {
     onAddToCart({
       productId: product.id,
       fabricCat,
-      swatchName: tierLabel,
+      swatchName: getTierLabel(),
       swatchHex: activeSwatch.hex,
-      qty,
+      qty: 1,
     });
+  };
+
+  const handleDelta = (delta) => {
+    if (onChangeProductQty) {
+      onChangeProductQty(product.id, delta, {
+        fabricCat,
+        swatchName: getTierLabel(),
+        swatchHex: activeSwatch.hex,
+      });
+    } else if (delta > 0) {
+      handleAddOne();
+    }
+  };
+
+  const handleSelectPreset = (presetQty) => {
+    if (inCartQty === 0) {
+      onAddToCart({
+        productId: product.id,
+        fabricCat,
+        swatchName: getTierLabel(),
+        swatchHex: activeSwatch.hex,
+        qty: presetQty,
+      });
+    } else if (onChangeProductQty && presetQty !== inCartQty) {
+      onChangeProductQty(product.id, presetQty - inCartQty, {
+        fabricCat,
+        swatchName: getTierLabel(),
+        swatchHex: activeSwatch.hex,
+      });
+      if (onToast) {
+        onToast(`В корзине: ${product.name} (${presetQty} шт.)`);
+      }
+    }
   };
 
   return (
     <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
-      {/* Хлебные крошки + Артикул (12px) */}
-      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9C90A2]">
+      {/* Хлебные крошки + Артикул (14px) */}
+      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[0.875rem] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -241,7 +285,7 @@ export default function ProductPage({
 
           {/* Файлы 3D и PDF */}
           <div className="mt-[0.875rem] h-auto sm:h-[3.875rem] rounded-[1.25rem] bg-[#F6F4F9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[0.75rem] text-[#69576F]">
+            <span className="text-[0.875rem] text-[#69576F]">
               Файлы модели для проекта:
             </span>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -251,7 +295,7 @@ export default function ProductPage({
                   onToast &&
                   onToast(`3D-модель «${product.name}» (3ds Max / OBJ) скачивается`)
                 }
-                className="h-[2.25rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 ↓ Скачать 3D (max / obj)
               </button>
@@ -260,7 +304,7 @@ export default function ProductPage({
                 onClick={() =>
                   onToast && onToast(`Техпаспорт PDF для «${product.name}» открыт`)
                 }
-                className="h-[2.25rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Техпаспорт PDF
               </button>
@@ -279,7 +323,7 @@ export default function ProductPage({
             <span className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
               {formatRub(unitPrice)}
             </span>
-            <span className="text-[0.75rem] text-[#69576F] tabular-nums">
+            <span className="text-[0.875rem] text-[#69576F] tabular-nums">
               за 1 шт. с НДС · вес {formattedWeight}&nbsp;кг
             </span>
           </div>
@@ -288,7 +332,7 @@ export default function ProductPage({
 
           {/* Круглые свотчи цвета обивки (24×24 с кольцом #6B3CF5) */}
           <div className="mt-[1rem]">
-            <div className="text-[0.75rem] text-[#3F2B46]">
+            <div className="text-[0.875rem] text-[#3F2B46]">
               Цвет обивки:{' '}
               <span className="font-medium">{activeSwatch.name}</span>
             </div>
@@ -322,7 +366,7 @@ export default function ProductPage({
 
           {/* 3 наглядные карточки вариантов ткани */}
           <div className="mt-[1rem]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.875rem]">
               <span className="text-[#3F2B46]">Вариант ткани (влияет на цену)</span>
               <button
                 type="button"
@@ -361,7 +405,7 @@ export default function ProductPage({
                       />
                     </div>
                     <div
-                      className={`mt-[0.625rem] px-[2px] text-[0.75rem] truncate ${
+                      className={`mt-[0.625rem] px-[2px] text-[0.8125rem] truncate ${
                         isAct ? 'text-white/90' : 'text-[#3F2B46]'
                       }`}
                     >
@@ -376,41 +420,17 @@ export default function ProductPage({
             </div>
           </div>
 
-          {/* Блок покупки партии: степпер с круглыми кнопками + пресеты 12/24/48/96 + одна кнопка Добавить в корзину */}
+          {/* Блок покупки: сверху только быстрые пресеты 12/24/48/96 шт. + сумма, снизу кнопка со встроенным степпером как на малой карточке */}
           <div className="mt-[1.125rem] rounded-[1.375rem] bg-[#F6F4F9] p-[1.25rem]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-[0.5rem]">
-                {/* Степпер − 12 шт. + */}
-                <div className="h-[2.75rem] w-[9.5rem] rounded-full bg-white p-[0.25rem] flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Уменьшить количество"
-                    className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
-                  >
-                    −
-                  </button>
-                  <span className="text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
-                    {qty}&nbsp;шт.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Увеличить количество"
-                    className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1rem] leading-none"
-                  >
-                    +
-                  </button>
-                </div>
-
-                {/* Быстрые пресеты тиража */}
                 {[12, 24, 48, 96].map((preset) => (
                   <button
                     key={preset}
                     type="button"
-                    onClick={() => setQty(preset)}
-                    className={`h-[2.125rem] rounded-full px-3.5 text-[0.75rem] tabular-nums transition ${
-                      qty === preset
+                    onClick={() => handleSelectPreset(preset)}
+                    className={`h-[2.25rem] rounded-full px-4 text-[0.8125rem] tabular-nums transition ${
+                      inCartQty === preset
                         ? 'bg-[#3F2B46] font-medium text-white'
                         : 'bg-white text-[#3F2B46] hover:bg-[#EDE7F5]'
                     }`}
@@ -420,22 +440,57 @@ export default function ProductPage({
                 ))}
               </div>
 
-              <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
-                {formatRub(lineTotal)}
+              <div className="text-right">
+                <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums leading-tight">
+                  {formatRub(lineTotal)}
+                </div>
+                {inCartQty > 0 && (
+                  <div className="text-[0.8125rem] text-[#69576F] tabular-nums">
+                    за {inCartQty}&nbsp;шт.
+                  </div>
+                )}
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleAddBatch}
-              className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
-            >
-              Добавить в корзину
-            </button>
+            {inCartQty > 0 ? (
+              <div className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#EFEAF8] p-[0.3125rem] flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => handleDelta(-1)}
+                  aria-label="Убавить 1 шт."
+                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1.125rem] leading-none"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'cart' })}
+                  className="px-3 text-[0.875rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+                >
+                  В корзине: {inCartQty}&nbsp;шт.
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelta(1)}
+                  aria-label="Добавить 1 шт."
+                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1.125rem] leading-none"
+                >
+                  +
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAddOne}
+                className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+              >
+                + Добавить в корзину
+              </button>
+            )}
           </div>
 
           {/* 3 строки характеристик */}
-          <div className="mt-[1.125rem] text-[0.75rem]">
+          <div className="mt-[1.125rem] text-[0.875rem]">
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Размеры и посадка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">

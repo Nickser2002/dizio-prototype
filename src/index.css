@@ -29,6 +29,7 @@
 
 @layer base {
   html {
+    color-scheme: light;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     scroll-behavior: smooth;
     background-color: var(--background);
@@ -37,10 +38,10 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Сбалансированный масштаб: 16px на 1440px и аккуратные ~18.1px на 1920px (без гигантских карточек) */
+  /* Сбалансированный масштаб: 16px на 1440px и ~18.4px на 1920px */
   @media (min-width: 1024px) {
     html {
-      font-size: clamp(14px, calc(9.6px + 0.444vw), 19.5px);
+      font-size: clamp(14.5px, calc(10px + 0.44vw), 19.5px);
     }
   }
 

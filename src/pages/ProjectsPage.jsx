@@ -54,7 +54,7 @@ export default function ProjectsPage({
               key={t.id}
               type="button"
               onClick={() => setFilter(t.id)}
-              className={`relative py-1 text-[0.75rem] transition ${
+              className={`relative py-1 text-[0.875rem] transition ${
                 isAct
                   ? 'font-medium text-[#3F2B46]'
                   : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -94,7 +94,10 @@ export default function ProjectsPage({
                 return (
                   <div
                     key={proj.id}
-                    className="card-lift rounded-[1.5rem] bg-[#F6F4F9] p-[0.875rem] pb-[1.25rem] flex flex-col justify-between"
+                    onClick={() =>
+                      onNavigate({ page: 'project', projectId: proj.id })
+                    }
+                    className="card-lift rounded-[1.5rem] bg-[#F6F4F9] p-[0.875rem] pb-[1.25rem] flex flex-col justify-between cursor-pointer"
                   >
                     <div>
                       <button
@@ -111,10 +114,10 @@ export default function ProjectsPage({
                         />
 
                         <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2">
-                          <span className="h-[1.8125rem] rounded-full bg-white/95 px-3.5 inline-flex items-center text-[0.75rem] text-[#3F2B46]">
+                          <span className="h-[1.8125rem] rounded-full bg-white/95 px-3.5 inline-flex items-center text-[0.875rem] text-[#3F2B46]">
                             {proj.badge} · {proj.city}
                           </span>
-                          <span className="h-[1.8125rem] rounded-full bg-[#150A19]/75 px-3.5 inline-flex items-center text-[0.75rem] text-white tabular-nums">
+                          <span className="h-[1.8125rem] rounded-full bg-[#150A19]/75 px-3.5 inline-flex items-center text-[0.875rem] text-white tabular-nums">
                             {proj.metrics}
                           </span>
                         </div>
@@ -131,11 +134,11 @@ export default function ProjectsPage({
                           {proj.title}
                         </button>
 
-                        <p className="mt-[0.5rem] text-[0.75rem] leading-[1.45] text-[#69576F]">
+                        <p className="mt-[0.5rem] text-[0.875rem] leading-[1.45] text-[#69576F]">
                           {proj.summary}
                         </p>
 
-                        <div className="mt-[0.875rem] text-[0.75rem] text-[#9C90A2]">
+                        <div className="mt-[0.875rem] text-[0.875rem] text-[#9C90A2]">
                           {isWide ? 'Автор интерьера: ' : 'Автор: '}
                           <span className="text-[#69576F]">{proj.designer}</span>
                         </div>
@@ -148,7 +151,7 @@ export default function ProjectsPage({
                         onClick={() =>
                           onNavigate({ page: 'project', projectId: proj.id })
                         }
-                        className="h-[2.375rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                        className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
                       >
                         Открыть проект →
                       </button>
@@ -156,8 +159,11 @@ export default function ProjectsPage({
                       {onAddToCart && kitCount > 0 && (
                         <button
                           type="button"
-                          onClick={() => onAddToCart(proj.kit)}
-                          className="h-[2.375rem] rounded-full bg-[#3F2B46] px-4 text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition tabular-nums"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onAddToCart(proj.kit);
+                          }}
+                          className="h-[2.375rem] rounded-full bg-[#3F2B46] px-4 text-[0.875rem] font-medium text-white hover:bg-[#6B3CF5] transition tabular-nums"
                         >
                           {isWide
                             ? `Весь комплект в корзину (${kitCount}\u00A0шт.)`

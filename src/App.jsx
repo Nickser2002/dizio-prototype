@@ -271,7 +271,7 @@ export default function App() {
         <div className="w-full px-4 sm:px-8 lg:px-[3.5rem]">
           <div className="relative h-[4.5rem] flex items-center justify-between gap-4">
             {/* Левое меню */}
-            <nav className="hidden lg:flex items-center gap-7 text-[0.75rem]">
+            <nav className="hidden lg:flex items-center gap-7 text-[0.875rem]">
               {headerNav.map((item) => {
                 const isActive = item.match.includes(route.page);
                 return (
@@ -315,7 +315,7 @@ export default function App() {
             <div className="flex items-center gap-2.5">
               <a
                 href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                className="hidden xl:inline-block mr-3 text-[0.75rem] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/30 hover:text-[#6B3CF5] transition tabular-nums"
+                className="hidden xl:inline-block mr-3 text-[0.875rem] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/30 hover:text-[#6B3CF5] transition tabular-nums"
               >
                 {MANAGER_PROFILE.phone}
               </a>
@@ -349,7 +349,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate({ page: 'cart' })}
-                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.75rem] font-medium transition flex items-center gap-2 tabular-nums ${
+                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.875rem] font-medium transition flex items-center gap-2 tabular-nums ${
                   cartUnitsCount > 0
                     ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
                     : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -359,7 +359,7 @@ export default function App() {
                 <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">Корзина</span>
                 {cartUnitsCount > 0 && (
-                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-white px-1 text-[0.6875rem] font-medium text-[#6B3CF5] flex items-center justify-center leading-none">
+                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-white px-1 text-[0.75rem] font-medium text-[#6B3CF5] flex items-center justify-center leading-none">
                     {cartPositionsCount > 1 ? cartUnitsCount : cartUnitsCount}
                   </span>
                 )}
@@ -374,7 +374,7 @@ export default function App() {
                     subtitle: 'Оставьте номер — перезвоним или напишем в Telegram.',
                   })
                 }
-                className="hidden sm:inline-flex h-[2.5rem] rounded-full bg-[#3F2B46] px-4 items-center gap-2 text-[0.75rem] font-medium text-white hover:bg-[#2e1e34] transition"
+                className="hidden sm:inline-flex h-[2.5rem] rounded-full bg-[#3F2B46] px-4 items-center gap-2 text-[0.875rem] font-medium text-white hover:bg-[#2e1e34] transition"
               >
                 <svg style={{ width: "0.8125rem", height: "0.8125rem" }}
                   viewBox="0 0 24 24"
@@ -451,7 +451,7 @@ export default function App() {
       )}
 
       {toast && (
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 rounded-full bg-[#3F2B46] px-5 py-3 text-[0.75rem] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 rounded-full bg-[#3F2B46] px-5 py-3 text-[0.875rem] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
           <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
           <span>{toast}</span>
         </div>

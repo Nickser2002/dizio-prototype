@@ -24,6 +24,8 @@ export default function CartPage({
 }) {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
+  const [deliveryMethod, setDeliveryMethod] = useState('delivery'); // 'delivery' | 'pickup'
+  const [deliveryCity, setDeliveryCity] = useState('');
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
 
@@ -99,15 +101,26 @@ export default function CartPage({
   const handleSubmit = (e) => {
     e.preventDefault();
     const code = `DZ-${210 + enrichedRows.length}`;
+    const methodLabel =
+      deliveryMethod === 'pickup'
+        ? 'Самовывоз со склада'
+        : deliveryCity.trim()
+        ? `Доставка до зала / ТК (${deliveryCity.trim()})`
+        : 'Доставка до зала / ТК';
     setSubmittedOrder({
       code,
       clientName,
       clientPhone,
+      deliveryLabel: methodLabel,
       unitsCount: summary.totalUnits,
       totalRub: summary.totalRub,
     });
     if (onToast) {
-      onToast(`Заказ ${code} отправлен менеджеру ${MANAGER_PROFILE.name}`);
+      onToast(
+        `Заказ ${code} (${
+          deliveryMethod === 'pickup' ? 'самовывоз' : 'доставка'
+        }) отправлен менеджеру ${MANAGER_PROFILE.name}`
+      );
     }
   };
 
@@ -117,7 +130,7 @@ export default function CartPage({
   return (
     <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
       {/* Хлебные крошки */}
-      <div className="px-3 text-[0.75rem] text-[#9C90A2]">
+      <div className="px-3 text-[0.875rem] text-[#9C90A2]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
@@ -172,11 +185,15 @@ export default function CartPage({
             </h2>
 
             <p className="mt-2.5 text-[1rem] leading-[1.45] text-[#69576F]">
-              Проверим наличие на складе и свяжемся по номеру{' '}
+              Способ получения:{' '}
+              <span className="font-medium text-[#3F2B46]">
+                {submittedOrder.deliveryLabel}
+              </span>
+              . Проверим наличие на складе и свяжемся по номеру{' '}
               <span className="font-medium text-[#3F2B46]">
                 {submittedOrder.clientPhone}
               </span>{' '}
-              для подтверждения оттенков тканей, доставки и счёта.
+              для подтверждения оттенков тканей и счёта.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -351,7 +368,7 @@ export default function CartPage({
             <div className="px-1">
               <div className="text-[1rem] font-medium text-[#3F2B46]">Ваш заказ</div>
 
-              <div className="mt-4 space-y-2.5 text-[0.75rem]">
+              <div className="mt-4 space-y-2.5 text-[0.875rem]">
                 <div className="flex justify-between gap-3">
                   <span className="text-[#69576F]">
                     Товары ({summary.totalUnits}&nbsp;шт.)
@@ -376,8 +393,12 @@ export default function CartPage({
                 </div>
 
                 <div className="flex justify-between gap-3">
-                  <span className="text-[#69576F]">Доставка</span>
-                  <span className="text-[#9C90A2]">рассчитает менеджер</span>
+                  <span className="text-[#69576F]">Получение</span>
+                  <span className="text-[#3F2B46]">
+                    {deliveryMethod === 'pickup'
+                      ? 'самовывоз со склада (0 ₽)'
+                      : 'доставка · рассчитает менеджер'}
+                  </span>
                 </div>
               </div>
 
@@ -391,14 +412,61 @@ export default function CartPage({
               </div>
             </div>
 
-            {/* Белая форма отправки менеджеру */}
+            {/* Белая форма отправки менеджеру с выбором Доставка / Самовывоз */}
             <form
               onSubmit={handleSubmit}
               className="mt-5 rounded-[1.25rem] bg-white p-[1.25rem]"
             >
-              <div className="text-[0.75rem] font-medium text-[#3F2B46]">
-                Отправить на расчёт и счёт
+              <div className="text-[0.875rem] font-medium text-[#3F2B46]">
+                Способ получения и контакты
               </div>
+
+              {/* Шаг выбора: Доставка или Самовывоз */}
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setDeliveryMethod('delivery')}
+                  className={`rounded-[0.875rem] px-3 py-2.5 text-left transition border ${
+                    deliveryMethod === 'delivery'
+                      ? 'bg-[#F6F4F9] border-[#6B3CF5] text-[#3F2B46]'
+                      : 'bg-[#FAF9FC] border-transparent text-[#69576F] hover:bg-[#F6F4F9]'
+                  }`}
+                >
+                  <div className="text-[0.8125rem] font-medium text-[#3F2B46]">
+                    Доставка
+                  </div>
+                  <div className="mt-0.5 text-[0.75rem] text-[#69576F]">
+                    ТК или до зала
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setDeliveryMethod('pickup')}
+                  className={`rounded-[0.875rem] px-3 py-2.5 text-left transition border ${
+                    deliveryMethod === 'pickup'
+                      ? 'bg-[#F6F4F9] border-[#6B3CF5] text-[#3F2B46]'
+                      : 'bg-[#FAF9FC] border-transparent text-[#69576F] hover:bg-[#F6F4F9]'
+                  }`}
+                >
+                  <div className="text-[0.8125rem] font-medium text-[#3F2B46]">
+                    Самовывоз
+                  </div>
+                  <div className="mt-0.5 text-[0.75rem] text-[#69576F]">
+                    Со склада · 0 ₽
+                  </div>
+                </button>
+              </div>
+
+              {deliveryMethod === 'delivery' && (
+                <input
+                  type="text"
+                  value={deliveryCity}
+                  onChange={(e) => setDeliveryCity(e.target.value)}
+                  placeholder="Город доставки (например, Москва)"
+                  className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                />
+              )}
 
               <input
                 type="text"
@@ -406,7 +474,7 @@ export default function CartPage({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Ваше имя"
-                className="mt-3.5 h-[2.625rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
               />
 
               <input
@@ -415,12 +483,12 @@ export default function CartPage({
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
                 placeholder="+7 (___) ___-__-__"
-                className="mt-2.5 h-[2.625rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.75rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+                className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
               />
 
               <button
                 type="submit"
-                className="mt-4 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+                className="mt-4 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition"
               >
                 Отправить заказ менеджеру
               </button>
@@ -430,7 +498,7 @@ export default function CartPage({
             <button
               type="button"
               onClick={() => setShowPdfModal(true)}
-              className="mt-3 h-[2.875rem] w-full rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              className="mt-3 h-[2.875rem] w-full rounded-full bg-white text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
             >
               Сохранить корзину в PDF с картинками
             </button>

@@ -1105,6 +1105,7 @@ export const MANAGER_PROFILE = {
 export const SOCIAL_LINKS = [
   { id: 'tg', label: 'Telegram', url: 'https://t.me/dizio_horeca' },
   { id: 'vk', label: 'ВКонтакте', url: 'https://vk.com' },
+  { id: 'yt', label: 'YouTube', url: 'https://youtube.com' },
 ];
 
 export const formatRub = (num) =>

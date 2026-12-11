@@ -80,14 +80,16 @@ export default function ProductCard({
   const formattedWeight = String(item.weightKg).replace('.', ',');
 
   return (
-    <div className="card-lift rounded-[1.5rem] bg-white p-[0.875rem] flex flex-col justify-between">
+    <div
+      onClick={() => onNavigate({ page: 'product', productId: item.id })}
+      className="card-lift rounded-[1.5rem] bg-white p-[0.875rem] flex flex-col justify-between cursor-pointer"
+    >
       <div>
         {/* Сцена 4 ракурса (313 × 250 в пропорции карточки) */}
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setAngleIdx(0)}
-          onClick={() => onNavigate({ page: 'product', productId: item.id })}
-          className="group relative h-[15.625rem] w-full rounded-[1.125rem] bg-[#F4F2F0] overflow-hidden cursor-pointer"
+          className="group relative h-[15.625rem] w-full rounded-[1.125rem] bg-[#F4F2F0] overflow-hidden"
         >
           {/* Верхние плашки слева */}
           <div className="absolute left-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.25rem]">
@@ -202,8 +204,8 @@ export default function ProductCard({
           </span>
         </div>
 
-        {/* Габариты и вес (12px) */}
-        <div className="mt-[0.5rem] px-[2px] flex items-center justify-between text-[0.75rem] leading-[1.32] text-[#9C90A2] tabular-nums">
+        {/* Габариты и вес (14px для комфортного чтения) */}
+        <div className="mt-[0.5rem] px-[2px] flex items-center justify-between text-[0.8125rem] leading-[1.35] text-[#9C90A2] tabular-nums">
           <span className="truncate">{item.dims}</span>
           <span className="shrink-0 ml-2">{formattedWeight}&nbsp;кг</span>
         </div>
@@ -219,7 +221,8 @@ export default function ProductCard({
                   setSwatchIdx(i);
                   setAngleIdx(0);
                 }}
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation();
                   setSwatchIdx(i);
                   setAngleIdx(0);
                 }}
@@ -234,14 +237,17 @@ export default function ProductCard({
               />
             ))}
           </div>
-          <span className="text-[0.75rem] leading-[1.32] text-[#69576F] truncate max-w-[9.6875rem] text-right">
+          <span className="text-[0.8125rem] leading-[1.35] text-[#69576F] truncate max-w-[9.6875rem] text-right">
             {activeSwatch.name}
           </span>
         </div>
       </div>
 
       {/* Нижняя линия 1px + кнопка 44px / степпер с кругами 36×36 */}
-      <div className="mt-[1.125rem] px-[2px]">
+      <div
+        className="mt-[1.125rem] px-[2px]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="h-[1px] w-full bg-[#F0EDF1] mb-[1rem]" />
         {inCartQty > 0 ? (
           <div className="h-[2.75rem] w-full rounded-full bg-[#EFEAF8] p-[0.25rem] flex items-center justify-between">
@@ -255,8 +261,11 @@ export default function ProductCard({
             </button>
             <button
               type="button"
-              onClick={() => onNavigate({ page: 'cart' })}
-              className="px-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+              onClick={(e) => {
+                e.stopPropagation();
+                onNavigate({ page: 'cart' });
+              }}
+              className="px-2 text-[0.875rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
             >
               В корзине: {inCartQty}&nbsp;шт.
             </button>
@@ -273,7 +282,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={handleAddOne}
-            className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
+            className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
           >
             <span>+ В корзину</span>
           </button>
