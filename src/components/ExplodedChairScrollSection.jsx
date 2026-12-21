@@ -14,12 +14,13 @@ function lerp(a, b, t) {
 }
 
 /**
- * Отдельный скролл-блок расщепления «Полукресла Лилия» на 4 конструктивных слоя
- * (Apple / Dyson exploded-view scroll runway):
- * 01 — Верхняя мягкая чаша с обивкой (1200×790)
- * 02 — Гнутоклееный каркас из берёзовой фанеры 18 мм (1200×620)
- * 03 — Царговый пояс из массива бука на шкантах (1200×350)
- * 04 — 4 конусные опоры со стальными шпильками М8 (1200×610)
+ * Отдельный скролл-блок расщепления «Стула Рикко» (1610:2284) на 4 конструктивных слоя:
+ * 01 — Мягкая дуга спинки-подлокотников (ГКД + ППУ, 1200×290)
+ * 02 — Мягкий блок сиденья (рогожка + ППУ ST 2536, 1200×275)
+ * 03 — Щит основания из берёзовой фанеры 10 мм на бруске 60×26 мм (1200×260)
+ * 04 — Несущая А-образная рама из массива бука («старинный орех») на царгах (1200×800)
+ * (+ синхронный передний план ближней буковой боковины 04b, чтобы сиденье физически
+ *    входило внутрь между двумя деревянными А-рамами и сходилось 1-в-1 в реальное фото!)
  */
 export default function ExplodedChairScrollSection() {
   const sectionRef = useRef(null);
@@ -27,6 +28,7 @@ export default function ExplodedChairScrollSection() {
   const layer2Ref = useRef(null);
   const layer3Ref = useRef(null);
   const layer4Ref = useRef(null);
+  const layer4FrontRef = useRef(null);
   const watermarkRef = useRef(null);
   const leftTextRef = useRef(null);
   const rightTextRef = useRef(null);
@@ -43,42 +45,41 @@ export default function ExplodedChairScrollSection() {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
       const scrollable = Math.max(1, rect.height - vh);
-      // Когда верх секции касается верха экрана -> progress = 0 (цельное кресло);
-      // к концу sticky-трека -> progress = 1 (полное расщепление на 4 части).
       return clamp01(-rect.top / (scrollable * 0.88));
     };
 
     const applyTransforms = (p) => {
       const e = smoothstep(0, 1, p);
 
-      // Координаты Y в виртуальной сетке 1200 × 2080:
-      // При p=0: все 4 слоя сжаты в цельное кресло по центру экрана без единого зазора
+      // Координаты Y в виртуальной сетке 1200 × 1920:
+      // При p=0: все 4 слоя сходятся 1-в-1 в реальный «Стул Рикко» (1610:2284) без единого зазора
       // При p=1: все 4 слоя разведены строго по вертикальной оси Y
-      const y1 = lerp(490, 20, e);   // H1 = 790
-      const y2 = lerp(592, 778, e);  // H2 = 620
-      const y3 = lerp(912, 1352, e); // H3 = 350
-      const y4 = lerp(974, 1464, e); // H4 = 610
+      const y1 = lerp(465, 35, e);   // H1 = 290 (спинка)
+      const y2 = lerp(765, 395, e);  // H2 = 275 (сиденье)
+      const y3 = lerp(777, 735, e);  // H3 = 260 (фанерный щит 10 мм)
+      const y4 = lerp(655, 1055, e); // H4 = 800 (рама из массива бука)
 
-      // Внутренние детали (фанера + бук) проявляются сразу с первых процентов расщепления,
-      // чтобы в состоянии покоя (0%) даже субпиксельный антиалиасинг не светился по контуру.
-      const innerOpacity = smoothstep(0.01, 0.12, p);
+      const innerOpacity = smoothstep(0.02, 0.14, p);
+      const y4Pct = ((y4 / 800) * 100).toFixed(3);
 
       if (layer1Ref.current) {
-        layer1Ref.current.style.transform = `translate3d(0, ${((y1 / 790) * 100).toFixed(3)}%, 0)`;
+        layer1Ref.current.style.transform = `translate3d(0, ${((y1 / 290) * 100).toFixed(3)}%, 0)`;
       }
       if (layer2Ref.current) {
-        layer2Ref.current.style.transform = `translate3d(0, ${((y2 / 620) * 100).toFixed(3)}%, 0)`;
-        layer2Ref.current.style.opacity = innerOpacity.toFixed(3);
+        layer2Ref.current.style.transform = `translate3d(0, ${((y2 / 275) * 100).toFixed(3)}%, 0)`;
       }
       if (layer3Ref.current) {
-        layer3Ref.current.style.transform = `translate3d(0, ${((y3 / 350) * 100).toFixed(3)}%, 0)`;
+        layer3Ref.current.style.transform = `translate3d(0, ${((y3 / 260) * 100).toFixed(3)}%, 0)`;
         layer3Ref.current.style.opacity = innerOpacity.toFixed(3);
       }
       if (layer4Ref.current) {
-        layer4Ref.current.style.transform = `translate3d(0, ${((y4 / 610) * 100).toFixed(3)}%, 0)`;
+        layer4Ref.current.style.transform = `translate3d(0, ${y4Pct}%, 0)`;
+      }
+      if (layer4FrontRef.current) {
+        layer4FrontRef.current.style.transform = `translate3d(0, ${y4Pct}%, 0)`;
       }
 
-      // Фоновая крупная надпись DIZIO
+      // Крупная белая фоновая надпись DIZIO
       if (watermarkRef.current) {
         const wmT = smoothstep(0.06, 0.52, p);
         const wmScale = lerp(0.955, 1.0, wmT);
@@ -86,7 +87,7 @@ export default function ExplodedChairScrollSection() {
         watermarkRef.current.style.transform = `translate3d(0, -50%, 0) scale(${wmScale.toFixed(4)})`;
       }
 
-      // Левый верхний текст («Каркас из бука и фанеры 18 мм»)
+      // Левый верхний текст («Каркас из бука и фанеры 10 мм»)
       if (leftTextRef.current) {
         const lt = smoothstep(0.22, 0.62, p);
         const ly = lerp(22, 0, lt);
@@ -102,7 +103,7 @@ export default function ExplodedChairScrollSection() {
         rightTextRef.current.style.transform = `translate3d(0, ${ry.toFixed(2)}px, 0)`;
       }
 
-      // Тихая подсказка в начале скролла
+      // Подсказка до старта скролла
       if (hintRef.current) {
         const ht = 1 - smoothstep(0.02, 0.16, p);
         hintRef.current.style.opacity = ht.toFixed(3);
@@ -129,7 +130,6 @@ export default function ExplodedChairScrollSection() {
       }
     };
 
-    // Начальная инициализация без задержки
     targetP = computeTargetProgress();
     currentP = targetP;
     applyTransforms(currentP);
@@ -147,12 +147,12 @@ export default function ExplodedChairScrollSection() {
     <section
       ref={sectionRef}
       id="section-exploded-frame"
-      aria-label="Разбор конструкции кресла Dizio по скроллу"
+      aria-label="Разбор конструкции стула Рикко по скроллу"
       className="relative mt-[6.5rem] h-[270vh] w-full bg-[#F4F2F8]/80 select-none"
     >
       {/* Sticky-сцена на весь экран (с учётом высоты sticky-шапки 4.5rem) */}
       <div className="sticky top-0 h-screen w-full pt-[3.75rem] overflow-hidden flex items-center justify-center">
-        {/* Крупная белая фоновая надпись DIZIO по центру за креслом (1-в-1 как на макете Никиты) */}
+        {/* Крупная белая фоновая надпись DIZIO по центру за стулом */}
         <div
           ref={watermarkRef}
           aria-hidden="true"
@@ -188,7 +188,7 @@ export default function ExplodedChairScrollSection() {
           </svg>
         </div>
 
-        {/* Контентная сетка контейнера: текст слева сверху, 4-слойное кресло по центру, текст справа снизу */}
+        {/* Контентная сетка контейнера */}
         <div className="relative z-10 dizio-container h-full px-5 sm:px-12 flex items-center justify-center">
           {/* Левый верхний текстовый блок */}
           <div
@@ -202,64 +202,75 @@ export default function ExplodedChairScrollSection() {
           >
             <h2 className="text-[1.25rem] sm:text-[1.5rem] font-medium leading-[1.22] text-[#3F2B46]">
               Каркас из бука
-              <br />и фанеры 18 мм
+              <br />и фанеры 10 мм
             </h2>
             <p className="mt-3 text-[0.8125rem] sm:text-[0.875rem] leading-[1.45] text-[#69576F]">
               Шиповые соединения на столярном клею держат ежедневную посадку и не расшатываются со временем.
             </p>
           </div>
 
-          {/* Центральная сцена сборки из 4 отдельных прозрачных PNG (1200 × 2080 пропорция) */}
+          {/* Центральная сцена сборки «Стула Рикко» (1200 × 1920 пропорция) */}
           <div
             style={{
-              aspectRatio: '1200 / 2080',
-              height: 'min(85vh, 55rem)',
-              maxWidth: '86vw',
+              aspectRatio: '1200 / 1920',
+              height: 'min(86vh, 56rem)',
+              maxWidth: '88vw',
             }}
             className="relative z-10 shrink-0"
           >
-            {/* Слой 04 (нижний z-index): 4 откручивающиеся конусные опоры со стальными шпильками М8 */}
+            {/* Слой 04 (база): Несущая А-образная рама из массива бука с поперечными царгами */}
             <img
               ref={layer4Ref}
-              src="./images/lily/04_nozhki.png"
-              alt="Конусные опоры со стальными шпильками М8"
+              src="./images/rikko/04_karkas_buk.png"
+              alt="Несущая А-образная рама из массива бука"
               draggable={false}
               style={{ willChange: 'transform' }}
               className="pointer-events-none absolute top-0 left-0 w-full h-auto z-[1]"
             />
 
-            {/* Слой 03: Царговый пояс из массива бука на шкантах */}
+            {/* Слой 03: Щит основания из берёзовой фанеры 10 мм на бруске 60×26 мм */}
             <img
               ref={layer3Ref}
-              src="./images/lily/03_karkas_buk.png"
-              alt="Царговый подрамник из массива бука"
+              src="./images/rikko/03_fanera_10mm.png"
+              alt="Основание сиденья из берёзовой фанеры 10 мм"
               draggable={false}
               style={{ opacity: 0, willChange: 'transform, opacity' }}
               className="pointer-events-none absolute top-0 left-0 w-full h-auto z-[2]"
             />
 
-            {/* Слой 02: Гнутоклееный каркас спинки и сиденья из фанеры 18 мм */}
+            {/* Слой 02: Мягкий блок сиденья с ППУ ST 2536 */}
             <img
               ref={layer2Ref}
-              src="./images/lily/02_fanera_18mm.png"
-              alt="Каркас из берёзовой фанеры 18 мм"
+              src="./images/rikko/02_sidenie.png"
+              alt="Мягкий блок сиденья стула Рикко"
               draggable={false}
-              style={{ opacity: 0, willChange: 'transform, opacity' }}
+              style={{ willChange: 'transform' }}
               className="pointer-events-none absolute top-0 left-0 w-full h-auto z-[3]"
             />
 
-            {/* Слой 01 (верхний z-index): Мягкая чаша с вертикальной утяжкой и подушкой сиденья */}
+            {/* Синхронный передний план ближней буковой А-рамы (движется строго с y4, чтобы сиденье входило внутрь между двумя рамами!) */}
             <img
-              ref={layer1Ref}
-              src="./images/lily/01_obivka.png"
-              alt="Полукресло Лилия — обивка"
+              ref={layer4FrontRef}
+              src="./images/rikko/04b_perednyaya_rama.png"
+              alt=""
+              aria-hidden="true"
               draggable={false}
               style={{ willChange: 'transform' }}
               className="pointer-events-none absolute top-0 left-0 w-full h-auto z-[4]"
             />
+
+            {/* Слой 01 (верх): Мягкая дуга спинки-подлокотников */}
+            <img
+              ref={layer1Ref}
+              src="./images/rikko/01_spinka.png"
+              alt="Мягкая дуга спинки стула Рикко"
+              draggable={false}
+              style={{ willChange: 'transform' }}
+              className="pointer-events-none absolute top-0 left-0 w-full h-auto z-[5]"
+            />
           </div>
 
-          {/* Правый нижний текстовый блок (новый текст под тематику массива бука и фанеры) */}
+          {/* Правый нижний текстовый блок */}
           <div
             ref={rightTextRef}
             style={{
@@ -267,18 +278,18 @@ export default function ExplodedChairScrollSection() {
               transform: 'translate3d(0, 22px, 0)',
               willChange: 'transform, opacity',
             }}
-            className="absolute right-5 sm:right-12 lg:right-[5rem] bottom-[6vh] sm:bottom-[12vh] max-w-[15.5rem] sm:max-w-[17.5rem] z-20 text-right sm:text-left"
+            className="absolute right-5 sm:right-12 lg:right-[5rem] bottom-[6vh] sm:bottom-[12vh] max-w-[15.5rem] sm:max-w-[18rem] z-20 text-right sm:text-left"
           >
             <h3 className="text-[1.25rem] sm:text-[1.5rem] font-medium leading-[1.22] text-[#3F2B46]">
               Массив бука
               <br />и фанера
             </h3>
             <p className="mt-3 text-[0.8125rem] sm:text-[0.875rem] leading-[1.45] text-[#69576F]">
-              Гнутоклееная фанера держит геометрию спинки, а царговый пояс из сушёного бука фиксирует опоры на стальных шпильках.
+              Гнутоклееная фанера и щит на берёзовом бруске 60×26 мм ложатся на цельные А-образные боковины из бука.
             </p>
           </div>
 
-          {/* Ненавязчивая микро-подсказка до начала скролла */}
+          {/* Ненавязчивая подсказка до старта скролла */}
           <div
             ref={hintRef}
             className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 text-[0.75rem] tracking-[0.02em] text-[#9C90A2]"
