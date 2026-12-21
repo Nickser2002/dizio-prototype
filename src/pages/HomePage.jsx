@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   HERO_CATEGORIES,
   PRODUCTS,
@@ -517,7 +518,7 @@ export default function HomePage({
             />
 
             {/* Стрелки переключения внутри верхней вогнутой дуги (y=410 в макете) */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-30 flex items-center gap-[0.5rem]">
+            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-[25] flex items-center gap-[0.5rem]">
               <button
                 type="button"
                 onClick={goHeroPrev}
@@ -606,7 +607,7 @@ export default function HomePage({
           </div>
 
           {/* Подпись активного проекта внутри нижней вогнутой дуги (точно по координатам y=744..858 из Figma 1424:2513) */}
-          <div className="relative z-30 mt-4 md:-mt-[4.625rem] flex flex-col items-center text-center px-4">
+          <div className="relative z-[25] mt-4 md:-mt-[4.625rem] flex flex-col items-center text-center px-4">
             <div
               key={activeHeroProj.id}
               className="animate-fade-up flex flex-col items-center"
@@ -1533,48 +1534,50 @@ export default function HomePage({
       </section>
 
       {/* Модалка просмотра видео из цеха */}
-      {videoOpen && (
-        <div
-          onClick={() => setVideoOpen(false)}
-          className="fixed inset-0 z-50 bg-[#150A19]/75 backdrop-blur-sm flex items-center justify-center p-4"
-        >
+      {videoOpen &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[55rem] rounded-[1.5rem] bg-[#150A19] p-4 text-white animate-fade-up"
+            onClick={() => setVideoOpen(false)}
+            className="fixed inset-0 z-[90] bg-[#150A19]/75 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <div className="flex items-center justify-between px-2 pb-3">
-              <span className="text-[1rem] font-medium">
-                Производство Dizio · от каркаса из бука и фанеры до проверки ОТК
-              </span>
-              <button
-                type="button"
-                onClick={() => setVideoOpen(false)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
-                aria-label="Закрыть видео"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="relative h-[28.75rem] rounded-[1.125rem] overflow-hidden">
-              <img
-                src="./images/v3/workshop-ceh.jpg"
-              loading="lazy"
-              decoding="async"
-                alt="Цех Dizio"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-[#150A19]/35 flex flex-col items-center justify-center text-center p-6">
-                <div className="rounded-full bg-white/95 px-5 py-2 text-[0.875rem] font-medium text-[#3F2B46]">
-                  Слот под живое видео с производства Dizio (30–45 сек)
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[55rem] rounded-[1.5rem] bg-[#150A19] p-4 text-white animate-fade-up"
+            >
+              <div className="flex items-center justify-between px-2 pb-3">
+                <span className="text-[1rem] font-medium">
+                  Производство Dizio · от каркаса из бука и фанеры до проверки ОТК
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(false)}
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+                  aria-label="Закрыть видео"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="relative h-[28.75rem] rounded-[1.125rem] overflow-hidden">
+                <img
+                  src="./images/v3/workshop-ceh.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Цех Dizio"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#150A19]/35 flex flex-col items-center justify-center text-center p-6">
+                  <div className="rounded-full bg-white/95 px-5 py-2 text-[0.875rem] font-medium text-[#3F2B46]">
+                    Слот под живое видео с производства Dizio (30–45 сек)
+                  </div>
+                  <p className="mt-3 max-w-[27.5rem] text-[0.875rem] text-white/85">
+                    Раскрой фанеры 18 мм и массива бука, пошив обивки Easy Clean, сборка и личная подпись мастера ОТК на бирке.
+                  </p>
                 </div>
-                <p className="mt-3 max-w-[27.5rem] text-[0.875rem] text-white/85">
-                  Раскрой фанеры 18 мм и массива бука, пошив обивки Easy Clean, сборка и личная подпись мастера ОТК на бирке.
-                </p>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

@@ -25,7 +25,7 @@ export function PreloaderOverlay({ onDone }) {
   return (
     <div
       onClick={onDone}
-      className="fixed inset-0 z-50 bg-[#FAF9FC] flex flex-col items-center justify-between py-12 px-6 select-none"
+      className="fixed inset-0 z-[120] bg-[#FAF9FC] flex flex-col items-center justify-between py-12 px-6 select-none"
     >
       <div />
       <div className="flex flex-col items-center">
@@ -69,7 +69,7 @@ export function MenuOverlay({
   ];
 
   return (
-    <div className="fixed inset-0 z-40 bg-[#FAF9FC] flex flex-col animate-fade-up overflow-y-auto">
+    <div className="fixed inset-0 z-[90] bg-[#FAF9FC] flex flex-col animate-fade-up overflow-y-auto">
       <div className="dizio-container h-[4.5rem] px-6 flex items-center justify-between border-b border-[#3F2B46]/[0.09] shrink-0">
         <button
           type="button"
@@ -270,7 +270,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#150A19]/50 backdrop-blur-[2px] flex items-start justify-center pt-16 p-4"
+      className="fixed inset-0 z-[90] bg-[#150A19]/50 backdrop-blur-[2px] flex items-start justify-center pt-16 p-4"
       onClick={onClose}
     >
       <div
@@ -415,7 +415,7 @@ export function FavoritesDrawer({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#150A19]/45 backdrop-blur-[2px] flex justify-end"
+      className="fixed inset-0 z-[90] bg-[#150A19]/45 backdrop-blur-[2px] flex justify-end"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -646,7 +646,7 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-[90] bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}

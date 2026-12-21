@@ -272,15 +272,15 @@ export default function App() {
       )}
 
       {/* Шапка сайта из 3 отдельных стеклянных секций со скруглением снизу R24 без серых бордеров (по макету Figma 1553:889..891) */}
-      <header className="sticky top-0 z-40 w-full bg-transparent pointer-events-none">
+      <header className="sticky top-0 z-[70] w-full bg-transparent pointer-events-none">
         {/* Десктоп: Левая секция (flex-1) · Центральная секция логотипа (185px) · Правая секция (flex-1) */}
         <div className="hidden lg:flex w-full items-stretch gap-[0.375rem]">
           {/* 1. Левая стеклянная секция — навигация по центру секции (gap 30px) */}
           <div
             style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.72)',
-              backdropFilter: 'blur(20px) saturate(165%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+              backgroundColor: 'rgba(255, 255, 255, 0.78)',
+              backdropFilter: 'blur(24px) saturate(170%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
             className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
           >
@@ -311,9 +311,9 @@ export default function App() {
             onClick={() => navigate({ page: 'home' })}
             aria-label="На главную Dizio"
             style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.72)',
-              backdropFilter: 'blur(20px) saturate(165%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+              backgroundColor: 'rgba(255, 255, 255, 0.78)',
+              backdropFilter: 'blur(24px) saturate(170%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
             className="pointer-events-auto w-[11.5625rem] shrink-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] flex items-center justify-center hover:bg-white/85 transition"
           >
@@ -327,9 +327,9 @@ export default function App() {
           {/* 3. Правая стеклянная секция — телефон и действия по центру секции (равна по ширине левой) */}
           <div
             style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.72)',
-              backdropFilter: 'blur(20px) saturate(165%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+              backgroundColor: 'rgba(255, 255, 255, 0.78)',
+              backdropFilter: 'blur(24px) saturate(170%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
             className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
           >
@@ -483,8 +483,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Основной контент страницы */}
-      <main className="flex-1">
+      {/* Основной контент страницы изолирован в собственном z-0 контексте, чтобы ни один блок не перекрывал меню */}
+      <main className="relative z-0 isolate flex-1">
         {route.page === 'home' && <HomePage {...sharedPageProps} />}
         {route.page === 'catalog' && <CatalogPage {...sharedPageProps} />}
         {route.page === 'product' && <ProductPage {...sharedPageProps} />}
@@ -543,7 +543,7 @@ export default function App() {
       )}
 
       {toast && (
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 rounded-full bg-[#3F2B46] px-5 py-3 text-[0.875rem] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-[110] rounded-full bg-[#3F2B46] px-5 py-3 text-[0.875rem] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
           <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
           <span>{toast}</span>
         </div>

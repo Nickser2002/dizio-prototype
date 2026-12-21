@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   FABRIC_TIERS,
   MANAGER_PROFILE,
@@ -458,11 +459,12 @@ export default function CartPage({
       )}
 
       {/* Модалка «Лист PDF-комплектации с фотографиями» (по макету 1470:905) */}
-      {showPdfModal && (
-        <div
-          onClick={() => setShowPdfModal(false)}
-          className="fixed inset-0 z-50 bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
-        >
+      {showPdfModal &&
+        createPortal(
+          <div
+            onClick={() => setShowPdfModal(false)}
+            className="fixed inset-0 z-[90] bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[54.5rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
@@ -553,7 +555,8 @@ export default function CartPage({
               </span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
