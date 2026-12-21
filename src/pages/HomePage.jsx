@@ -12,6 +12,7 @@ import {
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
 import ExplodedChairScrollSection from '../components/ExplodedChairScrollSection';
+import UniversalLeadForm from '../components/UniversalLeadForm';
 
 // Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
 function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
@@ -291,15 +292,8 @@ export default function HomePage({
   const [setsTab, setSetsTab] = useState('Все');
   const [showAllSets, setShowAllSets] = useState(false);
 
-  // 10 · Аккордеон FAQ и форма связи
+  // 10 · Аккордеон FAQ
   const [openFaq, setOpenFaq] = useState(0);
-  const [leadName, setLeadName] = useState('');
-  const [leadPhone, setLeadPhone] = useState('');
-  const [leadChannel, setLeadChannel] = useState('phone');
-  const [leadFile, setLeadFile] = useState(null);
-  const [leadAgreed, setLeadAgreed] = useState(true);
-  const [leadSent, setLeadSent] = useState(false);
-  const fileInputRef = useRef(null);
 
   // Все 7 реальных переданных проектов для 3D-слайдера первого экрана
   const heroProjects = useMemo(() => {
@@ -419,19 +413,6 @@ export default function HomePage({
       onToast(`Подборка «${set.title}» (${cnt} шт.) открыта в корзине`);
     }
     onNavigate({ page: 'cart' });
-  };
-
-  const handleLeadSubmit = (e) => {
-    e.preventDefault();
-    if (!leadAgreed) return;
-    setLeadSent(true);
-    if (onToast) {
-      onToast(
-        `Заявка отправлена (${
-          leadChannel === 'telegram' ? 'Telegram' : 'звонок'
-        })`
-      );
-    }
   };
 
   const homeCatTabs = useMemo(() => {
@@ -1479,13 +1460,13 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
-      {/* БЛОК 10 · ЧАСТЫЕ ВОПРОСЫ + ПРОСТАЯ ФОРМА СВЯЗИ (2 ПОЛЯ + ДРОПЗОНА)   */}
+      {/* БЛОК 10 · ЧАСТЫЕ ВОПРОСЫ + АКТУАЛЬНАЯ ФОРМА СВЯЗИ (1553:1247 / 1713:960) */}
       {/* ===================================================================== */}
       <section
         id="section-faq"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_28.5rem] gap-7 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_29rem] gap-5 items-start">
           {/* Левая колонка: 6 вопросов */}
           <div>
             <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
@@ -1546,132 +1527,8 @@ export default function HomePage({
             </div>
           </div>
 
-          {/* Правая колонка: только чистая форма расчёта (карточка Максима убрана по итогам встречи) */}
-          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] self-start">
-            <div className="rounded-[1.25rem] bg-white p-[1.5rem]">
-              {leadSent ? (
-                <div className="py-6 text-center">
-                  <div className="text-[1.5rem] font-medium text-[#3F2B46]">
-                    Заявка принята
-                  </div>
-                  <p className="mt-2 text-[0.875rem] leading-[1.48] text-[#69576F]">
-                    Свяжемся с вами ({leadChannel === 'telegram' ? 'в Telegram' : 'по телефону'}){' '}
-                    по номеру <span className="font-medium text-[#3F2B46]">{leadPhone}</span>.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLeadSent(false);
-                      setLeadName('');
-                      setLeadPhone('');
-                      setLeadFile(null);
-                    }}
-                    className="mt-5 text-[0.875rem] font-medium text-[#6B3CF5] hover:underline"
-                  >
-                    Отправить ещё один запрос
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleLeadSubmit}>
-                  <h3 className="text-[1.5rem] font-medium leading-[1.25] text-[#3F2B46]">
-                    Оставить заявку на расчёт
-                  </h3>
-                  <p className="mt-1.5 text-[0.875rem] leading-[1.45] text-[#69576F]">
-                    Посчитаем стоимость партии, сроки производства и пришлём образцы тканей.
-                  </p>
-
-                  <input
-                    type="text"
-                    required
-                    value={leadName}
-                    onChange={(e) => setLeadName(e.target.value)}
-                    placeholder="Ваше имя"
-                    className="mt-[1.125rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-                  />
-
-                  <input
-                    type="tel"
-                    required
-                    value={leadPhone}
-                    onChange={(e) => setLeadPhone(e.target.value)}
-                    placeholder="+7 (___) ___-__-__"
-                    className="mt-[0.75rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-                  />
-
-                  {/* 3-й инпут: выпадающий список выбора способа связи */}
-                  <div className="relative mt-[0.75rem]">
-                    <select
-                      value={leadChannel}
-                      onChange={(e) => setLeadChannel(e.target.value)}
-                      aria-label="Способ связи"
-                      className="h-[2.875rem] w-full appearance-none rounded-[0.875rem] bg-[#F6F4F9] pl-4 pr-10 text-[0.875rem] text-[#3F2B46] outline-none focus:ring-1 focus:ring-[#6B3CF5] cursor-pointer"
-                    >
-                      <option value="phone">Позвонить</option>
-                      <option value="telegram">Написать в Telegram</option>
-                    </select>
-                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.875rem] text-[#69576F]">
-                      ▾
-                    </span>
-                  </div>
-
-                  {/* Пунктирная дропзона со скрепкой */}
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    className="hidden"
-                    onChange={(e) => setLeadFile(e.target.files?.[0] || null)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="mt-[0.75rem] h-[2.875rem] w-full rounded-[0.875rem] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[0.875rem] text-[#3F2B46] transition flex items-center justify-center gap-2"
-                  >
-                    <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#6B3CF5"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m15.5 7.5-6.8 6.8a2.2 2.2 0 0 0 3.1 3.1l7.2-7.2a4.4 4.4 0 0 0-6.2-6.2l-7.2 7.2a6.6 6.6 0 0 0 9.3 9.3l6.1-6.1" />
-                    </svg>
-                    <span className="truncate">
-                      {leadFile
-                        ? `Файл: ${leadFile.name}`
-                        : 'Прикрепить проект или список (необязательно)'}
-                    </span>
-                  </button>
-
-                  <label className="mt-[1rem] flex items-center gap-2.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={leadAgreed}
-                      onChange={(e) => setLeadAgreed(e.target.checked)}
-                      className="sr-only"
-                    />
-                    <span
-                      className={`w-[1rem] h-[1rem] rounded-[0.25rem] flex items-center justify-center text-[0.6875rem] text-white transition shrink-0 ${
-                        leadAgreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
-                      }`}
-                    >
-                      {leadAgreed ? '✓' : ''}
-                    </span>
-                    <span className="text-[0.8125rem] text-[#69576F]">
-                      Согласен на обработку персональных данных
-                    </span>
-                  </label>
-
-                  <button
-                    type="submit"
-                    className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition"
-                  >
-                    Отправить
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+          {/* Правая колонка: актуальная универсальная форма (по макету Figma 1713:960 / 1654:674) */}
+          <UniversalLeadForm variant="inline" onToast={onToast} />
         </div>
       </section>
 

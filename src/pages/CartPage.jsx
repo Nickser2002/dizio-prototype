@@ -5,6 +5,7 @@ import {
   findProduct,
   formatRub,
 } from '../data/dizioData';
+import UniversalLeadForm from '../components/UniversalLeadForm';
 
 /**
  * Корзина Спринта 1 (по макету 1470:489 + модалка PDF-комплектации 1470:905)
@@ -22,10 +23,7 @@ export default function CartPage({
   onRemoveCartItem,
   onClearCart,
 }) {
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [deliveryMethod, setDeliveryMethod] = useState('delivery'); // 'delivery' | 'pickup'
-  const [deliveryCity, setDeliveryCity] = useState('');
+  const [vatMode, setVatMode] = useState('no_vat'); // 'no_vat' | 'with_vat'
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
 
@@ -58,19 +56,19 @@ export default function CartPage({
   }, [cart]);
 
   const summary = useMemo(() => {
+    const positionsCount = enrichedRows.length;
     const totalUnits = enrichedRows.reduce((s, r) => s + r.qty, 0);
-    const totalRub = enrichedRows.reduce((s, r) => s + r.lineTotal, 0);
-    const vatRub = Math.round(totalRub / 6); // В том числе НДС 20% (20/120)
-    const totalM3 = enrichedRows.reduce((s, r) => s + r.lineM3, 0);
-    const totalKg = enrichedRows.reduce((s, r) => s + r.lineKg, 0);
+    const baseRub = enrichedRows.reduce((s, r) => s + r.lineTotal, 0);
+    const vatRub = vatMode === 'with_vat' ? Math.round(baseRub * 0.2) : 0;
+    const totalRub = baseRub + vatRub;
     return {
+      positionsCount,
       totalUnits,
-      totalRub,
+      baseRub,
       vatRub,
-      totalM3,
-      totalKg,
+      totalRub,
     };
-  }, [enrichedRows]);
+  }, [enrichedRows, vatMode]);
 
   const handleLoadSample = () => {
     onAddToCart([
@@ -98,34 +96,25 @@ export default function CartPage({
     ]);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleOrderFormSubmit = ({ name, phone, channel }) => {
     const code = `DZ-${210 + enrichedRows.length}`;
-    const methodLabel =
-      deliveryMethod === 'pickup'
-        ? 'Самовывоз со склада'
-        : deliveryCity.trim()
-        ? `Доставка до зала / ТК (${deliveryCity.trim()})`
-        : 'Доставка до зала / ТК';
     setSubmittedOrder({
       code,
-      clientName,
-      clientPhone,
-      deliveryLabel: methodLabel,
+      clientName: name,
+      clientPhone: phone,
+      channelLabel: channel === 'telegram' ? 'в Telegram' : 'по телефону',
+      vatLabel: vatMode === 'with_vat' ? 'с НДС 20%' : 'без НДС',
       unitsCount: summary.totalUnits,
       totalRub: summary.totalRub,
     });
     if (onToast) {
       onToast(
-        `Заказ ${code} (${
-          deliveryMethod === 'pickup' ? 'самовывоз' : 'доставка'
-        }) отправлен менеджеру ${MANAGER_PROFILE.name}`
+        `Заказ ${code} отправлен менеджеру ${MANAGER_PROFILE.name} (${
+          channel === 'telegram' ? 'Telegram' : 'звонок'
+        })`
       );
     }
   };
-
-  const fmtKg = Math.round(summary.totalKg);
-  const fmtM3 = summary.totalM3.toFixed(1).replace('.', ',');
 
   return (
     <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
@@ -185,15 +174,15 @@ export default function CartPage({
             </h2>
 
             <p className="mt-2.5 text-[1rem] leading-[1.45] text-[#69576F]">
-              Способ получения:{' '}
+              Расчёт партии ({submittedOrder.unitsCount}&nbsp;шт.,{' '}
               <span className="font-medium text-[#3F2B46]">
-                {submittedOrder.deliveryLabel}
+                {submittedOrder.vatLabel}
               </span>
-              . Проверим наличие на складе и свяжемся по номеру{' '}
-              <span className="font-medium text-[#3F2B46]">
+              ). Свяжемся с вами {submittedOrder.channelLabel} по номеру{' '}
+              <span className="font-medium text-[#3F2B46] tabular-nums">
                 {submittedOrder.clientPhone}
               </span>{' '}
-              для подтверждения оттенков тканей и счёта.
+              для подтверждения оттенков тканей, скидки от объёма и счёта.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -258,7 +247,6 @@ export default function CartPage({
                 row.product.specType === 'table'
                   ? row.product.dims
                   : FABRIC_TIERS[row.fabricCat - 1]?.shortLabel || 'Базовая ткань';
-              const wStr = String(row.product.weightKg).replace('.', ',');
 
               return (
                 <div
@@ -272,7 +260,7 @@ export default function CartPage({
                       onClick={() =>
                         onNavigate({ page: 'product', productId: row.product.id })
                       }
-                      className="w-[5.375rem] h-[5.375rem] rounded-[1.125rem] bg-[#F7F5F3] overflow-hidden flex items-center justify-center shrink-0"
+                      className="w-[5.375rem] h-[5.375rem] rounded-[1.125rem] bg-[#F6F4F9] overflow-hidden flex items-center justify-center shrink-0"
                     >
                       <img
                         src={row.product.fitImage || row.product.image}
@@ -292,7 +280,7 @@ export default function CartPage({
                         {row.product.name}
                       </button>
                       <div className="mt-[0.375rem] text-[0.75rem] text-[#69576F] truncate">
-                        {row.swatchName} · {tierText} · {wStr}&nbsp;кг
+                        {row.swatchName} · {tierText}
                       </div>
                     </div>
                   </div>
@@ -363,46 +351,73 @@ export default function CartPage({
             })}
           </div>
 
-          {/* Правая колонка: Ваш заказ (по макету 1470:567) */}
-          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.25rem]">
+          {/* Правая колонка: Ваш заказ + актуальная форма (по макету Figma 1553:2275 + 1654:674) */}
+          <div className="rounded-[1.5rem] bg-white border border-[#EFEBF3] p-[1.25rem]">
             <div className="px-1">
-              <div className="text-[1rem] font-medium text-[#3F2B46]">Ваш заказ</div>
-
-              <div className="mt-4 space-y-2.5 text-[0.875rem]">
-                <div className="flex justify-between gap-3">
-                  <span className="text-[#69576F]">
-                    Товары ({summary.totalUnits}&nbsp;шт.)
-                  </span>
-                  <span className="font-medium text-[#3F2B46] tabular-nums">
-                    {formatRub(summary.totalRub)}
-                  </span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-[1rem] font-medium text-[#3F2B46]">
+                  Ваш заказ
                 </div>
 
-                <div className="flex justify-between gap-3">
-                  <span className="text-[#9C90A2]">В том числе НДС 20%</span>
-                  <span className="text-[#9C90A2] tabular-nums">
-                    {formatRub(summary.vatRub)}
-                  </span>
-                </div>
-
-                <div className="flex justify-between gap-3">
-                  <span className="text-[#69576F]">Вес и объём партии</span>
-                  <span className="font-medium text-[#3F2B46] tabular-nums">
-                    {fmtKg}&nbsp;кг · {fmtM3}&nbsp;м³
-                  </span>
-                </div>
-
-                <div className="flex justify-between gap-3">
-                  <span className="text-[#69576F]">Получение</span>
-                  <span className="text-[#3F2B46]">
-                    {deliveryMethod === 'pickup'
-                      ? 'самовывоз со склада (0 ₽)'
-                      : 'доставка · рассчитает менеджер'}
-                  </span>
+                {/* Переключатель НДС (Без НДС / С НДС 20%) */}
+                <div className="h-[2.5rem] rounded-full bg-[#F6F4F9] p-[0.1875rem] inline-flex items-center gap-[0.125rem]">
+                  <button
+                    type="button"
+                    onClick={() => setVatMode('no_vat')}
+                    className={`h-[2.125rem] rounded-full px-3 text-[0.75rem] transition-colors duration-200 whitespace-nowrap ${
+                      vatMode === 'no_vat'
+                        ? 'bg-[#3F2B46] font-medium text-white'
+                        : 'text-[#69576F] hover:text-[#3F2B46]'
+                    }`}
+                  >
+                    Без НДС
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVatMode('with_vat')}
+                    className={`h-[2.125rem] rounded-full px-3 text-[0.75rem] transition-colors duration-200 whitespace-nowrap ${
+                      vatMode === 'with_vat'
+                        ? 'bg-[#3F2B46] font-medium text-white'
+                        : 'text-[#69576F] hover:text-[#3F2B46]'
+                    }`}
+                  >
+                    С НДС 20%
+                  </button>
                 </div>
               </div>
 
-              <div className="my-4 h-[1px] w-full bg-[#3F2B46]/[0.09]" />
+              <div className="mt-5 space-y-[0.9375rem] text-[0.75rem] leading-[1.32]">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[#69576F]">
+                    Товары ({summary.positionsCount}&nbsp;поз. · {summary.totalUnits}
+                    &nbsp;шт.)
+                  </span>
+                  <span className="font-medium text-[#3F2B46] tabular-nums">
+                    {formatRub(summary.baseRub)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 text-[#9C90A2]">
+                  <span>НДС</span>
+                  <span className="tabular-nums">
+                    {vatMode === 'with_vat'
+                      ? `+20% (${formatRub(summary.vatRub)})`
+                      : 'без НДС'}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[#69576F]">Скидка от объёма</span>
+                  <span className="text-[#9C90A2]">рассчитает менеджер</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 text-[#9C90A2]">
+                  <span>Доставка</span>
+                  <span>рассчитает менеджер</span>
+                </div>
+              </div>
+
+              <div className="my-5 h-[1px] w-full bg-[#3F2B46]/[0.09]" />
 
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-[1rem] font-medium text-[#3F2B46]">Итого</span>
@@ -412,95 +427,31 @@ export default function CartPage({
               </div>
             </div>
 
-            {/* Белая форма отправки менеджеру с выбором Доставка / Самовывоз */}
-            <form
-              onSubmit={handleSubmit}
-              className="mt-5 rounded-[1.25rem] bg-white p-[1.25rem]"
-            >
-              <div className="text-[0.875rem] font-medium text-[#3F2B46]">
-                Способ получения и контакты
-              </div>
-
-              {/* Шаг выбора: Доставка или Самовывоз */}
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod('delivery')}
-                  className={`rounded-[0.875rem] px-3 py-2.5 text-left transition border ${
-                    deliveryMethod === 'delivery'
-                      ? 'bg-[#F6F4F9] border-[#6B3CF5] text-[#3F2B46]'
-                      : 'bg-[#FAF9FC] border-transparent text-[#69576F] hover:bg-[#F6F4F9]'
-                  }`}
-                >
-                  <div className="text-[0.8125rem] font-medium text-[#3F2B46]">
-                    Доставка
-                  </div>
-                  <div className="mt-0.5 text-[0.75rem] text-[#69576F]">
-                    ТК или до зала
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod('pickup')}
-                  className={`rounded-[0.875rem] px-3 py-2.5 text-left transition border ${
-                    deliveryMethod === 'pickup'
-                      ? 'bg-[#F6F4F9] border-[#6B3CF5] text-[#3F2B46]'
-                      : 'bg-[#FAF9FC] border-transparent text-[#69576F] hover:bg-[#F6F4F9]'
-                  }`}
-                >
-                  <div className="text-[0.8125rem] font-medium text-[#3F2B46]">
-                    Самовывоз
-                  </div>
-                  <div className="mt-0.5 text-[0.75rem] text-[#69576F]">
-                    Со склада · 0 ₽
-                  </div>
-                </button>
-              </div>
-
-              {deliveryMethod === 'delivery' && (
-                <input
-                  type="text"
-                  value={deliveryCity}
-                  onChange={(e) => setDeliveryCity(e.target.value)}
-                  placeholder="Город доставки (например, Москва)"
-                  className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-                />
-              )}
-
-              <input
-                type="text"
-                required
-                value={clientName}
-                onChange={(e) => setClientName(e.target.value)}
-                placeholder="Ваше имя"
-                className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
+            {/* Актуальная форма отправки менеджеру (3 пилла + чекбокс 152-ФЗ + политика) */}
+            <div className="mt-5">
+              <UniversalLeadForm
+                variant="cart"
+                compactTitle="Отправить на расчёт"
+                submitLabel="Отправить заказ менеджеру"
+                onToast={onToast}
+                onSubmitSuccess={handleOrderFormSubmit}
               />
+            </div>
 
-              <input
-                type="tel"
-                required
-                value={clientPhone}
-                onChange={(e) => setClientPhone(e.target.value)}
-                placeholder="+7 (___) ___-__-__"
-                className="mt-2.5 h-[2.75rem] w-full rounded-[0.75rem] bg-[#F6F4F9] px-3.5 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-              />
-
-              <button
-                type="submit"
-                className="mt-4 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition"
-              >
-                Отправить заказ менеджеру
-              </button>
-            </form>
-
-            {/* Кнопка сохранения визуальной спецификации с картинками */}
+            {/* Кнопка сохранения визуальной спецификации с картинками + иконка Solar Document PDF */}
             <button
               type="button"
               onClick={() => setShowPdfModal(true)}
-              className="mt-3 h-[2.875rem] w-full rounded-full bg-white text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              className="mt-2.5 h-[2.875rem] w-full rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition-colors duration-200 flex items-center justify-center gap-2"
             >
-              Сохранить корзину в PDF с картинками
+              <img
+                src="./images/icons/form-pdf.svg"
+                alt=""
+                width="16"
+                height="16"
+                className="block shrink-0"
+              />
+              <span>Сохранить корзину в PDF с картинками</span>
             </button>
           </div>
         </div>
@@ -597,8 +548,8 @@ export default function CartPage({
                 {MANAGER_PROFILE.email}
               </span>
               <span className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
-                Итого с НДС 20%: {formatRub(summary.totalRub)} ({summary.totalUnits}
-                &nbsp;шт., {fmtKg}&nbsp;кг)
+                Итого ({vatMode === 'with_vat' ? 'с НДС 20%' : 'без НДС'}):{' '}
+                {formatRub(summary.totalRub)} ({summary.totalUnits}&nbsp;шт.)
               </span>
             </div>
           </div>

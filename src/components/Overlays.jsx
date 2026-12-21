@@ -9,6 +9,7 @@ import {
   formatRub,
 } from '../data/dizioData';
 import * as Solar from './SolarIcons';
+import UniversalLeadForm from './UniversalLeadForm';
 
 /**
  * Прелоадер (1316:60): логотип DIZIO по центру, полоска 1.5px (0 → 100%) и слоган
@@ -631,175 +632,32 @@ export function FavoritesDrawer({
 }
 
 /**
- * Короткий поп-ап связи с менеджером (по макету 1470:885: Имя + Телефон + опциональный файл + галочка)
+ * Универсальный поп-ап «Связь с менеджером» (по актуальному макету Figma 1654:674)
  */
 export function ManagerModal({ payload = {}, onClose, onToast }) {
-  const [channel, setChannel] = useState(payload.channel || 'phone'); // 'phone' | 'telegram'
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [file, setFile] = useState(null);
-  const [agreed, setAgreed] = useState(true);
-  const fileRef = useRef(null);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!agreed) return;
-    if (onToast) {
-      onToast(
-        `Заявка отправлена — ${MANAGER_PROFILE.name} свяжется с вами (${
-          channel === 'telegram' ? 'Telegram' : 'звонок'
-        })`
-      );
-    }
-    onClose();
-  };
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[26.25rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
+        className="w-full max-w-[29.25rem] flex justify-center"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-[1.5rem] font-medium leading-[1.24] text-[#3F2B46]">
-              {payload.title || 'Связаться с менеджером'}
-            </h3>
-            <p className="mt-1.5 text-[0.875rem] leading-[1.45] text-[#69576F]">
-              {payload.subtitle ||
-                'Оставьте номер — перезвоним или напишем в Telegram.'}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Закрыть окно"
-            className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center shrink-0"
-          >
-            <svg style={{ width: "0.6875rem", height: "0.6875rem" }}
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            >
-              <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
-            </svg>
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="mt-5">
-          <input
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Ваше имя"
-            className="h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-          />
-
-          <input
-            type="tel"
-            required
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="+7 (___) ___-__-__"
-            className="mt-2.5 h-[2.875rem] w-full rounded-[0.875rem] bg-[#F6F4F9] px-4 text-[0.875rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none focus:ring-1 focus:ring-[#6B3CF5]"
-          />
-
-          {/* 3-й инпут: выпадающий список выбора способа связи (вместо верхнего свитча) */}
-          <div className="relative mt-2.5">
-            <select
-              value={channel}
-              onChange={(e) => setChannel(e.target.value)}
-              aria-label="Способ связи"
-              className="h-[2.875rem] w-full appearance-none rounded-[0.875rem] bg-[#F6F4F9] pl-4 pr-10 text-[0.875rem] text-[#3F2B46] outline-none focus:ring-1 focus:ring-[#6B3CF5] cursor-pointer"
-            >
-              <option value="phone">Позвонить</option>
-              <option value="telegram">Написать в Telegram</option>
-            </select>
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.75rem] text-[#69576F]">
-              ▾
-            </span>
-          </div>
-
-          {payload.withFile && (
-            <>
-              <input
-                ref={fileRef}
-                type="file"
-                className="hidden"
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="mt-2.5 h-[2.875rem] w-full rounded-[0.875rem] bg-[#FAF9FC] border border-dashed border-[#3F2B46]/30 hover:border-[#6B3CF5] px-4 text-[0.875rem] text-[#3F2B46] transition flex items-center justify-center gap-2"
-              >
-                <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#6B3CF5"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m15.5 7.5-6.8 6.8a2.2 2.2 0 0 0 3.1 3.1l7.2-7.2a4.4 4.4 0 0 0-6.2-6.2l-7.2 7.2a6.6 6.6 0 0 0 9.3 9.3l6.1-6.1" />
-                </svg>
-                <span className="truncate">
-                  {file ? file.name : 'Прикрепить фото или проект (необязательно)'}
-                </span>
-              </button>
-            </>
-          )}
-
-          <label className="mt-4 flex items-center gap-2.5 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              className="sr-only"
-            />
-            <span
-              className={`w-[1rem] h-[1rem] rounded-[0.25rem] flex items-center justify-center text-[0.6875rem] text-white transition shrink-0 ${
-                agreed ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'
-              }`}
-            >
-              {agreed ? '✓' : ''}
-            </span>
-            <span className="text-[0.8125rem] text-[#69576F]">
-              Согласен на обработку персональных данных
-            </span>
-          </label>
-
-          <button
-            type="submit"
-            className="mt-5 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition"
-          >
-            Отправить
-          </button>
-        </form>
-
-        <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex items-center justify-between text-[0.875rem]">
-          <a
-            href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-            className="text-[#69576F] hover:text-[#3F2B46] tabular-nums"
-          >
-            {MANAGER_PROFILE.phone}
-          </a>
-          <a
-            href={MANAGER_PROFILE.telegramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-[#6B3CF5] hover:underline"
-          >
-            Открыть Telegram ↗
-          </a>
-        </div>
+        <UniversalLeadForm
+          variant="modal"
+          initialChannel={payload.channel === 'phone' ? 'phone' : 'telegram'}
+          onClose={onClose}
+          onToast={onToast}
+        />
       </div>
     </div>
   );
