@@ -109,7 +109,7 @@ function StepSolarIcon({ type }) {
   );
 }
 
-// Карточка готовой подборки (Блок 08 — по паттерну IKEA Shop the Room)
+// Карточка готовой подборки (Блок 08 — попиксельно по актуальному макету Figma 1776:2436)
 function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
   const defaultPinIdx = Math.max(
     0,
@@ -133,117 +133,161 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
   const totalSum = enrichedItems.reduce((acc, r) => acc + r.lineSum, 0);
 
   return (
-    <div className="rounded-[1.5rem] bg-[#F6F4F9] p-[0.875rem] pb-[1.375rem] flex flex-col justify-between">
+    <div className="rounded-[1.5rem] bg-white pt-[0.75rem] pb-[1.25rem] flex flex-col justify-between">
       <div>
-        {/* Фото интерьера с интерактивными точками мебели */}
-        <div className="relative h-[21.25rem] sm:h-[25.25rem] w-full rounded-[1.125rem] overflow-hidden bg-white">
-          <img
-            src={set.image}
-            alt={set.title}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
+        {/* Фото интерьера (670 × 406 при ширине карточки 694, отступ 12px сверху и по бокам, R18, без верхних бейджей) */}
+        <div className="px-[0.75rem]">
+          <div className="relative w-full aspect-[670/406] rounded-[1.125rem] overflow-hidden bg-[#F6F4F9]">
+            <img
+              src={set.image}
+              alt={set.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
 
-          {/* Верхние плашки: Посадка и Срок */}
-          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3.5 h-[1.8125rem] inline-flex items-center text-[0.875rem] text-[#3F2B46]">
-            {set.seatsBadge}
-          </div>
-          <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3.5 h-[1.8125rem] inline-flex items-center text-[0.875rem] text-[#3F2B46] tabular-nums">
-            {set.leadBadge}
-          </div>
+            {/* Стеклянные точки-хотспоты 26×26 (белое стекло rgba(255,255,255,0.38) + blur 8px, точка 8×8 #3F2B46 -> #6B3CF5 при наведении/выборе) */}
+            {set.pins.map((pin, idx) => {
+              const isOpen = activePin === idx;
+              const pinProd = findProduct(pin.productId);
+              const pinName = pinProd ? pinProd.name : '';
+              const pinPriceFrom = pinProd
+                ? `от ${formatRub(pinProd.prices[1])}`
+                : '';
 
-          {/* Хотспоты (пины) как у IKEA */}
-          {set.pins.map((pin, idx) => {
-            const isOpen = activePin === idx;
-            return (
-              <div
-                key={pin.label}
-                style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
-              >
-                {isOpen && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onNavigate({ page: 'product', productId: pin.productId })
-                    }
-                    className="mb-2 -translate-x-1/2 left-1/2 relative whitespace-nowrap rounded-full bg-white px-3.5 h-[1.875rem] inline-flex items-center text-[0.875rem] font-medium text-[#3F2B46] shadow-md hover:text-[#6B3CF5] transition"
-                  >
-                    {pin.label}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onMouseEnter={() => setActivePin(idx)}
-                  onClick={() => setActivePin(idx)}
-                  aria-label={pin.label}
-                  className={`w-[1.625rem] h-[1.625rem] rounded-full bg-white/95 shadow-md flex items-center justify-center transition ${
-                    isOpen ? 'scale-110 ring-2 ring-[#6B3CF5]/40' : 'hover:scale-105'
+              return (
+                <div
+                  key={`${pin.productId}-${idx}`}
+                  style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+                    isOpen ? 'z-20' : 'z-10'
                   }`}
                 >
-                  <span
-                    className={`w-[0.5rem] h-[0.5rem] rounded-full ${
-                      isOpen ? 'bg-[#6B3CF5]' : 'bg-[#3F2B46]'
-                    }`}
-                  />
-                </button>
-              </div>
-            );
-          })}
+                  {isOpen && pinProd && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigate({ page: 'product', productId: pinProd.id })
+                      }
+                      style={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.38)',
+                        backdropFilter: 'blur(8px)',
+                        WebkitBackdropFilter: 'blur(8px)',
+                      }}
+                      className={`absolute bottom-full mb-[0.625rem] left-1/2 ${
+                        pin.x > 83
+                          ? '-translate-x-[68%]'
+                          : pin.x < 17
+                          ? '-translate-x-[32%]'
+                          : '-translate-x-1/2'
+                      } h-[1.9375rem] rounded-full pl-[0.875rem] pr-[0.3125rem] py-[0.25rem] inline-flex items-center gap-[0.625rem] whitespace-nowrap transition-transform duration-150 hover:scale-[1.02]`}
+                    >
+                      <span
+                        className={`text-[0.75rem] font-medium leading-none ${
+                          set.tooltipDarkText ? 'text-[#150A19]' : 'text-white'
+                        }`}
+                      >
+                        {pinName}
+                      </span>
+                      <span className="rounded-full bg-white/[0.72] px-[0.625rem] py-[0.25rem] text-[0.75rem] font-medium leading-none text-[#3F2B46] tabular-nums">
+                        {pinPriceFrom}
+                      </span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActivePin(idx)}
+                    onClick={() => setActivePin(idx)}
+                    aria-label={pinName}
+                    style={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.38)',
+                      backdropFilter: 'blur(8px)',
+                      WebkitBackdropFilter: 'blur(8px)',
+                    }}
+                    className="group/pin w-[1.625rem] h-[1.625rem] rounded-full flex items-center justify-center transition-transform duration-150 hover:scale-105"
+                  >
+                    <span
+                      className={`w-[0.5rem] h-[0.5rem] rounded-full transition-colors duration-150 ${
+                        isOpen
+                          ? 'bg-[#6B3CF5]'
+                          : 'bg-[#3F2B46] group-hover/pin:bg-[#6B3CF5]'
+                      }`}
+                    />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Заголовок + общая цена комплекта (воздух 20px до подписи) */}
-        <div className="mt-[1.5rem] px-[0.5rem] flex items-baseline justify-between gap-4">
+        {/* Заголовок 24px + общая цена комплекта 24px (отступ 20px от фото, поля 20px по бокам) */}
+        <div className="mt-[1.25rem] px-[1.25rem] flex items-baseline justify-between gap-4">
           <h3 className="text-[1.5rem] font-medium leading-[1.32] text-[#3F2B46]">
             {set.title}
           </h3>
-          <span className="text-[1.5rem] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46] tabular-nums shrink-0">
             {formatRub(totalSum)}
           </span>
         </div>
 
-        <div className="mt-[0.75rem] px-[0.5rem] flex items-center justify-between gap-4 text-[0.875rem] leading-[1.32] text-[#9C90A2]">
+        {/* Подпись 12px #9C90A2: «N предметов в комплекте» и «за весь комплект» */}
+        <div className="mt-[0.9375rem] px-[1.25rem] flex items-center justify-between gap-4 text-[0.75rem] leading-[1.32] text-[#9C90A2]">
           <span>{set.subtitle}</span>
           <span className="shrink-0">за весь комплект</span>
         </div>
 
-        {/* 3 мини-карточки мебели (FIT без обрезки ножек и спинок) */}
-        <div className="mt-[1.375rem] px-[0.5rem] grid grid-cols-1 sm:grid-cols-3 gap-[0.8125rem]">
+        {/* 3 мини-карточки позиций (208 × 216, R18, рамка 1px #F4F0FF, сцена #F6F4F9 196 × 143 R14, пилюля количества 24px) */}
+        <div className="mt-[1.5625rem] px-[1.25rem] grid grid-cols-1 sm:grid-cols-3 gap-[0.9375rem]">
           {enrichedItems.map((item, idx) => {
             const isHighlighted =
               set.pins[activePin]?.productId === item.prod.id;
+            const thumbSrc =
+              item.thumb ||
+              item.prod.angles?.[0] ||
+              item.prod.fitImage ||
+              item.prod.image;
+
             return (
               <button
                 key={item.prod.id + idx}
                 type="button"
                 onMouseEnter={() => {
-                  const pIdx = set.pins.findIndex((p) => p.productId === item.prod.id);
+                  const pIdx = set.pins.findIndex(
+                    (p) => p.productId === item.prod.id
+                  );
                   if (pIdx >= 0) setActivePin(pIdx);
                 }}
                 onClick={() =>
                   onNavigate({ page: 'product', productId: item.prod.id })
                 }
-                className={`rounded-[1.125rem] bg-white p-[0.5rem] pb-[0.875rem] text-left transition ${
-                  isHighlighted ? 'ring-1 ring-[#6B3CF5]/35' : 'hover:bg-white/90'
+                className={`rounded-[1.125rem] bg-white border p-[0.3125rem] pb-[0.875rem] text-left transition ${
+                  isHighlighted
+                    ? 'border-[#DCD0FF]'
+                    : 'border-[#F4F0FF] hover:border-[#DCD0FF]'
                 }`}
               >
-                <div className="relative h-[8.625rem] w-full rounded-[0.75rem] bg-[#F7F5F3] flex items-center justify-center overflow-hidden">
+                <div className="relative h-[8.9375rem] w-full rounded-[0.875rem] bg-[#F6F4F9] flex items-center justify-center overflow-hidden">
                   <img
-                    src={item.prod.fitImage || item.prod.image}
+                    src={thumbSrc}
                     alt={item.prod.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-[8.25rem] h-[7.625rem] object-contain"
+                    className={`object-contain ${
+                      item.thumb
+                        ? 'w-[7.75rem] h-[7.75rem]'
+                        : 'w-[10.25rem] h-[10.25rem] scale-[1.08]'
+                    }`}
                   />
-                  <span className="absolute right-[0.375rem] top-[0.375rem] h-[1.5rem] rounded-full bg-white px-2.5 inline-flex items-center text-[0.875rem] text-[#3F2B46] tabular-nums">
+                  <span className="absolute right-[0.5rem] top-[0.5rem] h-[1.5rem] rounded-full bg-white px-[0.75rem] inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
                     {item.qty}&nbsp;шт.
                   </span>
                 </div>
-                <div className="mt-[0.75rem] px-[0.375rem] text-[0.875rem] font-medium text-[#3F2B46] truncate">
+
+                <div className="mt-[0.9375rem] px-[0.5625rem] text-[0.75rem] font-medium leading-[1.32] text-[#3F2B46] truncate">
                   {item.prod.name}
                 </div>
-                <div className="mt-[0.25rem] px-[0.375rem] text-[0.875rem] text-[#9C90A2] tabular-nums">
+                <div className="mt-[0.3125rem] px-[0.5625rem] text-[0.75rem] font-normal leading-[1.32] text-[#9C90A2] tabular-nums">
                   {formatRub(item.unitPrice)} / шт.
                 </div>
               </button>
@@ -252,13 +296,12 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
         </div>
       </div>
 
-      {/* Разделитель 1px + акцентная кнопка #6B3CF5 «Открыть подборку в корзине» */}
-      <div className="mt-[1.5rem] px-[0.5rem]">
-        <div className="h-[1px] w-full bg-[#3F2B46]/[0.08] mb-[1.25rem]" />
+      {/* Акцентная кнопка #6B3CF5 «Открыть подборку в корзине» 52px (без разделительной полосы, отступ 15px от мини-карточек) */}
+      <div className="mt-[0.9375rem] px-[1.25rem]">
         <button
           type="button"
           onClick={() => onOpenSetInCart(set)}
-          className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+          className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
         >
           Открыть подборку в корзине
         </button>
@@ -1503,7 +1546,7 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
-      {/* БЛОК 08 · ГОТОВЫЕ ПОДБОРКИ ПОД ФОРМАТ ЗАЛА (ПАТТЕРН IKEA)            */}
+      {/* БЛОК 08 · ГОТОВЫЕ ПОДБОРКИ ПОД ФОРМАТ ЗАЛА (FIGMA 1776:2436)          */}
       {/* ===================================================================== */}
       <section
         id="section-sets"
@@ -1516,8 +1559,8 @@ export default function HomePage({
           <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">12</span>
         </div>
 
-        {/* Текстовые табы форматов заведений */}
-        <div className="mt-[1.625rem] pb-[1rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
+        {/* Текстовые табы форматов заведений 12px с короткой фиолетовой чертой над общей линией #F0EDF1 */}
+        <div className="mt-[1.875rem] pb-[1.1875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
           {setsTabs.map((t) => {
             const isAct = setsTab === t.id;
             return (
@@ -1525,7 +1568,7 @@ export default function HomePage({
                 key={t.id}
                 type="button"
                 onClick={() => setSetsTab(t.id)}
-                className={`relative py-1 text-[0.875rem] transition ${
+                className={`relative pb-[0.3125rem] text-[0.75rem] leading-[1.32] transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -1533,14 +1576,14 @@ export default function HomePage({
               >
                 <span>{t.label}</span>
                 {isAct && (
-                  <span className="absolute left-0 right-0 -bottom-[1.0625rem] h-[1.5px] bg-[#6B3CF5]" />
+                  <span className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#6B3CF5]" />
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* По 2 крупные карточки подборок в ряд */}
+        {/* По 2 крупные белые карточки подборок в ряд (зазор 12px = 0.75rem) */}
         <div className="mt-[1.875rem] grid grid-cols-1 lg:grid-cols-2 gap-[0.75rem]">
           {filteredSets.map((set) => (
             <CuratedSetCard
@@ -1553,11 +1596,11 @@ export default function HomePage({
         </div>
 
         {setsTab === 'Все' && (
-          <div className="mt-[2.5rem] flex justify-center">
+          <div className="mt-[4.5rem] flex justify-center">
             <button
               type="button"
               onClick={() => setShowAllSets((v) => !v)}
-              className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.875rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
+              className="w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition flex items-center justify-center"
             >
               {showAllSets ? 'Свернуть подборки' : 'Показать ещё подборки'}
             </button>
