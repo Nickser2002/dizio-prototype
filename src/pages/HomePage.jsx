@@ -1302,53 +1302,105 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
-      {/* БЛОК 07 · ДИЗАЙНЕРАМ ИНТЕРЬЕРА (КОМПЛЕКТУЙТЕ ПРОЕКТЫ С DIZIO)        */}
+      {/* БЛОК 07 · ДИЗАЙНЕРАМ ИНТЕРЬЕРА (КОМПЛЕКТУЙТЕ ПРОЕКТЫ С DIZIO · 1810:5433) */}
       {/* ===================================================================== */}
       <section
         id="section-designers"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="rounded-[1.5rem] bg-[#F6F4F9] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-[1fr_42.25rem] gap-6 items-stretch">
-          <div className="p-4 sm:p-9 flex flex-col justify-between">
-            <div>
-              <h2 className="text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46]">
-                Комплектуйте проекты с Dizio
-              </h2>
-              <p className="mt-[1.125rem] text-[1rem] leading-[1.36] text-[#69576F] max-w-[28.125rem]">
-                Закрепляем проект за вами, платим вознаграждение и указываем ваше имя в каждом кейсе.
-              </p>
-
-              {/* 4 белые карточки выгод */}
-              <div className="mt-[2rem] grid grid-cols-1 sm:grid-cols-2 gap-[0.75rem] max-w-[38.25rem]">
-                {[
-                  ['10%', 'вознаграждение от суммы заказа'],
-                  ['90 дней', 'защита вашего клиента в нашей базе'],
-                  ['3D', 'модели и техпаспорта бесплатно'],
-                  ['Бокс', 'образцы тканей и выкрасов курьером'],
-                ].map(([big, cap]) => (
-                  <div
-                    key={big}
-                    className="rounded-[1.25rem] bg-white p-[1.25rem] min-h-[7.875rem] flex flex-col justify-between"
-                  >
-                    <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
-                      {big}
-                    </div>
-                    <div className="mt-3 text-[0.875rem] text-[#69576F]">{cap}</div>
-                  </div>
-                ))}
-              </div>
+        <div className="rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden px-6 py-8 sm:px-10 sm:py-10 lg:px-[3.125rem] lg:py-[3.125rem] lg:min-h-[46.125rem] grid grid-cols-1 lg:grid-cols-[minmax(0,42.1875rem)_minmax(0,34.5625rem)] justify-between items-center gap-10 lg:gap-8">
+          {/* Левая колонка: бейдж + заголовок + описание + 4 карточки выгод + 2 кнопки */}
+          <div className="flex flex-col">
+            {/* Надзаголовок с иконкой Linear / Design, Tools / Ruler Pen (16×16, #6B3CF5) */}
+            <div className="inline-flex items-center gap-[0.625rem]">
+              <img
+                src="./images/designers/icon-ruler-pen-purple.svg"
+                alt=""
+                width="16"
+                height="16"
+                className="block shrink-0"
+              />
+              <span className="text-[0.75rem] font-medium leading-none text-[#6B3CF5]">
+                Партнёрская программа для дизайнеров
+              </span>
             </div>
 
-            <div className="mt-[1.75rem] flex flex-wrap items-center gap-6">
+            <h2 className="mt-[1.875rem] text-[1.875rem] sm:text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
+              Комплектуйте проекты с Dizio
+            </h2>
+
+            <p className="mt-[0.9375rem] text-[1rem] font-normal leading-[1.45] text-[#69576F] max-w-[40.5rem]">
+              Закрепляем объект за вашим бюро, выплачиваем агентское вознаграждение и указываем авторство в каждом опубликованном кейсе.
+            </p>
+
+            {/* Сетка 2×2 карточек выгод (330 × 160, R20, шаг 15px) */}
+            <div className="mt-[2.5rem] lg:mt-[3.125rem] grid grid-cols-1 sm:grid-cols-2 gap-[0.9375rem] max-w-[42.1875rem]">
+              {[
+                {
+                  title: 'от 10%',
+                  icon: './images/designers/icon-sale.svg',
+                  desc: 'Агентское вознаграждение по договору сразу после оплаты счёта.',
+                  descMaxW: 'max-w-[14.25rem]',
+                },
+                {
+                  title: '90 дней',
+                  icon: './images/designers/icon-shield-check.svg',
+                  desc: 'Фиксация клиента за вашим бюро в CRM с момента первого расчёта.',
+                  descMaxW: 'max-w-[15.5rem]',
+                },
+                {
+                  title: '3D + PDF',
+                  icon: './images/designers/icon-ruler-pen.svg',
+                  desc: 'Точные модели .max / .obj и чертежи всех 80+ позиций без регистрации.',
+                  descMaxW: 'max-w-[18.125rem]',
+                },
+                {
+                  title: 'Бокс тканей',
+                  icon: './images/designers/icon-palette.svg',
+                  desc: 'Доставим веер тканей Easy Clean и выкрасы массива курьером в студию.',
+                  descMaxW: 'max-w-[18.125rem]',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-[1.25rem] bg-white p-[1.25rem] min-h-[10rem] flex flex-col justify-between"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
+                      {card.title}
+                    </div>
+                    <span className="w-[2.5rem] h-[2.5rem] rounded-[0.625rem] bg-[#F6F4F9] flex items-center justify-center shrink-0">
+                      <img
+                        src={card.icon}
+                        alt=""
+                        width="18"
+                        height="18"
+                        className="block shrink-0"
+                      />
+                    </span>
+                  </div>
+
+                  <p
+                    className={`mt-4 text-[0.75rem] font-normal leading-[1.4] text-[#69576F] ${card.descMaxW}`}
+                  >
+                    {card.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Кнопки действий (240 × 52 фиолетовая + 204 × 52 белая, зазор 10px) */}
+            <div className="mt-[2.5rem] lg:mt-[3.125rem] flex flex-wrap items-center gap-[0.625rem]">
               <button
                 type="button"
                 onClick={() =>
                   onOpenManager({
-                    title: 'Условия для дизайнеров и комплектаторов',
-                    subtitle: 'Закрепим проект за вами, пришлём образцы тканей и 3D-библиотеку.',
+                    title: 'Партнёрская программа для дизайнеров',
+                    subtitle:
+                      'Закрепим объект за вашим бюро, пришлём условия вознаграждения от 10% и отправим бокс тканей курьером.',
                   })
                 }
-                className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+                className="w-[15rem] h-[3.25rem] rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
                 Условия для дизайнеров
               </button>
@@ -1357,19 +1409,95 @@ export default function HomePage({
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center text-[0.875rem] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                className="w-[12.75rem] h-[3.25rem] rounded-full bg-white px-5 inline-flex items-center justify-center text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
               >
                 Написать в Telegram
               </a>
             </div>
           </div>
 
-          <div className="h-[23.75rem] lg:h-[35.5rem] rounded-[1.125rem] overflow-hidden bg-white">
-            <img
-              src="./images/interior-white-boucle-hall.jpg"
-              alt="Интерьер с мебелью Dizio"
-              className="w-full h-full object-cover"
-            />
+          {/* Правая композиция: портрет дизайнера с веером тканей и выкрасов внутри белого знака D (553 × 575, голова выходит за верхний контур D) */}
+          <div className="w-full max-w-[26rem] sm:max-w-[31rem] lg:max-w-[34.5625rem] mx-auto lg:mx-0 lg:-mt-[0.75rem]">
+            <div className="relative w-full aspect-[553/575] select-none pointer-events-none">
+              {/* 1. Белый фоновый знак D (x: 0, top: 8.668%, 553 × 525) */}
+              <img
+                src="./images/designers/dizio-d-bg.svg"
+                alt=""
+                aria-hidden="true"
+                style={{
+                  left: '0%',
+                  top: '8.6678%',
+                  width: '100%',
+                  height: '91.3043%',
+                }}
+                className="absolute block max-w-none"
+              />
+
+              {/* 2. Портрет, замаскированный по контуру знака D (обрезает низ и правый локоть строго по силуэту D) */}
+              <div
+                aria-hidden="true"
+                style={{
+                  left: '0%',
+                  top: '8.6678%',
+                  width: '100%',
+                  height: '91.3043%',
+                  maskImage: 'url("./images/designers/dizio-d-mask.svg")',
+                  WebkitMaskImage: 'url("./images/designers/dizio-d-mask.svg")',
+                  maskSize: '100% 100%',
+                  WebkitMaskSize: '100% 100%',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                }}
+                className="absolute overflow-hidden"
+              >
+                <div
+                  style={{
+                    left: '2.8933%',
+                    top: '-9.4933%',
+                    width: '91.8626%',
+                    height: '109.5238%',
+                  }}
+                  className="absolute overflow-hidden"
+                >
+                  <img
+                    src="./images/designers/designer-portrait.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      top: '-6.11%',
+                      height: '117.56%',
+                    }}
+                    className="absolute left-0 w-full max-w-none"
+                  />
+                </div>
+              </div>
+
+              {/* 3. Верхний pop-out слой (y: 0..79.304% — голова и плечо свободно выходят за верхний и внутренний контур D без шва) */}
+              <div
+                style={{
+                  left: '2.8933%',
+                  top: '0%',
+                  width: '91.8626%',
+                  height: '100%',
+                  clipPath: 'inset(0 0 20.6957% 0)',
+                  WebkitClipPath: 'inset(0 0 20.6957% 0)',
+                }}
+                className="absolute overflow-hidden"
+              >
+                <img
+                  src="./images/designers/designer-portrait.webp"
+                  alt="Дизайнер интерьера с образцами тканей Easy Clean и выкрасами массива Dizio"
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    top: '-6.11%',
+                    height: '117.56%',
+                  }}
+                  className="absolute left-0 w-full max-w-none"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
