@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { PROJECTS, findProduct } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import * as Solar from '../components/SolarIcons';
 
 /**
  * Раскрытая страница кейса (по макету Figma 1553:2556 / 1794:985)
@@ -192,81 +193,108 @@ export default function ProjectDetailPage({
   const hasFurniture = kitProducts.length > 0 || Boolean(project.customBatch);
 
   return (
-    <div className="pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up overflow-x-clip">
-      {/* Центральный заголовок, описание и теги: 80px (5rem) от меню сверху и 80px (5rem) до карусели снизу (Figma 1553:2556) */}
+    <div className="relative pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up overflow-x-clip">
+      {/* Верхняя навигация по краям сетки (слева крошки, справа следующий проект), не сдвигающая отступ 80px до заголовка */}
+      <div className="dizio-container px-[0.625rem] mb-6 lg:mb-0 lg:absolute lg:top-[1.5rem] lg:left-0 lg:right-0 flex flex-wrap items-center justify-between gap-3 text-[0.75rem] text-[#9C90A2]">
+        <div>
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'home' })}
+            className="hover:text-[#3F2B46] transition"
+          >
+            Главная
+          </button>{' '}
+          /{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'projects' })}
+            className="hover:text-[#3F2B46] transition"
+          >
+            Проекты
+          </button>{' '}
+          / <span className="text-[#3F2B46]">{project.title}</span>
+        </div>
+
+        {PROJECTS.length > 1 && (
+          <button
+            type="button"
+            onClick={() =>
+              onNavigate({ page: 'project', projectId: nextProject.id })
+            }
+            className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
+          >
+            Следующий проект: {nextProject.shortTitle} →
+          </button>
+        )}
+      </div>
+
+      {/* Центральный смысловой блок: 80px (5rem) от меню сверху и 80px (5rem) до центрального фото слайдера снизу */}
       <header className="dizio-container px-4 text-center">
-        <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46] max-w-[47.5rem] mx-auto">
+        <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46] max-w-[44rem] mx-auto">
           {project.title}
         </h1>
 
-        {project.summary && (
-          <p className="mt-[1.25rem] text-[1rem] leading-[1.45] text-[#69576F] max-w-[48.75rem] mx-auto">
-            {project.summary}
-          </p>
+        {/* Пилюли локации, формата и посадочных мест — без дублирующего текста и без счётчика фото */}
+        {(project.city || project.formatFull || project.badge || project.seats) && (
+          <div className="mt-[1.375rem] flex flex-wrap items-center justify-center gap-2.5">
+            {project.city && (
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
+                <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M8 8.667a1.667 1.667 0 1 0 0-3.334 1.667 1.667 0 0 0 0 3.334Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M3.333 6.96C3.333 4.213 5.422 2 8 2s4.667 2.213 4.667 4.96c0 2.948-2.437 5.83-4.084 6.84a1.11 1.11 0 0 1-1.166 0C5.77 12.79 3.333 9.908 3.333 6.96Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                </svg>
+                <span>{project.city}</span>
+              </span>
+            )}
+
+            {(project.formatFull || project.badge) && (
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
+                <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M2.667 13.333h10.666M4 13.333V4.667c0-.737.597-1.334 1.333-1.334h5.334c.736 0 1.333.597 1.333 1.334v8.666M6.667 6.667h2.666M6.667 9.333h2.666"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>{project.formatFull || project.badge}</span>
+              </span>
+            )}
+
+            {project.seats && (
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
+                <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M4.667 8.667V5a2.333 2.333 0 0 1 2.333-2.333h2A2.333 2.333 0 0 1 11.333 5v3.667M3.333 7.667c.737 0 1.334.596 1.334 1.333v2h6.666V9a1.333 1.333 0 1 1 2.667 0v2.667c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 11.667V9c0-.737.597-1.333 1.333-1.333Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>{project.seats}</span>
+              </span>
+            )}
+          </div>
         )}
-
-        {/* Пилюли локации, формата, мест и фото — выводятся только реально заполненные поля */}
-        <div className="mt-[1.375rem] flex flex-wrap items-center justify-center gap-2.5">
-          {project.city && (
-            <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
-              <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 8.667a1.667 1.667 0 1 0 0-3.334 1.667 1.667 0 0 0 0 3.334Z"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                />
-                <path
-                  d="M3.333 6.96C3.333 4.213 5.422 2 8 2s4.667 2.213 4.667 4.96c0 2.948-2.437 5.83-4.084 6.84a1.11 1.11 0 0 1-1.166 0C5.77 12.79 3.333 9.908 3.333 6.96Z"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                />
-              </svg>
-              <span>{project.city}</span>
-            </span>
-          )}
-
-          {(project.formatFull || project.badge) && (
-            <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
-              <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M2.667 13.333h10.666M4 13.333V4.667c0-.737.597-1.334 1.333-1.334h5.334c.736 0 1.333.597 1.333 1.334v8.666M6.667 6.667h2.666M6.667 9.333h2.666"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>{project.formatFull || project.badge}</span>
-            </span>
-          )}
-
-          {project.seats && (
-            <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
-              <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M4.667 8.667V5a2.333 2.333 0 0 1 2.333-2.333h2A2.333 2.333 0 0 1 11.333 5v3.667M3.333 7.667c.737 0 1.334.596 1.334 1.333v2h6.666V9a1.333 1.333 0 1 1 2.667 0v2.667c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 11.667V9c0-.737.597-1.333 1.333-1.333Z"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>{project.seats}</span>
-            </span>
-          )}
-
-          {photos.length > 1 && (
-            <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#69576F] tabular-nums">
-              <span>{photos.length} фото интерьера</span>
-            </span>
-          )}
-        </div>
       </header>
 
       {/* ======================================================================= */}
-      {/* ВЕРХНЯЯ ЦЕНТРАЛЬНАЯ КАРУСЕЛЬ (унифицирована под горизонталь и вертикаль) */}
+      {/* ВЕРХНЯЯ ЦЕНТРАЛЬНАЯ КАРУСЕЛЬ (по макету Figma 1679:790)                 */}
+      {/* Боковые превью приподняты выше, центральный кадр динамически меняет     */}
+      {/* ширину (16:10 <-> 3:4), а стрелки всегда в фиксированном положении      */}
+      {/* и строго отцентрованы по нижней части слайдера.                         */}
       {/* ======================================================================= */}
-      <section className="relative w-full mt-[3.25rem] lg:mt-[5rem] select-none">
+      <section className="relative w-full mt-[3.5rem] lg:mt-[5rem] select-none">
         <div className="relative mx-auto w-full max-w-[100vw] h-[23rem] sm:h-[30rem] lg:h-[33.75rem] flex items-center justify-center">
-          {/* Левый приподнятый превью-слайд */}
+          {/* Левый приподнятый превью-слайд (фиксированная позиция у левого края) */}
           {photos.length > 1 && (
             <button
               type="button"
@@ -275,12 +303,9 @@ export default function ProjectDetailPage({
               }
               aria-label="Предыдущее фото"
               style={{
-                right: isPortraitCenter
-                  ? 'calc(50% + 14.5rem)'
-                  : 'calc(50% + 28.5rem)',
-                transition: 'right 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                right: 'calc(50% + 29.75rem)',
               }}
-              className="hidden lg:block absolute top-0 w-[34rem] h-[25.5rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] opacity-85 hover:opacity-100 transition-opacity cursor-pointer"
+              className="hidden lg:block absolute -top-[8.75rem] w-[42rem] h-[26rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] opacity-90 hover:opacity-100 transition-opacity cursor-pointer"
             >
               <img
                 src={prevPhoto.src}
@@ -290,7 +315,7 @@ export default function ProjectDetailPage({
             </button>
           )}
 
-          {/* Центральный активный кадр: плавно меняет ширину под горизонтальный (16:10) или вертикальный (3:4) снимок без обрезки */}
+          {/* Центральный активный кадр: плавно меняет ширину под горизонтальный (16:10) или вертикальный (3:4) снимок */}
           <div
             onClick={() => setLightboxIdx(slideIdx)}
             style={{
@@ -298,7 +323,7 @@ export default function ProjectDetailPage({
             }}
             className={`relative z-10 h-full mx-4 rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] shadow-[0_20px_50px_rgba(63,43,70,0.08)] cursor-zoom-in ${
               isPortraitCenter
-                ? 'w-[18.5rem] sm:w-[23.5rem] lg:w-[25.75rem]'
+                ? 'w-[18.5rem] sm:w-[23.5rem] lg:w-[26.5rem]'
                 : 'w-[calc(100%-2rem)] sm:w-[44rem] lg:w-[53.5rem]'
             }`}
           >
@@ -341,19 +366,16 @@ export default function ProjectDetailPage({
             )}
           </div>
 
-          {/* Правый приподнятый превью-слайд */}
-          {photos.length > 1 && (
+          {/* Правый приподнятый превью-слайд (фиксированная позиция у правого края, при 2 фото не дублирует левый) */}
+          {photos.length > 2 && (
             <button
               type="button"
               onClick={() => setSlideIdx((i) => (i + 1) % photos.length)}
               aria-label="Следующее фото"
               style={{
-                left: isPortraitCenter
-                  ? 'calc(50% + 14.5rem)'
-                  : 'calc(50% + 28.5rem)',
-                transition: 'left 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                left: 'calc(50% + 29.75rem)',
               }}
-              className="hidden lg:block absolute top-0 w-[34rem] h-[25.5rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] opacity-85 hover:opacity-100 transition-opacity cursor-pointer"
+              className="hidden lg:block absolute -top-[8.75rem] w-[42rem] h-[26rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] opacity-90 hover:opacity-100 transition-opacity cursor-pointer"
             >
               <img
                 src={nextPhoto.src}
@@ -363,7 +385,7 @@ export default function ProjectDetailPage({
             </button>
           )}
 
-          {/* Круглые кнопки 48×48 влево / вправо (Figma 1679:794 / 1679:797) */}
+          {/* Круглые кнопки 48×48 влево / вправо: всегда фиксированы по X и отцентрованы по нижней части слайдера (под боковыми превью) */}
           {photos.length > 1 && (
             <>
               <button
@@ -373,14 +395,11 @@ export default function ProjectDetailPage({
                 }
                 aria-label="Предыдущее фото"
                 style={{
-                  left: isPortraitCenter
-                    ? 'max(1rem, calc(50% - 17.5rem))'
-                    : 'max(1rem, calc(50% - 31.5rem))',
-                  transition: 'left 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  left: 'max(1.25rem, calc(50% - 32.75rem))',
                 }}
-                className="absolute bottom-6 z-20 w-[3rem] h-[3rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors shadow-lg flex items-center justify-center"
+                className="absolute bottom-6 lg:bottom-[6.75rem] z-20 w-[3rem] h-[3rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors duration-200 shadow-md flex items-center justify-center"
               >
-                ‹
+                <Solar.ChevronLeft className="w-5 h-5" strokeWidth={1.8} />
               </button>
 
               <button
@@ -388,14 +407,11 @@ export default function ProjectDetailPage({
                 onClick={() => setSlideIdx((i) => (i + 1) % photos.length)}
                 aria-label="Следующее фото"
                 style={{
-                  right: isPortraitCenter
-                    ? 'max(1rem, calc(50% - 17.5rem))'
-                    : 'max(1rem, calc(50% - 31.5rem))',
-                  transition: 'right 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  right: 'max(1.25rem, calc(50% - 32.75rem))',
                 }}
-                className="absolute bottom-6 z-20 w-[3rem] h-[3rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors shadow-lg flex items-center justify-center"
+                className="absolute bottom-6 lg:bottom-[6.75rem] z-20 w-[3rem] h-[3rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors duration-200 shadow-md flex items-center justify-center"
               >
-                ›
+                <Solar.ChevronRight className="w-5 h-5" strokeWidth={1.8} />
               </button>
             </>
           )}
@@ -543,174 +559,6 @@ export default function ProjectDetailPage({
       )}
 
       {/* ======================================================================= */}
-      {/* ВСЕ ФОТОГРАФИИ ИНТЕРЬЕРА (унифицированная сетка горизонтали и вертикали) */}
-      {/* ======================================================================= */}
-      {photos.length > 1 && (
-        <section className="dizio-container px-[0.625rem] mt-16">
-          <div className="text-center">
-            <h2 className="text-[1.75rem] sm:text-[2.25rem] font-medium leading-[1.28] text-[#3F2B46]">
-              Фотографии зала
-            </h2>
-            <p className="mt-2 text-[0.875rem] text-[#9C90A2]">
-              Нажмите на любой кадр, чтобы открыть фотографию целиком
-            </p>
-          </div>
-
-          <div className="mt-8 space-y-[0.875rem]">
-            {editorialRows.map((row, rIdx) => {
-              if (row.kind === 'landscape-2') {
-                return (
-                  <div
-                    key={rIdx}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-[0.875rem]"
-                  >
-                    {row.items.map((ph) => (
-                      <button
-                        key={ph.src}
-                        type="button"
-                        onClick={() => setLightboxIdx(ph.globalIdx)}
-                        className="group relative aspect-[4/3] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                      >
-                        <img
-                          src={ph.src}
-                          alt={project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                );
-              }
-
-              if (row.kind === 'landscape-1') {
-                const ph = row.items[0];
-                return (
-                  <button
-                    key={rIdx}
-                    type="button"
-                    onClick={() => setLightboxIdx(ph.globalIdx)}
-                    className="group relative aspect-[16/9] max-h-[36rem] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                  >
-                    <img
-                      src={ph.src}
-                      alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </button>
-                );
-              }
-
-              if (row.kind === 'mixed-port-land') {
-                const [portPh, landPh] = row.items;
-                return (
-                  <div
-                    key={rIdx}
-                    className="grid grid-cols-1 lg:grid-cols-[1fr_1.78fr] gap-[0.875rem]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setLightboxIdx(portPh.globalIdx)}
-                      className="group relative h-[26rem] sm:h-[31rem] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                    >
-                      <img
-                        src={portPh.src}
-                        alt={project.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxIdx(landPh.globalIdx)}
-                      className="group relative h-[26rem] sm:h-[31rem] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                    >
-                      <img
-                        src={landPh.src}
-                        alt={project.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                      />
-                    </button>
-                  </div>
-                );
-              }
-
-              if (row.kind === 'portrait-3') {
-                return (
-                  <div
-                    key={rIdx}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-[0.875rem]"
-                  >
-                    {row.items.map((ph) => (
-                      <button
-                        key={ph.src}
-                        type="button"
-                        onClick={() => setLightboxIdx(ph.globalIdx)}
-                        className="group relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                      >
-                        <img
-                          src={ph.src}
-                          alt={project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                );
-              }
-
-              if (row.kind === 'portrait-2') {
-                return (
-                  <div
-                    key={rIdx}
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-[0.875rem] max-w-[58rem] mx-auto"
-                  >
-                    {row.items.map((ph) => (
-                      <button
-                        key={ph.src}
-                        type="button"
-                        onClick={() => setLightboxIdx(ph.globalIdx)}
-                        className="group relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                      >
-                        <img
-                          src={ph.src}
-                          alt={project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                );
-              }
-
-              // portrait-1
-              const ph = row.items[0];
-              return (
-                <div key={rIdx} className="max-w-[28.5rem] mx-auto">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIdx(ph.globalIdx)}
-                    className="group relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9] block cursor-zoom-in"
-                  >
-                    <img
-                      src={ph.src}
-                      alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* ======================================================================= */}
       {/* МЕБЕЛЬ В ЭТОМ ПРОЕКТЕ (новые карточки ProductCard — если известна)      */}
       {/* ======================================================================= */}
       {hasFurniture ? (
@@ -816,8 +664,8 @@ export default function ProjectDetailPage({
         </section>
       )}
 
-      {/* Переход ко всем проектам и следующему кейсу внизу страницы */}
-      <div className="dizio-container px-4 sm:px-6 mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[0.8125rem]">
+      {/* Переход ко всем проектам и следующему кейсу внизу страницы (по краям сетки) */}
+      <div className="dizio-container px-[0.625rem] mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[0.8125rem]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'projects' })}
