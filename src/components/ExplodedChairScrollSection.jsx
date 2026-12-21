@@ -221,7 +221,7 @@ export default function ExplodedChairScrollSection() {
             {/* Слой 04 (база): Несущая А-образная рама из массива бука с поперечными царгами */}
             <img
               ref={layer4Ref}
-              src="./images/rikko/04_karkas_buk.png"
+              src="./images/rikko/04_karkas_buk.webp"
               alt="Несущая А-образная рама из массива бука"
               draggable={false}
               style={{ willChange: 'transform' }}
@@ -231,7 +231,7 @@ export default function ExplodedChairScrollSection() {
             {/* Слой 03: Щит основания из берёзовой фанеры 10 мм на бруске 60×26 мм */}
             <img
               ref={layer3Ref}
-              src="./images/rikko/03_fanera_10mm.png"
+              src="./images/rikko/03_fanera_10mm.webp"
               alt="Основание сиденья из берёзовой фанеры 10 мм"
               draggable={false}
               style={{ opacity: 0, willChange: 'transform, opacity' }}
@@ -241,7 +241,7 @@ export default function ExplodedChairScrollSection() {
             {/* Слой 02: Мягкий блок сиденья с ППУ ST 2536 */}
             <img
               ref={layer2Ref}
-              src="./images/rikko/02_sidenie.png"
+              src="./images/rikko/02_sidenie.webp"
               alt="Мягкий блок сиденья стула Рикко"
               draggable={false}
               style={{ willChange: 'transform' }}
@@ -251,7 +251,7 @@ export default function ExplodedChairScrollSection() {
             {/* Синхронный передний план ближней буковой А-рамы (движется строго с y4, чтобы сиденье входило внутрь между двумя рамами!) */}
             <img
               ref={layer4FrontRef}
-              src="./images/rikko/04b_perednyaya_rama.png"
+              src="./images/rikko/04b_perednyaya_rama.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -262,7 +262,7 @@ export default function ExplodedChairScrollSection() {
             {/* Слой 01 (верх): Мягкая дуга спинки-подлокотников */}
             <img
               ref={layer1Ref}
-              src="./images/rikko/01_spinka.png"
+              src="./images/rikko/01_spinka.webp"
               alt="Мягкая дуга спинки стула Рикко"
               draggable={false}
               style={{ willChange: 'transform' }}

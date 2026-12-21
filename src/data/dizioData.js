@@ -39,7 +39,7 @@ export const HERO_CATEGORIES = [
     "count": "16 моделей",
     "countNum": 16,
     "priceFrom": "от 7 200 ₽",
-    "img": "./images/v3/cat-armchairs.png",
+    "img": "./images/v3/cat-armchairs.jpg",
     "span": "normal"
   },
   {
@@ -48,7 +48,7 @@ export const HERO_CATEGORIES = [
     "count": "21 модель",
     "countNum": 21,
     "priceFrom": "от 3 390 ₽",
-    "img": "./images/v3/cat-chairs.png",
+    "img": "./images/v3/cat-chairs.jpg",
     "span": "normal"
   },
   {
@@ -57,7 +57,7 @@ export const HERO_CATEGORIES = [
     "count": "14 моделей",
     "countNum": 14,
     "priceFrom": "от 11 690 ₽",
-    "img": "./images/v3/cat-tables.png",
+    "img": "./images/v3/cat-tables.jpg",
     "span": "normal"
   },
   {
@@ -66,7 +66,7 @@ export const HERO_CATEGORIES = [
     "count": "26 моделей",
     "countNum": 26,
     "priceFrom": "от 11 400 ₽",
-    "img": "./images/v3/cat-sofas.png",
+    "img": "./images/v3/cat-sofas.jpg",
     "span": "wide"
   },
   {
@@ -76,7 +76,7 @@ export const HERO_CATEGORIES = [
     "count": "14 позиций",
     "countNum": 14,
     "priceFrom": "от 11 690 ₽",
-    "img": "./images/v3/cat-bases.png",
+    "img": "./images/v3/cat-bases.jpg",
     "span": "normal"
   }
 ];

@@ -51,7 +51,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
         {/* AFTER LAYER (Full width real finished chair) */}
         <div className="absolute inset-0 bg-[#F6F4F9] flex items-center justify-center">
           <img
-            src="./images/prod-lilia.png"
+            src="./images/prod-lilia.webp"
             alt="Готовый образец Кресло Лилия"
             draggable={false}
             className="w-[21.25rem] h-[21.25rem] object-contain"
@@ -82,7 +82,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           {/* Ghost photo + crisp SVG wireframe aligned 1:1 with the real armchair */}
           <div className="relative w-[21.25rem] h-[21.25rem] flex items-center justify-center">
             <img
-              src="./images/prod-lilia.png"
+              src="./images/prod-lilia.webp"
               alt=""
               draggable={false}
               className="w-[21.25rem] h-[21.25rem] object-contain opacity-[0.09] grayscale"

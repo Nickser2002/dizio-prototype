@@ -137,6 +137,8 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
           <img
             src={set.image}
             alt={set.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
 
@@ -227,6 +229,8 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                   <img
                     src={item.prod.fitImage || item.prod.image}
                     alt={item.prod.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-[8.25rem] h-[7.625rem] object-contain"
                   />
                   <span className="absolute right-[0.375rem] top-[0.375rem] h-[1.5rem] rounded-full bg-white px-2.5 inline-flex items-center text-[0.875rem] text-[#3F2B46] tabular-nums">
@@ -533,6 +537,8 @@ export default function HomePage({
                     <img
                       src={proj.image}
                       alt={proj.title}
+                      fetchPriority={Math.abs(offset) <= 1 ? 'high' : 'low'}
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
                   </div>
@@ -902,7 +908,7 @@ export default function HomePage({
 
           {/* ДАЛЬНИЙ ПЛАН (мелкие, медленные, лёгкий расфокус — создают перспективу) */}
           <img
-            src="./images/v3/portal-item-4.png"
+            src="./images/v3/portal-item-4.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -919,7 +925,7 @@ export default function HomePage({
           />
 
           <img
-            src="./images/v3/portal-item-4.png"
+            src="./images/v3/portal-item-4.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -937,7 +943,7 @@ export default function HomePage({
 
           {/* СРЕДНИЙ ПЛАН (за текстом, разные пропорции) */}
           <img
-            src="./images/v3/portal-item-1.png"
+            src="./images/v3/portal-item-1.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -954,7 +960,7 @@ export default function HomePage({
           />
 
           <img
-            src="./images/v3/portal-item-3.png"
+            src="./images/v3/portal-item-3.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -971,7 +977,7 @@ export default function HomePage({
           />
 
           <img
-            src="./images/v3/portal-item-5.png"
+            src="./images/v3/portal-item-5.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -989,7 +995,7 @@ export default function HomePage({
 
           {/* ПЕРЕДНИЙ ПЛАН (z-20, ПОВЕРХ НАДПИСИ): крупный стул летит ближе к камере, задевая и перекрывая заголовок */}
           <img
-            src="./images/v3/portal-item-2.png"
+            src="./images/v3/portal-item-2.webp"
             alt=""
             aria-hidden="true"
             style={{
@@ -1065,7 +1071,9 @@ export default function HomePage({
         <div className="mt-[2.75rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
           <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
             <img
-              src="./images/v3/wine-boucle.png"
+              src="./images/v3/wine-boucle.jpg"
+              loading="lazy"
+              decoding="async"
               alt="Ткани Easy Clean"
               className="w-full h-full object-cover"
             />
@@ -1084,7 +1092,9 @@ export default function HomePage({
 
           <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46]">
             <img
-              src="./images/v3/frame-detail.png"
+              src="./images/v3/frame-detail.jpg"
+              loading="lazy"
+              decoding="async"
               alt="Каркас из бука и фанеры 18 мм"
               className="w-full h-full object-cover"
             />
@@ -1148,7 +1158,9 @@ export default function HomePage({
             className="group relative h-[27.5rem] sm:h-[37.5rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46] text-left"
           >
             <img
-              src="./images/v3/workshop-ceh.png"
+              src="./images/v3/workshop-ceh.jpg"
+              loading="lazy"
+              decoding="async"
               alt="Цех Dizio"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
@@ -1170,7 +1182,9 @@ export default function HomePage({
           <div className="grid grid-rows-2 gap-[0.75rem]">
             <div className="relative h-[18.375rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
               <img
-                src="./images/v3/beech-macro.png"
+                src="./images/v3/beech-macro.jpg"
+                loading="lazy"
+                decoding="async"
                 alt="Раскрой и каркас"
                 className="w-full h-full object-cover"
               />
@@ -1629,7 +1643,9 @@ export default function HomePage({
             </div>
             <div className="relative h-[28.75rem] rounded-[1.125rem] overflow-hidden">
               <img
-                src="./images/v3/workshop-ceh.png"
+                src="./images/v3/workshop-ceh.jpg"
+              loading="lazy"
+              decoding="async"
                 alt="Цех Dizio"
                 className="w-full h-full object-cover"
               />
