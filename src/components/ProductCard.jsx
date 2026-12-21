@@ -44,7 +44,9 @@ export default function ProductCard({
 
   const angles = item.angles && item.angles.length > 0 ? item.angles : [item.image];
   const crops = item.angleCrops || [];
-  const isFav = favorites.includes(item.id);
+  const isFav =
+    favorites.includes(item.id) ||
+    Boolean(item.alias && favorites.includes(item.alias));
 
   const displayPrice =
     item.exactCardPrice && item.defaultCat

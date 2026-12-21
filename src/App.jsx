@@ -36,7 +36,7 @@ export default function App() {
   const [preloaderVisible, setPreloaderVisible] = useState(true);
   const [route, setRoute] = useState({ page: 'home' });
   const [cart, setCart] = useState(INITIAL_CART);
-  const [favorites, setFavorites] = useState(['k120']);
+  const [favorites, setFavorites] = useState(['portofino']);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -211,16 +211,21 @@ export default function App() {
   const onToggleFavorite = useCallback(
     (productId) => {
       if (!productId) return;
-      const prod = findProduct(productId);
-      const pid = prod.id;
+      const prod = PRODUCTS.find(
+        (p) => p.id === productId || (p.alias && p.alias === productId)
+      );
+      const pid = prod ? prod.id : productId;
+      const matchesTarget = (id) =>
+        id === productId || id === pid || (Boolean(prod?.alias) && id === prod.alias);
       setFavorites((prev) => {
-        const exists = prev.includes(pid);
+        const exists = prev.some(matchesTarget);
         showToast(
           exists
             ? `${prod ? prod.name : 'Модель'} убрана из избранного`
             : `${prod ? prod.name : 'Модель'} добавлена в избранное`
         );
-        return exists ? prev.filter((id) => id !== pid) : [...prev, pid];
+        const nextBase = prev.filter((id) => !matchesTarget(id));
+        return exists ? nextBase : [...nextBase, pid];
       });
     },
     [showToast]
@@ -520,8 +525,10 @@ export default function App() {
       {favoritesOpen && (
         <FavoritesDrawer
           favorites={favorites}
+          cart={cart}
           onToggleFavorite={onToggleFavorite}
           onAddToCart={onAddToCart}
+          onChangeProductQty={onChangeProductQty}
           onNavigate={navigate}
           onClose={() => setFavoritesOpen(false)}
         />

@@ -52,7 +52,9 @@ export default function ProductPage({
   const unitPrice = product.prices[fabricCat] || product.prices[2] || product.prices[1];
   const displayQty = inCartQty > 0 ? inCartQty : 1;
   const lineTotal = unitPrice * displayQty;
-  const isFav = favorites.includes(product.id);
+  const isFav =
+    favorites.includes(product.id) ||
+    Boolean(product.alias && favorites.includes(product.alias));
   const formattedWeight = String(product.weightKg).replace('.', ',');
   const formattedVolume = String(product.cargoM3).replace('.', ',');
 

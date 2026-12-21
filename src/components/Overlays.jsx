@@ -391,15 +391,25 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
  */
 export function FavoritesDrawer({
   favorites = [],
+  cart = [],
   onToggleFavorite,
   onAddToCart,
+  onChangeProductQty,
   onNavigate,
   onClose,
 }) {
-  const favItems = useMemo(
-    () => favorites.map((id) => findProduct(id)).filter(Boolean),
-    [favorites]
-  );
+  const favItems = useMemo(() => {
+    const seen = new Set();
+    const result = [];
+    favorites.forEach((id) => {
+      const p = PRODUCTS.find((item) => item.id === id || item.alias === id);
+      if (p && !seen.has(p.id)) {
+        seen.add(p.id);
+        result.push(p);
+      }
+    });
+    return result;
+  }, [favorites]);
 
   return (
     <div
@@ -421,10 +431,11 @@ export function FavoritesDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+              className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200 flex items-center justify-center"
               aria-label="Закрыть"
             >
-              <svg style={{ width: "0.75rem", height: "0.75rem" }}
+              <svg
+                style={{ width: '0.75rem', height: '0.75rem' }}
                 viewBox="0 0 12 12"
                 fill="none"
                 stroke="currentColor"
@@ -447,69 +458,148 @@ export function FavoritesDrawer({
             </div>
           ) : (
             <div className="mt-4 space-y-3">
-              {favItems.map((p) => (
-                <div
-                  key={p.id}
-                  className="rounded-[1.25rem] bg-white p-3.5 flex items-center justify-between gap-3"
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigate({ page: 'product', productId: p.id });
-                      onClose();
-                    }}
-                    className="flex items-center gap-3.5 min-w-0 text-left flex-1"
-                  >
-                    <div className="w-[3.875rem] h-[3.875rem] rounded-[0.875rem] bg-[#F7F5F3] flex items-center justify-center shrink-0">
-                      <img
-                        src={p.fitImage || p.image}
-                        alt={p.name}
-                        className="w-[3.125rem] h-[3.125rem] object-contain"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[1rem] font-medium text-[#3F2B46] truncate">
-                        {p.name}
-                      </div>
-                      <div className="mt-0.5 text-[0.75rem] text-[#69576F] tabular-nums">
-                        от {formatRub(p.prices[1])}
-                      </div>
-                    </div>
-                  </button>
+              {favItems.map((p) => {
+                const inCartQty = cart
+                  .filter(
+                    (c) =>
+                      c.productId === p.id || (p.alias && c.productId === p.alias)
+                  )
+                  .reduce((sum, c) => sum + (Number(c.qty) || 0), 0);
+                const displayPrice =
+                  p.exactCardPrice && p.defaultCat
+                    ? p.prices[p.defaultCat] || p.prices[1]
+                    : p.prices[1];
+                const firstSwatch = p.swatches?.[0] || {
+                  name: p.fabricLabel || 'Базовый тон',
+                  hex: '#D8CCB8',
+                };
+                const swatchLabel = p.fabricLabel
+                  ? `${p.fabricLabel} · ${firstSwatch.name}`
+                  : firstSwatch.name;
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                return (
+                  <div
+                    key={p.id}
+                    className="rounded-[1.25rem] bg-white p-3.5 flex items-center justify-between gap-3"
+                  >
                     <button
                       type="button"
-                      onClick={() =>
-                        onAddToCart({
-                          productId: p.id,
-                          fabricCat: p.defaultCat || 1,
-                          qty: 1,
-                        })
-                      }
-                      className="h-[2.125rem] rounded-full bg-[#F6F4F9] px-3.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition"
+                      onClick={() => {
+                        onNavigate({ page: 'product', productId: p.id });
+                        onClose();
+                      }}
+                      className="flex items-center gap-3 min-w-0 text-left flex-1"
                     >
-                      + В корзину
+                      <div className="w-[3.875rem] h-[3.875rem] rounded-[0.875rem] bg-[#F6F4F9] flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                          src={p.fitImage || p.image}
+                          alt={p.name}
+                          className="w-[3.25rem] h-[3.25rem] object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[0.9375rem] font-medium text-[#3F2B46] truncate">
+                          {p.name}
+                        </div>
+                        <div className="mt-0.5 text-[0.75rem] text-[#69576F] tabular-nums">
+                          {p.exactCardPrice ? '' : 'от '}
+                          {formatRub(displayPrice)}
+                        </div>
+                      </div>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onToggleFavorite(p.id)}
-                      aria-label="Убрать из избранного"
-                      className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:text-[#3F2B46] flex items-center justify-center"
-                    >
-                      <svg style={{ width: "0.6875rem", height: "0.6875rem" }}
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {inCartQty > 0 ? (
+                        <div className="h-[2.125rem] rounded-full bg-[#EFEAF8] p-[0.1875rem] inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeProductQty
+                                ? onChangeProductQty(p.id, -1, {
+                                    fabricCat: p.defaultCat || 1,
+                                    swatchName: swatchLabel,
+                                    swatchHex: firstSwatch.hex,
+                                  })
+                                : null
+                            }
+                            aria-label="Убавить 1 шт."
+                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition-colors duration-200 flex items-center justify-center text-[0.875rem] leading-none"
+                          >
+                            −
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onClose();
+                              onNavigate({ page: 'cart' });
+                            }}
+                            title="Перейти в корзину"
+                            className="px-1.5 text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums transition-colors duration-200 whitespace-nowrap"
+                          >
+                            {inCartQty}&nbsp;шт.
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeProductQty
+                                ? onChangeProductQty(p.id, 1, {
+                                    fabricCat: p.defaultCat || 1,
+                                    swatchName: swatchLabel,
+                                    swatchHex: firstSwatch.hex,
+                                  })
+                                : onAddToCart({
+                                    productId: p.id,
+                                    fabricCat: p.defaultCat || 1,
+                                    swatchName: swatchLabel,
+                                    swatchHex: firstSwatch.hex,
+                                    qty: 1,
+                                  })
+                            }
+                            aria-label="Добавить 1 шт."
+                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition-colors duration-200 flex items-center justify-center text-[0.875rem] leading-none"
+                          >
+                            +
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onAddToCart({
+                              productId: p.id,
+                              fabricCat: p.defaultCat || 1,
+                              swatchName: swatchLabel,
+                              swatchHex: firstSwatch.hex,
+                              qty: 1,
+                            })
+                          }
+                          className="h-[2.125rem] rounded-full bg-[#F6F4F9] px-3.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200 whitespace-nowrap"
+                        >
+                          + В корзину
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onToggleFavorite(p.id)}
+                        aria-label="Убрать из избранного"
+                        className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200 flex items-center justify-center shrink-0"
                       >
-                        <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
-                      </svg>
-                    </button>
+                        <svg
+                          style={{ width: '0.6875rem', height: '0.6875rem' }}
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        >
+                          <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
