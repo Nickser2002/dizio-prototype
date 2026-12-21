@@ -24,6 +24,7 @@ export default function ProductCard({
   cart = [],
   favorites = [],
   onToggleFavorite,
+  bordered = false,
 }) {
   const initialSwatch = item.defaultSwatchIdx ?? 0;
   const [angleIdx, setAngleIdx] = useState(0);
@@ -112,7 +113,9 @@ export default function ProductCard({
   return (
     <div
       onClick={() => onNavigate({ page: 'product', productId: item.id })}
-      className="group/card rounded-[1.5rem] bg-white flex flex-col justify-between cursor-pointer transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(63,43,70,0.06)]"
+      className={`group/card rounded-[1.5rem] bg-white flex flex-col justify-between cursor-pointer transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(63,43,70,0.06)] ${
+        bordered ? 'border border-[#EFEBF3]' : ''
+      }`}
     >
       {/* Верхний блок сцены: отступы 6px (0.375rem) сверху и по бокам, внутри 329 × 258 */}
       <div className="pt-[0.375rem] px-[0.375rem]">

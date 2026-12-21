@@ -20,15 +20,31 @@ import {
 } from './components/Overlays';
 import * as Solar from './components/SolarIcons';
 
-// Стартовая корзина с 2 позициями (как на бейдже в макете шапки Прототипа v3 — легко менять, очищать или дополнять)
+// Стартовая корзина с 3 разноплановыми позициями HoReCa (по актуальному макету Figma 1553:2182: 3 поз. · 42 шт. = 723 480 ₽)
 const INITIAL_CART = [
   {
-    key: 'dolce__2__Эспрессо',
+    key: 'dolce__1__Тёмный орех',
     productId: 'dolce',
-    fabricCat: 2,
-    swatchName: 'Эспрессо',
-    swatchHex: '#4B364C',
-    qty: 2,
+    fabricCat: 1,
+    swatchName: 'Тёмный орех',
+    swatchHex: '#7C6252',
+    qty: 24,
+  },
+  {
+    key: 'orbis__1__Терракотовый',
+    productId: 'orbis',
+    fabricCat: 1,
+    swatchName: 'Терракотовый',
+    swatchHex: '#C2591B',
+    qty: 6,
+  },
+  {
+    key: 'sona__1__Дуб натуральный',
+    productId: 'sona',
+    fabricCat: 1,
+    swatchName: 'Дуб натуральный',
+    swatchHex: '#D6B588',
+    qty: 12,
   },
 ];
 
@@ -203,6 +219,20 @@ export default function App() {
     [showToast]
   );
 
+  const onRemoveCartItems = useCallback(
+    (indices = []) => {
+      if (!Array.isArray(indices) || indices.length === 0) return;
+      const toRemove = new Set(indices);
+      setCart((prev) => prev.filter((_, i) => !toRemove.has(i)));
+      showToast(
+        indices.length === 1
+          ? 'Позиция удалена из корзины'
+          : `Удалено позиций из корзины: ${indices.length}`
+      );
+    },
+    [showToast]
+  );
+
   const onClearCart = useCallback(() => {
     setCart([]);
     showToast('Корзина очищена');
@@ -221,8 +251,8 @@ export default function App() {
         const exists = prev.some(matchesTarget);
         showToast(
           exists
-            ? `${prod ? prod.name : 'Модель'} убрана из избранного`
-            : `${prod ? prod.name : 'Модель'} добавлена в избранное`
+            ? `«${prod ? prod.name : 'Модель'}» — убрано из избранного`
+            : `«${prod ? prod.name : 'Модель'}» — в избранном`
         );
         const nextBase = prev.filter((id) => !matchesTarget(id));
         return exists ? nextBase : [...nextBase, pid];
@@ -370,7 +400,7 @@ export default function App() {
                 type="button"
                 onClick={() => navigate({ page: 'cart' })}
                 className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.8125rem] font-medium transition flex items-center gap-2 tabular-nums ${
-                  cartUnitsCount > 0
+                  cartPositionsCount > 0
                     ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
                     : 'bg-[#F6F4F9]/90 text-[#3F2B46] hover:bg-[#EDE7F5]'
                 }`}
@@ -378,9 +408,9 @@ export default function App() {
               >
                 <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
                 <span>Корзина</span>
-                {cartUnitsCount > 0 && (
-                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-white px-1 text-[0.75rem] font-medium text-[#6B3CF5] flex items-center justify-center leading-none">
-                    {cartUnitsCount}
+                {cartPositionsCount > 0 && (
+                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-[#8862F9] px-1 text-[0.6875rem] font-medium text-white flex items-center justify-center leading-none">
+                    {cartPositionsCount}
                   </span>
                 )}
               </button>
@@ -470,14 +500,14 @@ export default function App() {
               type="button"
               onClick={() => navigate({ page: 'cart' })}
               className={`h-9 rounded-full px-2.5 text-[0.75rem] font-medium flex items-center gap-1.5 tabular-nums ${
-                cartUnitsCount > 0
+                cartPositionsCount > 0
                   ? 'bg-[#6B3CF5] text-white'
                   : 'bg-[#F6F4F9] text-[#3F2B46]'
               }`}
               aria-label="Корзина"
             >
               <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
-              {cartUnitsCount > 0 && <span>{cartUnitsCount}</span>}
+              {cartPositionsCount > 0 && <span>{cartPositionsCount}</span>}
             </button>
           </div>
         </div>
@@ -493,6 +523,7 @@ export default function App() {
             {...sharedPageProps}
             onUpdateCartItem={onUpdateCartItem}
             onRemoveCartItem={onRemoveCartItem}
+            onRemoveCartItems={onRemoveCartItems}
             onClearCart={onClearCart}
           />
         )}
@@ -508,7 +539,7 @@ export default function App() {
           onClose={() => setMenuOpen(false)}
           onNavigate={navigate}
           onOpenManager={onOpenManager}
-          cartCount={cartUnitsCount}
+          cartCount={cartPositionsCount}
           favoritesCount={favorites.length}
           onOpenFavorites={() => setFavoritesOpen(true)}
         />

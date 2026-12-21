@@ -1,32 +1,96 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
   FABRIC_TIERS,
   MANAGER_PROFILE,
+  PRODUCTS,
   findProduct,
   formatRub,
 } from '../data/dizioData';
+import ProductCard from '../components/ProductCard';
 import UniversalLeadForm from '../components/UniversalLeadForm';
 
+// Порядок карточек в слайдере «Рекомендуем приобрести» (первые 4 — точное совпадение с Figma 1635:714)
+const RECOMMENDED_IDS = [
+  'allen',
+  'golum',
+  'bali',
+  'medison',
+  'portofino',
+  'teo',
+  'lilia',
+  'pong',
+];
+
+function CartCheckbox({ checked, indeterminate = false, onClick, label }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={checked}
+      className={`w-[1.25rem] h-[1.25rem] rounded-[0.375rem] flex items-center justify-center shrink-0 transition-colors duration-150 ${
+        checked || indeterminate
+          ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
+          : 'bg-[#F6F4F9] border border-[#D3CED6] hover:border-[#6B3CF5]'
+      }`}
+    >
+      {checked ? (
+        <svg
+          style={{ width: '0.875rem', height: '0.875rem' }}
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.79102 7.46667L5.89102 9.625L10.4993 4.375"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ) : indeterminate ? (
+        <span className="block w-[0.5625rem] h-[1.5px] rounded-full bg-white" />
+      ) : null}
+    </button>
+  );
+}
+
 /**
- * Корзина Спринта 1 (по макету 1470:489 + модалка PDF-комплектации 1470:905)
- * - Ровные круглые кнопки удаления 36×36 с векторным X
- * - Степперы с белыми круглыми кнопками 36×36 под «−» и «+»
- * - Чистый расчёт без дублирования суммы: Товары · В том числе НДС 20% · Вес и объём · Доставка · Итого
- * - Рабочая модалка «Сохранить корзину в PDF с картинками» с печатью/сохранением в PDF
+ * Актуальная страница «Корзина» (/cart) по макету Figma 1553:2182:
+ * - Левая колонка (964px на 1440):
+ *   1) Панель управления корзиной (1635:663): «Корзина N», кнопка «Свернуть / Развернуть» с шевроном,
+ *      чекбокс «Выбрать все» + действие «Удалить выбранные»
+ *   2) Карточки позиций (1553:2227): чекбокс выбора, миниатюра 82×82 R16 #F6F4F9, название + материал · тон · габариты,
+ *      степпер 152×44 («− / N шт. / +»), сумма и цена за шт., кнопка Избранное (сердце) и кнопка Удалить (Solar Trash Bin)
+ *   3) Встроенный в левую колонку блок-слайдер «Рекомендуем приобрести» (1635:714) со стрелками ← / → и актуальными ProductCard
+ * - Правая колонка (416px на 1440):
+ *   «Ваш заказ» + переключатель «Без НДС / С НДС 20%» + живой пересчёт выбранных позиций +
+ *   актуальная форма «Отправить на расчёт» (UniversalLeadForm variant="cart") + PDF-спецификация с картинками
  */
 export default function CartPage({
   onNavigate,
   onAddToCart,
+  onChangeProductQty,
   onToast,
   cart = [],
+  favorites = [],
+  onToggleFavorite,
   onUpdateCartItem,
   onRemoveCartItem,
-  onClearCart,
+  onRemoveCartItems,
 }) {
   const [vatMode, setVatMode] = useState('no_vat'); // 'no_vat' | 'with_vat'
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [deselectedKeys, setDeselectedKeys] = useState([]);
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
+
+  // Горизонтальный слайдер «Рекомендуем приобрести» внутри левой колонки
+  const recTrackRef = useRef(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
 
   const enrichedRows = useMemo(() => {
     return cart
@@ -35,31 +99,60 @@ export default function CartPage({
         if (!product) return null;
         const cat = [1, 2, 3].includes(Number(row.fabricCat))
           ? Number(row.fabricCat)
-          : product.defaultCat || 2;
+          : product.defaultCat || 1;
         const qty = Math.max(1, Number(row.qty) || 1);
         const unitPrice = product.prices[cat] || product.prices[1];
         const lineTotal = unitPrice * qty;
-        const lineM3 = (product.cargoM3 || 0.28) * qty;
-        const lineKg = (product.weightKg || 14) * qty;
+        const rowKey =
+          row.key || `${product.id}__${cat}__${row.swatchName || ''}__${idx}`;
+
+        // Формируем аккуратную подпись «Материал · Оттенок · Габариты» без дублирования ткани
+        const materialLabel =
+          product.fabricLabel ||
+          (product.specType === 'table'
+            ? 'ЛДСП / HPL'
+            : FABRIC_TIERS[cat - 1]?.shortLabel || 'Велюр Velutto');
+        const rawSwatch = (row.swatchName || '').trim();
+        const materialAndTone = !rawSwatch
+          ? materialLabel
+          : rawSwatch.toLowerCase().startsWith(materialLabel.toLowerCase())
+          ? rawSwatch
+          : `${materialLabel} · ${rawSwatch}`;
+        const subtitle = product.dims
+          ? `${materialAndTone} · ${product.dims}`
+          : materialAndTone;
+
         return {
           ...row,
           idx,
+          rowKey,
           product,
           fabricCat: cat,
           qty,
           unitPrice,
           lineTotal,
-          lineM3,
-          lineKg,
+          subtitle,
         };
       })
       .filter(Boolean);
   }, [cart]);
 
+  const deselectedSet = useMemo(() => new Set(deselectedKeys), [deselectedKeys]);
+
+  const selectedRows = useMemo(
+    () => enrichedRows.filter((r) => !deselectedSet.has(r.rowKey)),
+    [enrichedRows, deselectedSet]
+  );
+
+  const allSelected =
+    enrichedRows.length > 0 && selectedRows.length === enrichedRows.length;
+  const someSelected =
+    selectedRows.length > 0 && selectedRows.length < enrichedRows.length;
+
   const summary = useMemo(() => {
-    const positionsCount = enrichedRows.length;
-    const totalUnits = enrichedRows.reduce((s, r) => s + r.qty, 0);
-    const baseRub = enrichedRows.reduce((s, r) => s + r.lineTotal, 0);
+    const positionsCount = selectedRows.length;
+    const totalUnits = selectedRows.reduce((s, r) => s + r.qty, 0);
+    const baseRub = selectedRows.reduce((s, r) => s + r.lineTotal, 0);
     const vatRub = vatMode === 'with_vat' ? Math.round(baseRub * 0.2) : 0;
     const totalRub = baseRub + vatRub;
     return {
@@ -69,42 +162,107 @@ export default function CartPage({
       vatRub,
       totalRub,
     };
-  }, [enrichedRows, vatMode]);
+  }, [selectedRows, vatMode]);
+
+  const recommendedProducts = useMemo(() => {
+    const list = RECOMMENDED_IDS.map((id) =>
+      PRODUCTS.find((p) => p.id === id || p.alias === id)
+    ).filter(Boolean);
+    return list;
+  }, []);
+
+  const updateRecScrollState = useCallback(() => {
+    const el = recTrackRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 4);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateRecScrollState();
+    window.addEventListener('resize', updateRecScrollState);
+    return () => window.removeEventListener('resize', updateRecScrollState);
+  }, [updateRecScrollState, recommendedProducts.length]);
+
+  const handleSlideRec = (dir) => {
+    const el = recTrackRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 357;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  const handleToggleRow = (rowKey) => {
+    setDeselectedKeys((prev) =>
+      prev.includes(rowKey)
+        ? prev.filter((k) => k !== rowKey)
+        : [...prev, rowKey]
+    );
+  };
+
+  const handleToggleSelectAll = () => {
+    if (allSelected) {
+      setDeselectedKeys(enrichedRows.map((r) => r.rowKey));
+    } else {
+      setDeselectedKeys([]);
+    }
+  };
+
+  const handleRemoveSelected = () => {
+    if (selectedRows.length === 0) return;
+    const indices = selectedRows.map((r) => r.idx);
+    const removedKeys = new Set(selectedRows.map((r) => r.rowKey));
+    if (onRemoveCartItems) {
+      onRemoveCartItems(indices);
+    } else if (onRemoveCartItem) {
+      [...indices].sort((a, b) => b - a).forEach((i) => onRemoveCartItem(i));
+    }
+    setDeselectedKeys((prev) => prev.filter((k) => !removedKeys.has(k)));
+  };
 
   const handleLoadSample = () => {
+    setDeselectedKeys([]);
+    setIsCollapsed(false);
     onAddToCart([
       {
-        productId: 'k120',
-        fabricCat: 2,
-        swatchName: 'Сливочное букле',
-        swatchHex: '#ECE8E1',
-        qty: 12,
+        productId: 'dolce',
+        fabricCat: 1,
+        swatchName: 'Тёмный орех',
+        swatchHex: '#7C6252',
+        qty: 24,
       },
       {
-        productId: 'dolce',
-        fabricCat: 2,
-        swatchName: 'Эспрессо',
-        swatchHex: '#4B364C',
-        qty: 16,
+        productId: 'orbis',
+        fabricCat: 1,
+        swatchName: 'Терракотовый',
+        swatchHex: '#C2591B',
+        qty: 6,
       },
       {
         productId: 'sona',
         fabricCat: 1,
-        swatchName: 'Дуб и чёрный',
-        swatchHex: '#A78767',
-        qty: 8,
+        swatchName: 'Дуб натуральный',
+        swatchHex: '#D6B588',
+        qty: 12,
       },
     ]);
   };
 
   const handleOrderFormSubmit = ({ name, phone, channel }) => {
-    const code = `DZ-${210 + enrichedRows.length}`;
+    if (summary.positionsCount === 0) {
+      if (onToast) {
+        onToast('Выберите хотя бы одну позицию в корзине для расчёта');
+      }
+      return;
+    }
+    const code = `DZ-${210 + summary.positionsCount}`;
     setSubmittedOrder({
       code,
       clientName: name,
       clientPhone: phone,
       channelLabel: channel === 'telegram' ? 'в Telegram' : 'по телефону',
       vatLabel: vatMode === 'with_vat' ? 'с НДС 20%' : 'без НДС',
+      positionsCount: summary.positionsCount,
       unitsCount: summary.totalUnits,
       totalRub: summary.totalRub,
     });
@@ -117,56 +275,35 @@ export default function CartPage({
     }
   };
 
+  const pdfRows = selectedRows.length > 0 ? selectedRows : enrichedRows;
+
   return (
-    <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
-      {/* Хлебные крошки */}
-      <div className="px-3 text-[0.875rem] text-[#9C90A2]">
+    <div className="dizio-container px-[0.625rem] pt-[2.25rem] lg:pt-[2.5rem] pb-14 animate-fade-up">
+      {/* Хлебные крошки по сетке (Figma 1553:2222: 12px, 40px от шапки) */}
+      <div className="px-[1.25rem] text-[0.75rem] text-[#9C90A2] flex items-center gap-2">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
-          className="hover:text-[#3F2B46]"
+          className="hover:text-[#3F2B46] transition"
         >
           Главная
-        </button>{' '}
-        /{' '}
+        </button>
+        <span>/</span>
         <button
           type="button"
           onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-          className="hover:text-[#3F2B46]"
+          className="hover:text-[#3F2B46] transition"
         >
           Каталог
-        </button>{' '}
-        / <span className="text-[#3F2B46]">Корзина</span>
-      </div>
-
-      {/* Заголовок Корзина + счётчик + Очистить */}
-      <div className="mt-3 px-3 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-baseline gap-4">
-          <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
-            Корзина
-          </h1>
-          {summary.totalUnits > 0 && (
-            <span className="text-[1rem] text-[#9C90A2] tabular-nums">
-              {summary.totalUnits}&nbsp;шт.
-            </span>
-          )}
-        </div>
-
-        {enrichedRows.length > 0 && onClearCart && (
-          <button
-            type="button"
-            onClick={onClearCart}
-            className="h-[2.625rem] rounded-full bg-[#F6F4F9] px-7 text-[0.75rem] text-[#69576F] hover:text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-          >
-            Очистить
-          </button>
-        )}
+        </button>
+        <span>/</span>
+        <span className="text-[#9C90A2]">Корзина</span>
       </div>
 
       {submittedOrder ? (
-        <div className="mt-7">
-          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-8 sm:p-10 max-w-[47.5rem]">
-            <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-4 text-[0.75rem] font-medium text-[#6B3CF5]">
+        <div className="mt-[1.25rem]">
+          <div className="rounded-[1.5rem] bg-white p-8 sm:p-10 max-w-[52rem]">
+            <span className="inline-flex h-[1.875rem] items-center rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#6B3CF5]">
               Заявка № {submittedOrder.code} отправлена
             </span>
 
@@ -174,8 +311,13 @@ export default function CartPage({
               Спасибо, {submittedOrder.clientName}. Менеджер {MANAGER_PROFILE.name} уже получил ваш заказ
             </h2>
 
-            <p className="mt-2.5 text-[1rem] leading-[1.45] text-[#69576F]">
-              Расчёт партии ({submittedOrder.unitsCount}&nbsp;шт.,{' '}
+            <p className="mt-2.5 text-[0.9375rem] leading-[1.5] text-[#69576F]">
+              Расчёт партии ({submittedOrder.positionsCount}&nbsp;поз. ·{' '}
+              {submittedOrder.unitsCount}&nbsp;шт. на сумму{' '}
+              <span className="font-medium text-[#3F2B46] tabular-nums">
+                {formatRub(submittedOrder.totalRub)}
+              </span>
+              ,{' '}
               <span className="font-medium text-[#3F2B46]">
                 {submittedOrder.vatLabel}
               </span>
@@ -183,22 +325,29 @@ export default function CartPage({
               <span className="font-medium text-[#3F2B46] tabular-nums">
                 {submittedOrder.clientPhone}
               </span>{' '}
-              для подтверждения оттенков тканей, скидки от объёма и счёта.
+              для подтверждения оттенков, скидки от объёма и счёта.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowPdfModal(true)}
-                className="h-[3.25rem] rounded-full bg-[#3F2B46] px-7 text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition"
+                className="h-[3rem] rounded-full bg-[#3F2B46] px-6 text-[0.75rem] font-medium text-white hover:bg-[#2c1d31] transition inline-flex items-center gap-2"
               >
-                Сохранить корзину в PDF с картинками
+                <img
+                  src="./images/icons/form-pdf.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                  className="block shrink-0 invert brightness-200"
+                />
+                <span>Сохранить корзину в PDF с картинками</span>
               </button>
               <a
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="h-[3.25rem] rounded-full bg-white px-6 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[3rem] rounded-full bg-[#F6F4F9] px-6 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Написать в Telegram ↗
               </a>
@@ -207,153 +356,406 @@ export default function CartPage({
                 onClick={() => setSubmittedOrder(null)}
                 className="px-3 text-[0.75rem] font-medium text-[#6B3CF5] hover:underline"
               >
-                Вернуться к списку
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : enrichedRows.length === 0 ? (
-        <div className="mt-7">
-          <div className="rounded-[1.5rem] bg-[#F6F4F9] p-12 text-center">
-            <h2 className="text-[1.5rem] font-medium text-[#3F2B46]">
-              В корзине пока пусто
-            </h2>
-            <p className="mt-2 text-[1rem] text-[#69576F] max-w-[30rem] mx-auto">
-              Добавьте модели из каталога или выберите одну из готовых подборок зала на главной странице.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
-              >
-                Перейти в каталог
-              </button>
-              <button
-                type="button"
-                onClick={handleLoadSample}
-                className="h-[3.25rem] rounded-full bg-white px-7 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-              >
-                Загрузить пример на 36 шт.
+                Вернуться к корзине
               </button>
             </div>
           </div>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-[1.25rem] items-start">
-          {/* Левая колонка: строки корзины */}
-          <div className="space-y-[0.75rem]">
-            {enrichedRows.map((row) => {
-              const tierText =
-                row.product.specType === 'table'
-                  ? row.product.dims
-                  : FABRIC_TIERS[row.fabricCat - 1]?.shortLabel || 'Базовая ткань';
-
-              return (
-                <div
-                  key={`${row.product.id}-${row.idx}`}
-                  className="rounded-[1.5rem] bg-white p-[1.125rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  {/* Фото + Название и обивка */}
-                  <div className="flex items-center gap-[1.125rem] min-w-0 flex-1">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onNavigate({ page: 'product', productId: row.product.id })
-                      }
-                      className="w-[5.375rem] h-[5.375rem] rounded-[1.125rem] bg-[#F6F4F9] overflow-hidden flex items-center justify-center shrink-0"
-                    >
-                      <img
-                        src={row.product.fitImage || row.product.image}
-                        alt={row.product.name}
-                        className="w-[4.25rem] h-[4.25rem] object-contain"
-                      />
-                    </button>
-
-                    <div className="min-w-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onNavigate({ page: 'product', productId: row.product.id })
-                        }
-                        className="text-[1rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate block"
-                      >
-                        {row.product.name}
-                      </button>
-                      <div className="mt-[0.375rem] text-[0.75rem] text-[#69576F] truncate">
-                        {row.swatchName} · {tierText}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Правая часть строки: степпер с кругами 36×36 + цена + ровный круг удаления 36×36 */}
-                  <div className="flex items-center justify-between sm:justify-end gap-6">
-                    {/* Степпер 132 × 44 */}
-                    <div className="h-[2.75rem] w-[8.25rem] rounded-full bg-[#F6F4F9] p-[0.25rem] flex items-center justify-between shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (row.qty <= 1) {
-                            onRemoveCartItem(row.idx);
-                          } else {
-                            onUpdateCartItem(row.idx, { qty: row.qty - 1 });
-                          }
-                        }}
-                        aria-label="Убавить 1 шт."
-                        className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
-                      >
-                        −
-                      </button>
-                      <span className="text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
-                        {row.qty}
+        <div className="mt-[1.25rem] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_26rem] gap-[1.25rem] items-start">
+          {/* ЛЕВАЯ КОЛОНКА (964px на 1440px): Панель управления + Позиции + Рекомендуем приобрести */}
+          <div className="min-w-0">
+            {enrichedRows.length === 0 ? (
+              <div className="rounded-[1.5rem] bg-white p-10 sm:p-12 text-center">
+                <h1 className="text-[1.5rem] font-medium text-[#3F2B46]">
+                  В корзине пока пусто
+                </h1>
+                <p className="mt-2 text-[0.875rem] text-[#69576F] max-w-[28rem] mx-auto">
+                  Добавьте модели из блока рекомендаций ниже, перейдите в каталог или загрузите пример комплектации зала.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
+                    className="h-[3rem] rounded-full bg-[#6B3CF5] px-7 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  >
+                    Перейти в каталог
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLoadSample}
+                    className="h-[3rem] rounded-full bg-[#F6F4F9] px-6 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                  >
+                    Загрузить пример (3 поз. · 42 шт.)
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                {/* 1. Панель управления корзиной (Figma 1635:663) */}
+                <div className="rounded-[1.5rem] bg-white pt-[1.375rem] pb-[1.125rem] px-[1.5rem] flex flex-col gap-[1rem]">
+                  {/* Верхняя строка: «Корзина 3» + «Свернуть / Развернуть» */}
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-start gap-[0.375rem]">
+                      <h1 className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46]">
+                        Корзина
+                      </h1>
+                      <span className="text-[0.75rem] font-medium leading-none text-[#9C90A2] tabular-nums pt-[0.125rem]">
+                        {enrichedRows.length}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onUpdateCartItem(row.idx, { qty: row.qty + 1 })
-                        }
-                        aria-label="Добавить 1 шт."
-                        className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
-                      >
-                        +
-                      </button>
                     </div>
 
-                    {/* Сумма и цена за шт. */}
-                    <div className="text-right min-w-[7.25rem]">
-                      <div className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
-                        {formatRub(row.lineTotal)}
-                      </div>
-                      <div className="mt-0.5 text-[0.75rem] text-[#9C90A2] tabular-nums">
-                        {formatRub(row.unitPrice)} / шт.
-                      </div>
-                    </div>
-
-                    {/* Ровная круглая кнопка удаления 36×36 с векторным X */}
                     <button
                       type="button"
-                      onClick={() => onRemoveCartItem(row.idx)}
-                      aria-label="Удалить позицию"
-                      className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center shrink-0"
+                      onClick={() => setIsCollapsed((v) => !v)}
+                      className="inline-flex items-center gap-[0.375rem] text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
                     >
-                      <svg style={{ width: "0.75rem", height: "0.75rem" }}
-                        viewBox="0 0 12 12"
+                      <span>{isCollapsed ? 'Развернуть' : 'Свернуть'}</span>
+                      <svg
+                        style={{ width: '1rem', height: '1rem' }}
+                        viewBox="0 0 16 16"
                         fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
+                        aria-hidden="true"
+                        className={`shrink-0 transition-transform duration-200 ${
+                          isCollapsed ? 'rotate-180' : ''
+                        }`}
                       >
-                        <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+                        <path
+                          d="M12.6673 10L8.00065 6L3.33398 10"
+                          stroke="currentColor"
+                          strokeWidth="1.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
                       </svg>
                     </button>
                   </div>
+
+                  {/* Разделитель 1px */}
+                  <div className="h-[1px] w-full bg-[#3F2B46]/[0.08]" />
+
+                  {/* Нижняя строка: «Выбрать все» + «Удалить выбранные» */}
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex items-center gap-[0.75rem]">
+                      <CartCheckbox
+                        checked={allSelected}
+                        indeterminate={someSelected}
+                        onClick={handleToggleSelectAll}
+                        label="Выбрать все позиции"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleToggleSelectAll}
+                        className="text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                      >
+                        Выбрать все
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={selectedRows.length === 0}
+                      onClick={handleRemoveSelected}
+                      className="text-[0.75rem] font-normal text-[#69576F] underline decoration-[#69576F]/40 underline-offset-[4px] hover:text-[#3F2B46] hover:decoration-[#3F2B46] transition disabled:opacity-40 disabled:pointer-events-none"
+                    >
+                      Удалить выбранные
+                    </button>
+                  </div>
                 </div>
-              );
-            })}
+
+                {/* 2. Список карточек позиций корзины (сворачивается по кнопке «Свернуть») */}
+                {!isCollapsed && (
+                  <div className="mt-[0.75rem] space-y-[0.625rem]">
+                    {enrichedRows.map((row) => {
+                      const isSelected = !deselectedSet.has(row.rowKey);
+                      const isFav =
+                        favorites.includes(row.product.id) ||
+                        Boolean(
+                          row.product.alias && favorites.includes(row.product.alias)
+                        );
+                      const thumbSrc =
+                        row.product.angles?.[0] ||
+                        row.product.fitImage ||
+                        row.product.image;
+
+                      return (
+                        <div
+                          key={row.rowKey}
+                          className={`rounded-[1.5rem] bg-white px-[1.5rem] py-[1.25rem] min-h-[7.625rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-opacity duration-150 ${
+                            isSelected ? 'opacity-100' : 'opacity-65'
+                          }`}
+                        >
+                          {/* Левая часть: Чекбокс 20×20 + Фото 82×82 R16 + Название и параметры */}
+                          <div className="flex items-center min-w-0 flex-1">
+                            <CartCheckbox
+                              checked={isSelected}
+                              onClick={() => handleToggleRow(row.rowKey)}
+                              label={`Выбрать «${row.product.name}»`}
+                            />
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onNavigate({
+                                  page: 'product',
+                                  productId: row.product.id,
+                                })
+                              }
+                              className="ml-[0.875rem] w-[5.125rem] h-[5.125rem] rounded-[1rem] bg-[#F6F4F9] overflow-hidden flex items-center justify-center shrink-0"
+                            >
+                              <img
+                                src={thumbSrc}
+                                alt={row.product.name}
+                                className="w-[4.625rem] h-[4.625rem] object-contain"
+                              />
+                            </button>
+
+                            <div className="ml-[1rem] min-w-0 flex-1 pr-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onNavigate({
+                                    page: 'product',
+                                    productId: row.product.id,
+                                  })
+                                }
+                                className="text-[1rem] font-medium leading-[1.25] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate block max-w-full"
+                              >
+                                {row.product.name}
+                              </button>
+                              <div className="mt-[0.375rem] text-[0.75rem] font-normal leading-[1.38] text-[#69576F]">
+                                {row.subtitle}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Правая часть: Степпер 144×44 («24 шт.») + Сумма/шт. + Избранное 36×36 + Корзинка 36×36 */}
+                          <div className="flex items-center justify-between sm:justify-end gap-3 xl:gap-[1.125rem] shrink-0">
+                            {/* Степпер (Figma 1611:3820) */}
+                            <div className="h-[2.75rem] w-[8.75rem] rounded-full bg-[#F6F4F9] p-[0.25rem] flex items-center justify-between shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (row.qty <= 1) {
+                                    onRemoveCartItem(row.idx);
+                                  } else {
+                                    onUpdateCartItem(row.idx, { qty: row.qty - 1 });
+                                  }
+                                }}
+                                aria-label="Убавить 1 шт."
+                                className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
+                              >
+                                −
+                              </button>
+                              <span className="text-[0.75rem] font-medium leading-[1.32] text-[#3F2B46] tabular-nums">
+                                {row.qty}&nbsp;шт.
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onUpdateCartItem(row.idx, { qty: row.qty + 1 })
+                                }
+                                aria-label="Добавить 1 шт."
+                                className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
+                              >
+                                +
+                              </button>
+                            </div>
+
+                            {/* Сумма позиции и цена за шт. */}
+                            <div className="text-right min-w-[5.875rem]">
+                              <div className="text-[1rem] font-medium leading-[1.35] text-[#3F2B46] tabular-nums">
+                                {formatRub(row.lineTotal)}
+                              </div>
+                              <div className="mt-[0.1875rem] text-[0.75rem] font-normal leading-[1.35] text-[#9C90A2] tabular-nums">
+                                {formatRub(row.unitPrice)} / шт.
+                              </div>
+                            </div>
+
+                            {/* Пара иконок действий 36×36 (gap 8px): В избранное + Удалить (Solar Trash Bin) */}
+                            <div className="flex items-center gap-[0.5rem] shrink-0">
+                              {onToggleFavorite && (
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleFavorite(row.product.id)}
+                                  aria-label={
+                                    isFav ? 'Убрать из избранного' : 'В избранное'
+                                  }
+                                  title={
+                                    isFav ? 'Убрать из избранного' : 'В избранное'
+                                  }
+                                  className="group/fav w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                                >
+                                  <svg
+                                    style={{ width: '1rem', height: '1rem' }}
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                    aria-hidden="true"
+                                  >
+                                    <path
+                                      d="M8.00001 13.6667C8.00001 13.6667 1.33334 9.55 1.33334 6.09134C1.33334 4.1 2.86668 2.33334 4.86668 2.33334C6.13334 2.33334 7.36668 3.01668 8.00001 4.01376C8.63334 3.01668 9.86668 2.33334 11.1333 2.33334C13.1333 2.33334 14.6667 4.1 14.6667 6.09134C14.6667 9.55 8.00001 13.6667 8.00001 13.6667Z"
+                                      className={
+                                        isFav
+                                          ? 'fill-[#6B3CF5] stroke-[#6B3CF5] group-hover/fav:fill-white group-hover/fav:stroke-white transition-colors'
+                                          : 'fill-none stroke-current transition-colors'
+                                      }
+                                      strokeWidth="1.15"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                onClick={() => onRemoveCartItem(row.idx)}
+                                aria-label={`Удалить «${row.product.name}»`}
+                                title="Удалить из корзины"
+                                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                              >
+                                {/* Точная иконка Solar · Trash Bin из Figma 1635:686 */}
+                                <svg
+                                  style={{ width: '1rem', height: '1rem' }}
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d="M13.6674 4H2.33398"
+                                    stroke="currentColor"
+                                    strokeWidth="1.1"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M12.5564 5.66602L12.2498 10.2654C12.1318 12.0353 12.0728 12.9204 11.4961 13.4598C10.9195 13.9994 10.0325 13.9993 8.25867 13.9993H7.74307C5.96921 13.9993 5.08228 13.9994 4.50561 13.4598C3.92893 12.9204 3.86993 12.0353 3.75194 10.2654L3.44531 5.66602"
+                                    stroke="currentColor"
+                                    strokeWidth="1.1"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M6.33398 7.33398L6.66732 10.6673"
+                                    stroke="currentColor"
+                                    strokeWidth="1.1"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M9.66732 7.33398L9.33398 10.6673"
+                                    stroke="currentColor"
+                                    strokeWidth="1.1"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M4.33398 4C4.37124 4 4.38986 4 4.40675 3.99957C4.95571 3.98566 5.44 3.63661 5.6268 3.12021C5.63254 3.10433 5.63843 3.08666 5.65021 3.05131L5.71494 2.85714C5.77019 2.69139 5.79782 2.60851 5.83446 2.53813C5.98066 2.25738 6.25114 2.06243 6.56372 2.01251C6.64207 2 6.72945 2 6.90418 2H9.09712C9.27185 2 9.35925 2 9.43758 2.01251C9.75018 2.06243 10.0207 2.25738 10.1669 2.53813C10.2035 2.60851 10.2311 2.69139 10.2864 2.85714L10.3511 3.05131C10.3629 3.08661 10.3688 3.10434 10.3745 3.12021C10.5613 3.63661 11.0456 3.98566 11.5946 3.99957C11.6115 4 11.6301 4 11.6673 4"
+                                    stroke="currentColor"
+                                    strokeWidth="1.1"
+                                  />
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* 3. Встроенный в левую колонку блок-слайдер «Рекомендуем приобрести» (Figma 1635:714) */}
+            <div className="mt-[1.25rem] rounded-[1.5rem] bg-white p-[1.5rem] overflow-hidden">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="text-[1.5rem] font-medium leading-[1.2] text-[#3F2B46]">
+                  Рекомендуем приобрести
+                </h2>
+
+                <div className="flex items-center gap-[0.5rem] shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSlideRec(-1)}
+                    disabled={!canScrollPrev}
+                    aria-label="Предыдущие рекомендации"
+                    className={`w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] flex items-center justify-center transition ${
+                      canScrollPrev
+                        ? 'text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+                        : 'text-[#9C90A2] cursor-default'
+                    }`}
+                  >
+                    <svg
+                      style={{ width: '1rem', height: '1rem' }}
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M10 3.33398L6 8.00065L10 12.6673"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSlideRec(1)}
+                    disabled={!canScrollNext}
+                    aria-label="Следующие рекомендации"
+                    className={`w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] flex items-center justify-center transition ${
+                      canScrollNext
+                        ? 'text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+                        : 'text-[#9C90A2] cursor-default'
+                    }`}
+                  >
+                    <svg
+                      style={{ width: '1rem', height: '1rem' }}
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M6 3.33398L10 8.00065L6 12.6673"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                ref={recTrackRef}
+                onScroll={updateRecScrollState}
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                className="mt-[1.375rem] flex items-stretch gap-[1rem] overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden"
+              >
+                {recommendedProducts.map((item) => (
+                  <div
+                    key={item.id}
+                    className="w-[21.3125rem] shrink-0"
+                  >
+                    <ProductCard
+                      item={item}
+                      bordered
+                      onNavigate={onNavigate}
+                      onAddToCart={onAddToCart}
+                      onChangeProductQty={onChangeProductQty}
+                      onToast={onToast}
+                      cart={cart}
+                      favorites={favorites}
+                      onToggleFavorite={onToggleFavorite}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Правая колонка: Ваш заказ + актуальная форма (по макету Figma 1553:2275 + 1654:674) */}
-          <div className="rounded-[1.5rem] bg-white border border-[#EFEBF3] p-[1.25rem]">
+          {/* ПРАВАЯ КОЛОНКА (416px на 1440px): «Ваш заказ» + актуальная форма (Figma 1553:2275 + 1654:674) */}
+          <div className="rounded-[1.5rem] bg-white p-[1.25rem] lg:sticky lg:top-[5.5rem]">
             <div className="px-1">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-[1rem] font-medium text-[#3F2B46]">
@@ -428,7 +830,7 @@ export default function CartPage({
               </div>
             </div>
 
-            {/* Актуальная форма отправки менеджеру (3 пилла + чекбокс 152-ФЗ + политика) */}
+            {/* Актуальная форма отправки менеджеру (UniversalLeadForm по макету 1654:674) */}
             <div className="mt-5">
               <UniversalLeadForm
                 variant="cart"
@@ -442,8 +844,9 @@ export default function CartPage({
             {/* Кнопка сохранения визуальной спецификации с картинками + иконка Solar Document PDF */}
             <button
               type="button"
+              disabled={pdfRows.length === 0}
               onClick={() => setShowPdfModal(true)}
-              className="mt-2.5 h-[2.875rem] w-full rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition-colors duration-200 flex items-center justify-center gap-2"
+              className="mt-2.5 h-[2.875rem] w-full rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-45 disabled:pointer-events-none"
             >
               <img
                 src="./images/icons/form-pdf.svg"
@@ -458,106 +861,118 @@ export default function CartPage({
         </div>
       )}
 
-      {/* Модалка «Лист PDF-комплектации с фотографиями» (по макету 1470:905) */}
+      {/* Модалка «Лист PDF-комплектации с фотографиями» */}
       {showPdfModal &&
         createPortal(
           <div
             onClick={() => setShowPdfModal(false)}
             className="fixed inset-0 z-[90] bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
           >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[54.5rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F0EDF1]">
-              <div className="flex items-center gap-4">
-                <img
-                  src="./images/dizio-logo-dark.svg"
-                  alt="DIZIO"
-                  className="h-[1.1875rem] w-auto"
-                />
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[54.5rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F0EDF1]">
+                <div className="flex items-center gap-4">
+                  <img
+                    src="./images/dizio-logo-dark.svg"
+                    alt="DIZIO"
+                    className="h-[1.1875rem] w-auto"
+                  />
+                  <span className="text-[0.75rem] text-[#69576F]">
+                    Предварительная комплектация с фотографиями
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="h-[2.25rem] rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  >
+                    ↓ Скачать PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPdfModal(false)}
+                    aria-label="Закрыть"
+                    className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                  >
+                    <svg
+                      style={{ width: '0.6875rem', height: '0.6875rem' }}
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    >
+                      <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 space-y-2.5 max-h-[26.25rem] overflow-y-auto pr-1">
+                {pdfRows.map((row) => (
+                  <div
+                    key={`pdf-${row.rowKey}`}
+                    className="rounded-[1rem] bg-[#FAF9FC] p-3 flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-[3.375rem] h-[3.375rem] rounded-[0.75rem] bg-[#F6F4F9] flex items-center justify-center shrink-0">
+                        <img
+                          src={
+                            row.product.angles?.[0] ||
+                            row.product.fitImage ||
+                            row.product.image
+                          }
+                          alt={row.product.name}
+                          className="w-[2.75rem] h-[2.75rem] object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[1rem] font-medium text-[#3F2B46] truncate">
+                          {row.product.name}
+                        </div>
+                        <div className="text-[0.75rem] text-[#69576F] truncate">
+                          {row.subtitle}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-6 shrink-0 tabular-nums">
+                      <span className="text-[0.75rem] text-[#69576F]">
+                        {row.qty}&nbsp;шт. × {formatRub(row.unitPrice)}
+                      </span>
+                      <span className="text-[1rem] font-medium text-[#3F2B46] min-w-[6.5rem] text-right">
+                        {formatRub(row.lineTotal)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
                 <span className="text-[0.75rem] text-[#69576F]">
-                  Предварительная комплектация с фотографиями
+                  {MANAGER_PROFILE.name} · {MANAGER_PROFILE.phone} ·{' '}
+                  {MANAGER_PROFILE.email}
+                </span>
+                <span className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
+                  Итого ({vatMode === 'with_vat' ? 'с НДС 20%' : 'без НДС'}):{' '}
+                  {formatRub(
+                    vatMode === 'with_vat'
+                      ? Math.round(
+                          pdfRows.reduce((s, r) => s + r.lineTotal, 0) * 1.2
+                        )
+                      : pdfRows.reduce((s, r) => s + r.lineTotal, 0)
+                  )}{' '}
+                  ({pdfRows.reduce((s, r) => s + r.qty, 0)}&nbsp;шт.)
                 </span>
               </div>
-
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="h-[2.25rem] rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
-                >
-                  ↓ Скачать PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowPdfModal(false)}
-                  aria-label="Закрыть"
-                  className="w-[2rem] h-[2rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
-                >
-                  <svg style={{ width: "0.6875rem", height: "0.6875rem" }}
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  >
-                    <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
-                  </svg>
-                </button>
-              </div>
             </div>
-
-            <div className="mt-4 space-y-2.5 max-h-[26.25rem] overflow-y-auto pr-1">
-              {enrichedRows.map((row) => (
-                <div
-                  key={`pdf-${row.product.id}-${row.idx}`}
-                  className="rounded-[1rem] bg-[#FAF9FC] p-3 flex items-center justify-between gap-4"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-[3.375rem] h-[3.375rem] rounded-[0.75rem] bg-[#F7F5F3] flex items-center justify-center shrink-0">
-                      <img
-                        src={row.product.fitImage || row.product.image}
-                        alt={row.product.name}
-                        className="w-[2.75rem] h-[2.75rem] object-contain"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[1rem] font-medium text-[#3F2B46] truncate">
-                        {row.product.name}
-                      </div>
-                      <div className="text-[0.75rem] text-[#69576F] truncate">
-                        {row.swatchName} · {row.product.dims}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-6 shrink-0 tabular-nums">
-                    <span className="text-[0.75rem] text-[#69576F]">
-                      {row.qty}&nbsp;шт. × {formatRub(row.unitPrice)}
-                    </span>
-                    <span className="text-[1rem] font-medium text-[#3F2B46] min-w-[6.5rem] text-right">
-                      {formatRub(row.lineTotal)}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
-              <span className="text-[0.75rem] text-[#69576F]">
-                {MANAGER_PROFILE.name} · {MANAGER_PROFILE.phone} ·{' '}
-                {MANAGER_PROFILE.email}
-              </span>
-              <span className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
-                Итого ({vatMode === 'with_vat' ? 'с НДС 20%' : 'без НДС'}):{' '}
-                {formatRub(summary.totalRub)} ({summary.totalUnits}&nbsp;шт.)
-              </span>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
