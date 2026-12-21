@@ -192,49 +192,15 @@ export default function ProjectDetailPage({
   const hasFurniture = kitProducts.length > 0 || Boolean(project.customBatch);
 
   return (
-    <div className="pt-6 pb-12 animate-fade-up overflow-x-clip">
-      {/* Верхняя строка: хлебные крошки + следующий кейс */}
-      <div className="dizio-container px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[0.75rem] text-[#9C90A2]">
-        <div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-[#3F2B46] transition"
-          >
-            Главная
-          </button>{' '}
-          /{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'projects' })}
-            className="hover:text-[#3F2B46] transition"
-          >
-            Проекты
-          </button>{' '}
-          / <span className="text-[#3F2B46]">{project.title}</span>
-        </div>
-
-        {PROJECTS.length > 1 && (
-          <button
-            type="button"
-            onClick={() =>
-              onNavigate({ page: 'project', projectId: nextProject.id })
-            }
-            className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
-          >
-            Следующий проект: {nextProject.shortTitle} →
-          </button>
-        )}
-      </div>
-
-      {/* Центральный заголовок, описание (если есть) и теги известных параметров (Figma 1679:788..1695:725) */}
-      <header className="dizio-container px-4 mt-8 text-center">
-        <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46] max-w-[47.5rem] mx-auto">
+    <div className="pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up overflow-x-clip">
+      {/* Центральный заголовок, описание и теги: 80px (5rem) от меню сверху и 80px (5rem) до карусели снизу (Figma 1553:2556) */}
+      <header className="dizio-container px-4 text-center">
+        <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46] max-w-[47.5rem] mx-auto">
           {project.title}
         </h1>
 
         {project.summary && (
-          <p className="mt-[1.125rem] text-[1rem] leading-[1.45] text-[#69576F] max-w-[48.75rem] mx-auto">
+          <p className="mt-[1.25rem] text-[1rem] leading-[1.45] text-[#69576F] max-w-[48.75rem] mx-auto">
             {project.summary}
           </p>
         )}
@@ -298,7 +264,7 @@ export default function ProjectDetailPage({
       {/* ======================================================================= */}
       {/* ВЕРХНЯЯ ЦЕНТРАЛЬНАЯ КАРУСЕЛЬ (унифицирована под горизонталь и вертикаль) */}
       {/* ======================================================================= */}
-      <section className="relative w-full mt-10 select-none">
+      <section className="relative w-full mt-[3.25rem] lg:mt-[5rem] select-none">
         <div className="relative mx-auto w-full max-w-[100vw] h-[23rem] sm:h-[30rem] lg:h-[33.75rem] flex items-center justify-center">
           {/* Левый приподнятый превью-слайд */}
           {photos.length > 1 && (
@@ -849,6 +815,29 @@ export default function ProjectDetailPage({
           </div>
         </section>
       )}
+
+      {/* Переход ко всем проектам и следующему кейсу внизу страницы */}
+      <div className="dizio-container px-4 sm:px-6 mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[0.8125rem]">
+        <button
+          type="button"
+          onClick={() => onNavigate({ page: 'projects' })}
+          className="text-[#69576F] hover:text-[#3F2B46] transition"
+        >
+          ← Все реализованные проекты
+        </button>
+
+        {PROJECTS.length > 1 && (
+          <button
+            type="button"
+            onClick={() =>
+              onNavigate({ page: 'project', projectId: nextProject.id })
+            }
+            className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
+          >
+            Следующий проект: {nextProject.shortTitle} →
+          </button>
+        )}
+      </div>
 
       {/* Полноэкранный Lightbox через Portal поверх шапки сайта */}
       {lightboxIdx !== null &&

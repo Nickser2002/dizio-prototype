@@ -79,19 +79,19 @@ export default function CatalogPage({
     SORT_OPTIONS.find((o) => o.id === sortMode)?.label || 'По популярности';
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-12 pb-6 animate-fade-up">
-      {/* Центральная шапка каталога (по макету Figma 1553:1721) */}
-      <div className="text-center max-w-[47.5rem] mx-auto px-4">
-        <h1 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
+    <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-10 animate-fade-up">
+      {/* Центральная шапка каталога: 80px (5rem) от меню сверху и 80px (5rem) до панели фильтров снизу (Figma 1553:1721) */}
+      <div className="text-center mx-auto px-4">
+        <h1 className="text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46]">
           Каталог мебели
         </h1>
-        <p className="mt-[1rem] text-[1rem] leading-[1.35] text-[#69576F]">
-          Наведите курсор на карточку, чтобы пролистать все 5 ракурсов, или откройте модель для выбора ткани и оттенка.
+        <p className="mt-[1.25rem] text-[1rem] leading-[1.35] text-[#69576F] lg:whitespace-nowrap">
+          Наведите на фото, чтобы посмотреть все 5 ракурсов, или выберите оттенок на карточке.
         </p>
       </div>
 
       {/* Панель фильтров и текстовых табов с фиолетовым подчёркиванием */}
-      <div className="mt-[2.125rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
         {/* Левый выпадающий фильтр «Высота посадки» */}
         <div className="relative">
           <button
