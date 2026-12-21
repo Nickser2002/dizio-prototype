@@ -325,11 +325,52 @@ export default function HomePage({
   };
 
   const activeHeroProj = getHeroProjAt(heroCursor);
+  const heroWheelLockRef = useRef(0);
+  const heroTouchStartXRef = useRef(null);
 
-  // Движение слайдера слева направо (левое фото плавно въезжает в центральную карточку)
-  const slideHeroLeftToRight = () => setHeroCursor((c) => c - 1);
-  // Движение справа налево
-  const slideHeroRightToLeft = () => setHeroCursor((c) => c + 1);
+  // Предыдущий проект (← : левый кадр выезжает в центр)
+  const goHeroPrev = () => setHeroCursor((c) => c - 1);
+  // Следующий проект (→ : правый кадр выезжает в центр)
+  const goHeroNext = () => setHeroCursor((c) => c + 1);
+
+  // Автоматическая смена проектов на первом экране каждые 3,5 секунды
+  // (таймер сбрасывается после любого ручного клика по стрелке или боковому слайду)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) {
+        setHeroCursor((c) => c + 1);
+      }
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [heroCursor]);
+
+  // Переключение главного слайдера проектов стрелками клавиатуры ← / →
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (window.scrollY > 680) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setHeroCursor((c) => c - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setHeroCursor((c) => c + 1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleHeroWheel = (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 18) {
+      const now = Date.now();
+      if (now - heroWheelLockRef.current < 680) return;
+      heroWheelLockRef.current = now;
+      if (e.deltaX > 0) goHeroNext();
+      else goHeroPrev();
+    }
+  };
 
   // Клик по плитке категории → переключает таб в Блоке 03 и плавно скроллит к каталогу на главной
   const handleCategoryTileClick = (catId) => {
@@ -469,7 +510,23 @@ export default function HomePage({
         </div>
 
         {/* Изогнутая 3D-панорама проектов на 100% ширины экрана (точные овалы Ellipse 1 & 2 и 2 перегородки 20px из Figma 1424:2513) */}
-        <div className="relative w-full mt-2 select-none">
+        <div
+          onWheel={handleHeroWheel}
+          onTouchStart={(e) => {
+            heroTouchStartXRef.current = e.touches?.[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (heroTouchStartXRef.current === null) return;
+            const endX = e.changedTouches?.[0]?.clientX ?? heroTouchStartXRef.current;
+            const dx = endX - heroTouchStartXRef.current;
+            heroTouchStartXRef.current = null;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0) goHeroNext();
+              else goHeroPrev();
+            }
+          }}
+          className="relative w-full mt-2 select-none"
+        >
           {/* Полотно фотографий под верхним и нижним овалом */}
           <div className="relative w-full h-[20rem] sm:h-[25rem] md:h-[28.875rem] overflow-hidden bg-[#FAF9FC]">
             {/* Верхний овал (экватор строго по y=0 -> идеальное бесшовное соприкосновение по всей ширине) */}
@@ -479,20 +536,20 @@ export default function HomePage({
             />
 
             {/* Стрелки переключения внутри верхней вогнутой дуги (y=410 в макете) */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-30 flex items-center gap-[0.375rem]">
+            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-30 flex items-center gap-[0.5rem]">
               <button
                 type="button"
-                onClick={slideHeroRightToLeft}
-                aria-label="Сдвинуть проекты влево"
-                className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.875rem]"
+                onClick={goHeroPrev}
+                aria-label="Предыдущий проект"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.9375rem] shadow-sm"
               >
                 ←
               </button>
               <button
                 type="button"
-                onClick={slideHeroLeftToRight}
-                aria-label="Сдвинуть проекты слева направо"
-                className="w-[2rem] h-[2rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.875rem]"
+                onClick={goHeroNext}
+                aria-label="Следующий проект"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.9375rem] shadow-sm"
               >
                 →
               </button>
@@ -515,8 +572,8 @@ export default function HomePage({
                 }[String(offset)];
 
                 const handleSlideClick = () => {
-                  if (offset === -1) slideHeroLeftToRight();
-                  else if (offset === 1) slideHeroRightToLeft();
+                  if (offset === -1) goHeroPrev();
+                  else if (offset === 1) goHeroNext();
                   else if (offset === 0) {
                     onNavigate({ page: 'project', projectId: proj.id });
                   }
