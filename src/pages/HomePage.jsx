@@ -330,14 +330,14 @@ export default function HomePage({
   const goHeroNext = () => setHeroCursor((c) => c + 1);
 
   // Автоматическая смена проектов на первом экране каждые 3,5 секунды
-  // (таймер сбрасывается после любого ручного клика по стрелке или боковому слайду)
+  // (setInterval не глохнет при переключении вкладок и сбрасывает отсчёт после клика по стрелке или слайду)
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    const interval = window.setInterval(() => {
       if (!document.hidden) {
         setHeroCursor((c) => c + 1);
       }
     }, 3500);
-    return () => window.clearTimeout(timer);
+    return () => window.clearInterval(interval);
   }, [heroCursor]);
 
   // Переключение главного слайдера проектов стрелками клавиатуры ← / →
@@ -524,17 +524,17 @@ export default function HomePage({
                 type="button"
                 onClick={goHeroPrev}
                 aria-label="Предыдущий проект"
-                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.9375rem] shadow-sm"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors duration-200 flex items-center justify-center shadow-sm"
               >
-                ←
+                <Solar.ArrowLeft className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.8} />
               </button>
               <button
                 type="button"
                 onClick={goHeroNext}
                 aria-label="Следующий проект"
-                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition flex items-center justify-center text-[0.9375rem] shadow-sm"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#3F2B46] text-white hover:bg-[#6B3CF5] transition-colors duration-200 flex items-center justify-center shadow-sm"
               >
-                →
+                <Solar.ArrowRight className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.8} />
               </button>
             </div>
 
