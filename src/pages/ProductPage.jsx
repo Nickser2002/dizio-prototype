@@ -27,8 +27,9 @@ export default function ProductPage({
   useEffect(() => {
     setViewMode('photo');
     setActiveThumb(0);
-    setSwatchIdx(0);
-    setFabricCat(product.swatches?.[0]?.cat || 2);
+    const defSw = product.defaultSwatchIdx ?? 0;
+    setSwatchIdx(defSw);
+    setFabricCat(product.defaultCat || 1);
   }, [productId, product]);
 
   const swatches = product.swatches || [];
@@ -134,7 +135,7 @@ export default function ProductPage({
       <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1.06fr_1fr] gap-7 items-start">
         {/* Левая колонка: Главный кадр + 4 миниатюры + Файлы 3D/PDF */}
         <div>
-          <div className="relative h-[23.5rem] sm:h-[26.5rem] rounded-[1.5rem] bg-[#F4F2EE] overflow-hidden flex items-center justify-center">
+          <div className="relative h-[23.5rem] sm:h-[26.5rem] rounded-[1.5rem] bg-[#F5F3F8] overflow-hidden flex items-center justify-center">
             {/* Переключатель Фотографии / Размеры (мм) */}
             <div className="absolute left-5 top-5 z-20 flex items-center gap-2">
               <button
@@ -161,18 +162,8 @@ export default function ProductPage({
               </button>
             </div>
 
-            {/* Наличие + Избранное */}
+            {/* Избранное */}
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
-              {product.stockQty > 0 ? (
-                <span className="h-[2rem] rounded-full bg-white/95 px-4 inline-flex items-center text-[0.75rem] text-[#3F2B46] tabular-nums">
-                  В наличии {product.stockQty}&nbsp;шт.
-                </span>
-              ) : (
-                <span className="h-[2rem] rounded-full bg-white/95 px-4 inline-flex items-center text-[0.75rem] text-[#69576F] tabular-nums">
-                  Под заказ {product.leadDays}&nbsp;дн.
-                </span>
-              )}
-
               {onToggleFavorite && (
                 <button
                   type="button"
@@ -200,12 +191,9 @@ export default function ProductPage({
               <img
                 src={angles[activeThumb] || product.image}
                 alt={product.name}
-                style={{
-                  filter: activeThumb === 0 ? activeSwatch.filter || 'none' : 'none',
-                }}
                 className={
-                  activeThumb === 0
-                    ? 'w-[92%] h-[92%] object-contain mix-blend-multiply transition-all duration-300'
+                  activeThumb < 3
+                    ? 'w-[90%] h-[90%] object-contain transition-all duration-300'
                     : 'w-full h-full object-cover transition-all duration-300'
                 }
               />
@@ -249,9 +237,9 @@ export default function ProductPage({
             )}
           </div>
 
-          {/* 4 миниатюры ракурсов */}
-          <div className="mt-[0.75rem] grid grid-cols-4 gap-[0.75rem]">
-            {angles.slice(0, 4).map((src, idx) => {
+          {/* 5 миниатюр всех ракурсов модели */}
+          <div className="mt-[0.75rem] grid grid-cols-5 gap-[0.625rem]">
+            {angles.slice(0, 5).map((src, idx) => {
               const isSelected = activeThumb === idx && viewMode === 'photo';
               return (
                 <button
@@ -261,7 +249,7 @@ export default function ProductPage({
                     setViewMode('photo');
                     setActiveThumb(idx);
                   }}
-                  className={`relative h-[7.25rem] rounded-[1.125rem] overflow-hidden bg-[#F4F2F0] transition ${
+                  className={`relative aspect-square rounded-[1rem] overflow-hidden bg-[#F5F3F8] transition ${
                     isSelected
                       ? 'ring-2 ring-[#6B3CF5]'
                       : 'opacity-85 hover:opacity-100'
@@ -270,14 +258,8 @@ export default function ProductPage({
                   <img
                     src={src}
                     alt=""
-                    style={{
-                      filter: idx === 0 ? activeSwatch.filter || 'none' : 'none',
-                    }}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute left-2 bottom-2 h-[1.375rem] rounded-full bg-[#150A19]/75 px-2.5 inline-flex items-center text-[0.75rem] text-white">
-                    {product.angleLabels?.[idx] || `Фото ${idx + 1}`}
-                  </span>
                 </button>
               );
             })}
@@ -289,16 +271,18 @@ export default function ProductPage({
               Файлы модели для проекта:
             </span>
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  onToast &&
-                  onToast(`3D-модель «${product.name}» (3ds Max / OBJ) скачивается`)
-                }
-                className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-              >
-                ↓ Скачать 3D (max / obj)
-              </button>
+              {product.has3d && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onToast &&
+                    onToast(`3D-модель «${product.name}» (3ds Max / OBJ) скачивается`)
+                  }
+                  className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                >
+                  ↓ Скачать 3D (max / obj)
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -318,13 +302,13 @@ export default function ProductPage({
             {product.name}
           </h1>
 
-          {/* Цена 24px + вес */}
+          {/* Цена 24px */}
           <div className="mt-[1.125rem] flex flex-wrap items-baseline gap-4">
             <span className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
               {formatRub(unitPrice)}
             </span>
             <span className="text-[0.875rem] text-[#69576F] tabular-nums">
-              за 1 шт. с НДС · вес {formattedWeight}&nbsp;кг
+              за 1 шт. с НДС{product.fabricLabel ? ` · ${product.fabricLabel}` : ''}
             </span>
           </div>
 

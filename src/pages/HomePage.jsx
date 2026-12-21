@@ -321,7 +321,7 @@ export default function HomePage({
 
   // Клик по плитке категории → переключает таб в Блоке 03 и плавно скроллит к каталогу на главной
   const handleCategoryTileClick = (catId) => {
-    setHomeCat(catId);
+    setHomeCat(catId === 'Подстолья и столешницы' ? 'Столы' : catId);
     const el = document.getElementById('section-home-catalog');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -337,8 +337,8 @@ export default function HomePage({
 
     if (homeSort === 'price') {
       list = [...list].sort((a, b) => a.prices[1] - b.prices[1]);
-    } else if (homeSort === 'stock') {
-      list = [...list].sort((a, b) => b.stockQty - a.stockQty);
+    } else if (homeSort === 'priceDesc') {
+      list = [...list].sort((a, b) => b.prices[1] - a.prices[1]);
     }
     if (homeFabricCat > 0) {
       list = list.map((p) => ({
@@ -381,14 +381,16 @@ export default function HomePage({
     }
   };
 
-  const homeCatTabs = [
-    { id: 'Все', label: 'Все 73' },
-    { id: 'Кресла', label: 'Кресла 24' },
-    { id: 'Стулья', label: 'Стулья 19' },
-    { id: 'Диваны', label: 'Диваны 18' },
-    { id: 'Столы', label: 'Столы 12' },
-    { id: 'Подстолья и столешницы', label: 'Подстолья 14' },
-  ];
+  const homeCatTabs = useMemo(() => {
+    const countOf = (c) => PRODUCTS.filter((p) => p.category === c).length;
+    return [
+      { id: 'Все', label: `Все ${PRODUCTS.length}` },
+      { id: 'Кресла', label: `Кресла ${countOf('Кресла')}` },
+      { id: 'Стулья', label: `Стулья ${countOf('Стулья')}` },
+      { id: 'Диваны', label: `Диваны ${countOf('Диваны')}` },
+      { id: 'Столы', label: `Столы ${countOf('Столы')}` },
+    ];
+  }, []);
 
   const setsTabs = [
     { id: 'Все', label: 'Все 12' },
@@ -401,7 +403,7 @@ export default function HomePage({
   const sortLabels = {
     popular: 'По популярности',
     price: 'Сначала дешевле',
-    stock: 'По наличию',
+    priceDesc: 'Сначала дороже',
   };
 
   const fabricFilterLabels = {
@@ -637,7 +639,7 @@ export default function HomePage({
                 Диваны
               </div>
               <div className="mt-[0.625rem] text-[0.875rem] text-[#69576F] tabular-nums">
-                от 48 000 ₽
+                {HERO_CATEGORIES[3].priceFrom}
               </div>
             </div>
 
@@ -646,7 +648,7 @@ export default function HomePage({
             </span>
 
             <div className="absolute left-[1.25rem] bottom-[1.25rem] z-10 text-[0.875rem] text-white/90">
-              18 моделей
+              {HERO_CATEGORIES[3].count}
             </div>
           </button>
 
@@ -702,12 +704,12 @@ export default function HomePage({
         id="section-home-catalog"
         className="dizio-container px-[0.625rem] scroll-mt-24"
       >
-        {/* Заголовок Каталог 73 */}
+        {/* Заголовок Каталог */}
         <div className="flex items-start justify-center gap-1.5">
           <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Каталог
           </h2>
-          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">73</span>
+          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">{PRODUCTS.length}</span>
         </div>
 
         {/* Строка фильтров и текстовых табов над линией 1px */}

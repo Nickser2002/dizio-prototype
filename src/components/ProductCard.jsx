@@ -1,14 +1,19 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { formatRub } from '../data/dizioData';
-import * as Solar from './SolarIcons';
 
 /**
- * Эталонная карточка каталога Dizio (по макету 1431:2977 из Прототипа v3)
- * - Шкала шрифтов строго 16 / 12
- * - 4 ракурса при движении мыши + 4 полоски-пагинатора (2px высотой, 12px от краёв)
- * - Плашки «Новинка», «В наличии N шт.», «3D» и круглая кнопка избранного ♡
- * - Круглые свотчи обивки (18×18) с живой сменой оттенка и цены
- * - Кнопка «+ В корзину» (44px) → счётчик «−  В корзине: N шт.  +» с круглыми кнопками 36×36
+ * Утверждённая карточка каталога Dizio (341 × 459, по макету Figma 1566:24 / 1589:3673)
+ * Точное попиксельное соответствие:
+ * - Корпус 341 × 459, #FFFFFF, R24, без внешней рамки
+ * - Сцена фото: отступ 6px сверху/слева/справа (329 × 258, R18, фон #F5F3F8)
+ * - 5 ракурсов при наведении курсора без клика + точное кадрирование [x, y, w, h] каждого ракурса из Figma
+ * - Справа сверху: пилюля «3D» (29px, иконка Solar Linear · Box Minimalistic 16×16) + круглая кнопка Избранное (29×29)
+ * - Снизу по центру: стеклянный пагинатор 80×16 (R8, rgba(255,255,255,0.38) + blur 16px) с 5 точками #6B3CF5 (8 / 6 / 4 px)
+ * - Без плашки «В наличии» и без веса в кг
+ * - Заголовок 16px Medium + цена «от X ₽» 16px Medium
+ * - Габариты 12px Regular #9C90A2
+ * - 4 кружка цветов 20×20 (шаг 6px, активный с внутренней обводкой 2px #6B3CF5) + подпись материала справа 12px #69576F
+ * - Разделитель 1px #F0EDF1 + кнопка «+ В корзину» 44px #F6F4F9 (12px Medium #3F2B46)
  */
 export default function ProductCard({
   item,
@@ -20,23 +25,31 @@ export default function ProductCard({
   favorites = [],
   onToggleFavorite,
 }) {
+  const initialSwatch = item.defaultSwatchIdx ?? 0;
   const [angleIdx, setAngleIdx] = useState(0);
-  const [swatchIdx, setSwatchIdx] = useState(0);
+  const [swatchIdx, setSwatchIdx] = useState(initialSwatch);
+  const [hoveredOnce, setHoveredOnce] = useState(false);
+
+  useEffect(() => {
+    setSwatchIdx(item.defaultSwatchIdx ?? 0);
+    setAngleIdx(0);
+  }, [item.id, item.defaultSwatchIdx]);
 
   const swatches = item.swatches || [];
   const activeSwatch = swatches[swatchIdx] || swatches[0] || {
-    name: 'Базовый тон',
-    hex: '#ECE8E1',
-    filter: 'none',
+    name: item.fabricLabel || 'Базовый тон',
+    hex: '#D8CCB8',
     cat: 1,
   };
 
-  const angles = item.angles || [item.image];
-  const activeImg = angles[angleIdx] || item.image;
+  const angles = item.angles && item.angles.length > 0 ? item.angles : [item.image];
+  const crops = item.angleCrops || [];
   const isFav = favorites.includes(item.id);
 
-  const priceCat = swatchIdx === 0 ? item.defaultCat || 1 : activeSwatch.cat || 2;
-  const displayPrice = item.prices[priceCat] || item.prices[1];
+  const displayPrice =
+    item.exactCardPrice && item.defaultCat
+      ? item.prices[item.defaultCat] || item.prices[1]
+      : item.prices[1];
 
   const inCartQty = useMemo(
     () =>
@@ -47,18 +60,22 @@ export default function ProductCard({
   );
 
   const handleMouseMove = (e) => {
+    if (!hoveredOnce) setHoveredOnce(true);
     const rect = e.currentTarget.getBoundingClientRect();
-    const relX = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+    const relX = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
     const idx = Math.min(angles.length - 1, Math.floor(relX * angles.length));
     if (idx !== angleIdx) setAngleIdx(idx);
   };
 
   const handleAddOne = (e) => {
     e.stopPropagation();
+    const cat = item.defaultCat || 1;
     onAddToCart({
       productId: item.id,
-      fabricCat: priceCat,
-      swatchName: activeSwatch.name,
+      fabricCat: cat,
+      swatchName: item.fabricLabel
+        ? `${item.fabricLabel} · ${activeSwatch.name}`
+        : activeSwatch.name,
       swatchHex: activeSwatch.hex,
       qty: 1,
     });
@@ -66,10 +83,13 @@ export default function ProductCard({
 
   const handleDelta = (e, delta) => {
     e.stopPropagation();
+    const cat = item.defaultCat || 1;
     if (onChangeProductQty) {
       onChangeProductQty(item.id, delta, {
-        fabricCat: priceCat,
-        swatchName: activeSwatch.name,
+        fabricCat: cat,
+        swatchName: item.fabricLabel
+          ? `${item.fabricLabel} · ${activeSwatch.name}`
+          : activeSwatch.name,
         swatchHex: activeSwatch.hex,
       });
     } else if (delta > 0) {
@@ -77,40 +97,65 @@ export default function ProductCard({
     }
   };
 
-  const formattedWeight = String(item.weightKg).replace('.', ',');
+  // Проверим светлый ли свотч, чтобы белый круг не сливался с белым фоном карточки без выбора
+  const isVeryLightHex = (hex = '') => {
+    const h = hex.replace('#', '');
+    if (h.length !== 6) return false;
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return (r + g + b) / 3 > 232;
+  };
 
   return (
     <div
       onClick={() => onNavigate({ page: 'product', productId: item.id })}
-      className="card-lift rounded-[1.5rem] bg-white p-[0.875rem] flex flex-col justify-between cursor-pointer"
+      className="group/card rounded-[1.5rem] bg-white flex flex-col justify-between cursor-pointer transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(63,43,70,0.06)]"
     >
-      <div>
-        {/* Сцена 4 ракурса (313 × 250 в пропорции карточки) */}
+      {/* Верхний блок сцены: отступы 6px (0.375rem) сверху и по бокам, внутри 329 × 258 */}
+      <div className="pt-[0.375rem] px-[0.375rem]">
         <div
+          onMouseEnter={() => setHoveredOnce(true)}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setAngleIdx(0)}
-          className="group relative h-[15.625rem] w-full rounded-[1.125rem] bg-[#F4F2F0] overflow-hidden"
+          className="relative w-full aspect-[329/258] rounded-[1.125rem] bg-[#F5F3F8] overflow-hidden select-none"
         >
-          {/* Верхние плашки слева */}
-          <div className="absolute left-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.25rem]">
-            {item.isNew && (
-              <span className="h-[1.625rem] rounded-full bg-[#6B3CF5] px-[0.625rem] inline-flex items-center text-[0.6875rem] font-medium text-white leading-none whitespace-nowrap">
-                Новинка
-              </span>
-            )}
-            {item.stockQty > 0 ? (
-              <span className="h-[1.625rem] rounded-full bg-white/95 px-[0.625rem] inline-flex items-center text-[0.6875rem] text-[#3F2B46] tabular-nums leading-none whitespace-nowrap">
-                В наличии {item.stockQty}&nbsp;шт.
-              </span>
-            ) : (
-              <span className="h-[1.625rem] rounded-full bg-white/95 px-[0.625rem] inline-flex items-center text-[0.6875rem] text-[#69576F] tabular-nums leading-none whitespace-nowrap">
-                Под заказ {item.leadDays}&nbsp;дн.
-              </span>
-            )}
-          </div>
+          {/* 5 ракурсов с точным попиксельным кадрированием из Figma [x, y, w, h] внутри 329×258 */}
+          {angles.map((src, i) => {
+            if (i > 0 && !hoveredOnce && angleIdx !== i) return null;
+            const c = crops[i];
+            const cropStyle = c
+              ? {
+                  left: `${(c[0] / 329) * 100}%`,
+                  top: `${(c[1] / 258) * 100}%`,
+                  width: `${(c[2] / 329) * 100}%`,
+                  height: `${(c[3] / 258) * 100}%`,
+                }
+              : {
+                  left: '0%',
+                  top: '-13.95%',
+                  width: '100%',
+                  height: '127.5%',
+                };
 
-          {/* Верхние кнопки справа: 3D + Сердечко */}
-          <div className="absolute right-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.25rem]">
+            return (
+              <img
+                key={src + i}
+                src={src}
+                alt={i === 0 ? item.name : ''}
+                loading={i === 0 ? 'lazy' : 'eager'}
+                decoding="async"
+                draggable={false}
+                style={cropStyle}
+                className={`pointer-events-none absolute max-w-none object-cover transition-opacity duration-150 ${
+                  angleIdx === i ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
+                }`}
+              />
+            );
+          })}
+
+          {/* Верхние кнопки справа (x: 222 / 290, top: 10px, right: 10px, gap: 5px): 3D + Избранное */}
+          <div className="absolute right-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.3125rem]">
             {item.has3d && (
               <button
                 type="button"
@@ -121,9 +166,29 @@ export default function ProductCard({
                   }
                 }}
                 title="Скачать 3D-модель"
-                className="h-[1.625rem] px-[0.5rem] rounded-full bg-white/95 text-[0.6875rem] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center leading-none"
+                className="h-[1.8125rem] px-[0.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition inline-flex items-center justify-center gap-[0.375rem]"
               >
-                3D
+                {/* Solar · Linear · Box Minimalistic (16×16 из Figma 1581:92) */}
+                <svg
+                  style={{ width: '1rem', height: '1rem' }}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10.3851 2.25464L11.7185 2.95435C13.1529 3.70711 13.8701 4.08349 14.2684 4.75983C14.6667 5.43617 14.6667 6.27778 14.6667 7.96101V8.03899C14.6667 9.72222 14.6667 10.5638 14.2684 11.2402C13.8701 11.9165 13.1529 12.2929 11.7185 13.0457L10.3851 13.7454C9.21472 14.3596 8.62951 14.6667 8 14.6667C7.37049 14.6667 6.78528 14.3596 5.61486 13.7454L4.28153 13.0457C2.84708 12.2929 2.12986 11.9165 1.7316 11.2402C1.33333 10.5638 1.33333 9.72222 1.33333 8.03899V7.96101C1.33333 6.27778 1.33333 5.43617 1.7316 4.75983C2.12986 4.08349 2.84708 3.70711 4.28153 2.95435L5.61486 2.25464C6.78528 1.64044 7.37049 1.33333 8 1.33333C8.62951 1.33333 9.21472 1.64044 10.3851 2.25464Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M14 5L8 8M8 8L2 5M8 8V14.3333"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="text-[0.75rem] font-medium leading-none">3D</span>
               </button>
             )}
 
@@ -135,158 +200,169 @@ export default function ProductCard({
                   onToggleFavorite(item.id);
                 }}
                 aria-label="В избранное"
-                className={`w-[1.625rem] h-[1.625rem] rounded-full flex items-center justify-center transition ${
-                  isFav
-                    ? 'bg-white text-[#6B3CF5]'
-                    : 'bg-white/95 text-[#3F2B46] hover:text-[#6B3CF5]'
-                }`}
+                className="w-[1.8125rem] h-[1.8125rem] rounded-full bg-white flex items-center justify-center text-[#3F2B46] hover:text-[#6B3CF5] transition"
               >
-                <svg style={{ width: "0.875rem", height: "0.875rem" }}
-                  viewBox="0 0 24 24"
-                  fill={isFav ? '#6B3CF5' : 'none'}
-                  stroke={isFav ? '#6B3CF5' : 'currentColor'}
-                  strokeWidth="1.8"
+                <svg
+                  style={{ width: '0.875rem', height: '0.875rem' }}
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
                 >
                   <path
+                    d="M7.00001 11.9583C7.00001 11.9583 2.04167 8.86667 2.04167 5.36667C2.04167 3.675 3.32501 2.33333 4.95834 2.33333C5.95001 2.33333 6.82501 2.85833 7.00001 3.55833C7.17501 2.85833 8.05001 2.33333 9.04167 2.33333C10.675 2.33333 11.9583 3.675 11.9583 5.36667C11.9583 8.86667 7.00001 11.9583 7.00001 11.9583Z"
+                    fill={isFav ? '#6B3CF5' : 'none'}
+                    stroke={isFav ? '#6B3CF5' : 'currentColor'}
+                    strokeWidth="1.15"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.6 1.1-1.5 2.7-2.6 4.7-2.6 3.7 0 5.9 3.5 4.6 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"
                   />
                 </svg>
               </button>
             )}
           </div>
 
-          {/* Изображение модели */}
-          <img
-            src={activeImg}
-            alt={item.name}
-            style={{
-              filter: angleIdx === 0 ? activeSwatch.filter || 'none' : 'none',
-            }}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
-          />
-
-          {/* 4 полоски-пагинатора: высота 2px, отступы снизу/слева/справа ровно 12px */}
-          <div className="absolute left-[0.75rem] right-[0.75rem] bottom-[0.75rem] z-10 grid grid-cols-4 gap-[0.3125rem]">
-            {angles.slice(0, 4).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setAngleIdx(i);
-                }}
-                aria-label={`Ракурс ${i + 1}`}
-                className={`h-[2px] rounded-full transition ${
-                  angleIdx === i
-                    ? 'bg-[#6B3CF5]'
-                    : 'bg-[#3F2B46]/18 hover:bg-[#3F2B46]/40'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Название и цена (16px) */}
-        <div className="mt-[1rem] px-[2px] flex items-baseline justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'product', productId: item.id })}
-            className="text-[1rem] font-medium leading-[1.32] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left truncate"
-          >
-            {item.name}
-          </button>
-          <span className="text-[1rem] font-medium leading-[1.32] text-[#3F2B46] tabular-nums shrink-0">
-            {swatchIdx === 0 && !item.exactCardPrice
-              ? `от ${formatRub(item.prices[1])}`
-              : formatRub(displayPrice)}
-          </span>
-        </div>
-
-        {/* Габариты и вес (14px для комфортного чтения) */}
-        <div className="mt-[0.5rem] px-[2px] flex items-center justify-between text-[0.8125rem] leading-[1.35] text-[#9C90A2] tabular-nums">
-          <span className="truncate">{item.dims}</span>
-          <span className="shrink-0 ml-2">{formattedWeight}&nbsp;кг</span>
-        </div>
-
-        {/* Круглые свотчи (18×18) + название цвета */}
-        <div className="mt-[1.125rem] px-[2px] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-[0.4375rem]">
-            {swatches.map((sw, i) => (
-              <button
-                key={sw.name}
-                type="button"
-                onMouseEnter={() => {
-                  setSwatchIdx(i);
-                  setAngleIdx(0);
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSwatchIdx(i);
-                  setAngleIdx(0);
-                }}
-                title={sw.name}
-                aria-label={`Цвет ${sw.name}`}
-                className={`w-[1.125rem] h-[1.125rem] rounded-full transition ${
-                  swatchIdx === i
-                    ? 'ring-[1.6px] ring-[#6B3CF5] ring-offset-[2px] ring-offset-white'
-                    : 'opacity-85 hover:opacity-100'
-                }`}
-                style={{ backgroundColor: sw.hex }}
-              />
-            ))}
-          </div>
-          <span className="text-[0.8125rem] leading-[1.35] text-[#69576F] truncate max-w-[9.6875rem] text-right">
-            {activeSwatch.name}
-          </span>
+          {/* Пагинатор · белое стекло 80×16 (R8, #FFFFFF 38%, backdrop-blur 16px, 5 точек #6B3CF5) */}
+          {angles.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.38)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+              }}
+              className="absolute left-1/2 -translate-x-1/2 bottom-[0.625rem] z-10 w-[5rem] h-[1rem] rounded-[0.5rem] flex items-center justify-center gap-[0.3125rem]"
+            >
+              {angles.slice(0, 5).map((_, i) => {
+                const dist = Math.abs(i - angleIdx);
+                const sizeRem =
+                  dist === 0 ? '0.5rem' : dist === 1 ? '0.375rem' : '0.25rem';
+                const blurPx = dist === 0 ? 0 : dist === 1 ? 0.7 : 1.4;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onMouseEnter={() => setAngleIdx(i)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setAngleIdx(i);
+                    }}
+                    aria-label={`Ракурс ${i + 1}`}
+                    style={{
+                      width: sizeRem,
+                      height: sizeRem,
+                      filter: blurPx > 0 ? `blur(${blurPx}px)` : 'none',
+                    }}
+                    className="rounded-full bg-[#6B3CF5] shrink-0 transition-all duration-150"
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Нижняя линия 1px + кнопка 44px / степпер с кругами 36×36 */}
-      <div
-        className="mt-[1.125rem] px-[2px]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="h-[1px] w-full bg-[#F0EDF1] mb-[1rem]" />
-        {inCartQty > 0 ? (
-          <div className="h-[2.75rem] w-full rounded-full bg-[#EFEAF8] p-[0.25rem] flex items-center justify-between">
-            <button
-              type="button"
-              onClick={(e) => handleDelta(e, -1)}
-              aria-label="Убавить 1 шт."
-              className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1rem] leading-none"
-            >
-              −
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate({ page: 'cart' });
-              }}
-              className="px-2 text-[0.875rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
-            >
-              В корзине: {inCartQty}&nbsp;шт.
-            </button>
-            <button
-              type="button"
-              onClick={(e) => handleDelta(e, 1)}
-              aria-label="Добавить 1 шт."
-              className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1rem] leading-none"
-            >
-              +
-            </button>
+      {/* Нижняя информационная часть: отступы 16px (1rem) слева, справа и снизу */}
+      <div className="px-[1rem] pt-[1rem] pb-[1rem] flex flex-col">
+        {/* Строка 1 (y: 280): Название и цена «от X ₽» (16px Inter Medium #3F2B46) */}
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-[1rem] font-medium leading-[1.2] text-[#3F2B46] group-hover/card:text-[#6B3CF5] transition-colors truncate">
+            {item.name}
+          </span>
+          <span className="text-[1rem] font-medium leading-[1.45] text-[#3F2B46] tabular-nums shrink-0">
+            {item.exactCardPrice
+              ? formatRub(displayPrice)
+              : `от ${formatRub(displayPrice)}`}
+          </span>
+        </div>
+
+        {/* Строка 2 (y: 309): Только габариты в мм (12px Inter Regular #9C90A2) */}
+        <div className="mt-[0.5625rem] text-[0.75rem] font-normal leading-[1.25] text-[#9C90A2] tabular-nums truncate">
+          {item.dims}
+        </div>
+
+        {/* Строка 3 (y: 343): 4 кружка цветов 20×20 (gap 6px) + подпись ткани/материала 12px #69576F */}
+        <div
+          className="mt-[1.1875rem] flex items-center justify-between gap-2"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center gap-[0.375rem]">
+            {swatches.slice(0, 4).map((sw, i) => {
+              const isSelected = swatchIdx === i;
+              const lightBorder = !isSelected && isVeryLightHex(sw.hex);
+              return (
+                <button
+                  key={`${sw.hex}-${i}`}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSwatchIdx(i);
+                  }}
+                  title={sw.name}
+                  aria-label={`Оттенок ${sw.name}`}
+                  style={{
+                    backgroundColor: sw.hex,
+                    boxShadow: isSelected
+                      ? 'inset 0 0 0 2px #6B3CF5'
+                      : lightBorder
+                      ? 'inset 0 0 0 1px rgba(63, 43, 70, 0.14)'
+                      : 'none',
+                  }}
+                  className="w-[1.25rem] h-[1.25rem] rounded-full shrink-0 transition-transform hover:scale-105"
+                />
+              );
+            })}
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={handleAddOne}
-            className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center gap-1"
-          >
-            <span>+ В корзину</span>
-          </button>
-        )}
+
+          <span className="text-[0.75rem] font-normal leading-[1.45] text-[#69576F] truncate text-right">
+            {item.fabricLabel || activeSwatch.name}
+          </span>
+        </div>
+
+        {/* Разделитель 1px #F0EDF1 (y: 382) + Кнопка «+ В корзину» 44px #F6F4F9 (y: 399) */}
+        <div
+          className="mt-[1.1875rem]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="h-[1px] w-full bg-[#F0EDF1] mb-[1rem]" />
+          {inCartQty > 0 ? (
+            <div className="h-[2.75rem] w-full rounded-full bg-[#EFEAF8] p-[0.25rem] flex items-center justify-between">
+              <button
+                type="button"
+                onClick={(e) => handleDelta(e, -1)}
+                aria-label="Убавить 1 шт."
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[0.9375rem] leading-none"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNavigate({ page: 'cart' });
+                }}
+                className="px-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+              >
+                В корзине: {inCartQty}&nbsp;шт.
+              </button>
+              <button
+                type="button"
+                onClick={(e) => handleDelta(e, 1)}
+                aria-label="Добавить 1 шт."
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[0.9375rem] leading-none"
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAddOne}
+              className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.75rem] font-medium leading-[1.45] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+            >
+              + В корзину
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
