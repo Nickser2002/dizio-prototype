@@ -14,6 +14,7 @@ import {
 import ProductCard from '../components/ProductCard';
 import ExplodedChairScrollSection from '../components/ExplodedChairScrollSection';
 import UniversalLeadForm from '../components/UniversalLeadForm';
+import * as Solar from '../components/SolarIcons';
 
 // Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
 function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
@@ -623,7 +624,7 @@ export default function HomePage({
                 onClick={() =>
                   onNavigate({ page: 'project', projectId: activeHeroProj.id })
                 }
-                className="mt-[0.875rem] h-[2.25rem] rounded-full bg-[#3F2B46] px-[1.5rem] inline-flex items-center justify-center text-[0.875rem] font-medium text-white hover:bg-[#6B3CF5] transition"
+                className="mt-[0.875rem] h-[2.625rem] min-w-[11.5rem] rounded-full bg-[#3F2B46] px-[2.25rem] inline-flex items-center justify-center text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition-colors duration-200"
               >
                 Смотреть проект
               </button>
@@ -775,10 +776,19 @@ export default function HomePage({
                 setHomeSortOpen((v) => !v);
                 setHomeFabricHintOpen(false);
               }}
-              className="h-[2.25rem] rounded-full bg-[#F6F4F9] px-5 text-[0.875rem] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+              className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+                homeSortOpen
+                  ? 'bg-[#3F2B46] text-white'
+                  : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+              }`}
             >
               <span>{sortLabels[homeSort]}</span>
-              <span className="text-[0.6875rem]">▾</span>
+              <Solar.ChevronDown
+                strokeWidth={1.75}
+                className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
+                  homeSortOpen ? 'rotate-180' : ''
+                }`}
+              />
             </button>
 
             {homeSortOpen && (
@@ -836,10 +846,19 @@ export default function HomePage({
                 setHomeFabricHintOpen((v) => !v);
                 setHomeSortOpen(false);
               }}
-              className="h-[2.25rem] rounded-full bg-[#F6F4F9] px-5 text-[0.875rem] text-[#3F2B46] hover:bg-[#EDE7F5] transition inline-flex items-center gap-2.5"
+              className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+                homeFabricHintOpen
+                  ? 'bg-[#3F2B46] text-white'
+                  : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+              }`}
             >
               <span>{fabricFilterLabels[homeFabricCat]}</span>
-              <span className="text-[0.6875rem]">▾</span>
+              <Solar.ChevronDown
+                strokeWidth={1.75}
+                className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
+                  homeFabricHintOpen ? 'rotate-180' : ''
+                }`}
+              />
             </button>
 
             {homeFabricHintOpen && (

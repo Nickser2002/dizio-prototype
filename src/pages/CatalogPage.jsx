@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import * as Solar from '../components/SolarIcons';
 
 const SEAT_OPTIONS = [
   { id: 'all', label: 'Высота посадки: все' },
@@ -99,27 +100,21 @@ export default function CatalogPage({
               setSeatDropdownOpen((v) => !v);
               setSortDropdownOpen(false);
             }}
-            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
-              seatFilter !== 'all'
-                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
-                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
+            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+              seatDropdownOpen
+                ? 'bg-[#3F2B46] text-white'
+                : seatFilter !== 'all'
+                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
             }`}
           >
             <span>{activeSeatLabel}</span>
-            <svg
-              style={{ width: '0.75rem', height: '0.75rem' }}
-              viewBox="0 0 12 12"
-              fill="none"
-              className={`transition-transform ${seatDropdownOpen ? 'rotate-180' : ''}`}
-            >
-              <path
-                d="M2.5 4.5 6 8l3.5-3.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Solar.ChevronDown
+              strokeWidth={1.75}
+              className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
+                seatDropdownOpen ? 'rotate-180' : ''
+              }`}
+            />
           </button>
 
           {seatDropdownOpen && (
@@ -185,27 +180,21 @@ export default function CatalogPage({
               setSortDropdownOpen((v) => !v);
               setSeatDropdownOpen(false);
             }}
-            className={`h-[2.25rem] rounded-full px-5 text-[0.75rem] transition inline-flex items-center gap-2.5 ${
-              sortMode !== 'popular'
-                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46]'
-                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
+            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+              sortDropdownOpen
+                ? 'bg-[#3F2B46] text-white'
+                : sortMode !== 'popular'
+                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
             }`}
           >
             <span>{activeSortLabel}</span>
-            <svg
-              style={{ width: '0.75rem', height: '0.75rem' }}
-              viewBox="0 0 12 12"
-              fill="none"
-              className={`transition-transform ${sortDropdownOpen ? 'rotate-180' : ''}`}
-            >
-              <path
-                d="M2.5 4.5 6 8l3.5-3.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Solar.ChevronDown
+              strokeWidth={1.75}
+              className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
+                sortDropdownOpen ? 'rotate-180' : ''
+              }`}
+            />
           </button>
 
           {sortDropdownOpen && (
