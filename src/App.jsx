@@ -266,12 +266,20 @@ export default function App() {
         <PreloaderOverlay onDone={() => setPreloaderVisible(false)} />
       )}
 
-      {/* Шапка сайта на всю ширину экрана — единый чистый фон холста без отдельной белой подложки */}
-      <header className="sticky top-0 z-30 w-full bg-[#FAF9FC]/92 backdrop-blur-md">
-        <div className="w-full px-4 sm:px-8 lg:px-[3.5rem]">
-          <div className="relative h-[4.5rem] flex items-center justify-between gap-4">
-            {/* Левое меню */}
-            <nav className="hidden lg:flex items-center gap-7 text-[0.875rem]">
+      {/* Шапка сайта из 3 отдельных стеклянных секций со скруглением снизу R24 без серых бордеров (по макету Figma 1553:889..891) */}
+      <header className="sticky top-0 z-40 w-full bg-transparent pointer-events-none">
+        {/* Десктоп: Левая секция (flex-1) · Центральная секция логотипа (185px) · Правая секция (flex-1) */}
+        <div className="hidden lg:flex w-full items-stretch gap-[0.375rem]">
+          {/* 1. Левая стеклянная секция — навигация по центру секции (gap 30px) */}
+          <div
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.72)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
+          >
+            <nav className="flex items-center gap-[1.875rem] text-[0.75rem] xl:text-[0.8125rem] whitespace-nowrap">
               {headerNav.map((item) => {
                 const isActive = item.match.includes(route.page);
                 return (
@@ -290,32 +298,40 @@ export default function App() {
                 );
               })}
             </nav>
+          </div>
 
-            {/* Мобильный бургер слева на узких экранах */}
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="lg:hidden w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
-              aria-label="Открыть меню"
-            >
-              <Solar.Menu className="w-4 h-4" />
-            </button>
+          {/* 2. Центральная малая стеклянная секция под логотип DIZIO (185 × 72, R24 снизу) */}
+          <button
+            type="button"
+            onClick={() => navigate({ page: 'home' })}
+            aria-label="На главную Dizio"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.72)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto w-[11.5625rem] shrink-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] flex items-center justify-center hover:bg-white/85 transition"
+          >
+            <img
+              src="./images/dizio-logo-dark.svg"
+              alt="DIZIO"
+              className="h-[1.3125rem] w-auto"
+            />
+          </button>
 
-            {/* Официальный логотип DIZIO строго по центру шапки */}
-            <button
-              type="button"
-              onClick={() => navigate({ page: 'home' })}
-              className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 flex items-center shrink-0"
-              aria-label="На главную Dizio"
-            >
-              <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[1.3125rem] w-auto" />
-            </button>
-
-            {/* Правая группа: телефон, поиск, избранное, Корзина с кружком-бейджем, Связаться с трубкой */}
-            <div className="flex items-center gap-2.5">
+          {/* 3. Правая стеклянная секция — телефон и действия по центру секции (равна по ширине левой) */}
+          <div
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.72)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
+          >
+            <div className="flex items-center gap-2.5 whitespace-nowrap">
               <a
                 href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                className="hidden xl:inline-block mr-3 text-[0.875rem] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/30 hover:text-[#6B3CF5] transition tabular-nums"
+                className="hidden xl:inline-block mr-5 text-[0.75rem] xl:text-[0.8125rem] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/35 hover:text-[#6B3CF5] transition tabular-nums"
               >
                 {MANAGER_PROFILE.phone}
               </a>
@@ -323,7 +339,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="w-[2.375rem] h-[2.375rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+                className="w-[2.375rem] h-[2.375rem] rounded-full bg-[#F6F4F9]/90 text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
                 title="Поиск по каталогу (⌘K)"
                 aria-label="Поиск"
               >
@@ -333,7 +349,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setFavoritesOpen(true)}
-                className="relative w-[2.375rem] h-[2.375rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+                className="relative w-[2.375rem] h-[2.375rem] rounded-full bg-[#F6F4F9]/90 text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
                 title="Избранное"
                 aria-label="Избранное"
               >
@@ -345,27 +361,25 @@ export default function App() {
                 )}
               </button>
 
-              {/* Кнопка Корзина с кружком-уведомлением внутри */}
               <button
                 type="button"
                 onClick={() => navigate({ page: 'cart' })}
-                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.875rem] font-medium transition flex items-center gap-2 tabular-nums ${
+                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.8125rem] font-medium transition flex items-center gap-2 tabular-nums ${
                   cartUnitsCount > 0
                     ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
-                    : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5]'
+                    : 'bg-[#F6F4F9]/90 text-[#3F2B46] hover:bg-[#EDE7F5]'
                 }`}
                 aria-label="Корзина"
               >
                 <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">Корзина</span>
+                <span>Корзина</span>
                 {cartUnitsCount > 0 && (
                   <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-white px-1 text-[0.75rem] font-medium text-[#6B3CF5] flex items-center justify-center leading-none">
-                    {cartPositionsCount > 1 ? cartUnitsCount : cartUnitsCount}
+                    {cartUnitsCount}
                   </span>
                 )}
               </button>
 
-              {/* Кнопка Связаться с иконкой телефонной трубки */}
               <button
                 type="button"
                 onClick={() =>
@@ -374,9 +388,10 @@ export default function App() {
                     subtitle: 'Оставьте номер — перезвоним или напишем в Telegram.',
                   })
                 }
-                className="hidden sm:inline-flex h-[2.5rem] rounded-full bg-[#3F2B46] px-4 items-center gap-2 text-[0.875rem] font-medium text-white hover:bg-[#2e1e34] transition"
+                className="h-[2.5rem] rounded-full bg-[#3F2B46] px-4 inline-flex items-center gap-2 text-[0.8125rem] font-medium text-white hover:bg-[#2e1e34] transition"
               >
-                <svg style={{ width: "0.8125rem", height: "0.8125rem" }}
+                <svg
+                  style={{ width: '0.8125rem', height: '0.8125rem' }}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -389,6 +404,76 @@ export default function App() {
                 <span>Связаться</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Мобильная / планшетная версия (<1024px): тоже 3 стеклянные секции со скруглением снизу */}
+        <div className="flex lg:hidden w-full items-stretch gap-1">
+          <div
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.75)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] pl-3 pr-2 flex items-center"
+          >
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              aria-label="Открыть меню"
+            >
+              <Solar.Menu className="w-4 h-4" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate({ page: 'home' })}
+            aria-label="На главную Dizio"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.75)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto w-[7.75rem] shrink-0 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] flex items-center justify-center"
+          >
+            <img
+              src="./images/dizio-logo-dark.svg"
+              alt="DIZIO"
+              className="h-[1.125rem] w-auto"
+            />
+          </button>
+
+          <div
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.75)',
+              backdropFilter: 'blur(20px) saturate(165%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(165%)',
+            }}
+            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] pr-3 pl-2 flex items-center justify-end gap-1.5"
+          >
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center"
+              aria-label="Поиск"
+            >
+              <Solar.Search className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate({ page: 'cart' })}
+              className={`h-9 rounded-full px-2.5 text-[0.75rem] font-medium flex items-center gap-1.5 tabular-nums ${
+                cartUnitsCount > 0
+                  ? 'bg-[#6B3CF5] text-white'
+                  : 'bg-[#F6F4F9] text-[#3F2B46]'
+              }`}
+              aria-label="Корзина"
+            >
+              <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
+              {cartUnitsCount > 0 && <span>{cartUnitsCount}</span>}
+            </button>
           </div>
         </div>
       </header>
