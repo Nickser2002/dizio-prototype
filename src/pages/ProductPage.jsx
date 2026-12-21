@@ -171,17 +171,22 @@ export default function ProductPage({
                   type="button"
                   onClick={() => onToggleFavorite(product.id)}
                   aria-label="В избранное"
-                  className="w-[2rem] h-[2rem] rounded-full bg-white/95 flex items-center justify-center text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                  className="group/fav w-[2rem] h-[2rem] rounded-full bg-white/95 flex items-center justify-center text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
                 >
-                  <svg style={{ width: "0.9375rem", height: "0.9375rem" }}
+                  <svg
+                    style={{ width: '0.9375rem', height: '0.9375rem' }}
                     viewBox="0 0 24 24"
-                    fill={isFav ? '#6B3CF5' : 'none'}
-                    stroke={isFav ? '#6B3CF5' : 'currentColor'}
+                    fill="none"
                     strokeWidth="1.8"
                   >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      className={
+                        isFav
+                          ? 'fill-[#6B3CF5] stroke-[#6B3CF5] group-hover/fav:fill-white group-hover/fav:stroke-white transition-colors'
+                          : 'fill-none stroke-current transition-colors'
+                      }
                       d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.6 1.1-1.5 2.7-2.6 4.7-2.6 3.7 0 5.9 3.5 4.6 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"
                     />
                   </svg>

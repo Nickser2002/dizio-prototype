@@ -202,7 +202,7 @@ export default function ProductCard({
                   onToggleFavorite(item.id);
                 }}
                 aria-label="В избранное"
-                className="w-[1.8125rem] h-[1.8125rem] rounded-full bg-white flex items-center justify-center text-[#3F2B46] hover:text-[#6B3CF5] transition"
+                className="group/fav w-[1.8125rem] h-[1.8125rem] rounded-full bg-white flex items-center justify-center text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
               >
                 <svg
                   style={{ width: '0.875rem', height: '0.875rem' }}
@@ -212,8 +212,11 @@ export default function ProductCard({
                 >
                   <path
                     d="M7.00001 11.9583C7.00001 11.9583 2.04167 8.86667 2.04167 5.36667C2.04167 3.675 3.32501 2.33333 4.95834 2.33333C5.95001 2.33333 6.82501 2.85833 7.00001 3.55833C7.17501 2.85833 8.05001 2.33333 9.04167 2.33333C10.675 2.33333 11.9583 3.675 11.9583 5.36667C11.9583 8.86667 7.00001 11.9583 7.00001 11.9583Z"
-                    fill={isFav ? '#6B3CF5' : 'none'}
-                    stroke={isFav ? '#6B3CF5' : 'currentColor'}
+                    className={
+                      isFav
+                        ? 'fill-[#6B3CF5] stroke-[#6B3CF5] group-hover/fav:fill-white group-hover/fav:stroke-white transition-colors'
+                        : 'fill-none stroke-current transition-colors'
+                    }
                     strokeWidth="1.15"
                     strokeLinecap="round"
                     strokeLinejoin="round"
