@@ -11,6 +11,7 @@ import {
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import ExplodedChairScrollSection from '../components/ExplodedChairScrollSection';
 
 // Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
 function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
@@ -411,7 +412,7 @@ export default function HomePage({
   };
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       {/* ===================================================================== */}
       {/* БЛОК 01 · ПЕРВЫЙ ЭКРАН + ИЗОГНУТЫЙ 3D-СЛАЙДЕР ПРОЕКТОВ ВО ВСЮ ШИРИНУ  */}
       {/* ===================================================================== */}
@@ -1033,9 +1034,14 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
+      {/* ОТДЕЛЬНЫЙ СКРОЛЛ-БЛОК · РАСЩЕПЛЕНИЕ КРЕСЛА ЛИЛИЯ НА 4 СЛОЯ ПО СКРОЛЛУ  */}
+      {/* ===================================================================== */}
+      <ExplodedChairScrollSection />
+
+      {/* ===================================================================== */}
       {/* БЛОК 05 · СДЕЛАНО ПОД НАГРУЗКУ ЗАЛА                                  */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+      <section className="dizio-container px-[0.625rem] mt-[7.5rem]">
         <div className="text-center max-w-[36.25rem] mx-auto">
           <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Сделано под нагрузку зала
