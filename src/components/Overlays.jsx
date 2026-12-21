@@ -257,12 +257,13 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
   }, [q]);
 
   const matchedProjects = useMemo(() => {
-    if (!q) return PROJECTS.slice(0, 3);
+    if (!q) return PROJECTS.slice(0, 4);
     return PROJECTS.filter(
       (pr) =>
-        pr.title.toLowerCase().includes(q) ||
-        pr.city.toLowerCase().includes(q) ||
-        pr.designer.toLowerCase().includes(q)
+        (pr.title || '').toLowerCase().includes(q) ||
+        (pr.city || '').toLowerCase().includes(q) ||
+        (pr.badge || '').toLowerCase().includes(q) ||
+        (pr.designer || '').toLowerCase().includes(q)
     );
   }, [q]);
 
@@ -370,7 +371,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                         {pr.title}
                       </div>
                       <div className="text-[0.75rem] text-[#69576F]">
-                        {pr.city} · {pr.designer}
+                        {[pr.city, pr.badge, pr.designer].filter(Boolean).join(' · ')}
                       </div>
                     </div>
                     <span className="text-[0.75rem] text-[#6B3CF5]">Открыть →</span>

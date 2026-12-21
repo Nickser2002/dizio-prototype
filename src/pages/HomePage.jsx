@@ -297,13 +297,21 @@ export default function HomePage({
   const [leadSent, setLeadSent] = useState(false);
   const fileInputRef = useRef(null);
 
-  // 6 широкоформатных проектов в высоком разрешении для 3D-слайдера первого экрана
-  // В стартовой позиции (heroCursor = 0): слева Ботаника (-1), в центре Терраса (0), справа Светлый зал (+1) — 1-в-1 как в Figma 1424:2513
+  // Все 7 реальных переданных проектов для 3D-слайдера первого экрана
   const heroProjects = useMemo(() => {
-    const orderedIds = ['terrace', 'white-hall', 'atrium', 'sosny', 'vecher', 'botanika'];
-    return orderedIds
+    const orderedIds = [
+      'astropolis',
+      'puma',
+      'misty-park',
+      'byk',
+      'migusto',
+      'bizum-park',
+      'trampoline-park',
+    ];
+    const mapped = orderedIds
       .map((id) => PROJECTS.find((p) => p.id === id))
       .filter(Boolean);
+    return mapped.length > 0 ? mapped : PROJECTS;
   }, []);
 
   const getHeroProjAt = (virtualIdx) => {

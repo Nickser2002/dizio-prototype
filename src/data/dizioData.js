@@ -7872,305 +7872,646 @@ export const CURATED_SETS = [
 ];
 
 // Все 10 реализованных проектов (асимметричная сетка 2/3 + 1/3 → 1/3 + 2/3 со страницы 1470:615)
+// Все 7 реальных переданных проектов Dizio (47 живых горизонтальных и вертикальных фото без выдуманных цифр)
 export const PROJECTS = [
   {
-    id: 'terrace',
-    num: '01',
-    title: 'Ресторан «Терраса»',
-    shortTitle: 'Терраса',
-    city: 'Москва',
-    type: 'Рестораны',
-    badge: 'Ресторан',
-    area: '280 м² · 120 мест',
-    seats: '120 мест',
-    leadTime: '24 рабочих дня',
-    heroMeta: 'Москва · 120 мест · 24 рабочих дня',
-    metrics: '120 мест · 24 раб. дня',
-    volume: '64 предмета: кресла, диваны и столы',
-    designer: 'Анна Соколова · бюро «Форма»',
-    designerName: 'Анна Соколова',
-    designerStudio: 'Архитектурное бюро «Форма» · Москва',
-    designerInitials: 'АС',
-    designerQuote:
-      '«Для вечернего зала „Террасы“ нам нужны были глубокие диваны и полукресла в светлом букле, которые выдержат плотную пятничную посадку и не потеряют вид от пролитого вина. Команда Dizio собрала пилотный образец за 5 дней, точно попала в оттенок шпона под наш паркет и привезла все 64 предмета одной машиной в день монтажа.»',
-    summary:
-      'Укомплектовали основной зал и мягкую зону одним заказом: 42 кресла К120, 10 диванов Голум и 12 столов Аллен.',
-    image: './images/interior-evening-lounge.jpg',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'k120', qty: 42, fabricCat: 2, swatchName: 'Сливочное букле', swatchHex: '#ECE8E1' },
-      { productId: 'golum', qty: 10, fabricCat: 2, swatchName: 'Хвойный велюр', swatchHex: '#2D4732' },
-      { productId: 'allen', qty: 12, fabricCat: 1, swatchName: 'Дуб натуральный', swatchHex: '#C9A477' },
+    "id": "misty-park",
+    "num": "01",
+    "title": "Семейный парк «Мисти Парк»",
+    "shortTitle": "Мисти Парк",
+    "city": "Казань",
+    "type": "Парки и центры",
+    "badge": "Семейный парк",
+    "formatFull": "Детский развлекательный центр",
+    "seats": "424–474 посадочных места",
+    "seatsShort": "424–474 места",
+    "leadTime": "45 рабочих дней",
+    "heroMeta": "Казань · 424–474 места · 45 рабочих дней",
+    "shortSummary": "412 предметов за 45 дней: диваны (56 шт.), столы (83 шт.), стулья (257 шт.) и нестандарт (16 шт.)",
+    "summary": "Комплектация зала в Казани: 412 предметов — 56 диванов (Мистик NEW, Misticos, Голум), 83 стола (Классик КР, Мистик), 257 стульев (Тео, Терра, Марк) и 16 нестандартных изделий в велюре Velvet Lux (93, 71, 73).",
+    "designer": "Голубева Н.Ю. · бюро «УГЛАК»",
+    "designerName": "Голубева Н.Ю.",
+    "designerStudio": "Проектировщик · бюро «УГЛАК»",
+    "designerSite": "ugolok-design.ru",
+    "designerQuote": null,
+    "coverPos": "center 58%",
+    "image": "./images/projects/misty-park/02.jpg",
+    "photos": [
+      {
+        "num": 2,
+        "src": "./images/projects/misty-park/02.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2_2026-04-30_15-32-57.jpg"
+      },
+      {
+        "num": 1,
+        "src": "./images/projects/misty-park/01.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_1_2026-04-30_15-32-57.jpg"
+      },
+      {
+        "num": 4,
+        "src": "./images/projects/misty-park/04.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_4_2026-04-30_15-32-57.jpg"
+      },
+      {
+        "num": 5,
+        "src": "./images/projects/misty-park/05.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_5_2026-04-30_15-32-57.jpg"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/misty-park/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_3_2026-04-30_15-32-57.jpg"
+      }
     ],
+    "facts": [
+      {
+        "icon": "sofa",
+        "value": "412 шт.",
+        "label": "56 диванов, 83 стола, 257 стульев и 16 изделий нестандарта"
+      },
+      {
+        "icon": "seats",
+        "value": "424–474",
+        "label": "257 мест на стульях + ~167–217 мест на диванах"
+      },
+      {
+        "icon": "calendar",
+        "value": "45 дней",
+        "label": "Срок изготовления всей партии на фабрике Dizio"
+      },
+      {
+        "icon": "bureau",
+        "value": "УГЛАК",
+        "label": "Проектировщик: Голубева Н.Ю. · ugolok-design.ru"
+      }
+    ],
+    "authorStats": [
+      {
+        "title": "257 стульев",
+        "sub": "модели Тео, Терра и Марк"
+      },
+      {
+        "title": "56 диванов · 83 стола",
+        "sub": "Голум, Мистик и Классик КР"
+      },
+      {
+        "title": "Velvet Lux · 3 цвета",
+        "sub": "оттенки 93, 71 и 73 в зале"
+      }
+    ],
+    "kit": [
+      {
+        "productId": "golum",
+        "qty": 56,
+        "fabricCat": 2,
+        "swatchName": "Velvet Lux 93",
+        "swatchHex": "#4E325D"
+      },
+      {
+        "productId": "teo",
+        "qty": 257,
+        "fabricCat": 2,
+        "swatchName": "Velvet Lux 73",
+        "swatchHex": "#D89E2A"
+      },
+      {
+        "productId": "stol-klassik-kr",
+        "qty": 83,
+        "fabricCat": 1,
+        "swatchName": "Дуб натуральный",
+        "swatchHex": "#D8C6A5"
+      }
+    ],
+    "customBatch": {
+      "title": "Индивидуальные позиции проекта (16 шт.)",
+      "desc": "Зонирующие перегородки 2700–4000 мм (11 шт.), стойки официанта (3 шт.), комоды для аквагрима (2 шт.), а также диваны Мистик NEW / Misticos и стулья Терра и Марк."
+    }
   },
   {
-    id: 'botanika',
-    num: '02',
-    title: 'Бистро «Ботаника»',
-    shortTitle: 'Ботаника',
-    city: 'Казань',
-    type: 'Кофейни и бистро',
-    badge: 'Бистро',
-    area: '140 м² · 48 мест',
-    seats: '48 мест',
-    leadTime: '20 рабочих дней',
-    heroMeta: 'Казань · 48 мест · 20 рабочих дней',
-    metrics: '48 мест · 20 дней',
-    volume: '38 предметов: полукресла, стулья и столы',
-    designer: 'Марат Валеев · студия «Линия»',
-    designerName: 'Марат Валеев',
-    designerStudio: 'Студия интерьера «Линия» · Казань',
-    designerInitials: 'МВ',
-    designerQuote:
-      '«В дневном бистро столы сдвигают по несколько раз за смену. Полукресла Дольче на шиповом буковом каркасе встали идеально под высоту столов 750 мм и приехали без единой задержки.»',
-    summary:
-      'Стулья из массива бука и компактные столы HPL под плотный дневной поток.',
-    image: './images/v3/hero-left-boucle.png',
-    beforeImage: './images/chair-walnut-bistro.jpg',
-    kit: [
-      { productId: 'dolce', qty: 22, fabricCat: 2, swatchName: 'Эспрессо', swatchHex: '#4B364C' },
-      { productId: 'teo', qty: 8, fabricCat: 1, swatchName: 'Серый и дуб', swatchHex: '#71727A' },
-      { productId: 'sona', qty: 8, fabricCat: 1, swatchName: 'Дуб и чёрный', swatchHex: '#A78767' },
+    "id": "migusto",
+    "num": "02",
+    "title": "Ресторан «Мигусто»",
+    "shortTitle": "Мигусто",
+    "city": "Старый Оскол",
+    "type": "Рестораны",
+    "badge": "Ресторан",
+    "formatFull": "Ресторан",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Старый Оскол · Ресторан",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center center",
+    "image": "./images/projects/migusto/01.jpg",
+    "photos": [
+      {
+        "num": 1,
+        "src": "./images/projects/migusto/01.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "XXXL (52).webp"
+      },
+      {
+        "num": 2,
+        "src": "./images/projects/migusto/02.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (53).webp"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/migusto/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (55).webp"
+      },
+      {
+        "num": 4,
+        "src": "./images/projects/migusto/04.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (56).webp"
+      }
     ],
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
   },
   {
-    id: 'atrium',
-    num: '03',
-    title: 'Отель «Атриум 4*»',
-    shortTitle: 'Атриум 4*',
-    city: 'Сочи',
-    type: 'Отели',
-    badge: 'Отель',
-    area: '320 м² · 86 мест',
-    seats: '86 мест',
-    leadTime: '26 рабочих дней',
-    heroMeta: 'Сочи · 86 мест · 26 рабочих дней',
-    metrics: '86 мест · 26 дней',
-    volume: '52 предмета для лобби и зоны завтраков',
-    designer: 'Елена Громова · бюро «Атриум»',
-    designerName: 'Елена Громова',
-    designerStudio: 'Бюро «Атриум» · Сочи',
-    designerInitials: 'ЕГ',
-    designerQuote:
-      '«Лобби курортного отеля работает круглосуточно. Выбрали плотные ткани 3 категории на 75 000 циклов — после высокого сезона мебель выглядит как в день открытия.»',
-    summary:
-      'Лобби и зона завтраков: износостойкие кресла и диваны под поток 24/7.',
-    image: './images/interior-hotel-lobby.jpg',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'pong', qty: 28, fabricCat: 3, swatchName: 'Шалфейное букле', swatchHex: '#96A685' },
-      { productId: 'felini', qty: 12, fabricCat: 3, swatchName: 'Тёплый песок', swatchHex: '#C7B5A7' },
-      { productId: 'allen', qty: 12, fabricCat: 2, swatchName: 'Дуб натуральный', swatchHex: '#C9A477' },
+    "id": "puma",
+    "num": "03",
+    "title": "Ресторан «Пума»",
+    "shortTitle": "Пума",
+    "city": "Хабаровск",
+    "type": "Рестораны",
+    "badge": "Ресторан",
+    "formatFull": "Ресторан",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Хабаровск · Ресторан",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center 62%",
+    "image": "./images/projects/puma/01.jpg",
+    "photos": [
+      {
+        "num": 5,
+        "src": "./images/projects/puma/05.jpg",
+        "w": 982,
+        "h": 674,
+        "orientation": "landscape",
+        "orig": "photo_2026-05-12_15-28-11.jpg"
+      },
+      {
+        "num": 1,
+        "src": "./images/projects/puma/01.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (26).webp"
+      },
+      {
+        "num": 4,
+        "src": "./images/projects/puma/04.jpg",
+        "w": 851,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "dsc_1937-1900x2856.jpg.webp"
+      },
+      {
+        "num": 2,
+        "src": "./images/projects/puma/02.jpg",
+        "w": 852,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (27).webp"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/puma/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (28).webp"
+      },
+      {
+        "num": 6,
+        "src": "./images/projects/puma/06.jpg",
+        "w": 538,
+        "h": 701,
+        "orientation": "portrait",
+        "orig": "photo_2026-05-12_15-29-00.jpg"
+      },
+      {
+        "num": 7,
+        "src": "./images/projects/puma/07.jpg",
+        "w": 539,
+        "h": 708,
+        "orientation": "portrait",
+        "orig": "photo_2026-05-12_15-29-59.jpg"
+      }
     ],
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
   },
   {
-    id: 'white-hall',
-    num: '04',
-    title: 'Ресторан «Светлый зал»',
-    shortTitle: 'Светлый зал',
-    city: 'Петербург',
-    type: 'Рестораны',
-    badge: 'Ресторан',
-    area: '210 м² · 54 места',
-    seats: '54 места',
-    leadTime: '18 рабочих дней',
-    heroMeta: 'Петербург · 54 места · 18 рабочих дней',
-    metrics: '54 места · 18 раб. дней',
-    volume: '44 предмета: полукресла букле и круглые столы',
-    designer: 'Дарья Белова · студия «Контур»',
-    designerName: 'Дарья Белова',
-    designerStudio: 'Студия «Контур» · Санкт-Петербург',
-    designerInitials: 'ДБ',
-    designerQuote:
-      '«Заказчик переживал за молочное букле в основном зале. Ткань Easy Clean сняла все вопросы на первой же проверке с эспрессо и красным вином.»',
-    summary:
-      'Мягкие полукресла в светлом букле с защитой Easy Clean от пятен вина и кофе и круглые столы на рифлёных опорах.',
-    image: './images/interior-white-boucle-hall.jpg',
-    beforeImage: './images/v3/wine-boucle.png',
-    kit: [
-      { productId: 'k120', qty: 28, fabricCat: 2, swatchName: 'Сливочное букле', swatchHex: '#ECE8E1' },
-      { productId: 'felini', qty: 4, fabricCat: 2, swatchName: 'Тёплый песок', swatchHex: '#C7B5A7' },
-      { productId: 'allen', qty: 12, fabricCat: 1, swatchName: 'Дуб натуральный', swatchHex: '#C9A477' },
+    "id": "astropolis",
+    "num": "04",
+    "title": "Ресторан «Астрополис»",
+    "shortTitle": "Астрополис",
+    "city": "Рязань",
+    "type": "Рестораны",
+    "badge": "Ресторан",
+    "formatFull": "Ресторан",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Рязань · Ресторан",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center center",
+    "image": "./images/projects/astropolis/02.jpg",
+    "photos": [
+      {
+        "num": 2,
+        "src": "./images/projects/astropolis/02.jpg",
+        "w": 1280,
+        "h": 853,
+        "orientation": "landscape",
+        "orig": "IMG_5164.JPG"
+      },
+      {
+        "num": 5,
+        "src": "./images/projects/astropolis/05.jpg",
+        "w": 1280,
+        "h": 853,
+        "orientation": "landscape",
+        "orig": "IMG_5168.JPG"
+      },
+      {
+        "num": 7,
+        "src": "./images/projects/astropolis/07.jpg",
+        "w": 1280,
+        "h": 853,
+        "orientation": "landscape",
+        "orig": "IMG_5170.JPG"
+      },
+      {
+        "num": 9,
+        "src": "./images/projects/astropolis/09.jpg",
+        "w": 1280,
+        "h": 853,
+        "orientation": "landscape",
+        "orig": "IMG_5172.JPG"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/astropolis/03.jpg",
+        "w": 914,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5165.JPG"
+      },
+      {
+        "num": 4,
+        "src": "./images/projects/astropolis/04.jpg",
+        "w": 914,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5167.JPG"
+      },
+      {
+        "num": 6,
+        "src": "./images/projects/astropolis/06.jpg",
+        "w": 914,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5169.JPG"
+      },
+      {
+        "num": 1,
+        "src": "./images/projects/astropolis/01.jpg",
+        "w": 853,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5163.JPG"
+      },
+      {
+        "num": 8,
+        "src": "./images/projects/astropolis/08.jpg",
+        "w": 853,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5171.JPG"
+      },
+      {
+        "num": 10,
+        "src": "./images/projects/astropolis/10.jpg",
+        "w": 914,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "IMG_5173.JPG"
+      }
     ],
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
   },
   {
-    id: 'vecher',
-    num: '05',
-    title: 'Винный бар «Вечер»',
-    shortTitle: 'Вечер',
-    city: 'Москва',
-    type: 'Бары и лаунж',
-    badge: 'Бар и лаунж',
-    area: '190 м² · 68 мест',
-    seats: '68 мест',
-    leadTime: '22 рабочих дня',
-    heroMeta: 'Москва · 68 мест · 22 рабочих дня',
-    metrics: '68 мест · 22 раб. дня',
-    volume: '48 предметов для вечернего зала и барной линии',
-    designer: 'Илья Морозов · бюро «Среда»',
-    designerName: 'Илья Морозов',
-    designerStudio: 'Бюро «Среда» · Москва',
-    designerInitials: 'ИМ',
-    designerQuote:
-      '«Искали глубокий матовый велюр без лишнего блеска и точную тонировку дерева под винные стеллажи. Попали в цвет с первого выкраса.»',
-    summary:
-      'Глубокие бархатные полукресла в тёплом коньячном велюре и столы для вечерней камерной посадки.',
-    image: './images/evening-restaurant-candle.jpg',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'hank', qty: 24, fabricCat: 3, swatchName: 'Коньячный велюр', swatchHex: '#8F5B3C' },
-      { productId: 'teo-bar', qty: 10, fabricCat: 2, swatchName: 'Графит и венге', swatchHex: '#2E2A2D' },
-      { productId: 'sona', qty: 14, fabricCat: 2, swatchName: 'Чёрный муар', swatchHex: '#232326' },
+    "id": "byk",
+    "num": "05",
+    "title": "Ресторан «Бык»",
+    "shortTitle": "Бык",
+    "city": null,
+    "type": "Рестораны",
+    "badge": "Ресторан",
+    "formatFull": "Ресторан",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Ресторан",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center center",
+    "image": "./images/projects/byk/02.jpg",
+    "photos": [
+      {
+        "num": 2,
+        "src": "./images/projects/byk/02.jpg",
+        "w": 1280,
+        "h": 855,
+        "orientation": "landscape",
+        "orig": "M5dJa9i3XD6DagdlbYUDo4EYJMvdHBdllzROxTUAjbrLaJGL-IMXPFI3nXCnCxlsoFnpPA0bgGQJlTiSNQj4uZsV.jpg"
+      },
+      {
+        "num": 7,
+        "src": "./images/projects/byk/07.jpg",
+        "w": 1280,
+        "h": 911,
+        "orientation": "landscape",
+        "orig": "lFbMHrjnnPn7hYPh_ccHl3Nl94s_cwyAO_NDRW7YbtC8DNMIxlpBAwkbHaFLerAdUN0xbq-K7NCjEMlm36u_qVES.jpg"
+      },
+      {
+        "num": 8,
+        "src": "./images/projects/byk/08.jpg",
+        "w": 1280,
+        "h": 920,
+        "orientation": "landscape",
+        "orig": "qStOSuG1osnlYnZUdu_YV4Z-6qGWviMgYePEocGmsElj7gL5RFHJpM4ZKgGJso_DxjVVBu6iDnhPMwPp9faAWVfo.jpg"
+      },
+      {
+        "num": 1,
+        "src": "./images/projects/byk/01.jpg",
+        "w": 1280,
+        "h": 600,
+        "orientation": "landscape",
+        "orig": "GodcuNUamdefCLeTk3j6jabvsoDD3PJA7lk5Rm75cUEB9kHzzSBWXECdr8nJmKypKz4voXLrL0jMJZwVr97TVCdC.jpg"
+      },
+      {
+        "num": 6,
+        "src": "./images/projects/byk/06.jpg",
+        "w": 1280,
+        "h": 600,
+        "orientation": "landscape",
+        "orig": "cG_LcKxdscK2VA8Jkw8EuvsqJA7P4WpYZIMKvxaY-9IWy60j7VOA_PJup_7wAORm58-xOpPV1bTfQUmh_s1Dvm88.jpg"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/byk/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (45).webp"
+      },
+      {
+        "num": 4,
+        "src": "./images/projects/byk/04.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (46).webp"
+      },
+      {
+        "num": 5,
+        "src": "./images/projects/byk/05.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "XXXL (47).webp"
+      }
     ],
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
   },
   {
-    id: 'boucle-gastro',
-    num: '06',
-    title: 'Гастробар «Букле»',
-    shortTitle: 'Букле',
-    city: 'Екатеринбург',
-    type: 'Рестораны',
-    badge: 'Ресторан',
-    area: '130 м² · 36 мест',
-    seats: '36 мест',
-    leadTime: '16 рабочих дней',
-    heroMeta: 'Екатеринбург · 36 мест · 16 рабочих дней',
-    metrics: '36 мест · 16 дней',
-    volume: '26 предметов: радиусные диваны и столы',
-    designer: 'Ксения Орлова · «Форма+»',
-    designerName: 'Ксения Орлова',
-    designerStudio: 'Студия «Форма+» · Екатеринбург',
-    designerInitials: 'КО',
-    designerQuote:
-      '«Сделали радиусные диваны точно по шаблону эркерных окон зала — встали без единого зазора при монтаже в Екатеринбурге.»',
-    summary:
-      'Радиусные диваны по чертежам дизайнера под эркерные окна зала.',
-    image: './images/v3/proj-boucle.png',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'savit', qty: 8, fabricCat: 2, swatchName: 'Тёплый кашемир', swatchHex: '#BFA78E' },
-      { productId: 'k120', qty: 10, fabricCat: 2, swatchName: 'Сливочное букле', swatchHex: '#ECE8E1' },
-      { productId: 'allen', qty: 8, fabricCat: 1, swatchName: 'Дуб натуральный', swatchHex: '#C9A477' },
+    "id": "bizum-park",
+    "num": "06",
+    "title": "Бизум Парк",
+    "shortTitle": "Бизум Парк",
+    "city": null,
+    "type": "Парки и центры",
+    "badge": "Парк развлечений",
+    "formatFull": "Семейный развлекательный парк",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Парк развлечений",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center center",
+    "image": "./images/projects/bizum-park/01.jpg",
+    "photos": [
+      {
+        "num": 1,
+        "src": "./images/projects/bizum-park/01.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "photo_2026-04-10_08-16-51.jpg"
+      },
+      {
+        "num": 2,
+        "src": "./images/projects/bizum-park/02.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "photo_2026-04-10_08-16-55.jpg"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/bizum-park/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2026-04-10_08-16-57.jpg"
+      }
     ],
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
   },
   {
-    id: 'utro',
-    num: '07',
-    title: 'Кофейня «Утро»',
-    shortTitle: 'Утро',
-    city: 'Краснодар',
-    type: 'Кофейни и бистро',
-    badge: 'Кофейня',
-    area: '95 м² · 32 места',
-    seats: '32 места',
-    leadTime: '14 рабочих дней',
-    heroMeta: 'Краснодар · 32 места · 14 рабочих дней',
-    metrics: '32 места · 14 дней',
-    volume: '28 предметов из наличия со склада',
-    designer: 'Полина Савина · студия «Свет»',
-    designerName: 'Полина Савина',
-    designerStudio: 'Студия «Свет» · Краснодар',
-    designerInitials: 'ПС',
-    designerQuote:
-      '«Сроки поджимали к открытию террасы — Dizio отгрузили партию за 14 рабочих дней за счёт готового задела каркасов.»',
-    summary:
-      'Светлые стулья и круглые столы из натурального дерева для утренней посадки.',
-    image: './images/v3/proj-utro.png',
-    beforeImage: './images/interior-cafe-bistro.jpg',
-    kit: [
-      { productId: 'monti', qty: 20, fabricCat: 2, swatchName: 'Молочный и венге', swatchHex: '#EAE5DD' },
-      { productId: 'allen', qty: 8, fabricCat: 1, swatchName: 'Светлый ясень', swatchHex: '#E6DBC9' },
+    "id": "trampoline-park",
+    "num": "07",
+    "title": "Батутный парк",
+    "shortTitle": "Батутный парк",
+    "city": "Москва",
+    "type": "Парки и центры",
+    "badge": "Парк развлечений",
+    "formatFull": "Развлекательный центр",
+    "seats": null,
+    "seatsShort": null,
+    "leadTime": null,
+    "heroMeta": "Москва · Парк развлечений",
+    "shortSummary": null,
+    "summary": null,
+    "designer": null,
+    "designerName": null,
+    "designerStudio": null,
+    "designerSite": null,
+    "designerQuote": null,
+    "coverPos": "center center",
+    "image": "./images/projects/trampoline-park/04.jpg",
+    "photos": [
+      {
+        "num": 4,
+        "src": "./images/projects/trampoline-park/04.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "photo_2025-04-16_09-26-16.jpg"
+      },
+      {
+        "num": 8,
+        "src": "./images/projects/trampoline-park/08.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "photo_2025-04-16_09-26-18 (2).jpg"
+      },
+      {
+        "num": 10,
+        "src": "./images/projects/trampoline-park/10.jpg",
+        "w": 1280,
+        "h": 960,
+        "orientation": "landscape",
+        "orig": "photo_2025-04-16_09-26-19.jpg"
+      },
+      {
+        "num": 1,
+        "src": "./images/projects/trampoline-park/01.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-15 (2).jpg"
+      },
+      {
+        "num": 2,
+        "src": "./images/projects/trampoline-park/02.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-15.jpg"
+      },
+      {
+        "num": 3,
+        "src": "./images/projects/trampoline-park/03.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-16 (2).jpg"
+      },
+      {
+        "num": 5,
+        "src": "./images/projects/trampoline-park/05.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-17 (2).jpg"
+      },
+      {
+        "num": 6,
+        "src": "./images/projects/trampoline-park/06.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-17 (3).jpg"
+      },
+      {
+        "num": 7,
+        "src": "./images/projects/trampoline-park/07.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-17.jpg"
+      },
+      {
+        "num": 9,
+        "src": "./images/projects/trampoline-park/09.jpg",
+        "w": 960,
+        "h": 1280,
+        "orientation": "portrait",
+        "orig": "photo_2025-04-16_09-26-18.jpg"
+      }
     ],
-  },
-  {
-    id: 'sosny',
-    num: '08',
-    title: 'Загородный клуб «Сосны»',
-    shortTitle: 'Сосны',
-    city: 'Подмосковье',
-    type: 'Рестораны',
-    badge: 'Ресторан и спа',
-    area: '360 м² · 94 места',
-    seats: '94 места',
-    leadTime: '25 рабочих дней',
-    heroMeta: 'Подмосковье · 94 места · 25 рабочих дней',
-    metrics: '94 места · 25 раб. дней',
-    volume: '74 предмета для панорамного зала и каминной гостиной',
-    designer: 'Роман Ковалёв · архитектурное бюро «Север»',
-    designerName: 'Роман Ковалёв',
-    designerStudio: 'Архитектурное бюро «Север» · Москва',
-    designerInitials: 'РК',
-    designerQuote:
-      '«Удобно, что и ресторанную посадку, и глубокие лаунж-диваны у камина заказали на одном производстве в единой палитре дуба и тканей.»',
-    summary:
-      'Комплексная поставка мягких диванов, лаунж-кресел и обеденных столов в панорамный ресторан и каминную гостиную клуба.',
-    image: './images/interior-cafe-bistro.jpg',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'golum', qty: 12, fabricCat: 2, swatchName: 'Молочное букле', swatchHex: '#E6E0D6' },
-      { productId: 'pong', qty: 40, fabricCat: 2, swatchName: 'Шалфейное букле', swatchHex: '#96A685' },
-      { productId: 'classic-ov', qty: 22, fabricCat: 1, swatchName: 'Светлый дуб', swatchHex: '#D2B48C' },
-    ],
-  },
-  {
-    id: 'most',
-    num: '09',
-    title: 'Брассерия «Мост»',
-    shortTitle: 'Мост',
-    city: 'Нижний Новгород',
-    type: 'Рестораны',
-    badge: 'Ресторан',
-    area: '230 м² · 76 мест',
-    seats: '76 мест',
-    leadTime: '21 рабочий день',
-    heroMeta: 'Нижний Новгород · 76 мест · 21 рабочий день',
-    metrics: '76 мест · 21 раб. день',
-    volume: '58 предметов: стулья с переплётом, диваны и столы',
-    designer: 'Вера Никитина · студия «Берег»',
-    designerName: 'Вера Никитина',
-    designerStudio: 'Студия «Берег» · Нижний Новгород',
-    designerInitials: 'ВН',
-    designerQuote:
-      '«Коробки приехали промаркированными по залам — сборщики расставили 58 предметов за полдня без путаницы.»',
-    summary:
-      'Обеденные полукресла Дольче с переплётом, модульные диваны вдоль окон и столы с утолщённой дубовой столешницей.',
-    image: './images/v3/proj-most.png',
-    beforeImage: './images/v3/clay-render-terrasa.png',
-    kit: [
-      { productId: 'dolce', qty: 36, fabricCat: 2, swatchName: 'Эспрессо', swatchHex: '#4B364C' },
-      { productId: 'felini', qty: 8, fabricCat: 2, swatchName: 'Тёплый песок', swatchHex: '#C7B5A7' },
-      { productId: 'classic-ov', qty: 14, fabricCat: 2, swatchName: 'Тёплый орех', swatchHex: '#755139' },
-    ],
-  },
-  {
-    id: 'palas',
-    num: '10',
-    title: 'Бутик-отель «Палас»',
-    shortTitle: 'Палас',
-    city: 'Калининград',
-    type: 'Отели',
-    badge: 'Отель',
-    area: '180 м² · 42 места',
-    seats: '42 места',
-    leadTime: '18 рабочих дней',
-    heroMeta: 'Калининград · 42 места · 18 рабочих дней',
-    metrics: '42 места · 18 дней',
-    volume: '34 предмета для номерного фонда и лобби-бара',
-    designer: 'Алексей Титов · бюро «Арка»',
-    designerName: 'Алексей Титов',
-    designerStudio: 'Бюро «Арка» · Калининград',
-    designerInitials: 'АТ',
-    designerQuote:
-      '«Отдельно отмечу упаковку в пятислойный картон и страховку партии — вся мебель дошла до Калининграда без единой царапины.»',
-    summary:
-      'Камерные кресла и столики для номерного фонда и лобби-бара.',
-    image: './images/v3/proj-palas.png',
-    beforeImage: './images/interior-hotel-lobby.jpg',
-    kit: [
-      { productId: 'k120', qty: 24, fabricCat: 3, swatchName: 'Тёплый кашемир', swatchHex: '#C7A687' },
-      { productId: 'sona', qty: 10, fabricCat: 1, swatchName: 'Дуб и чёрный', swatchHex: '#A78767' },
-    ],
-  },
+    "facts": [],
+    "authorStats": [],
+    "kit": [],
+    "customBatch": null
+  }
 ];
 
 // Блок 09 — Как проходит заказ (4 шага с иконками Solar Linear)

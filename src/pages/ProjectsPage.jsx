@@ -1,26 +1,30 @@
 import React, { useState, useMemo } from 'react';
 import { PROJECTS } from '../data/dizioData';
 
-const PROJ_TABS = [
-  { id: 'Все', label: 'Все 10' },
-  { id: 'Рестораны', label: 'Рестораны 5' },
-  { id: 'Кофейни и бистро', label: 'Кофейни и бистро 2' },
-  { id: 'Отели', label: 'Отели 2' },
-  { id: 'Бары и лаунж', label: 'Бары и лаунж 1' },
-];
-
-export default function ProjectsPage({
-  onNavigate,
-  onAddToCart,
-}) {
+/**
+ * Журнальная страница «Реализованные проекты» (по макету Figma 1553:2327)
+ * - Чередующаяся редакционная сетка 2/3 + 1/3 → 1/3 + 2/3 без серых подложек вокруг карточек
+ * - Выводятся только реальные известные факты (город, формат, посадочные места, бюро, описание поставки);
+ *   если поля нет — оно аккуратно не рендерится (без плашек «неизвестно» и без выдуманных данных).
+ */
+export default function ProjectsPage({ onNavigate, onOpenManager }) {
   const [filter, setFilter] = useState('Все');
+
+  const tabs = useMemo(() => {
+    const countOf = (t) => PROJECTS.filter((p) => p.type === t).length;
+    return [
+      { id: 'Все', label: `Все ${PROJECTS.length}` },
+      { id: 'Рестораны', label: `Рестораны ${countOf('Рестораны')}` },
+      { id: 'Парки и центры', label: `Парки и центры ${countOf('Парки и центры')}` },
+    ];
+  }, []);
 
   const filtered = useMemo(() => {
     if (filter === 'Все') return PROJECTS;
     return PROJECTS.filter((p) => p.type === filter);
   }, [filter]);
 
-  // Разбиваем по 2 карточки в строку для чередующейся сетки 2/3 + 1/3 → 1/3 + 2/3
+  // Чередующиеся пары 2/3 + 1/3 → 1/3 + 2/3 (924px + 456px при зазоре 20px на 1400px)
   const rows = useMemo(() => {
     const out = [];
     for (let i = 0; i < filtered.length; i += 2) {
@@ -30,31 +34,33 @@ export default function ProjectsPage({
   }, [filtered]);
 
   return (
-    <div className="dizio-container max-w-[86rem] px-[0.625rem] pt-10 pb-8 animate-fade-up">
-      {/* Центральная шапка по аналогии с Каталогом (по макету 1470:615) */}
-      <div className="text-center max-w-[47.5rem] mx-auto px-4">
+    <div className="dizio-container px-[0.625rem] pt-12 pb-10 animate-fade-up">
+      {/* Центральная шапка */}
+      <div className="text-center max-w-[48rem] mx-auto px-4">
         <div className="inline-flex items-start justify-center gap-1.5">
           <h1 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
             Реализованные проекты
           </h1>
-          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">10</span>
+          <span className="mt-1 text-[1rem] text-[#9C90A2] tabular-nums">
+            {PROJECTS.length}
+          </span>
         </div>
 
-        <p className="mt-[1rem] text-[1rem] leading-[1.35] text-[#69576F]">
-          Рестораны, кофейни и отели, которые мы укомплектовали по всей России и СНГ.
+        <p className="mt-[1rem] text-[1rem] leading-[1.38] text-[#69576F]">
+          Рестораны и семейные парки, укомплектованные мебелью производства Dizio.
         </p>
       </div>
 
       {/* Текстовые табы с подчёркиванием над 1px линией */}
       <div className="mt-[2.125rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-7">
-        {PROJ_TABS.map((t) => {
+        {tabs.map((t) => {
           const isAct = filter === t.id;
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => setFilter(t.id)}
-              className={`relative py-1 text-[0.875rem] transition ${
+              className={`relative py-1 text-[0.75rem] transition tabular-nums ${
                 isAct
                   ? 'font-medium text-[#3F2B46]'
                   : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -62,118 +68,130 @@ export default function ProjectsPage({
             >
               <span>{t.label}</span>
               {isAct && (
-                <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[1.5px] bg-[#6B3CF5]" />
+                <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[2px] bg-[#6B3CF5]" />
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Асимметричная сетка всех 10 проектов: 2/3 + 1/3 → 1/3 + 2/3 */}
-      <div className="mt-[2.125rem] space-y-[1rem]">
+      {/* Журнальная асимметричная сетка 2/3 + 1/3 → 1/3 + 2/3 (высота кадра 468px = 29.25rem) */}
+      <div className="mt-[2.5rem] space-y-[3.5rem]">
         {rows.map((pair, rowIdx) => {
           const gridClass =
             pair.length === 1
-              ? 'grid-cols-1'
-              : rowIdx % 2 === 0
               ? 'grid-cols-1 lg:grid-cols-[2fr_1fr]'
-              : 'grid-cols-1 lg:grid-cols-[1fr_2fr]';
+              : rowIdx % 2 === 0
+              ? 'grid-cols-1 lg:grid-cols-[2.02fr_1fr]'
+              : 'grid-cols-1 lg:grid-cols-[1fr_2.02fr]';
 
           return (
-            <div key={rowIdx} className={`grid ${gridClass} gap-[0.625rem]`}>
-              {pair.map((proj, colIdx) => {
-                const isWide =
-                  pair.length === 1 ||
-                  (rowIdx % 2 === 0 && colIdx === 0) ||
-                  (rowIdx % 2 === 1 && colIdx === 1);
-                const kitCount = (proj.kit || []).reduce(
-                  (s, r) => s + (r.qty || 0),
-                  0
-                );
+            <div key={rowIdx} className={`grid ${gridClass} gap-[1.25rem] items-start`}>
+              {pair.map((proj) => {
+                // Собираем верхнюю пилюлю ТОЛЬКО из реально известных полей
+                const badgeParts = [
+                  proj.city,
+                  proj.formatFull || proj.badge,
+                  proj.seatsShort,
+                ].filter(Boolean);
+                const photoCount = proj.photos ? proj.photos.length : 1;
 
                 return (
-                  <div
+                  <article
                     key={proj.id}
                     onClick={() =>
                       onNavigate({ page: 'project', projectId: proj.id })
                     }
-                    className="card-lift rounded-[1.5rem] bg-[#F6F4F9] p-[0.875rem] pb-[1.25rem] flex flex-col justify-between cursor-pointer"
+                    className="group cursor-pointer"
                   >
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onNavigate({ page: 'project', projectId: proj.id })
-                        }
-                        className="group relative h-[18rem] sm:h-[19.5rem] w-full rounded-[1.125rem] overflow-hidden bg-white block text-left"
-                      >
-                        <img
-                          src={proj.image}
-                          alt={proj.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                        />
+                    {/* Фото зала R24 без внешней рамки */}
+                    <div className="relative h-[22rem] sm:h-[26.5rem] lg:h-[29.25rem] w-full rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        loading="lazy"
+                        style={{ objectPosition: proj.coverPos || 'center center' }}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                      />
 
-                        <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2">
-                          <span className="h-[1.8125rem] rounded-full bg-white/95 px-3.5 inline-flex items-center text-[0.875rem] text-[#3F2B46]">
-                            {proj.badge} · {proj.city}
-                          </span>
-                          <span className="h-[1.8125rem] rounded-full bg-[#150A19]/75 px-3.5 inline-flex items-center text-[0.875rem] text-white tabular-nums">
-                            {proj.metrics}
+                      {/* Левая верхняя пилюля: только известные факты */}
+                      {badgeParts.length > 0 && (
+                        <div className="absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2 pr-16">
+                          <span className="h-[1.875rem] rounded-full bg-white/92 backdrop-blur-md px-3.5 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
+                            {badgeParts.join(' · ')}
                           </span>
                         </div>
-                      </button>
+                      )}
 
-                      <div className="mt-[1.125rem] px-[0.5rem]">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onNavigate({ page: 'project', projectId: proj.id })
-                          }
-                          className="text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46] hover:text-[#6B3CF5] transition text-left"
-                        >
-                          {proj.title}
-                        </button>
-
-                        <p className="mt-[0.5rem] text-[0.875rem] leading-[1.45] text-[#69576F]">
-                          {proj.summary}
-                        </p>
-
-                        <div className="mt-[0.875rem] text-[0.875rem] text-[#9C90A2]">
-                          {isWide ? 'Автор интерьера: ' : 'Автор: '}
-                          <span className="text-[#69576F]">{proj.designer}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-[1.25rem] px-[0.5rem] flex flex-wrap items-center justify-between gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onNavigate({ page: 'project', projectId: proj.id })
-                        }
-                        className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-                      >
-                        Открыть проект →
-                      </button>
-
-                      {onAddToCart && kitCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onAddToCart(proj.kit);
+                      {/* Правая верхняя стеклянная пилюля количества реальных фото */}
+                      {photoCount > 1 && (
+                        <span
+                          style={{
+                            backgroundColor: 'rgba(255, 255, 255, 0.72)',
+                            backdropFilter: 'blur(14px)',
+                            WebkitBackdropFilter: 'blur(14px)',
                           }}
-                          className="h-[2.375rem] rounded-full bg-[#3F2B46] px-4 text-[0.875rem] font-medium text-white hover:bg-[#6B3CF5] transition tabular-nums"
+                          className="absolute right-4 top-4 z-10 h-[1.875rem] rounded-full px-3 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] tabular-nums"
                         >
-                          {isWide
-                            ? `Весь комплект в корзину (${kitCount}\u00A0шт.)`
-                            : `В корзину (${kitCount}\u00A0шт.)`}
-                        </button>
+                          {photoCount}&nbsp;фото
+                        </span>
                       )}
                     </div>
-                  </div>
+
+                    {/* Подпись под фото (журнальная подача из Figma 1691:735..783) */}
+                    <div className="mt-[1.25rem] px-[0.125rem]">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h2 className="text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46] group-hover:text-[#6B3CF5] transition-colors">
+                          {proj.title}
+                        </h2>
+
+                        {proj.designer && (
+                          <span className="text-[0.75rem] text-[#9C90A2]">
+                            {proj.designer}
+                          </span>
+                        )}
+                      </div>
+
+                      {proj.shortSummary && (
+                        <p className="mt-[0.5rem] text-[1rem] leading-[1.42] text-[#69576F]">
+                          {proj.shortSummary}
+                        </p>
+                      )}
+                    </div>
+                  </article>
                 );
               })}
+
+              {/* Если в последней строке 1 карточка (7-й проект) — аккуратная карточка призыва рассчитать свой проект */}
+              {pair.length === 1 && onOpenManager && (
+                <div className="h-[22rem] sm:h-[26.5rem] lg:h-[29.25rem] rounded-[1.5rem] bg-[#F6F4F9] p-8 flex flex-col justify-between">
+                  <div>
+                    <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-3.5 text-[0.75rem] font-medium text-[#6B3CF5]">
+                      Комплектация под ключ
+                    </span>
+                    <h3 className="mt-5 text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46]">
+                      Укомплектуем ваш ресторан, кафе или отель
+                    </h3>
+                    <p className="mt-3 text-[0.875rem] leading-[1.48] text-[#69576F]">
+                      Пришлите план расстановки, визуализацию или референсы — подберём серийные модели и изготовим нестандарт под размеры зала.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenManager({
+                        title: 'Рассчитать комплектацию проекта',
+                        subtitle: 'Оставьте контакты — менеджер свяжется в Telegram или по телефону.',
+                        withFile: true,
+                      })
+                    }
+                    className="h-[3rem] w-full rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition flex items-center justify-center"
+                  >
+                    Рассчитать мой проект
+                  </button>
+                </div>
+              )}
             </div>
           );
         })}
