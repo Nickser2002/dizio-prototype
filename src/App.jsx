@@ -274,7 +274,7 @@ export default function App() {
       {/* Шапка сайта из 3 отдельных стеклянных секций со скруглением снизу R24 без серых бордеров (по макету Figma 1553:889..891) */}
       <header className="sticky top-0 z-[70] w-full bg-transparent pointer-events-none">
         {/* Десктоп: Левая секция (flex-1) · Центральная секция логотипа (185px) · Правая секция (flex-1) */}
-        <div className="hidden lg:flex w-full items-stretch gap-[0.375rem]">
+        <div className="hidden lg:flex w-full items-stretch gap-[1px]">
           {/* 1. Левая стеклянная секция — навигация по центру секции (gap 30px) */}
           <div
             style={{
@@ -282,7 +282,7 @@ export default function App() {
               backdropFilter: 'blur(24px) saturate(170%)',
               WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
-            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
+            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_4px_14px_rgba(63,43,70,0.022)] px-6 flex items-center justify-center"
           >
             <nav className="flex items-center gap-[1.875rem] text-[0.75rem] xl:text-[0.8125rem] whitespace-nowrap">
               {headerNav.map((item) => {
@@ -315,7 +315,7 @@ export default function App() {
               backdropFilter: 'blur(24px) saturate(170%)',
               WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
-            className="pointer-events-auto w-[11.5625rem] shrink-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] flex items-center justify-center hover:bg-white/85 transition"
+            className="pointer-events-auto w-[11.5625rem] shrink-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_4px_14px_rgba(63,43,70,0.022)] flex items-center justify-center hover:bg-white/85 transition"
           >
             <img
               src="./images/dizio-logo-dark.svg"
@@ -331,7 +331,7 @@ export default function App() {
               backdropFilter: 'blur(24px) saturate(170%)',
               WebkitBackdropFilter: 'blur(24px) saturate(170%)',
             }}
-            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_10px_28px_rgba(63,43,70,0.05)] px-6 flex items-center justify-center"
+            className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_4px_14px_rgba(63,43,70,0.022)] px-6 flex items-center justify-center"
           >
             <div className="flex items-center gap-2.5 whitespace-nowrap">
               <a
@@ -413,14 +413,14 @@ export default function App() {
         </div>
 
         {/* Мобильная / планшетная версия (<1024px): тоже 3 стеклянные секции со скруглением снизу */}
-        <div className="flex lg:hidden w-full items-stretch gap-1">
+        <div className="flex lg:hidden w-full items-stretch gap-[1px]">
           <div
             style={{
               backgroundColor: 'rgba(255, 255, 255, 0.75)',
               backdropFilter: 'blur(20px) saturate(165%)',
               WebkitBackdropFilter: 'blur(20px) saturate(165%)',
             }}
-            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] pl-3 pr-2 flex items-center"
+            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_4px_12px_rgba(63,43,70,0.022)] pl-3 pr-2 flex items-center"
           >
             <button
               type="button"
@@ -441,7 +441,7 @@ export default function App() {
               backdropFilter: 'blur(20px) saturate(165%)',
               WebkitBackdropFilter: 'blur(20px) saturate(165%)',
             }}
-            className="pointer-events-auto w-[7.75rem] shrink-0 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] flex items-center justify-center"
+            className="pointer-events-auto w-[7.75rem] shrink-0 h-[4rem] rounded-b-[1.25rem] shadow-[0_4px_12px_rgba(63,43,70,0.022)] flex items-center justify-center"
           >
             <img
               src="./images/dizio-logo-dark.svg"
@@ -456,7 +456,7 @@ export default function App() {
               backdropFilter: 'blur(20px) saturate(165%)',
               WebkitBackdropFilter: 'blur(20px) saturate(165%)',
             }}
-            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_8px_24px_rgba(63,43,70,0.05)] pr-3 pl-2 flex items-center justify-end gap-1.5"
+            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_4px_12px_rgba(63,43,70,0.022)] pr-3 pl-2 flex items-center justify-end gap-1.5"
           >
             <button
               type="button"
