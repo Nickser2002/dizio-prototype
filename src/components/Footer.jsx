@@ -34,14 +34,13 @@ const D_SHOWCASE_ITEMS = [
 /**
  * Актуальный тёмный архитектурный подвал сайта (#120A16, R24 сверху) по макету Figma 1776:2528:
  * - Архитектурная модульная сетка из тонких контуров #2A232D со скруглением 24px
- * - По центру — крупная буква D (#1B1121) с вписанной мебелью: 5 композиций буквы D с мебелью, вращающиеся вокруг вертикальной оси каждые 2 секунды
+ * - По центру — крупная буква D (#1B1121) с вписанной мебелью: 5 композиций буквы D с мебелью, вращающиеся вокруг вертикальной оси каждые 4 секунды
  * - Сверху: +7 (495) 142-88-40 · белый логотип DIZIO · project@dizio.ru
  * - 4 смысловые колонки: Каталог, Дизайнерам и B2B, Навигация, Документы и условия + 3 круглые кнопки соцсетей
  * - Нижняя полоса: Политика конфиденциальности, Обработка персональных данных, Настройки cookie, Карта сайта, Яндекс Карты / 2ГИС
  */
 export default function Footer({ onNavigate, onOpenManager }) {
   const [flipStep, setFlipStep] = useState(0);
-  const [manualTick, setManualTick] = useState(0);
 
   // Предзагрузка всех 5 композиций, чтобы при первом обороте не было мигания
   useEffect(() => {
@@ -51,20 +50,15 @@ export default function Footer({ onNavigate, onOpenManager }) {
     });
   }, []);
 
-  // Бесконечный 3D-оборот вокруг вертикальной оси Y каждые 2 секунды (2000 мс)
+  // Бесконечный 3D-оборот вокруг вертикальной оси Y каждые 4 секунды (4000 мс)
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (!document.hidden) {
         setFlipStep((prev) => prev + 1);
       }
-    }, 2000);
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [manualTick]);
-
-  const handleManualFlip = () => {
-    setFlipStep((prev) => prev + 1);
-    setManualTick((prev) => prev + 1);
-  };
+  }, []);
 
   const count = D_SHOWCASE_ITEMS.length;
   const isEven = flipStep % 2 === 0;
@@ -201,15 +195,13 @@ export default function Footer({ onNavigate, onOpenManager }) {
             </div>
           </div>
 
-          {/* Центральная витрина (601 × 572, R24 border #2A232D): 5 композиций буквы D с 3D-вращением вокруг оси Y каждые 2 секунды */}
+          {/* Центральная витрина (601 × 572, R24 border #2A232D): 5 композиций буквы D с 3D-вращением вокруг оси Y каждые 4 секунды */}
           <div className="mx-6 lg:mx-0 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[35.75rem] rounded-[1.5rem] border border-[#2A232D] flex items-center justify-center relative overflow-hidden">
-            <button
-              type="button"
-              onClick={handleManualFlip}
-              title="Нажмите, чтобы повернуть знак D к следующей модели"
+            <div
+              role="img"
               aria-label="Фирменный знак D с мебелью Dizio"
               style={{ perspective: '1100px' }}
-              className="relative w-[13.5rem] h-[12.75rem] sm:w-[22.5rem] sm:h-[21.25rem] flex items-center justify-center select-none cursor-pointer focus:outline-none group"
+              className="relative w-[13.5rem] h-[12.75rem] sm:w-[22.5rem] sm:h-[21.25rem] flex items-center justify-center select-none"
             >
               {/* Внутренняя 3D-сцена шириной 153.3333% (552/360), чтобы вылет овального стола не обрезался, а ось вращения проходила строго через центр буквы D */}
               <div
@@ -262,7 +254,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                   />
                 </div>
               </div>
-            </button>
+            </div>
           </div>
 
           {/* Правое крыло: 3 вертикальных кружка соцсетей + Навигация + Документы и условия */}
