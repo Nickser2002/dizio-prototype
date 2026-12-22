@@ -22,7 +22,7 @@ const D_SHOWCASE_ITEMS = [
   {
     id: 'table-oval',
     name: 'Овальный стол с рифлёным подстольем',
-    src: './images/footer/d-comp-4.webp',
+    src: './images/footer/d-comp-4-aligned.webp',
   },
   {
     id: 'chair-tulip',
