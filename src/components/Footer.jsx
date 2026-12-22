@@ -84,13 +84,13 @@ export default function Footer({ onNavigate, onOpenManager }) {
           className="pointer-events-none hidden lg:block absolute inset-0"
         >
           {/* Верхний левый угловой контур */}
-          <div className="absolute -left-[1.5rem] -top-[1.5rem] right-[70.8333%] h-[10.9375rem] rounded-br-[1.5rem] border-r border-b border-[#2A232D]" />
+          <div className="absolute -left-[100vw] -top-[1.5rem] right-[70.8333%] h-[10.9375rem] rounded-br-[1.5rem] border-r border-b border-[#2A232D]" />
           {/* Верхний правый угловой контур */}
-          <div className="absolute left-[70.9028%] -right-[1.5rem] -top-[1.5rem] h-[10.9375rem] rounded-bl-[1.5rem] border-l border-b border-[#2A232D]" />
+          <div className="absolute left-[70.9028%] -right-[100vw] -top-[1.5rem] h-[10.9375rem] rounded-bl-[1.5rem] border-l border-b border-[#2A232D]" />
           {/* Нижний левый угловой контур */}
-          <div className="absolute -left-[1.5rem] -bottom-[1.5rem] right-[70.8333%] h-[11rem] rounded-tr-[1.5rem] border-r border-t border-[#2A232D]" />
+          <div className="absolute -left-[100vw] -bottom-[1.5rem] right-[70.8333%] h-[11rem] rounded-tr-[1.5rem] border-r border-t border-[#2A232D]" />
           {/* Нижний правый угловой контур */}
-          <div className="absolute left-[70.9028%] -right-[1.5rem] -bottom-[1.5rem] h-[11rem] rounded-tl-[1.5rem] border-l border-t border-[#2A232D]" />
+          <div className="absolute left-[70.9028%] -right-[100vw] -bottom-[1.5rem] h-[11rem] rounded-tl-[1.5rem] border-l border-t border-[#2A232D]" />
         </div>
 
         {/* 1. ВЕРХНИЙ ЯРУС (151px): Телефон · Белый логотип DIZIO · Почта */}
