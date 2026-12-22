@@ -1151,67 +1151,14 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
-      {/* ОТДЕЛЬНЫЙ СКРОЛЛ-БЛОК · РАСЩЕПЛЕНИЕ КРЕСЛА ЛИЛИЯ НА 4 СЛОЯ ПО СКРОЛЛУ  */}
+      {/* ОБЪЕДИНЁННЫЙ СКРОЛЛ-БЛОК · СТУЛ РОЗА: ПРОЧНОСТЬ, КАРКАС И EASY CLEAN  */}
       {/* ===================================================================== */}
       <ExplodedChairScrollSection />
 
       {/* ===================================================================== */}
-      {/* БЛОК 05 · СДЕЛАНО ПОД НАГРУЗКУ ЗАЛА                                  */}
+      {/* ФАКТЫ НАДЁЖНОСТИ ПОД НАГРУЗКУ ЗАЛА                                    */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[7.5rem]">
-        <div className="text-center max-w-[36.25rem] mx-auto">
-          <h2 className="text-[2.25rem] font-medium leading-[1.32] text-[#3F2B46]">
-            Сделано под нагрузку зала
-          </h2>
-          <p className="mt-[0.875rem] text-[1rem] leading-[1.35] text-[#69576F]">
-            Крепкий каркас и износостойкие ткани. Мебель служит годами даже при ежедневной посадке зала.
-          </p>
-        </div>
-
-        {/* 2 крупные фото-карточки: Ткани Easy Clean (2/3) + Каркас (1/3) */}
-        <div className="mt-[2.75rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
-          <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
-            <img
-              src="./images/v3/wine-boucle.jpg"
-              loading="lazy"
-              decoding="async"
-              alt="Ткани Easy Clean"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute left-[1.75rem] top-[1.5rem] text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
-              Ткани Easy Clean
-            </div>
-            <div className="absolute left-[1.5rem] bottom-[1.5rem] max-w-[24.5rem] rounded-[1.125rem] bg-white/95 p-[1.25rem]">
-              <div className="text-[1rem] font-medium text-[#3F2B46]">
-                Вино и кофе убираются салфеткой
-              </div>
-              <div className="mt-[0.5rem] text-[0.875rem] leading-[1.4] text-[#69576F]">
-                Пятна не впитываются в ткань · до 75 000 циклов истирания.
-              </div>
-            </div>
-          </div>
-
-          <div className="relative h-[28.75rem] sm:h-[36.25rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46]">
-            <img
-              src="./images/v3/frame-detail.jpg"
-              loading="lazy"
-              decoding="async"
-              alt="Каркас из бука и фанеры 18 мм"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-[17.5rem] bg-gradient-to-t from-[#150A19]/80 via-[#150A19]/35 to-transparent" />
-            <div className="absolute left-[1.75rem] right-[1.75rem] bottom-[2.125rem] text-white">
-              <div className="text-[2.25rem] font-medium leading-[1.18]">
-                Каркас из бука
-                <br />и фанеры 18 мм
-              </div>
-              <p className="mt-[1rem] text-[1rem] leading-[1.35] text-white/85 max-w-[16.25rem]">
-                Держит ежедневную посадку и не расшатывается со временем.
-              </p>
-            </div>
-          </div>
-        </div>
-
+      <section className="dizio-container px-[0.625rem] mt-[2.5rem]">
         {/* 4 карточки фактов с цифрами */}
         <div className="mt-[0.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {[
