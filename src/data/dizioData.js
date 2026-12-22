@@ -8258,16 +8258,16 @@ export const PROJECTS = [
     "num": "05",
     "title": "Ресторан «Бык»",
     "shortTitle": "Бык",
-    "city": null,
+    "city": "Москва",
     "type": "Рестораны",
     "badge": "Ресторан",
     "formatFull": "Ресторан",
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Ресторан",
-    "shortSummary": null,
-    "summary": null,
+    "heroMeta": "Москва · Ресторан",
+    "shortSummary": "Комплектация ресторана сети «The Бык» в Москве: стул «Дарк» и полукресло «Dolche» в экокоже на буковых ножках",
+    "summary": "Комплектация мясного ресторана сети «The Бык» в Москве: стул «Дарк» (экокожа boom midnight чёрный, бук «старинный орех») и полукресло «Dolche» (экокожа DOMUS chocolate, бук «светлый орех»). Точка и объём уточняются.",
     "designer": null,
     "designerName": null,
     "designerStudio": null,
@@ -8341,9 +8341,44 @@ export const PROJECTS = [
         "orig": "XXXL (47).webp"
       }
     ],
-    "facts": [],
-    "authorStats": [],
-    "kit": [],
+    "facts": [
+      {
+        "icon": "sofa",
+        "value": "2 модели",
+        "label": "Стул «Дарк» и полукресло «Dolche» (кол-во и год поставки: неизвестно)"
+      },
+      {
+        "icon": "sofa",
+        "value": "Экокожа и бук",
+        "label": "Boom midnight чёрный («старинный орех») и DOMUS chocolate («светлый орех»)"
+      }
+    ],
+    "authorStats": [
+      {
+        "title": "Дарк и Dolche",
+        "sub": "стулья и полукресла проекта"
+      },
+      {
+        "title": "Экокожа и бук",
+        "sub": "boom midnight чёрный и DOMUS chocolate"
+      }
+    ],
+    "kit": [
+      {
+        "productId": "stul-dark",
+        "qty": 1,
+        "fabricCat": 1,
+        "swatchName": "Экокожа boom midnight чёрный · бук «старинный орех»",
+        "swatchHex": "#1E1E20"
+      },
+      {
+        "productId": "dolce",
+        "qty": 1,
+        "fabricCat": 1,
+        "swatchName": "Экокожа DOMUS chocolate · бук «светлый орех»",
+        "swatchHex": "#5A3E31"
+      }
+    ],
     "customBatch": null
   },
   {

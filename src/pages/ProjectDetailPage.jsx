@@ -423,7 +423,18 @@ export default function ProjectDetailPage({
       {/* ======================================================================= */}
       <section className="dizio-container px-[0.625rem] mt-10">
         {hasFacts && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+          <div
+            className={[
+              "grid grid-cols-1 gap-[0.75rem]",
+              project.facts.length === 1
+                ? "max-w-[24rem] mx-auto"
+                : project.facts.length === 2
+                  ? "sm:grid-cols-2 max-w-[48rem] mx-auto"
+                  : project.facts.length === 3
+                    ? "sm:grid-cols-3"
+                    : "sm:grid-cols-2 lg:grid-cols-4",
+            ].join(" ")}
+          >
             {project.facts.map((fact, idx) => (
               <div
                 key={idx}
@@ -567,7 +578,18 @@ export default function ProjectDetailPage({
             Мебель в этом проекте
           </h2>
 
-          <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+          <div
+            className={[
+              "mt-9 grid grid-cols-1 gap-[0.75rem]",
+              kitProducts.length + (project.customBatch ? 1 : 0) === 1
+                ? "max-w-[20rem] mx-auto"
+                : kitProducts.length + (project.customBatch ? 1 : 0) === 2
+                  ? "sm:grid-cols-2 max-w-[40rem] mx-auto"
+                  : kitProducts.length + (project.customBatch ? 1 : 0) === 3
+                    ? "sm:grid-cols-2 lg:grid-cols-3 max-w-[60rem] mx-auto"
+                    : "sm:grid-cols-2 lg:grid-cols-4",
+            ].join(" ")}
+          >
             {kitProducts.map(({ product }) => (
               <ProductCard
                 key={product.id}
