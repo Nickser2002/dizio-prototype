@@ -1,91 +1,76 @@
 import React, { useState, useEffect } from 'react';
 import { MANAGER_PROFILE } from '../data/dizioData';
 
-// 3 буквы D с 3 разными позициями мебели внутри, сменяющиеся в бесконечном лупе каждые 2 секунды (по макету Figma 1776:2528)
+// 5 композиций буквы D с мебелью из Figma (страница «Сайт» 1217:2: 1840:7161, 7160, 7159, 7174, 7190),
+// экспортированных на единый прозрачный холст 1104×680 (552×340 @2x) с точным выравниванием буквы D по центру
 const D_SHOWCASE_ITEMS = [
   {
-    id: 'armchair-frame',
+    id: 'armchair-oak',
     name: 'Кресло с накладками из массива дуба',
-    productId: 'pong',
-    src: './images/footer/d-item-1.webp',
-    // Точное кадрирование из Figma 1776:2608 + 1776:2609 относительно знака D (360 × 340)
-    boxStyle: {
-      left: '-6.111%',
-      top: '-11.765%',
-      width: '106.111%',
-      height: '111.765%',
-    },
-    imgStyle: {
-      left: '0%',
-      top: '0%',
-      width: '100.1%',
-      height: '100.89%',
-    },
-    // Верхне-левый pop-out срез (342/382 = 89.53% ширины, 304/380 = 80% высоты -> правый и нижний край режутся по контуру D)
-    popClip: 'inset(0 10.47% 20% 0)',
+    src: './images/footer/d-comp-1.webp',
   },
   {
-    id: 'sofa-golum',
-    name: 'Диван Голум в хвойном велюре',
-    productId: 'golum',
-    src: './images/footer/d-item-2.webp',
-    maskSrc: './images/footer/dizio-d-solid-mask.svg',
-    boxStyle: {
-      left: '-14%',
-      top: '-14%',
-      width: '132%',
-      height: '132%',
-    },
-    imgStyle: {
-      left: '-4%',
-      top: '-2%',
-      width: '144%',
-      height: '144%',
-    },
-    popClip: 'inset(0 28% 22% 0)',
+    id: 'armchair-pong',
+    name: 'Кресло Понг',
+    src: './images/footer/d-comp-2.webp',
   },
   {
-    id: 'sofa-orbis',
-    name: 'Диван Орбис в терракотовом велюре',
-    productId: 'orbis',
-    src: './images/footer/d-item-3.webp',
-    maskSrc: './images/footer/dizio-d-solid-mask.svg',
-    boxStyle: {
-      left: '-12%',
-      top: '-14%',
-      width: '128%',
-      height: '128%',
-    },
-    imgStyle: {
-      left: '-2%',
-      top: '-2%',
-      width: '132%',
-      height: '132%',
-    },
-    popClip: 'inset(0 26% 24% 0)',
+    id: 'armchair-toko',
+    name: 'Кресло Токо',
+    src: './images/footer/d-comp-3.webp',
+  },
+  {
+    id: 'table-oval',
+    name: 'Овальный стол с рифлёным подстольем',
+    src: './images/footer/d-comp-4.webp',
+  },
+  {
+    id: 'chair-tulip',
+    name: 'Стул Тюльпан',
+    src: './images/footer/d-comp-5.webp',
   },
 ];
 
 /**
  * Актуальный тёмный архитектурный подвал сайта (#120A16, R24 сверху) по макету Figma 1776:2528:
  * - Архитектурная модульная сетка из тонких контуров #2A232D со скруглением 24px
- * - По центру — крупная буква D (#1B1121) с вписанной мебелью: 3 буквы D с 3 позициями мебели в бесконечном лупе раз в 2 секунды
+ * - По центру — крупная буква D (#1B1121) с вписанной мебелью: 5 композиций буквы D с мебелью, вращающиеся вокруг вертикальной оси каждые 2 секунды
  * - Сверху: +7 (495) 142-88-40 · белый логотип DIZIO · project@dizio.ru
  * - 4 смысловые колонки: Каталог, Дизайнерам и B2B, Навигация, Документы и условия + 3 круглые кнопки соцсетей
  * - Нижняя полоса: Политика конфиденциальности, Обработка персональных данных, Настройки cookie, Карта сайта, Яндекс Карты / 2ГИС
  */
 export default function Footer({ onNavigate, onOpenManager }) {
-  const [activeDIdx, setActiveDIdx] = useState(0);
+  const [flipStep, setFlipStep] = useState(0);
+  const [manualTick, setManualTick] = useState(0);
 
-  // Бесконечный луп смены 3 букв D с 3 позициями мебели каждые 2 секунды (2000 мс)
+  // Предзагрузка всех 5 композиций, чтобы при первом обороте не было мигания
+  useEffect(() => {
+    D_SHOWCASE_ITEMS.forEach((item) => {
+      const img = new window.Image();
+      img.src = item.src;
+    });
+  }, []);
+
+  // Бесконечный 3D-оборот вокруг вертикальной оси Y каждые 2 секунды (2000 мс)
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (!document.hidden) {
-        setActiveDIdx((prev) => (prev + 1) % D_SHOWCASE_ITEMS.length);
+        setFlipStep((prev) => prev + 1);
       }
     }, 2000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [manualTick]);
+
+  const handleManualFlip = () => {
+    setFlipStep((prev) => prev + 1);
+    setManualTick((prev) => prev + 1);
+  };
+
+  const count = D_SHOWCASE_ITEMS.length;
+  const isEven = flipStep % 2 === 0;
+  const frontItem = D_SHOWCASE_ITEMS[(isEven ? flipStep : flipStep - 1) % count];
+  const backItem =
+    D_SHOWCASE_ITEMS[(isEven ? (flipStep === 0 ? 1 : flipStep - 1) : flipStep) % count];
 
   const openInfoModal = (title, subtitle) => {
     if (onOpenManager) {
@@ -216,81 +201,67 @@ export default function Footer({ onNavigate, onOpenManager }) {
             </div>
           </div>
 
-          {/* Центральная витрина (601 × 572, R24 border #2A232D): 3 буквы D с 3 позициями мебели в лупе каждые 2 секунды */}
-          <div className="mx-6 lg:mx-0 min-h-[24rem] lg:min-h-[35.75rem] rounded-[1.5rem] border border-[#2A232D] flex items-center justify-center relative overflow-hidden">
+          {/* Центральная витрина (601 × 572, R24 border #2A232D): 5 композиций буквы D с 3D-вращением вокруг оси Y каждые 2 секунды */}
+          <div className="mx-6 lg:mx-0 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[35.75rem] rounded-[1.5rem] border border-[#2A232D] flex items-center justify-center relative overflow-hidden">
             <button
               type="button"
-              onClick={() =>
-                setActiveDIdx((prev) => (prev + 1) % D_SHOWCASE_ITEMS.length)
-              }
-              title="Нажмите, чтобы сменить модель в знаке D"
+              onClick={handleManualFlip}
+              title="Нажмите, чтобы повернуть знак D к следующей модели"
               aria-label="Фирменный знак D с мебелью Dizio"
-              className="relative w-[18.5rem] h-[17.5rem] sm:w-[22.5rem] sm:h-[21.25rem] flex items-center justify-center select-none group"
+              style={{ perspective: '1100px' }}
+              className="relative w-[13.5rem] h-[12.75rem] sm:w-[22.5rem] sm:h-[21.25rem] flex items-center justify-center select-none cursor-pointer focus:outline-none group"
             >
-              {D_SHOWCASE_ITEMS.map((slide, idx) => {
-                const isActive = idx === activeDIdx;
-                return (
-                  <div
-                    key={slide.id}
-                    aria-hidden={!isActive}
-                    className={`absolute inset-0 transition-all duration-500 ease-out ${
-                      isActive
-                        ? 'opacity-100 scale-100 translate-y-0 z-10'
-                        : 'opacity-0 scale-[0.96] translate-y-1.5 z-0 pointer-events-none'
-                    }`}
-                  >
-                    {/* 1. Тёмная буква D (#1B1121, 360 × 340) */}
-                    <img
-                      src="./images/footer/dizio-d-dark.svg"
-                      alt=""
-                      className="absolute inset-0 w-full h-full block max-w-none"
-                    />
+              {/* Внутренняя 3D-сцена шириной 153.3333% (552/360), чтобы вылет овального стола не обрезался, а ось вращения проходила строго через центр буквы D */}
+              <div
+                style={{
+                  width: '153.3333%',
+                  height: '100%',
+                  transformStyle: 'preserve-3d',
+                  WebkitTransformStyle: 'preserve-3d',
+                  transform: `rotateY(${flipStep * 180}deg)`,
+                  transition: 'transform 760ms cubic-bezier(0.45, 0.05, 0.25, 1)',
+                  willChange: 'transform',
+                }}
+                className="relative shrink-0"
+              >
+                {/* Лицевая сторона (0deg) */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(0deg) translateZ(1px)',
+                  }}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <img
+                    src={frontItem.src}
+                    alt={frontItem.name}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                    className="w-full h-full object-contain pointer-events-none select-none"
+                  />
+                </div>
 
-                    {/* 2. Слой мебели, замаскированный строго по внешнему силуэту буквы D */}
-                    <div
-                      style={{
-                        maskImage: `url("${
-                          slide.maskSrc || './images/footer/dizio-d-mask.svg'
-                        }")`,
-                        WebkitMaskImage: `url("${
-                          slide.maskSrc || './images/footer/dizio-d-mask.svg'
-                        }")`,
-                        maskSize: '100% 100%',
-                        WebkitMaskSize: '100% 100%',
-                        maskRepeat: 'no-repeat',
-                        WebkitMaskRepeat: 'no-repeat',
-                      }}
-                      className="absolute inset-0 overflow-hidden"
-                    >
-                      <div style={slide.boxStyle} className="absolute">
-                        <img
-                          src={slide.src}
-                          alt=""
-                          style={slide.imgStyle}
-                          className="absolute max-w-none object-contain"
-                        />
-                      </div>
-                    </div>
-
-                    {/* 3. Верхне-левый pop-out слой (спинка/подлокотник выходят за левый и верхний край буквы D, как в Figma 1776:2609) */}
-                    <div
-                      style={{
-                        ...slide.boxStyle,
-                        clipPath: slide.popClip,
-                        WebkitClipPath: slide.popClip,
-                      }}
-                      className="absolute overflow-hidden"
-                    >
-                      <img
-                        src={slide.src}
-                        alt={slide.name}
-                        style={slide.imgStyle}
-                        className="absolute max-w-none object-contain"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
+                {/* Обратная сторона (180deg) — без зеркалирования при повороте */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg) translateZ(1px)',
+                  }}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <img
+                    src={backItem.src}
+                    alt={backItem.name}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                    className="w-full h-full object-contain pointer-events-none select-none"
+                  />
+                </div>
+              </div>
             </button>
           </div>
 
