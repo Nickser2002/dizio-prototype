@@ -39,7 +39,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Бюджетный',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/nitro.jpg',
     previewHex: '#3D3D42',
     swatches: [
       { name: 'Графит', hex: '#3D3D42' },
@@ -60,7 +60,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Антивандальная',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/easy-clean-eco.jpg',
     previewHex: '#36373D',
     swatches: [
       { name: 'Графит', hex: '#3D3D42' },
@@ -81,7 +81,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Трендовый',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/bum-terra.jpg',
     previewHex: '#B86043',
     swatches: [
       { name: 'Терракота', hex: '#B86043' },
@@ -125,7 +125,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Топ продаж',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/vinuela.jpg',
     previewHex: '#9B9CA3',
     swatches: [
       { name: 'Серый', hex: '#9B9CA3' },
@@ -147,7 +147,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Мягкий',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/furla.jpg',
     previewHex: '#9C8B7E',
     swatches: [
       { name: 'Тауп', hex: '#9C8B7E' },
@@ -169,7 +169,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Плюшевый',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/teddy.jpg',
     previewHex: '#D8C8B4',
     swatches: [
       { name: 'Беж', hex: '#D8C8B4' },
@@ -190,7 +190,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Для Хэнк',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/bravo-grey.jpg',
     previewHex: '#9B9CA3',
     swatches: [
       { name: 'Серый', hex: '#9B9CA3' },
@@ -232,7 +232,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Дизайнерское',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/boucle-contract.jpg',
     previewHex: '#F1EDE4',
     swatches: [
       { name: 'Молочный', hex: '#F1EDE4' },
@@ -253,7 +253,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Износостойкая',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/chenille-easy-clean.jpg',
     previewHex: '#9B9CA3',
     swatches: [
       { name: 'Серый', hex: '#9B9CA3' },
@@ -275,7 +275,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: true,
     badge: 'Для Даш',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/jacquard-houndstooth.jpg',
     previewHex: '#5A5860',
     swatches: [
       { name: 'Ч/б клетка', hex: '#4E4E52' },
@@ -296,7 +296,7 @@ export const FABRICS_CATALOG = [
     sampleInStock: false,
     badge: 'Спец. уход',
     popular: false,
-    textureImage: null,
+    textureImage: './images/fabrics/natural-leather.jpg',
     previewHex: '#232227',
     swatches: [
       { name: 'Чёрный', hex: '#1F1E22' },
