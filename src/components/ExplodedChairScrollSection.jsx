@@ -1,9 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const TOTAL_FRAMES = 36;
 const FRAME_URLS = Array.from(
   { length: TOTAL_FRAMES },
-  (_, idx) => './images/roza-velour-v2/roza_' + String(idx + 1).padStart(2, '0') + '.webp'
+  (_, idx) => './images/roza-velour-v3/roza_' + String(idx + 1).padStart(2, '0') + '.webp'
 );
 
 function clamp01(v) {
@@ -21,8 +21,8 @@ function lerp(a, b, t) {
 
 /*
  * 4 выноски с Apple-линиями (горизонтальное подчёркивание под заголовком + диагональ к детали).
- * Заголовок фиксируется строго НАД линией (bottom), подзаголовок — строго ПОД линией (top),
- * поэтому линия никогда не пересекает текст ни на одном разрешении.
+ * Тексты выровнены строго по левой и правой границе сетки dizio-container (как блок с падающей мебелью выше),
+ * а координаты точек рассчитываются относительно реального положения canvas-стула на экране.
  */
 const CALLOUTS = [
   {
@@ -31,9 +31,9 @@ const CALLOUTS = [
     title: 'Ткани Easy Clean',
     subtitle:
       'Вино и кофе убираются салфеткой: пропитка не впитывает пятна, капли остаются на поверхности.',
-    lineY: 162,
-    points: '36,162 345,162 478,196',
-    dot: { cx: 478, cy: 196 },
+    lineV: 0.21,
+    dotU: 0.30,
+    dotV: 0.265,
     revealStart: 0.44,
     revealEnd: 0.68,
   },
@@ -43,9 +43,9 @@ const CALLOUTS = [
     title: 'Велюр Velutto для HoReCa',
     subtitle:
       'Плотная обивка с кантом по периметру выдерживает ежедневную посадку в ресторане и сохраняет форму.',
-    lineY: 312,
-    points: '1164,312 855,312 732,378',
-    dot: { cx: 732, cy: 378 },
+    lineV: 0.42,
+    dotU: 0.74,
+    dotV: 0.50,
     revealStart: 0.50,
     revealEnd: 0.74,
   },
@@ -55,9 +55,9 @@ const CALLOUTS = [
     title: 'Каркас из бука и фанеры',
     subtitle:
       'Твёрдое и прочное основание держит ежедневную нагрузку зала и не расшатывается со временем.',
-    lineY: 504,
-    points: '36,504 358,504 518,426',
-    dot: { cx: 518, cy: 426 },
+    lineV: 0.66,
+    dotU: 0.40,
+    dotV: 0.585,
     revealStart: 0.56,
     revealEnd: 0.80,
   },
@@ -67,9 +67,9 @@ const CALLOUTS = [
     title: 'Металлические опоры',
     subtitle:
       'Четыре раздельные опоры из металла рассчитаны на высокую нагрузку в ресторанах и кафе.',
-    lineY: 572,
-    points: '1164,572 855,572 730,534',
-    dot: { cx: 730, cy: 534 },
+    lineV: 0.79,
+    dotU: 0.766,
+    dotV: 0.76,
     revealStart: 0.62,
     revealEnd: 0.86,
   },
@@ -77,6 +77,7 @@ const CALLOUTS = [
 
 export default function ExplodedChairScrollSection() {
   const sectionRef = useRef(null);
+  const stageRef = useRef(null);
   const canvasRef = useRef(null);
   const watermarkRef = useRef(null);
   const headerRef = useRef(null);
@@ -84,14 +85,91 @@ export default function ExplodedChairScrollSection() {
   const calloutGroupRefs = useRef([]);
   const calloutLineRefs = useRef([]);
   const calloutDotRefs = useRef([]);
+  const lineLengthsRef = useRef(CALLOUTS.map(() => 500));
   const mobileCardsRef = useRef(null);
+
+  const [geom, setGeom] = useState({
+    stageW: 1420,
+    stageH: 720,
+    labelW: 334,
+    lines: CALLOUTS.map((c) => {
+      const y = c.lineV * 720;
+      const dotX = 410 + c.dotU * 600;
+      const dotY = c.dotV * 720;
+      const pts =
+        c.side === 'left'
+          ? '0,' + y.toFixed(1) + ' 334,' + y.toFixed(1) + ' ' + dotX.toFixed(1) + ',' + dotY.toFixed(1)
+          : '1420,' + y.toFixed(1) + ' 1086,' + y.toFixed(1) + ' ' + dotX.toFixed(1) + ',' + dotY.toFixed(1);
+      return { y, dotX, dotY, points: pts };
+    }),
+  });
+
+  useEffect(() => {
+    const measure = () => {
+      const stage = stageRef.current;
+      const canvas = canvasRef.current;
+      if (!stage || !canvas) return;
+      const sr = stage.getBoundingClientRect();
+      const cr = canvas.getBoundingClientRect();
+      if (sr.width < 10 || sr.height < 10 || cr.width < 10 || cr.height < 10) return;
+
+      const stageW = sr.width;
+      const stageH = sr.height;
+      const labelW = Math.min(340, Math.max(210, stageW * 0.235));
+      const cLeft = cr.left - sr.left;
+      const cTop = cr.top - sr.top;
+
+      const lines = CALLOUTS.map((c) => {
+        const y = c.lineV * stageH;
+        const dotX = cLeft + c.dotU * cr.width;
+        const dotY = cTop + c.dotV * cr.height;
+        const startX = c.side === 'left' ? 0 : stageW;
+        const elbowX = c.side === 'left' ? labelW : stageW - labelW;
+        const points =
+          startX.toFixed(1) +
+          ',' +
+          y.toFixed(1) +
+          ' ' +
+          elbowX.toFixed(1) +
+          ',' +
+          y.toFixed(1) +
+          ' ' +
+          dotX.toFixed(1) +
+          ',' +
+          dotY.toFixed(1);
+        return { y, dotX, dotY, points };
+      });
+
+      setGeom({ stageW, stageH, labelW, lines });
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro && stageRef.current) ro.observe(stageRef.current);
+    if (ro && canvasRef.current) ro.observe(canvasRef.current);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    lineLengthsRef.current = CALLOUTS.map((_, i) => {
+      const el = calloutLineRefs.current[i];
+      if (!el || typeof el.getTotalLength !== 'function') return 500;
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = String(len);
+      return len;
+    });
+  }, [geom]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas ? canvas.getContext('2d') : null;
     if (canvas) {
-      canvas.width = 900;
-      canvas.height = 1080;
+      canvas.width = 1200;
+      canvas.height = 1440;
     }
 
     const images = new Array(TOTAL_FRAMES);
@@ -130,15 +208,6 @@ export default function ExplodedChairScrollSection() {
       images[i] = im;
     });
 
-    const lineLengths = CALLOUTS.map((_, i) => {
-      const el = calloutLineRefs.current[i];
-      if (!el || typeof el.getTotalLength !== 'function') return 500;
-      const len = el.getTotalLength();
-      el.style.strokeDasharray = String(len);
-      el.style.strokeDashoffset = String(len);
-      return len;
-    });
-
     let rafId = null;
     let currentP = 0;
     let targetP = 0;
@@ -161,13 +230,13 @@ export default function ExplodedChairScrollSection() {
 
       if (watermarkRef.current) {
         const wmT = smoothstep(0.06, 0.55, p);
-        const wmScale = lerp(0.96, 1.0, wmT);
-        watermarkRef.current.style.opacity = (wmT * 0.95).toFixed(3);
+        const wmScale = lerp(0.955, 1.0, wmT);
+        watermarkRef.current.style.opacity = (wmT * 0.96).toFixed(3);
         watermarkRef.current.style.transform = 'translate3d(0, -50%, 0) scale(' + wmScale.toFixed(4) + ')';
       }
 
       if (headerRef.current) {
-        const headFade = 1 - smoothstep(0.32, 0.62, p) * 0.15;
+        const headFade = 1 - smoothstep(0.32, 0.62, p) * 0.12;
         headerRef.current.style.opacity = headFade.toFixed(3);
       }
 
@@ -182,7 +251,8 @@ export default function ExplodedChairScrollSection() {
           grp.style.transform = 'translate3d(0, ' + dy.toFixed(1) + 'px, 0)';
         }
         if (line) {
-          const len = lineLengths[i] || 500;
+          const len = lineLengthsRef.current[i] || 500;
+          line.style.strokeDasharray = String(len);
           line.style.strokeDashoffset = (len * (1 - t)).toFixed(1);
           line.style.opacity = t > 0.01 ? '1' : '0';
         }
@@ -228,6 +298,7 @@ export default function ExplodedChairScrollSection() {
 
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
+
     return () => {
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
@@ -242,10 +313,10 @@ export default function ExplodedChairScrollSection() {
       aria-label="Конструкция стула Роза — прочность и долговечность для HoReCa"
       className="relative w-full h-[290vh] bg-[#F5F4F8] mt-[6.5rem]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center pt-[4.75rem] pb-6">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center pt-[4.75rem] pb-4">
         <div
           ref={headerRef}
-          className="pointer-events-none relative z-20 text-center px-4 mb-1"
+          className="pointer-events-none relative z-20 text-center px-4 shrink-0"
         >
           <div className="text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[#8E7F96]">
             Прочность и долговечность для HoReCa
@@ -255,78 +326,104 @@ export default function ExplodedChairScrollSection() {
           </h2>
         </div>
 
+        {/* Оригинальный белый SVG-логотип DI·ZIO на фоне за стулом */}
         <div
           ref={watermarkRef}
           aria-hidden="true"
-          style={{ opacity: 0, transform: 'translate3d(0, -50%, 0) scale(0.96)', willChange: 'transform, opacity' }}
-          className="pointer-events-none select-none absolute inset-x-0 top-[54%] flex items-center justify-center z-0"
+          style={{
+            opacity: 0,
+            transform: 'translate3d(0, -50%, 0) scale(0.955)',
+            willChange: 'transform, opacity',
+          }}
+          className="pointer-events-none select-none absolute inset-x-0 top-[54%] z-0 dizio-container px-[0.625rem] flex justify-center"
         >
-          <span
-            className="font-bold tracking-[0.08em] text-white leading-none"
-            style={{ fontSize: 'clamp(7.5rem, 23vw, 22rem)' }}
+          <svg
+            viewBox="0 0 311 78"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full max-w-[88rem] h-auto"
           >
-            DIZIO
-          </span>
+            <path
+              d="M43.8779 0.00292969C65.5977 0.272858 83.1201 17.6292 83.1201 39C83.1201 60.5391 65.3209 78 43.3643 78H17.5439V60.4902H0V42.9795H26.3154C31.1598 42.9795 35.0867 46.8992 35.0869 51.7344V60.3096H43.3643C55.3612 60.3096 65.0869 50.7688 65.0869 39C65.0869 27.2312 55.3612 17.6904 43.3643 17.6904H17.5439V0H43.3643L43.8779 0.00292969Z"
+              fill="#FFFFFF"
+            />
+            <path d="M109.352 78H91.3174V0H109.352V78Z" fill="#FFFFFF" />
+            <path
+              d="M180.666 0C185.646 2.13537e-07 189.683 3.96055 189.683 8.8457V18.4951L148.459 60.3096H189.815V78H132.436C127.456 77.9998 123.419 74.0393 123.419 69.1543V60.3096L166.4 17.6904H123.286V0H180.666Z"
+              fill="#FFFFFF"
+            />
+            <path d="M223.291 78H205.258V0H223.291V78Z" fill="#FFFFFF" />
+            <path
+              d="M271.244 0C293.201 4.85382e-05 311 17.4609 311 39C311 60.5391 293.201 78 271.244 78C249.288 78 231.488 60.5391 231.488 39C231.488 17.4609 249.288 0 271.244 0ZM271.244 17.6904C259.247 17.6904 249.521 27.2312 249.521 39C249.521 50.7688 259.247 60.3096 271.244 60.3096C283.241 60.3095 292.967 50.7688 292.967 39C292.967 27.2312 283.241 17.6905 271.244 17.6904Z"
+              fillRule="evenodd"
+              clipRule="evenodd"
+              fill="#FFFFFF"
+            />
+          </svg>
         </div>
 
-        <div className="relative z-10 w-full max-w-[1200px] px-2 sm:px-4 flex-1 flex items-center justify-center min-h-0">
-          <div className="relative w-full aspect-[1200/720] max-h-[75vh] mx-auto">
-            <div
-              className="absolute z-10 flex items-center justify-center pointer-events-none"
-              style={{
-                left: '28.333%',
-                top: '5.5%',
-                width: '43.333%',
-                height: '89%',
-              }}
-            >
-              <canvas
-                ref={canvasRef}
-                aria-label="3D-модель стула Роза в сиреневом велюре с разложением на детали"
-                className="w-full h-full object-contain select-none"
-              />
-            </div>
+        {/* Контейнер сцены строго по сетке dizio-container px-[0.625rem], как блок с падающей мебелью выше */}
+        <div className="relative z-10 dizio-container px-[0.625rem] flex-1 w-full min-h-0 flex flex-col justify-center">
+          <div
+            ref={stageRef}
+            className="relative w-full h-full max-h-[82vh] flex items-center justify-center"
+          >
+            {/* Крупный стул по центру сцены (~78-82vh) */}
+            <canvas
+              ref={canvasRef}
+              aria-label="3D-модель стула Роза в сиреневом велюре с разложением на детали"
+              className="relative z-10 h-full w-auto max-w-full aspect-[5/6] object-contain select-none pointer-events-none"
+            />
 
+            {/* Apple-линии выносок в пикселях сцены */}
             <svg
-              viewBox="0 0 1200 720"
-              preserveAspectRatio="xMidYMid meet"
+              viewBox={'0 0 ' + geom.stageW + ' ' + geom.stageH}
+              width={geom.stageW}
+              height={geom.stageH}
               aria-hidden="true"
-              className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-20"
+              className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
             >
-              {CALLOUTS.map((c, i) => (
-                <g key={c.id}>
-                  <polyline
-                    ref={(el) => {
-                      calloutLineRefs.current[i] = el;
-                    }}
-                    points={c.points}
-                    fill="none"
-                    stroke="#3F2B46"
-                    strokeOpacity="0.65"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{ opacity: 0 }}
-                  />
-                  <circle
-                    ref={(el) => {
-                      calloutDotRefs.current[i] = el;
-                    }}
-                    cx={c.dot.cx}
-                    cy={c.dot.cy}
-                    r="4"
-                    fill="#3F2B46"
-                    stroke="#F5F4F8"
-                    strokeWidth="2"
-                    style={{ opacity: 0 }}
-                  />
-                </g>
-              ))}
+              {CALLOUTS.map((c, i) => {
+                const ln = geom.lines[i];
+                return (
+                  <g key={c.id}>
+                    <polyline
+                      ref={(el) => {
+                        calloutLineRefs.current[i] = el;
+                      }}
+                      points={ln.points}
+                      fill="none"
+                      stroke="#3F2B46"
+                      strokeOpacity="0.68"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ opacity: 0 }}
+                    />
+                    <circle
+                      ref={(el) => {
+                        calloutDotRefs.current[i] = el;
+                      }}
+                      cx={ln.dotX}
+                      cy={ln.dotY}
+                      r="4.2"
+                      fill="#3F2B46"
+                      stroke="#F5F4F8"
+                      strokeWidth="2"
+                      style={{ opacity: 0 }}
+                    />
+                  </g>
+                );
+              })}
             </svg>
 
+            {/* Текстовые выноски строго по левой и правой границе сетки */}
             {CALLOUTS.map((c, i) => {
-              const linePct = (c.lineY / 720) * 100;
-              const sidePos = c.side === 'right' ? { right: '3%', width: '25.5%' } : { left: '3%', width: '25.5%' };
+              const ln = geom.lines[i];
+              const sidePos =
+                c.side === 'right'
+                  ? { right: 0, width: geom.labelW + 'px' }
+                  : { left: 0, width: geom.labelW + 'px' };
               return (
                 <div
                   key={c.id}
@@ -339,18 +436,24 @@ export default function ExplodedChairScrollSection() {
                   <h3
                     style={{
                       ...sidePos,
-                      bottom: (100 - linePct + 1.2).toFixed(2) + '%',
+                      bottom: (geom.stageH - ln.y + 8).toFixed(1) + 'px',
                     }}
-                    className={'absolute text-[1rem] lg:text-[1.1875rem] font-medium leading-[1.2] text-[#3F2B46] ' + (c.side === 'right' ? 'text-right' : 'text-left')}
+                    className={
+                      'absolute text-[1.0625rem] lg:text-[1.25rem] font-medium leading-[1.2] text-[#3F2B46] ' +
+                      (c.side === 'right' ? 'text-right' : 'text-left')
+                    }
                   >
                     {c.title}
                   </h3>
                   <p
                     style={{
                       ...sidePos,
-                      top: (linePct + 1.6).toFixed(2) + '%',
+                      top: (ln.y + 10).toFixed(1) + 'px',
                     }}
-                    className={'absolute text-[0.75rem] lg:text-[0.8125rem] leading-[1.42] text-[#69576F] ' + (c.side === 'right' ? 'text-right' : 'text-left')}
+                    className={
+                      'absolute text-[0.75rem] lg:text-[0.875rem] leading-[1.45] text-[#69576F] ' +
+                      (c.side === 'right' ? 'text-right' : 'text-left')
+                    }
                   >
                     {c.subtitle}
                   </p>
@@ -362,7 +465,7 @@ export default function ExplodedChairScrollSection() {
           <div
             ref={mobileCardsRef}
             style={{ opacity: 0 }}
-            className="md:hidden mt-2 grid grid-cols-2 gap-2.5 px-2"
+            className="md:hidden mt-2 grid grid-cols-2 gap-2.5"
           >
             {CALLOUTS.map((c) => (
               <div
@@ -382,7 +485,7 @@ export default function ExplodedChairScrollSection() {
 
         <div
           ref={hintRef}
-          className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.75rem] tracking-[0.02em] text-[#8E7F96] z-20"
+          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[0.75rem] tracking-[0.02em] text-[#8E7F96] z-20"
         >
           Скролльте вниз — разбор конструкции
         </div>
@@ -390,3 +493,4 @@ export default function ExplodedChairScrollSection() {
     </section>
   );
 }
+
