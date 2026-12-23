@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import {
   FABRICS_CATALOG,
   getFabricById,
+  getSwatchImage,
   formatMartindaleShort,
 } from '../data/fabricsData';
 import { formatRub } from '../data/dizioData';
@@ -75,6 +76,19 @@ export default function FabricPickerModal({
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);
+
+  // Предзагрузка превью оттенков, чтобы смена оттенка была мгновенной и без мерцания
+  useEffect(() => {
+    if (!isOpen) return;
+    FABRICS_CATALOG.forEach((f) =>
+      f.swatches.forEach((sw) => {
+        if (sw.image) {
+          const im = new Image();
+          im.src = sw.image;
+        }
+      })
+    );
+  }, [isOpen]);
 
   const prices = product?.prices || { 1: 18200, 2: 19400, 3: 21300 };
   const basePrice = prices[1] || 18200;
@@ -223,7 +237,11 @@ export default function FabricPickerModal({
                       >
                         {fab.textureImage && (
                           <img
-                            src={fab.textureImage}
+                            src={
+                              isSelected
+                                ? getSwatchImage(fab, draftColor)
+                                : fab.textureImage
+                            }
                             alt=""
                             className="w-full h-full object-cover"
                           />
@@ -276,7 +294,7 @@ export default function FabricPickerModal({
               >
                 {draftFabric.textureImage && (
                   <img
-                    src={draftFabric.textureImage}
+                    src={getSwatchImage(draftFabric, draftColor)}
                     alt={draftFabric.name}
                     className="w-full h-full object-cover"
                   />

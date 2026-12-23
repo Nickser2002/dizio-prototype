@@ -8,6 +8,7 @@ import {
 import {
   POPULAR_FABRIC_IDS,
   getFabricById,
+  getSwatchImage,
   formatMartindaleShort,
 } from '../data/fabricsData';
 import FabricPickerModal from '../components/FabricPickerModal';
@@ -43,7 +44,7 @@ function triggerStubDownload(filename, content, onToast, toastText) {
 }
 
 // Карточка готовой подборки с интерактивными стеклянными точками (как на главной; белая на #FAF9FC → без внешнего бордера)
-function InlineCuratedSetCard({ set, productId, onOpenSetInCart, onNavigate }) {
+export function InlineCuratedSetCard({ set, productId, onOpenSetInCart, onNavigate }) {
   const defaultPinIdx = Math.max(
     0,
     set.pins.findIndex((p) => p.productId === productId || p.defaultOpen)
@@ -263,6 +264,13 @@ export default function UpholsteredProductPage({
     []
   );
 
+  // Оттенок, показанный на каждой из 3 карточек популярных тканей (запоминается для каждой карточки отдельно)
+  const [cardColorByFabric, setCardColorByFabric] = useState({ velutto: 'Беж' });
+  const rememberCardColor = (fabId, colorName) => {
+    if (!POPULAR_FABRIC_IDS.includes(fabId)) return;
+    setCardColorByFabric((prev) => (prev[fabId] === colorName ? prev : { ...prev, [fabId]: colorName }));
+  };
+
 
   // При переходе между моделями сбрасываем вид, ракурс, попап и вкладку
   useEffect(() => {
@@ -313,12 +321,11 @@ export default function UpholsteredProductPage({
     [product.id]
   );
 
-  // Похожие модели: сначала из той же категории
+  // Похожие модели: строго из той же категории (кресла к креслам, диваны к диванам, стулья к стульям)
   const similarModels = useMemo(() => {
     const same = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category);
-    const others = PRODUCTS.filter(
-      (p) => p.id !== product.id && p.category !== product.category && p.specType !== 'table'
-    );
+    if (same.length >= 4) return same.slice(0, 4);
+    const others = PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category);
     return [...same, ...others].slice(0, 4);
   }, [product.id, product.category]);
 
@@ -334,6 +341,7 @@ export default function UpholsteredProductPage({
   };
 
   const handleSelectPopularFabric = (fab, colorName) => {
+    rememberCardColor(fab.id, colorName);
     setSelectedFabricId(fab.id);
     const col =
       fab.swatches.find((s) => s.name === colorName) || fab.swatches[0];
@@ -341,6 +349,7 @@ export default function UpholsteredProductPage({
   };
 
   const handleApplyFromPopup = (fabId, colorName) => {
+    rememberCardColor(fabId, colorName);
     setSelectedFabricId(fabId);
     setSelectedColorName(colorName);
     const fab = getFabricById(fabId);
@@ -496,13 +505,16 @@ export default function UpholsteredProductPage({
                 ? 'Тест Мартиндейла на истираемость. 60 000 циклов — повышенная износостойкость для залов с интенсивной посадкой.'
                 : 'Тест Мартиндейла на истираемость. 40 000 циклов — контрактный класс для ресторанов и кафе с ежедневной посадкой.';
               const pick = (name) => handleSelectPopularFabric(fab, name);
+              const cardColorName = isAct ? selectedColor.name : cardColorByFabric[fab.id];
+              const cardSwatch = cardColorName ? fab.swatches.find((sw) => sw.name === cardColorName) : null;
+              const cardImage = cardSwatch ? getSwatchImage(fab, cardSwatch) : fab.textureImage;
               return (
                 <div key={fab.id} role="button" tabIndex={0}
                   onClick={() => pick(isAct ? selectedColor.name : fab.swatches[0].name)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(isAct ? selectedColor.name : fab.swatches[0].name); } }}
                   className={'rounded-[20px] p-[6px] cursor-pointer transition flex flex-col ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
                   <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
-                    {fab.textureImage && <img src={fab.textureImage} alt={fab.name + ', ' + fab.type} className="w-full h-full object-cover" />}
+                    {cardImage && <img src={cardImage} alt={fab.name + ', ' + fab.type + (cardSwatch ? ', ' + cardSwatch.name : '')} className="w-full h-full object-cover" />}
                     {fab.popularBadge && (
                       <span className="absolute top-2 right-2 h-6 rounded-full bg-white px-[10px] inline-flex items-center text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
                     )}
@@ -720,8 +732,8 @@ export default function UpholsteredProductPage({
         )}
       </section>
 
-      {/* ===== БЛОК 3, ПОДБОРКА С ЭТОЙ МОДЕЛЬЮ ИЛИ ПОХОЖИЕ МОДЕЛИ ===== */}
-      {modelSet ? (
+      {/* ===== БЛОК 3, ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) ===== */}
+      {modelSet && (
         <section className="mt-28 sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
             Где используется эта мебель
@@ -736,29 +748,30 @@ export default function UpholsteredProductPage({
             />
           </div>
         </section>
-      ) : (
-        <section className="mt-28 sm:mt-32">
-          <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
-            Похожие модели
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
-            {similarModels.map((m) => (
-              <ProductCard
-                key={m.id}
-                item={m}
-                onNavigate={onNavigate}
-                onAddToCart={onAddToCart}
-                onChangeProductQty={onChangeProductQty}
-                onToast={onToast}
-                cart={cart}
-                favorites={favorites}
-                onToggleFavorite={onToggleFavorite}
-              />
-            ))}
-          </div>
-        </section>
       )}
+
+      {/* ===== БЛОК 4, ПОХОЖИЕ МОДЕЛИ (всегда) ===== */}
+      <section className="mt-28 sm:mt-32">
+        <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
+          Похожие модели
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+          {similarModels.map((m) => (
+            <ProductCard
+              key={m.id}
+              item={m}
+              onNavigate={onNavigate}
+              onAddToCart={onAddToCart}
+              onChangeProductQty={onChangeProductQty}
+              onToast={onToast}
+              cart={cart}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </div>
+      </section>
 
       {/* Единый интерактивный попап выбора ткани и цвета */}
       <FabricPickerModal

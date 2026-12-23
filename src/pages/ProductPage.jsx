@@ -3,10 +3,14 @@ import QtyInput from '../components/QtyInput';
 import UpholsteredProductPage from './UpholsteredProductPage';
 import { isUpholsteredFurniture } from '../data/upholsteredMeta';
 import {
+  CURATED_SETS,
   FABRIC_TIERS,
+  PRODUCTS,
   findProduct,
   formatRub,
 } from '../data/dizioData';
+import ProductCard from '../components/ProductCard';
+import { InlineCuratedSetCard } from './UpholsteredProductPage';
 
 export default function ProductPage(props) {
   const prod = findProduct(props.productId || 'k120');
@@ -42,6 +46,38 @@ function LegacyProductPage({
     setSwatchIdx(defSw);
     setFabricCat(product.defaultCat || 1);
   }, [productId, product]);
+
+  // Готовая подборка, в которую входит эта модель (если есть)
+  const modelSet = useMemo(
+    () =>
+      CURATED_SETS.find(
+        (st) =>
+          st.items.some((it) => it.productId === product.id) ||
+          st.pins.some((pin) => pin.productId === product.id)
+      ) || null,
+    [product.id]
+  );
+
+  // Похожие модели: строго из той же категории (столы к столам, стулья к стульям)
+  const similarModels = useMemo(() => {
+    const same = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category);
+    if (same.length >= 4) return same.slice(0, 4);
+    const others = PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category);
+    return [...same, ...others].slice(0, 4);
+  }, [product.id, product.category]);
+
+  const handleOpenSetInCart = (set) => {
+    onAddToCart(
+      set.items.map((it) => ({
+        productId: it.productId,
+        fabricCat: it.fabricCat,
+        swatchName: it.swatchName,
+        swatchHex: it.swatchHex,
+        qty: it.qty,
+      }))
+    );
+    onNavigate({ page: 'cart' });
+  };
 
   const swatches = product.swatches || [];
   const activeSwatch = swatches[swatchIdx] || swatches[0] || {
@@ -515,6 +551,47 @@ function LegacyProductPage({
           </div>
         </div>
       </div>
+
+      {/* Где используется эта мебель (если модель есть в подборке) */}
+      {modelSet && (
+        <section className="mt-28 sm:mt-32">
+          <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
+            Где используется эта мебель
+          </h2>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <InlineCuratedSetCard
+              set={modelSet}
+              productId={product.id}
+              onOpenSetInCart={handleOpenSetInCart}
+              onNavigate={onNavigate}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Похожие модели (всегда) */}
+      <section className="mt-28 sm:mt-32">
+        <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
+          Похожие модели
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+          {similarModels.map((m) => (
+            <ProductCard
+              key={m.id}
+              item={m}
+              onNavigate={onNavigate}
+              onAddToCart={onAddToCart}
+              onChangeProductQty={onChangeProductQty}
+              onToast={onToast}
+              cart={cart}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
