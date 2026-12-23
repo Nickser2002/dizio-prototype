@@ -346,7 +346,7 @@ export default function LiliaProductPage({
       <div className="mt-5 grid grid-cols-1 lg:grid-cols-[700px_640px] gap-10 items-start">
         {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
         <div>
-          <div className="relative w-full h-[480px] rounded-[24px] bg-[#F6F4F9] overflow-hidden flex items-center justify-center">
+          <div className="relative w-full h-[480px] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             <div
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
               className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
@@ -364,7 +364,7 @@ export default function LiliaProductPage({
               activeThumb >= 3 ? (
                 <img src={angles[activeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
-                <img src={angles[activeThumb]} alt={product.name} className="w-[584px] h-[379px] mt-[22px] object-contain mix-blend-multiply select-none" />
+                <img src={angles[activeThumb]} alt={product.name} className="w-[584px] h-[379px] mt-[22px] object-contain select-none" />
               )
             ) : (
               <LiliaBlueprintSvg />
@@ -375,8 +375,8 @@ export default function LiliaProductPage({
             <div className="mt-[10px] grid grid-cols-5 gap-[10px]">
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={'Ракурс ' + (idx + 1)}
-                  className={'h-[95px] rounded-[16px] bg-[#F6F4F9] overflow-hidden transition ' + (idx === activeThumb ? 'ring-2 ring-inset ring-[#6B3CF5]' : 'hover:ring-2 hover:ring-inset hover:ring-[#D9CFE8]')}>
-                  <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2 mix-blend-multiply')} />
+                  className={'h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition ' + (idx === activeThumb ? 'ring-2 ring-inset ring-[#6B3CF5]' : 'hover:ring-2 hover:ring-inset hover:ring-[#D9CFE8]')}>
+                  <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2')} />
                 </button>
               ))}
             </div>
