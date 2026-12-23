@@ -250,7 +250,7 @@ export default function OrderTrackerPage({
     <div className="dizio-container pt-6 pb-14 animate-fade-up">
       {/* Breadcrumbs & Page Title */}
       <div className="px-6">
-        <div className="text-[0.6875rem] text-[#9C90A2]">
+        <div className="text-[12px] text-[#9C90A2]">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
@@ -263,15 +263,15 @@ export default function OrderTrackerPage({
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#6B3CF5]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
               ПРОЗРАЧНЫЙ КОНТРОЛЬ СРОКА · 4 УЧАСТКА ЦЕХА И ФОТО ОТК
             </div>
-            <h1 className="mt-1.5 text-[2.375rem] font-medium tracking-[-0.02em] text-[#3F2B46]">
+            <h1 className="mt-1.5 text-[40px] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Трекер производства заказа
             </h1>
           </div>
 
-          <p className="max-w-[30.625rem] text-[0.8125rem] leading-[1.48] text-[#69576F]">
+          <p className="max-w-[30.625rem] text-[14px] leading-[1.48] text-[#69576F]">
             Введите номер заказа, чтобы увидеть текущий этап производства, фото готовой мебели и дату отгрузки.
           </p>
         </div>
@@ -297,12 +297,12 @@ export default function OrderTrackerPage({
                 onChange={(e) => setInputCode(e.target.value)}
                 placeholder="Код заказа, например DZ-104"
                 aria-label="Код заказа из спецификации"
-                className="w-full rounded-full bg-white pl-11 pr-4 py-3 text-[0.8125rem] font-medium text-[#3F2B46] placeholder:text-[#9C90A2] focus:outline-none focus:ring-2 focus:ring-[#6B3CF5]/30"
+                className="w-full rounded-full bg-white pl-11 pr-4 py-3 text-[14px] font-medium text-[#3F2B46] placeholder:text-[#9C90A2] focus:outline-none focus:ring-2 focus:ring-[#6B3CF5]/30"
               />
             </div>
             <button
               type="submit"
-              className="rounded-full bg-[#3F2B46] px-6 py-3 text-[0.8125rem] font-medium text-white hover:bg-[#2d1d33] transition shrink-0"
+              className="rounded-full bg-[#3F2B46] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#2d1d33] transition shrink-0"
             >
               Показать статус
             </button>
@@ -310,7 +310,7 @@ export default function OrderTrackerPage({
 
           {/* 3 Clickable Demo Order Chips */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[0.6875rem] text-[#9C90A2] mr-1">Демо-заказы в цеху:</span>
+            <span className="text-[12px] text-[#9C90A2] mr-1">Демо-заказы в цеху:</span>
             {DEMO_CHIPS.map((chip) => {
               const isAct = activeOrderCode === chip.code;
               return (
@@ -318,7 +318,7 @@ export default function OrderTrackerPage({
                   key={chip.code}
                   type="button"
                   onClick={() => selectDemoOrder(chip.code)}
-                  className={`rounded-full px-4 py-2 text-[0.75rem] font-medium transition ${
+                  className={`rounded-full px-4 py-2 text-[12px] font-medium transition ${
                     isAct
                       ? 'bg-[#6B3CF5] text-white'
                       : 'bg-white text-[#3F2B46] hover:bg-[#EFEBF5]'
@@ -340,22 +340,22 @@ export default function OrderTrackerPage({
           {/* Top Passport Strip */}
           <div className="pb-6 hairline-b flex flex-wrap items-start justify-between gap-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2.5 text-[0.6875rem]">
+              <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
                 <span className="rounded-full bg-[#F6F4F9] px-3 py-1 font-semibold text-[#6B3CF5] tabular-nums">
                   ЗАКАЗ {order.code}
                 </span>
                 <span className="text-[#9C90A2]">{order.contractDate}</span>
               </div>
-              <h2 className="mt-2.5 text-[1.625rem] font-medium text-[#3F2B46]">
+              <h2 className="mt-2.5 text-[26px] font-medium text-[#3F2B46]">
                 {order.venue} · {order.city}
               </h2>
-              <div className="mt-1 text-[0.8125rem] text-[#69576F]">
+              <div className="mt-1 text-[14px] text-[#69576F]">
                 Ведёт заказ: <span className="font-medium text-[#3F2B46]">{order.manager}</span> · Объём партии: {order.volumeM3}
               </div>
             </div>
 
             <div className="min-w-[16.25rem] rounded-[1.125rem] bg-[#F6F4F9] p-4">
-              <div className="flex items-center justify-between text-[0.75rem]">
+              <div className="flex items-center justify-between text-[12px]">
                 <span className="text-[#69576F]">Готовность партии</span>
                 <span className="font-semibold text-[#3F2B46] tabular-nums">{order.progressPct}%</span>
               </div>
@@ -365,7 +365,7 @@ export default function OrderTrackerPage({
                   style={{ width: `${order.progressPct}%` }}
                 />
               </div>
-              <div className="mt-2 flex items-center gap-1.5 text-[0.6875rem] text-[#3F2B46] font-medium">
+              <div className="mt-2 flex items-center gap-1.5 text-[12px] text-[#3F2B46] font-medium">
                 <Clock size={14} className="text-[#6B3CF5] shrink-0" />
                 <span>Отгрузка: {order.shipDate}</span>
               </div>
@@ -407,7 +407,7 @@ export default function OrderTrackerPage({
                     </span>
 
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.625rem] font-medium ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium ${
                         isSelected
                           ? 'bg-white/15 text-white'
                           : isDone
@@ -423,9 +423,9 @@ export default function OrderTrackerPage({
                   </div>
 
                   <div className="mt-4">
-                    <div className="text-[0.9375rem] font-medium leading-[1.3]">{st.title}</div>
+                    <div className="text-[14px] font-medium leading-[1.3]">{st.title}</div>
                     <div
-                      className={`mt-1.5 text-[0.6875rem] leading-[1.35] ${
+                      className={`mt-1.5 text-[12px] leading-[1.35] ${
                         isSelected ? 'text-white/75' : 'text-[#9C90A2]'
                       }`}
                     >
@@ -443,13 +443,13 @@ export default function OrderTrackerPage({
             <div className="rounded-[1.375rem] bg-[#F6F4F9] p-6 lg:p-7 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 hairline-b">
-                  <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#6B3CF5]">
+                  <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
                     ЖУРНАЛ УЧАСТКА · {activeStage.title.toUpperCase()}
                   </div>
-                  <div className="text-[0.75rem] text-[#69576F]">{activeStage.master}</div>
+                  <div className="text-[12px] text-[#69576F]">{activeStage.master}</div>
                 </div>
 
-                <p className="mt-4 text-[0.875rem] leading-[1.55] text-[#3F2B46]">
+                <p className="mt-4 text-[14px] leading-[1.55] text-[#3F2B46]">
                   {activeStage.report}
                 </p>
 
@@ -465,7 +465,7 @@ export default function OrderTrackerPage({
                         alt={activeStage.title}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute left-3 bottom-3 rounded-full bg-[#150A19]/75 backdrop-blur px-3 py-1 text-[0.625rem] font-medium text-white">
+                      <span className="absolute left-3 bottom-3 rounded-full bg-[#150A19]/75 backdrop-blur px-3 py-1 text-[12px] font-medium text-white">
                         Фотофиксация участка · {order.code}
                       </span>
                     </div>
@@ -476,13 +476,13 @@ export default function OrderTrackerPage({
               {/* Specification Items in This Order */}
               <div className="pt-4 hairline-t">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+                  <span className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
                     СОСТАВ ПАРТИИ В ПРОИЗВОДСТВЕ
                   </span>
                   <button
                     type="button"
                     onClick={() => onNavigate({ page: 'project', projectId: order.projectId })}
-                    className="text-[0.75rem] font-medium text-[#6B3CF5] hover:underline inline-flex items-center gap-1"
+                    className="text-[12px] font-medium text-[#6B3CF5] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Кейс объекта</span>
                     <ArrowRight size={13} />
@@ -514,13 +514,13 @@ export default function OrderTrackerPage({
                             className="w-10 h-10 object-contain shrink-0"
                           />
                           <div className="min-w-0">
-                            <div className="text-[0.8125rem] font-medium text-[#3F2B46] truncate">
+                            <div className="text-[14px] font-medium text-[#3F2B46] truncate">
                               {prod.name}
                             </div>
-                            <div className="text-[0.6875rem] text-[#69576F] truncate">{row.spec}</div>
+                            <div className="text-[12px] text-[#69576F] truncate">{row.spec}</div>
                           </div>
                         </div>
-                        <span className="rounded-full bg-[#F6F4F9] px-3 py-1 text-[0.6875rem] font-medium text-[#3F2B46] shrink-0 tabular-nums">
+                        <span className="rounded-full bg-[#F6F4F9] px-3 py-1 text-[12px] font-medium text-[#3F2B46] shrink-0 tabular-nums">
                           {row.qty} шт.
                         </span>
                       </div>
@@ -533,15 +533,15 @@ export default function OrderTrackerPage({
             {/* Right: Telegram Status Push Subscription + QR Code */}
             <div className="rounded-[1.375rem] bg-[#150A19] p-6 lg:p-7 text-white flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.625rem] font-medium tracking-[0.04em] text-[#C7B6FF]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium tracking-[0.04em] text-[#C7B6FF]">
                   <Telegram size={13} />
                   <span>УВЕДОМЛЕНИЯ В TELEGRAM</span>
                 </div>
 
-                <h3 className="mt-3.5 text-[1.3125rem] font-medium leading-[1.26]">
+                <h3 className="mt-3.5 text-[26px] font-medium leading-[1.26]">
                   Получайте пуш-уведомления и фото ОТК по заказу {order.code} в смартфон
                 </h3>
-                <p className="mt-2 text-[0.75rem] leading-[1.48] text-white/70">
+                <p className="mt-2 text-[12px] leading-[1.48] text-white/70">
                   Отсканируйте QR-код камерой телефона или нажмите кнопку ниже. Бот Dizio пришлёт сообщение при переходе партии на следующий участок цеха, фото готовых изделий и контакт водителя перед выгрузкой.
                 </p>
 
@@ -572,14 +572,14 @@ export default function OrderTrackerPage({
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-1.5 text-[0.6875rem] font-medium text-[#6B3CF5]">
+                    <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#6B3CF5]">
                       <QrCode size={14} />
                       <span>t.me/dizio_tracker_bot</span>
                     </div>
-                    <div className="mt-1 text-[0.8125rem] font-semibold text-[#3F2B46]">
+                    <div className="mt-1 text-[14px] font-semibold text-[#3F2B46]">
                       Прямая привязка к заказу {order.code}
                     </div>
-                    <div className="mt-0.5 text-[0.6875rem] text-[#69576F]">
+                    <div className="mt-0.5 text-[12px] text-[#69576F]">
                       Доступ для заказчика, дизайнера и комплектатора объекта
                     </div>
                   </div>
@@ -593,7 +593,7 @@ export default function OrderTrackerPage({
                     setTgSubscribed(true);
                     notify(`Telegram-уведомления по заказу ${order.code} активированы (@dizio_tracker_bot)`);
                   }}
-                  className={`w-full rounded-full py-3.5 px-5 text-[0.8125rem] font-medium transition inline-flex items-center justify-center gap-2 ${
+                  className={`w-full rounded-full py-3.5 px-5 text-[14px] font-medium transition inline-flex items-center justify-center gap-2 ${
                     tgSubscribed
                       ? 'bg-white text-[#3F2B46]'
                       : 'bg-[#6B3CF5] text-white hover:bg-[#5c2ee8]'
@@ -614,7 +614,7 @@ export default function OrderTrackerPage({
                       context: `Вопрос менеджеру Максиму по заказу ${order.code} (${order.venue})`,
                     })
                   }
-                  className="w-full rounded-full bg-white/10 py-3 px-5 text-[0.75rem] font-medium text-white hover:bg-white/18 transition inline-flex items-center justify-center gap-2"
+                  className="w-full rounded-full bg-white/10 py-3 px-5 text-[12px] font-medium text-white hover:bg-white/18 transition inline-flex items-center justify-center gap-2"
                 >
                   <FileCheck size={15} />
                   <span>Запросить УПД или график выгрузки у Максима</span>

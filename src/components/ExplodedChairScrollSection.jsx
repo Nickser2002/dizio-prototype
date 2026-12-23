@@ -346,7 +346,7 @@ export default function ExplodedChairScrollSection() {
       >
         <h3
           className={[
-            'text-[1.25rem] lg:text-[1.5rem] font-medium leading-[1.18] tracking-[-0.015em] whitespace-pre-line transition-colors duration-300',
+            'text-[26px] font-medium leading-[1.18] tracking-[-0.015em] whitespace-pre-line transition-colors duration-300',
             isActive ? 'text-white' : 'text-[#3F2B46]',
           ].join(' ')}
         >
@@ -354,7 +354,7 @@ export default function ExplodedChairScrollSection() {
         </h3>
         <p
           className={[
-            'mt-3.5 text-[0.75rem] leading-[1.48] max-w-[238px] transition-colors duration-300',
+            'mt-3.5 text-[14px] leading-[1.48] max-w-[238px] transition-colors duration-300',
             isActive ? 'text-[#A397AA]' : 'text-[#69576F]',
           ].join(' ')}
         >
@@ -373,7 +373,7 @@ export default function ExplodedChairScrollSection() {
       <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[clamp(84px,calc(17vh-7px),146px)] pb-3 lg:pb-4">
         {/* Заголовок секции */}
         <div ref={titleRef} className="relative z-20 px-4 text-center shrink-0 will-change-transform">
-          <h2 className="text-[1.75rem] sm:text-[2rem] lg:text-[2.25rem] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
+          <h2 className="text-[40px] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
             Сделано под нагрузку зала
           </h2>
         </div>
@@ -516,7 +516,7 @@ export default function ExplodedChairScrollSection() {
                 >
                   <div
                     className={[
-                      'text-[0.875rem] font-medium leading-[1.2] whitespace-pre-line',
+                      'text-[14px] font-medium leading-[1.2] whitespace-pre-line',
                       isActive ? 'text-white' : 'text-[#3F2B46]',
                     ].join(' ')}
                   >
@@ -524,7 +524,7 @@ export default function ExplodedChairScrollSection() {
                   </div>
                   <p
                     className={[
-                      'mt-1.5 text-[0.6875rem] leading-[1.35]',
+                      'mt-1.5 text-[12px] leading-[1.35]',
                       isActive ? 'text-[#A397AA]' : 'text-[#69576F]',
                     ].join(' ')}
                   >

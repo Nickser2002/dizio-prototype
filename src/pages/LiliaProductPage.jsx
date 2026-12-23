@@ -132,10 +132,10 @@ function InlineCuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
         </div>
 
         <div className="mt-[1.25rem] px-[1.25rem] flex items-baseline justify-between gap-4">
-          <h3 className="text-[24px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h3 className="text-[26px] font-medium leading-[1.32] text-[#3F2B46]">
             {set.title}
           </h3>
-          <span className="text-[24px] font-medium leading-[1.28] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[26px] font-medium leading-[1.28] text-[#3F2B46] tabular-nums shrink-0">
             {formatRub(totalSum)}
           </span>
         </div>
@@ -403,9 +403,9 @@ export default function LiliaProductPage({
 
         {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
         <div className="relative">
-          <h1 className="pt-5 text-[36px] leading-[44px] font-medium text-[#2F1E36]">{product.name}</h1>
+          <h1 className="pt-5 text-[40px] leading-[48px] font-medium text-[#2F1E36]">{product.name}</h1>
           <div className="mt-5 h-[29px] flex items-end gap-5">
-            <span className="text-[24px] leading-[29px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
+            <span className="text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
             <span className="pb-[2px] text-[12px] leading-[15px] text-[#9C90A2]">за 1 шт. без НДС</span>
           </div>
           <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
@@ -452,7 +452,7 @@ export default function LiliaProductPage({
                         className={'h-[22px] w-10 rounded-full text-[12px] font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
                     </div>
                     <div className="mt-4 mb-[9px] flex items-center justify-between">
-                      <span className="text-[17px] leading-[20px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
+                      <span className="text-[16px] leading-[20px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
                       <div className="relative group/mart inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                         <span className={'text-[12px] tabular-nums ' + (isAct ? 'text-white/65' : 'text-[#9C90A2]')}>{formatMartindaleShort(fab.martindale)}</span>
                         <span aria-label="Что такое циклы Мартиндейла"
@@ -495,7 +495,7 @@ export default function LiliaProductPage({
                   </button>
                 ))}
               </div>
-              <div className="ml-auto text-[24px] leading-[31px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
+              <div className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
             <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
               Добавить в корзину
@@ -659,7 +659,7 @@ export default function LiliaProductPage({
 
       {/* ===== БЛОК 3 · ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (только 1 карточка подборки «Вечерний ресторан», воздух ~3×) ===== */}
       <section className="mt-28 sm:mt-32">
-        <h2 className="text-[24px] font-medium text-[#2F1E36] mb-7">
+        <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
           Где используется эта мебель
         </h2>
 

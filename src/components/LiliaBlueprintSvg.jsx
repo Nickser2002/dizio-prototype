@@ -170,7 +170,7 @@ export default function LiliaBlueprintSvg() {
           <text x="246" y="233" textAnchor="middle" fill="#3F2B46" fontSize="12" fontWeight="600">
             480 мм
           </text>
-          <text x="246" y="138" textAnchor="middle" fill="#9C90A2" fontSize="11">
+          <text x="246" y="138" textAnchor="middle" fill="#9C90A2" fontSize="12">
             Сиденье
           </text>
 
@@ -181,7 +181,7 @@ export default function LiliaBlueprintSvg() {
         </g>
 
         {/* Верхняя техническая плашка */}
-        <text x="36" y="42" fill="#9C90A2" fontSize="11.5" fontWeight="500">
+        <text x="36" y="42" fill="#9C90A2" fontSize="12" fontWeight="500">
           КРЕ-001 · Полукресло Лилия · Габариты 530 × 590 × 840 мм · Посадка 480 мм
         </text>
       </svg>

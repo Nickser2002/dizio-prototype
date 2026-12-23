@@ -16,20 +16,20 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
       {/* Header */}
       <div className="flex items-end justify-between px-4 pb-6">
         <div>
-          <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
             06 · МАТЕРИАЛЫ И ОБРАЗЦЫ
           </div>
-          <h2 className="mt-2 text-[1.875rem] font-medium leading-[1.22] text-[#3F2B46]">
+          <h2 className="mt-2 text-[26px] font-medium leading-[1.22] text-[#3F2B46]">
             Ткани на 3+ года работы зала<br />
             и бесплатный сэмпл-бокс
           </h2>
         </div>
 
         <div className="max-w-[40.625rem]">
-          <p className="text-[0.8125rem] leading-[1.45] text-[#69576F]">
+          <p className="text-[14px] leading-[1.45] text-[#69576F]">
             Мебель в заведениях двигают и чистят каждый день — подбираем износостойкие обивки, которые держат форму и цвет. А если в проекте своя ткань, изготовим в ней.
           </p>
-          <div className="mt-4 flex items-center gap-5 text-[0.75rem]">
+          <div className="mt-4 flex items-center gap-5 text-[12px]">
             {TEXTURE_TABS.map((tab) => (
               <button
                 key={tab}
@@ -64,20 +64,20 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
             ['04', 'Пошив в вашей ткани', 'любой каталог и поставщик', 'Пришлите артикул — проверим и рассчитаем партию за 2 часа.'],
           ].map(([num, title, metric, desc], idx) => (
             <div key={num} className={idx > 0 ? 'hairline-t pt-4' : ''}>
-              <div className="text-[0.6875rem] text-[#9C90A2]">{num}</div>
-              <div className="text-[0.875rem] font-medium text-[#3F2B46]/90 mt-1">{title}</div>
-              <div className="text-[0.75rem] text-[#9C90A2] mt-0.5">{metric}</div>
-              <div className="text-[0.75rem] text-[#69576F]/85 mt-1.5 leading-[1.4]">{desc}</div>
+              <div className="text-[12px] text-[#9C90A2]">{num}</div>
+              <div className="text-[14px] font-medium text-[#3F2B46]/90 mt-1">{title}</div>
+              <div className="text-[12px] text-[#9C90A2] mt-0.5">{metric}</div>
+              <div className="text-[12px] text-[#69576F]/85 mt-1.5 leading-[1.4]">{desc}</div>
             </div>
           ))}
         </div>
 
         {/* Center Interactive Radial Swatch Wheel (690 x 620, R 24) */}
         <div className="relative rounded-[1.5rem] bg-[#F6F4F9] h-[38.75rem] flex items-center justify-center overflow-hidden">
-          <span className="absolute left-5 top-4 text-[#9C90A2]/45 text-xs">+</span>
-          <span className="absolute right-5 top-4 text-[#9C90A2]/45 text-xs">+</span>
-          <span className="absolute left-5 bottom-4 text-[#9C90A2]/45 text-xs">+</span>
-          <span className="absolute right-5 bottom-4 text-[#9C90A2]/45 text-xs">+</span>
+          <span className="absolute left-5 top-4 text-[#9C90A2]/45 text-[12px]">+</span>
+          <span className="absolute right-5 top-4 text-[#9C90A2]/45 text-[12px]">+</span>
+          <span className="absolute left-5 bottom-4 text-[#9C90A2]/45 text-[12px]">+</span>
+          <span className="absolute right-5 bottom-4 text-[#9C90A2]/45 text-[12px]">+</span>
 
           {/* Floating Tooltip Card top-right */}
           <div className="absolute right-5 top-5 z-20 w-[13.5rem] rounded-[1rem] bg-white p-3.5 shadow-[0_10px_28px_rgba(63,43,70,0.09)] transition-all">
@@ -86,14 +86,14 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
                 className="w-3.5 h-3.5 rounded-[0.25rem] shrink-0"
                 style={{ backgroundColor: activeSwatch.hex }}
               />
-              <span className="text-[0.75rem] font-medium text-[#3F2B46] truncate">
+              <span className="text-[12px] font-medium text-[#3F2B46] truncate">
                 № {String(activeSwatch.id).padStart(2, '0')} · {activeSwatch.name}
               </span>
             </div>
-            <div className="mt-1.5 text-[0.6875rem] text-[#69576F]">
+            <div className="mt-1.5 text-[12px] text-[#69576F]">
               {activeSwatch.cat} · {activeSwatch.cycles}
             </div>
-            <div className="mt-1 text-[0.6875rem] font-medium text-[#6B3CF5]">
+            <div className="mt-1 text-[12px] font-medium text-[#6B3CF5]">
               ● {activeSwatch.easyClean ? 'Easy Clean · есть в боксе' : 'Есть в сэмпл-боксе'}
             </div>
           </div>
@@ -139,13 +139,13 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
                   alt="Знак Dizio"
                   className="w-[3.875rem] h-[3.875rem] object-contain"
                 />
-                <div className="mt-4 text-[0.8125rem] font-medium text-[#3F2B46]">Сэмпл-бокс Dizio</div>
-                <div className="mt-1 text-[0.6875rem] text-[#9C90A2]">3 палетки обивок + выкрасы</div>
+                <div className="mt-4 text-[14px] font-medium text-[#3F2B46]">Сэмпл-бокс Dizio</div>
+                <div className="mt-1 text-[12px] text-[#9C90A2]">3 палетки обивок + выкрасы</div>
               </div>
             </div>
           </div>
 
-          <div className="absolute bottom-4 text-[0.6875rem] text-[#9C90A2]">
+          <div className="absolute bottom-4 text-[12px] text-[#9C90A2]">
             Наведите на любой образец в круге — покажем фактуру, категорию и износостойкость
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
         {/* Right Highlighted Dusk Conversion Card (340 x 620, R 24, #3F2B46) */}
         <div className="rounded-[1.5rem] bg-[#3F2B46] p-6 text-white h-[38.75rem] flex flex-col justify-between">
           <div>
-            <div className="text-[0.625rem] font-medium tracking-[0.04em] text-[#D3CED6]/75">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#D3CED6]/75">
               БЕСПЛАТНЫЙ СЭМПЛ-БОКС · ЧТО ВНУТРИ
             </div>
 
@@ -166,8 +166,8 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
                 <div key={t} className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#A68BFF] mt-1.5 shrink-0" />
                   <div>
-                    <div className="text-[0.8125rem] font-medium text-white">{t}</div>
-                    <div className="text-[0.75rem] text-[#D3CED6]/80 mt-0.5 leading-[1.35]">{d}</div>
+                    <div className="text-[14px] font-medium text-white">{t}</div>
+                    <div className="text-[12px] text-[#D3CED6]/80 mt-0.5 leading-[1.35]">{d}</div>
                   </div>
                 </div>
               ))}
@@ -175,10 +175,10 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
           </div>
 
           <div className="border-t border-white/12 pt-5">
-            <div className="text-[0.625rem] font-medium tracking-[0.04em] text-[#D3CED6]/75">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#D3CED6]/75">
               ПОД КАКОЙ ФОРМАТ ЗАЛА
             </div>
-            <div className="mt-1.5 text-[0.75rem] text-[#D3CED6]/80">
+            <div className="mt-1.5 text-[12px] text-[#D3CED6]/80">
               Соберём бокс прицельно под нагрузку объекта:
             </div>
             <div className="mt-3 flex items-center gap-1.5">
@@ -187,7 +187,7 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
                   key={fmt}
                   type="button"
                   onClick={() => setVenueFormat(fmt)}
-                  className={`rounded-full px-3 py-1.5 text-[0.6875rem] font-medium transition ${
+                  className={`rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
                     venueFormat === fmt
                       ? 'bg-white text-[#3F2B46]'
                       : 'bg-white/10 text-white/85 hover:bg-white/20'
@@ -200,21 +200,21 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
           </div>
 
           <div className="border-t border-white/12 pt-5">
-            <div className="text-[1rem] font-medium text-white">Отправка за 1–2 дня</div>
-            <p className="mt-1 text-[0.75rem] text-[#D3CED6]/85 leading-[1.4]">
+            <div className="text-[16px] font-medium text-white">Отправка за 1–2 дня</div>
+            <p className="mt-1 text-[12px] text-[#D3CED6]/85 leading-[1.4]">
               Бесплатно доставим курьером в вашу студию или прямо на объект по РФ и СНГ.
             </p>
             <button
               type="button"
               onClick={() => onOpenSampleBox(venueFormat)}
-              className="mt-4 w-full rounded-full bg-[#6B3CF5] py-3 text-[0.75rem] font-medium text-white hover:bg-[#5c2ee8] transition"
+              className="mt-4 w-full rounded-full bg-[#6B3CF5] py-3 text-[12px] font-medium text-white hover:bg-[#5c2ee8] transition"
             >
               Заказать бесплатный бокс →
             </button>
             <button
               type="button"
               onClick={() => onOpenSampleBox(venueFormat)}
-              className="mt-2.5 w-full text-center text-[0.6875rem] text-[#D3CED6]/80 underline underline-offset-4 hover:text-white"
+              className="mt-2.5 w-full text-center text-[12px] text-[#D3CED6]/80 underline underline-offset-4 hover:text-white"
             >
               Или напишите в Telegram
             </button>
@@ -231,8 +231,8 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
           ['Гарантия 3 года на зал', 'Фиксируем ресурс и сроки в договоре'],
         ].map(([t, s], idx) => (
           <div key={t} className={idx > 0 ? 'hairline-l pl-6' : ''}>
-            <div className="text-[0.8125rem] font-medium text-[#3F2B46]/85">{t}</div>
-            <div className="text-[0.75rem] text-[#9C90A2] mt-1">{s}</div>
+            <div className="text-[14px] font-medium text-[#3F2B46]/85">{t}</div>
+            <div className="text-[12px] text-[#9C90A2] mt-1">{s}</div>
           </div>
         ))}
       </div>

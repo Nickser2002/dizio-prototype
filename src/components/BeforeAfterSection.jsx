@@ -17,15 +17,15 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
       {/* Airy Header */}
       <div className="flex items-end justify-between px-4 pb-8">
         <div>
-          <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+          <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
             04 · ПРОИЗВОДСТВО ПО ЭСКИЗАМ
           </div>
-          <h2 className="mt-2 text-[2rem] font-medium leading-[1.22] text-[#3F2B46]">
+          <h2 className="mt-2 text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
             Нет нужной модели —<br />
             разработаем под ваш объект
           </h2>
         </div>
-        <p className="max-w-[25rem] text-right text-[0.8125rem] leading-[1.45] text-[#9C90A2]">
+        <p className="max-w-[25rem] text-right text-[14px] leading-[1.45] text-[#9C90A2]">
           От вашего эскиза или рендера до готовой партии в зал — потяните ползунок, чтобы увидеть переход.
         </p>
       </div>
@@ -56,10 +56,10 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             draggable={false}
             className="w-[21.25rem] h-[21.25rem] object-contain"
           />
-          <div className="absolute right-7 top-6 text-[0.6875rem] font-medium text-[#3F2B46]">
+          <div className="absolute right-7 top-6 text-[12px] font-medium text-[#3F2B46]">
             ПОСЛЕ · ГОТОВЫЙ ОБРАЗЕЦ
           </div>
-          <div className="absolute right-7 bottom-6 text-[0.75rem] text-[#69576F]">
+          <div className="absolute right-7 bottom-6 text-[12px] text-[#69576F]">
             От 20 рабочих дней в любой ткани
           </div>
         </div>
@@ -125,23 +125,23 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
               <line x1="-46" y1="54" x2="-34" y2="54" stroke="#3F2B46" strokeOpacity="0.55" />
               <line x1="-46" y1="278" x2="-34" y2="278" stroke="#3F2B46" strokeOpacity="0.55" />
               <line x1="-44" y1="160" x2="-36" y2="160" stroke="#6B3CF5" strokeWidth="1.4" />
-              <text x="-98" y="114" fill="#3F2B46" fillOpacity="0.72" fontSize="10" fontWeight="500">H 780 мм</text>
-              <text x="-90" y="164" fill="#6B3CF5" fontSize="10" fontWeight="500">460 мм</text>
+              <text x="-98" y="114" fill="#3F2B46" fillOpacity="0.72" fontSize="12" fontWeight="500">H 780 мм</text>
+              <text x="-90" y="164" fill="#6B3CF5" fontSize="12" fontWeight="500">460 мм</text>
 
               {/* Bottom Depth Dimension */}
               <line x1="54" y1="304" x2="284" y2="304" stroke="#3F2B46" strokeOpacity="0.45" />
               <line x1="54" y1="298" x2="54" y2="310" stroke="#3F2B46" strokeOpacity="0.55" />
               <line x1="284" y1="298" x2="284" y2="310" stroke="#3F2B46" strokeOpacity="0.55" />
-              <text x="118" y="322" fill="#3F2B46" fillOpacity="0.72" fontSize="10" fontWeight="500">
+              <text x="118" y="322" fill="#3F2B46" fillOpacity="0.72" fontSize="12" fontWeight="500">
                 W 620 × D 640 · шаг ±100 мм
               </text>
             </svg>
           </div>
 
-          <div className="absolute left-7 top-6 text-[0.6875rem] font-medium text-[#9C90A2]">
+          <div className="absolute left-7 top-6 text-[12px] font-medium text-[#9C90A2]">
             ДО · ВАШ ЭСКИЗ ИЛИ РЕНДЕР
           </div>
-          <div className="absolute left-7 bottom-6 text-[0.75rem] text-[#9C90A2]">
+          <div className="absolute left-7 bottom-6 text-[12px] text-[#9C90A2]">
             Габариты, посадка и узлы под ваш план
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           className="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#6B3CF5]"
           style={{ left: `${splitPct}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[2.875rem] h-[2.875rem] rounded-full bg-white shadow-[0_8px_22px_rgba(63,43,70,0.18)] flex items-center justify-center text-[0.9375rem] font-medium text-[#3F2B46]">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[2.875rem] h-[2.875rem] rounded-full bg-white shadow-[0_8px_22px_rgba(63,43,70,0.18)] flex items-center justify-center text-[14px] font-medium text-[#3F2B46]">
             ‹ &nbsp;›
           </div>
         </div>
@@ -166,10 +166,10 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             ['03', 'Аналог в бюджет', 'сохраняем силуэт референса'],
           ].map(([num, title, sub], idx) => (
             <div key={num} className={`flex items-start gap-3 ${idx > 0 ? 'hairline-l pl-8' : ''}`}>
-              <span className="text-[0.6875rem] font-medium text-[#9C90A2] mt-0.5">{num}</span>
+              <span className="text-[12px] font-medium text-[#9C90A2] mt-0.5">{num}</span>
               <div>
-                <div className="text-[0.875rem] font-medium text-[#3F2B46]">{title}</div>
-                <div className="text-[0.75rem] text-[#9C90A2] mt-0.5">{sub}</div>
+                <div className="text-[14px] font-medium text-[#3F2B46]">{title}</div>
+                <div className="text-[12px] text-[#9C90A2] mt-0.5">{sub}</div>
               </div>
             </div>
           ))}
@@ -179,11 +179,11 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
           <button
             type="button"
             onClick={() => onOpenQuiz({ task: 'Изготовить по эскизу' })}
-            className="rounded-full bg-[#3F2B46] px-6 py-3.5 text-[0.8125rem] font-medium text-white hover:bg-[#2f1e35] transition"
+            className="rounded-full bg-[#3F2B46] px-6 py-3.5 text-[14px] font-medium text-white hover:bg-[#2f1e35] transition"
           >
             Прислать рендер или чертёж →
           </button>
-          <span className="mt-2 text-[0.6875rem] text-[#9C90A2]">Вернёмся с расчётом за 2 часа</span>
+          <span className="mt-2 text-[12px] text-[#9C90A2]">Вернёмся с расчётом за 2 часа</span>
         </div>
       </div>
     </section>

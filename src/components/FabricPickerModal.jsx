@@ -122,7 +122,7 @@ export default function FabricPickerModal({
           <div>
             <h2
               id="fabric-picker-title"
-              className="text-[24px] font-semibold leading-tight text-[#1E1324]"
+              className="text-[26px] font-semibold leading-tight text-[#1E1324]"
             >
               Выбор ткани и цвета
             </h2>
@@ -230,7 +230,7 @@ export default function FabricPickerModal({
                     </div>
 
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[17px] font-semibold tabular-nums">
+                      <span className="text-[16px] font-semibold tabular-nums">
                         {formatRub(fabPrice)}
                       </span>
                       <span
@@ -296,7 +296,7 @@ export default function FabricPickerModal({
                     </span>
                   )}
                 </div>
-                <div className="mt-2 text-[24px] font-semibold leading-tight text-[#1E1324]">
+                <div className="mt-2 text-[26px] font-semibold leading-tight text-[#1E1324]">
                   {draftFabric.fullName || draftFabric.name}
                 </div>
                 <div className="mt-1 text-[14px] text-[#7D6E86]">
@@ -331,7 +331,7 @@ export default function FabricPickerModal({
             {/* Оттенки из таблицы — белые на #F4F1F8, БЕЗ серых бордеров */}
             <div>
               <div className="flex items-baseline justify-between gap-2 mb-3">
-                <span className="text-[17px] font-semibold text-[#1E1324]">
+                <span className="text-[16px] font-semibold text-[#1E1324]">
                   Оттенок · {draftColor.name}
                 </span>
                 <span className="text-[12px] text-[#8E8296]">
@@ -410,7 +410,7 @@ export default function FabricPickerModal({
               />
             </span>
             <div>
-              <div className="text-[17px] font-semibold text-[#1E1324]">
+              <div className="text-[16px] font-semibold text-[#1E1324]">
                 {draftFabric.name} · {draftColor.name} · Категория {draftFabric.category}
               </div>
               <div className="text-[14px] text-[#8E8296] tabular-nums">

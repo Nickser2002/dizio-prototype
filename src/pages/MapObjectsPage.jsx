@@ -194,7 +194,7 @@ export default function MapObjectsPage({
     <div className="dizio-container pt-6 pb-14 animate-fade-up">
       {/* Breadcrumbs & Page Title */}
       <div className="px-6">
-        <div className="text-[0.6875rem] text-[#9C90A2]">
+        <div className="text-[12px] text-[#9C90A2]">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
@@ -215,15 +215,15 @@ export default function MapObjectsPage({
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#6B3CF5]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
               ГЕОГРАФИЯ ПОСТАВОК Dizio · ОТ КАЛИНИНГРАДА ДО ВЛАДИВОСТОКА
             </div>
-            <h1 className="mt-1.5 text-[2.375rem] font-medium tracking-[-0.02em] text-[#3F2B46]">
+            <h1 className="mt-1.5 text-[40px] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Карта объектов Dizio по России
             </h1>
           </div>
 
-          <p className="max-w-[30.625rem] text-[0.8125rem] leading-[1.48] text-[#69576F]">
+          <p className="max-w-[30.625rem] text-[14px] leading-[1.48] text-[#69576F]">
             Доставляем мебель по всей России. Выберите город на карте, чтобы посмотреть готовые заведения, модели и сроки доставки.
           </p>
         </div>
@@ -237,7 +237,7 @@ export default function MapObjectsPage({
                 key={city}
                 type="button"
                 onClick={() => handleSelectCity(city)}
-                className={`rounded-full px-4 py-2 text-[0.75rem] font-medium transition ${
+                className={`rounded-full px-4 py-2 text-[12px] font-medium transition ${
                   isAct
                     ? 'bg-[#3F2B46] text-white'
                     : 'bg-[#F6F4F9] text-[#69576F] hover:bg-[#EFEBF5] hover:text-[#3F2B46]'
@@ -256,15 +256,15 @@ export default function MapObjectsPage({
         <div className="relative rounded-[1.5rem] bg-[#150A19] p-6 text-white flex flex-col justify-between min-h-[31.875rem] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 z-10">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[0.625rem] font-medium tracking-[0.05em] text-[#A68BFF]">
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.05em] text-[#A68BFF]">
                 <MapPin size={13} />
                 <span>ИНТЕРАКТИВНАЯ КАРТА ОТГРУЗОК · НАЖМИТЕ НА МАРКЕР ГОРОДА</span>
               </div>
-              <div className="text-[0.875rem] text-white/85 mt-0.5">
+              <div className="text-[14px] text-white/85 mt-0.5">
                 Активный город: <span className="font-medium text-white">{activeVenue.city}</span> · {activeVenue.venue}
               </div>
             </div>
-            <div className="flex items-center gap-4 text-[0.6875rem] text-white/60">
+            <div className="flex items-center gap-4 text-[12px] text-white/60">
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#6B3CF5]" />
                 Выбранный объект
@@ -389,7 +389,7 @@ export default function MapObjectsPage({
                       y={pin.y + pin.labelOffset[1]}
                       textAnchor="middle"
                       fill={isAct ? '#FFFFFF' : 'rgba(255,255,255,0.75)'}
-                      fontSize="11.5"
+                      fontSize="12"
                       fontWeight={isAct ? '600' : '400'}
                     >
                       {pin.city}
@@ -402,7 +402,7 @@ export default function MapObjectsPage({
           </div>
 
           {/* Bottom Logistics Facts inside Map Stage */}
-          <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-[0.6875rem] text-white/65 tabular-nums">
+          <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-[12px] text-white/65 tabular-nums">
             <div>
               <span className="text-white font-medium">7 опорных городов</span> в открытых кейсах + поставки по РФ и СНГ
             </div>
@@ -424,27 +424,27 @@ export default function MapObjectsPage({
                 alt={activeVenue.venue}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3 py-1 text-[0.6875rem] font-medium text-[#3F2B46]">
+              <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3 py-1 text-[12px] font-medium text-[#3F2B46]">
                 {activeVenue.city} · {activeVenue.badge}
               </span>
-              <span className="absolute right-3.5 top-3.5 rounded-full bg-[#150A19]/78 backdrop-blur px-3 py-1 text-[0.6875rem] font-medium text-white tabular-nums">
+              <span className="absolute right-3.5 top-3.5 rounded-full bg-[#150A19]/78 backdrop-blur px-3 py-1 text-[12px] font-medium text-white tabular-nums">
                 {activeVenue.seats}
               </span>
             </div>
 
             <div className="mt-4">
-              <div className="text-[0.625rem] font-medium tracking-[0.05em] text-[#6B3CF5]">
+              <div className="text-[12px] font-medium tracking-[0.05em] text-[#6B3CF5]">
                 ВЫБРАННЫЙ ОБЪЕКТ НА КАРТЕ
               </div>
-              <h2 className="mt-1 text-[1.375rem] font-medium leading-[1.24] text-[#3F2B46]">
+              <h2 className="mt-1 text-[26px] font-medium leading-[1.24] text-[#3F2B46]">
                 {activeVenue.venue}
               </h2>
-              <div className="mt-1 text-[0.75rem] text-[#69576F]">
+              <div className="mt-1 text-[12px] text-[#69576F]">
                 Дизайн: {activeVenue.designer}
               </div>
             </div>
 
-            <div className="mt-4 text-[0.75rem]">
+            <div className="mt-4 text-[12px]">
               <div className="hairline-t py-2 flex justify-between gap-3">
                 <span className="text-[#9C90A2]">Площадь и партия</span>
                 <span className="font-medium text-[#3F2B46] text-right tabular-nums">
@@ -461,14 +461,14 @@ export default function MapObjectsPage({
 
             {/* Clickable Models Used */}
             <div className="mt-3 pt-3 hairline-t">
-              <div className="text-[0.6875rem] text-[#9C90A2] mb-2">Модели Dizio на объекте:</div>
+              <div className="text-[12px] text-[#9C90A2] mb-2">Модели Dizio на объекте:</div>
               <div className="flex flex-wrap gap-1.5">
                 {activeModels.map((prod) => (
                   <button
                     key={prod.id}
                     type="button"
                     onClick={() => onNavigate({ page: 'product', productId: prod.id })}
-                    className="rounded-full bg-white px-3 py-1.5 text-[0.6875rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition flex items-center gap-1.5"
+                    className="rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition flex items-center gap-1.5"
                   >
                     <img src={prod.image} alt="" className="w-4 h-4 object-contain" />
                     {prod.name}
@@ -482,7 +482,7 @@ export default function MapObjectsPage({
             <button
               type="button"
               onClick={() => onNavigate({ page: 'project', projectId: activeVenue.projectId })}
-              className="w-full rounded-full bg-[#6B3CF5] py-3.5 text-[0.8125rem] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center justify-center gap-2"
+              className="w-full rounded-full bg-[#6B3CF5] py-3.5 text-[14px] font-medium text-white hover:bg-[#5c2ee8] transition inline-flex items-center justify-center gap-2"
             >
               <span>Открыть полный кейс зала</span>
               <ArrowRight size={15} />
@@ -494,7 +494,7 @@ export default function MapObjectsPage({
                   context: `Расчёт комплектации и доставки в г. ${activeVenue.city}`,
                 })
               }
-              className="w-full rounded-full bg-white py-2.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center justify-center gap-1.5"
+              className="w-full rounded-full bg-white py-2.5 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EFEBF5] transition inline-flex items-center justify-center gap-1.5"
             >
               <Truck size={14} className="text-[#6B3CF5]" />
               <span>Рассчитать поставку в г. {activeVenue.city}</span>
@@ -506,14 +506,14 @@ export default function MapObjectsPage({
       {/* Regional Venues Directory Grid */}
       <section className="mt-10 px-[0.625rem]">
         <div className="px-4 pb-4 flex items-center justify-between">
-          <span className="text-[0.6875rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+          <span className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
             ОБЪЕКТЫ В ВЫБРАННОЙ ГЕОГРАФИИ ({filteredVenues.length})
           </span>
           {cityFilter !== 'Все города' && (
             <button
               type="button"
               onClick={() => setCityFilter('Все города')}
-              className="text-[0.75rem] font-medium text-[#6B3CF5] hover:underline"
+              className="text-[12px] font-medium text-[#6B3CF5] hover:underline"
             >
               Показать все 8 объектов по России
             </button>
@@ -542,7 +542,7 @@ export default function MapObjectsPage({
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between text-[0.6875rem]">
+                  <div className="flex items-center justify-between text-[12px]">
                     <span className={isSelected ? 'text-[#C7B6FF] font-medium' : 'text-[#6B3CF5] font-medium'}>
                       {v.city}
                     </span>
@@ -550,13 +550,13 @@ export default function MapObjectsPage({
                       {v.seats}
                     </span>
                   </div>
-                  <div className="mt-2 text-[1rem] font-medium leading-[1.3]">{v.venue}</div>
-                  <div className={`mt-1.5 text-[0.75rem] leading-[1.4] ${isSelected ? 'text-white/75' : 'text-[#69576F]'}`}>
+                  <div className="mt-2 text-[16px] font-medium leading-[1.3]">{v.venue}</div>
+                  <div className={`mt-1.5 text-[12px] leading-[1.4] ${isSelected ? 'text-white/75' : 'text-[#69576F]'}`}>
                     {v.logistics}
                   </div>
                 </div>
 
-                <div className={`mt-4 pt-3 flex items-center justify-between text-[0.75rem] ${isSelected ? 'border-t border-white/15' : 'hairline-t'}`}>
+                <div className={`mt-4 pt-3 flex items-center justify-between text-[12px] ${isSelected ? 'border-t border-white/15' : 'hairline-t'}`}>
                   <span className={isSelected ? 'text-white/70' : 'text-[#9C90A2]'}>{v.area}</span>
                   <button
                     type="button"

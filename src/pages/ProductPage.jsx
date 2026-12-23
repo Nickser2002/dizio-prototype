@@ -118,7 +118,7 @@ function LegacyProductPage({
   return (
     <div className="dizio-container max-w-[82rem] px-[0.625rem] pt-6 pb-8 animate-fade-up">
       {/* Хлебные крошки + Артикул (14px) */}
-      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[0.875rem] text-[#9C90A2]">
+      <div className="px-3 flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -152,7 +152,7 @@ function LegacyProductPage({
               <button
                 type="button"
                 onClick={() => setViewMode('photo')}
-                className={`h-[2rem] rounded-full px-4 text-[0.75rem] font-medium transition ${
+                className={`h-[2rem] rounded-full px-4 text-[12px] font-medium transition ${
                   viewMode === 'photo'
                     ? 'bg-[#3F2B46] text-white'
                     : 'bg-white/95 text-[#3F2B46] hover:bg-white'
@@ -163,7 +163,7 @@ function LegacyProductPage({
               <button
                 type="button"
                 onClick={() => setViewMode('blueprint')}
-                className={`h-[2rem] rounded-full px-4 text-[0.75rem] font-medium transition ${
+                className={`h-[2rem] rounded-full px-4 text-[12px] font-medium transition ${
                   viewMode === 'blueprint'
                     ? 'bg-[#3F2B46] text-white'
                     : 'bg-white/95 text-[#3F2B46] hover:bg-white'
@@ -243,10 +243,10 @@ function LegacyProductPage({
                     strokeDasharray="4 4"
                   />
                 </svg>
-                <div className="text-[1rem] font-medium text-[#3F2B46] tabular-nums">
+                <div className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
                   {product.dims} · посадка {product.seatHeight}
                 </div>
-                <div className="mt-1.5 text-[0.75rem] text-[#69576F]">
+                <div className="mt-1.5 text-[12px] text-[#69576F]">
                   Ортогональный чертёж в масштабе доступен в техпаспорте PDF
                 </div>
               </div>
@@ -283,7 +283,7 @@ function LegacyProductPage({
 
           {/* Файлы 3D и PDF */}
           <div className="mt-[0.875rem] h-auto sm:h-[3.875rem] rounded-[1.25rem] bg-[#F6F4F9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[0.875rem] text-[#69576F]">
+            <span className="text-[14px] text-[#69576F]">
               Файлы модели для проекта:
             </span>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -294,7 +294,7 @@ function LegacyProductPage({
                     onToast &&
                     onToast(`3D-модель «${product.name}» (3ds Max / OBJ) скачивается`)
                   }
-                  className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                  className="h-[2.375rem] rounded-full bg-white px-5 text-[14px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
                 >
                   ↓ Скачать 3D (max / obj)
                 </button>
@@ -304,7 +304,7 @@ function LegacyProductPage({
                 onClick={() =>
                   onToast && onToast(`Техпаспорт PDF для «${product.name}» открыт`)
                 }
-                className="h-[2.375rem] rounded-full bg-white px-5 text-[0.875rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[2.375rem] rounded-full bg-white px-5 text-[14px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Техпаспорт PDF
               </button>
@@ -314,16 +314,16 @@ function LegacyProductPage({
 
         {/* Правая колонка */}
         <div className="pt-2">
-          <h1 className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46]">
+          <h1 className="text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
             {product.name}
           </h1>
 
           {/* Цена 24px */}
           <div className="mt-[1.125rem] flex flex-wrap items-baseline gap-4">
-            <span className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums">
+            <span className="text-[26px] font-medium text-[#3F2B46] tabular-nums">
               {formatRub(unitPrice)}
             </span>
-            <span className="text-[0.875rem] text-[#69576F] tabular-nums">
+            <span className="text-[14px] text-[#69576F] tabular-nums">
               за 1 шт. с НДС{product.fabricLabel ? ` · ${product.fabricLabel}` : ''}
             </span>
           </div>
@@ -332,7 +332,7 @@ function LegacyProductPage({
 
           {/* Круглые свотчи цвета обивки (24×24 с кольцом #6B3CF5) */}
           <div className="mt-[1rem]">
-            <div className="text-[0.875rem] text-[#3F2B46]">
+            <div className="text-[14px] text-[#3F2B46]">
               Цвет обивки:{' '}
               <span className="font-medium">{activeSwatch.name}</span>
             </div>
@@ -366,7 +366,7 @@ function LegacyProductPage({
 
           {/* 3 наглядные карточки вариантов ткани */}
           <div className="mt-[1rem]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.875rem]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
               <span className="text-[#3F2B46]">Вариант ткани (влияет на цену)</span>
               <button
                 type="button"
@@ -405,13 +405,13 @@ function LegacyProductPage({
                       />
                     </div>
                     <div
-                      className={`mt-[0.625rem] px-[2px] text-[0.8125rem] truncate ${
+                      className={`mt-[0.625rem] px-[2px] text-[14px] truncate ${
                         isAct ? 'text-white/90' : 'text-[#3F2B46]'
                       }`}
                     >
                       {tier.shortLabel}
                     </div>
-                    <div className="mt-[0.5rem] px-[2px] text-[1rem] font-medium tabular-nums">
+                    <div className="mt-[0.5rem] px-[2px] text-[16px] font-medium tabular-nums">
                       {formatRub(tPrice)}
                     </div>
                   </button>
@@ -429,7 +429,7 @@ function LegacyProductPage({
                     key={preset}
                     type="button"
                     onClick={() => handleSelectPreset(preset)}
-                    className={`h-[2.25rem] rounded-full px-4 text-[0.8125rem] tabular-nums transition ${
+                    className={`h-[2.25rem] rounded-full px-4 text-[14px] tabular-nums transition ${
                       inCartQty === preset
                         ? 'bg-[#3F2B46] font-medium text-white'
                         : 'bg-white text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -441,11 +441,11 @@ function LegacyProductPage({
               </div>
 
               <div className="text-right">
-                <div className="text-[1.5rem] font-medium text-[#3F2B46] tabular-nums leading-tight">
+                <div className="text-[26px] font-medium text-[#3F2B46] tabular-nums leading-tight">
                   {formatRub(lineTotal)}
                 </div>
                 {inCartQty > 0 && (
-                  <div className="text-[0.8125rem] text-[#69576F] tabular-nums">
+                  <div className="text-[14px] text-[#69576F] tabular-nums">
                     за {inCartQty}&nbsp;шт.
                   </div>
                 )}
@@ -458,14 +458,14 @@ function LegacyProductPage({
                   type="button"
                   onClick={() => handleDelta(-1)}
                   aria-label="Убавить 1 шт."
-                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[1.125rem] leading-none"
+                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[16px] leading-none"
                 >
                   −
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'cart' })}
-                  className="px-3 text-[0.875rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+                  className="px-3 text-[14px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
                 >
                   В корзине: {inCartQty}&nbsp;шт.
                 </button>
@@ -473,7 +473,7 @@ function LegacyProductPage({
                   type="button"
                   onClick={() => handleDelta(1)}
                   aria-label="Добавить 1 шт."
-                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[1.125rem] leading-none"
+                  className="w-[2.625rem] h-[2.625rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[16px] leading-none"
                 >
                   +
                 </button>
@@ -482,7 +482,7 @@ function LegacyProductPage({
               <button
                 type="button"
                 onClick={handleAddOne}
-                className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+                className="mt-[1.125rem] h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
                 + Добавить в корзину
               </button>
@@ -490,7 +490,7 @@ function LegacyProductPage({
           </div>
 
           {/* 3 строки характеристик */}
-          <div className="mt-[1.125rem] text-[0.875rem]">
+          <div className="mt-[1.125rem] text-[14px]">
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Размеры и посадка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">

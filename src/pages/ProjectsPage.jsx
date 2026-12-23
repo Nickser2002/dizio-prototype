@@ -37,11 +37,11 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
     <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up">
       {/* Центральная шапка: 80px (5rem) от меню сверху и 80px (5rem) до переключателя табов снизу (Figma 1553:2327) */}
       <div className="text-center mx-auto px-4">
-        <h1 className="text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46]">
+        <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
           Реализованные проекты
         </h1>
 
-        <p className="mt-[1.25rem] text-[1rem] leading-[1.35] text-[#69576F] lg:whitespace-nowrap">
+        <p className="mt-[1.25rem] text-[16px] leading-[1.35] text-[#69576F] lg:whitespace-nowrap">
           Рестораны и семейные парки, укомплектованные мебелью производства Dizio.
         </p>
       </div>
@@ -55,7 +55,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
               key={t.id}
               type="button"
               onClick={() => setFilter(t.id)}
-              className={`relative py-1 text-[0.75rem] transition tabular-nums ${
+              className={`relative py-1 text-[14px] transition tabular-nums ${
                 isAct
                   ? 'font-medium text-[#3F2B46]'
                   : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -112,7 +112,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                       {/* Левая верхняя пилюля: только известные факты */}
                       {badgeParts.length > 0 && (
                         <div className="absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2 pr-16">
-                          <span className="h-[1.875rem] rounded-full bg-white/92 backdrop-blur-md px-3.5 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
+                          <span className="h-[1.875rem] rounded-full bg-white/92 backdrop-blur-md px-3.5 inline-flex items-center text-[12px] font-medium text-[#3F2B46] tabular-nums">
                             {badgeParts.join(' · ')}
                           </span>
                         </div>
@@ -126,7 +126,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                             backdropFilter: 'blur(14px)',
                             WebkitBackdropFilter: 'blur(14px)',
                           }}
-                          className="absolute right-4 top-4 z-10 h-[1.875rem] rounded-full px-3 inline-flex items-center text-[0.75rem] font-medium text-[#3F2B46] tabular-nums"
+                          className="absolute right-4 top-4 z-10 h-[1.875rem] rounded-full px-3 inline-flex items-center text-[12px] font-medium text-[#3F2B46] tabular-nums"
                         >
                           {photoCount}&nbsp;фото
                         </span>
@@ -136,19 +136,19 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                     {/* Подпись под фото (журнальная подача из Figma 1691:735..783) */}
                     <div className="mt-[1.25rem] px-[0.125rem]">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h2 className="text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46] group-hover:text-[#6B3CF5] transition-colors">
+                        <h2 className="text-[26px] font-medium leading-[1.28] text-[#3F2B46] group-hover:text-[#6B3CF5] transition-colors">
                           {proj.title}
                         </h2>
 
                         {proj.designer && (
-                          <span className="text-[0.75rem] text-[#9C90A2]">
+                          <span className="text-[12px] text-[#9C90A2]">
                             {proj.designer}
                           </span>
                         )}
                       </div>
 
                       {proj.shortSummary && (
-                        <p className="mt-[0.5rem] text-[1rem] leading-[1.42] text-[#69576F]">
+                        <p className="mt-[0.5rem] text-[16px] leading-[1.42] text-[#69576F]">
                           {proj.shortSummary}
                         </p>
                       )}
@@ -161,13 +161,13 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
               {pair.length === 1 && onOpenManager && (
                 <div className="h-[22rem] sm:h-[26.5rem] lg:h-[29.25rem] rounded-[1.5rem] bg-[#F6F4F9] p-8 flex flex-col justify-between">
                   <div>
-                    <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-3.5 text-[0.75rem] font-medium text-[#6B3CF5]">
+                    <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-3.5 text-[12px] font-medium text-[#6B3CF5]">
                       Комплектация под ключ
                     </span>
-                    <h3 className="mt-5 text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46]">
+                    <h3 className="mt-5 text-[26px] font-medium leading-[1.28] text-[#3F2B46]">
                       Укомплектуем ваш ресторан, кафе или отель
                     </h3>
-                    <p className="mt-3 text-[0.875rem] leading-[1.48] text-[#69576F]">
+                    <p className="mt-3 text-[14px] leading-[1.48] text-[#69576F]">
                       Пришлите план расстановки, визуализацию или референсы — подберём серийные модели и изготовим нестандарт под размеры зала.
                     </p>
                   </div>
@@ -181,7 +181,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                         withFile: true,
                       })
                     }
-                    className="h-[3rem] w-full rounded-full bg-[#3F2B46] text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5] transition flex items-center justify-center"
+                    className="h-[3rem] w-full rounded-full bg-[#3F2B46] text-[12px] font-medium text-white hover:bg-[#6B3CF5] transition flex items-center justify-center"
                   >
                     Рассчитать мой проект
                   </button>

@@ -78,19 +78,19 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
             <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/[0.04]" />
             <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/[0.04]" />
             <div className="absolute top-[64%] left-0 right-0 h-px bg-white/[0.05]" />
-            <span className="absolute left-7 top-40 text-white/30 text-xs">+</span>
-            <span className="absolute right-7 top-40 text-white/30 text-xs">+</span>
-            <span className="absolute left-7 bottom-24 text-white/30 text-xs">+</span>
-            <span className="absolute right-7 bottom-24 text-white/30 text-xs">+</span>
+            <span className="absolute left-7 top-40 text-white/30 text-[12px]">+</span>
+            <span className="absolute right-7 top-40 text-white/30 text-[12px]">+</span>
+            <span className="absolute left-7 bottom-24 text-white/30 text-[12px]">+</span>
+            <span className="absolute right-7 bottom-24 text-white/30 text-[12px]">+</span>
           </div>
 
           {/* Header row */}
           <div className="relative z-10 flex items-start justify-between px-8 pt-8">
             <div>
-              <h2 className="text-[1.75rem] font-medium leading-[1.2] tracking-[-0.01em] text-white">
+              <h2 className="text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-white">
                 3D-модели и примерка в вашем зале
               </h2>
-              <p className="mt-2 text-[0.8125rem] text-white/55">
+              <p className="mt-2 text-[14px] text-white/55">
                 Покрутите модель, заберите файл в проект или загрузите фото интерьера для примерки.
               </p>
             </div>
@@ -109,7 +109,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                     setTryOnBg(null);
                     setViewMode(m.id);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-[0.6875rem] font-medium transition ${
+                  className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition ${
                     viewMode === m.id && !tryOnBg
                       ? 'bg-white text-[#150A19]'
                       : 'bg-white/[0.06] text-white/75 hover:bg-white/[0.12]'
@@ -126,16 +126,16 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
             {/* Left vertical spec column */}
             <div className="absolute left-8 top-1/2 -translate-y-1/2 space-y-4 text-left z-20">
               <div>
-                <div className="text-[0.625rem] text-white/40 uppercase">Ш × Г × В</div>
-                <div className="text-[0.75rem] font-medium text-white/90 mt-0.5">{activeProduct.dims}</div>
+                <div className="text-[12px] text-white/40 uppercase">Ш × Г × В</div>
+                <div className="text-[12px] font-medium text-white/90 mt-0.5">{activeProduct.dims}</div>
               </div>
               <div>
-                <div className="text-[0.625rem] text-white/40 uppercase">Посадка</div>
-                <div className="text-[0.75rem] font-medium text-white/90 mt-0.5">{activeProduct.seatHeight}</div>
+                <div className="text-[12px] text-white/40 uppercase">Посадка</div>
+                <div className="text-[12px] font-medium text-white/90 mt-0.5">{activeProduct.seatHeight}</div>
               </div>
               <div>
-                <div className="text-[0.625rem] text-white/40 uppercase">Форматы</div>
-                <div className="text-[0.75rem] font-medium text-white/90 mt-0.5">max · obj · fbx · pdf</div>
+                <div className="text-[12px] text-white/40 uppercase">Форматы</div>
+                <div className="text-[12px] font-medium text-white/90 mt-0.5">max · obj · fbx · pdf</div>
               </div>
             </div>
 
@@ -143,7 +143,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
             {tryOnLoading ? (
               <div className="flex flex-col items-center gap-3">
                 <div className="w-10 h-10 rounded-full border-2 border-[#6B3CF5] border-t-transparent animate-spin" />
-                <div className="text-[0.8125rem] text-white/80">
+                <div className="text-[14px] text-white/80">
                   Вписываем {activeProduct.name} в свет и перспективу вашего зала...
                 </div>
               </div>
@@ -155,13 +155,13 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   alt={activeProduct.name}
                   className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[14.375rem] h-[14.375rem] object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] transition-all duration-300"
                 />
-                <div className="absolute top-4 left-4 rounded-full bg-[#150A19]/75 backdrop-blur px-3.5 py-1.5 text-[0.6875rem] text-white/90">
+                <div className="absolute top-4 left-4 rounded-full bg-[#150A19]/75 backdrop-blur px-3.5 py-1.5 text-[12px] text-white/90">
                   ИИ-примерка · {activeProduct.name}
                 </div>
                 <button
                   type="button"
                   onClick={() => setTryOnBg(null)}
-                  className="absolute top-4 right-4 rounded-full bg-white text-[#150A19] px-3.5 py-1.5 text-[0.6875rem] font-medium hover:bg-white/90"
+                  className="absolute top-4 right-4 rounded-full bg-white text-[#150A19] px-3.5 py-1.5 text-[12px] font-medium hover:bg-white/90"
                 >
                   Вернуться в 3D ✕
                 </button>
@@ -188,14 +188,14 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   <line x1="150" y1="282" x2="150" y2="294" stroke="#FFFFFF" strokeOpacity="0.6" />
                   <line x1="310" y1="282" x2="310" y2="294" stroke="#FFFFFF" strokeOpacity="0.6" />
                 </svg>
-                <div className="text-[0.6875rem] text-white/55 mt-1">
+                <div className="text-[12px] text-white/55 mt-1">
                   Ортогональная проекция 1:10 · {activeProduct.dims}
                 </div>
               </div>
             ) : (
               <div className="relative flex flex-col items-center cursor-grab active:cursor-grabbing">
                 {/* Giant watermark name behind model */}
-                <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9.375rem] font-medium tracking-[0.04em] text-white/[0.045] whitespace-nowrap">
+                <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[40px] font-medium tracking-[0.04em] text-white/[0.045] whitespace-nowrap">
                   {activeProduct.shortName}
                 </div>
 
@@ -239,7 +239,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                     }}
                   />
                 </div>
-                <div className="mt-2 flex items-center gap-3 text-[0.6875rem] text-white/45">
+                <div className="mt-2 flex items-center gap-3 text-[12px] text-white/45">
                   <span>{angle}° · потяните для вращения на 360°</span>
                   <input
                     type="range"
@@ -258,11 +258,11 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
           {/* Bottom Stage Action Dock */}
           <div className="relative z-10 flex items-center justify-between px-8 py-6 border-t border-white/[0.08]">
             <div>
-              <div className="text-[0.875rem] font-medium text-white">
+              <div className="text-[14px] font-medium text-white">
                 0{PRODUCTS.findIndex((p) => p.id === activeProduct.id) + 1} &nbsp; {activeProduct.name} ·{' '}
                 {formatPrice(activeProduct.prices[1])}
               </div>
-              <div className="text-[0.6875rem] text-white/45 mt-0.5">
+              <div className="text-[12px] text-white/45 mt-0.5">
                 1:1 масштаб · чистая развёртка под любую ткань
               </div>
             </div>
@@ -271,21 +271,21 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
               <button
                 type="button"
                 onClick={() => onToast(`Архив 3ds Max / OBJ для «${activeProduct.name}» готов к скачиванию`)}
-                className="rounded-full bg-[#6B3CF5] px-5 py-2.5 text-[0.75rem] font-medium text-white hover:bg-[#5c2ee8] transition"
+                className="rounded-full bg-[#6B3CF5] px-5 py-2.5 text-[12px] font-medium text-white hover:bg-[#5c2ee8] transition"
               >
                 Скачать 3D-модель
               </button>
               <button
                 type="button"
                 onClick={() => onToast(`Техпаспорт PDF для «${activeProduct.name}» (${activeProduct.dims}) открыт`)}
-                className="rounded-full bg-white/[0.08] px-5 py-2.5 text-[0.75rem] font-medium text-white/90 hover:bg-white/[0.14] transition"
+                className="rounded-full bg-white/[0.08] px-5 py-2.5 text-[12px] font-medium text-white/90 hover:bg-white/[0.14] transition"
               >
                 Техпаспорт PDF
               </button>
               <button
                 type="button"
                 onClick={() => onOpenProduct(activeProduct.id)}
-                className="text-[0.75rem] text-white/75 underline underline-offset-4 hover:text-white ml-1"
+                className="text-[12px] text-white/75 underline underline-offset-4 hover:text-white ml-1"
               >
                 Карточка →
               </button>
@@ -298,12 +298,12 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
           {/* Mini Catalog Card */}
           <div className="flex-1 rounded-[1.5rem] bg-[#F6F4F9] p-5 flex flex-col overflow-hidden">
             <div className="flex items-center justify-between">
-              <span className="text-[0.875rem] font-medium text-[#3F2B46]">Каталог 3D</span>
-              <span className="text-[0.6875rem] text-[#9C90A2]">01 / 73</span>
+              <span className="text-[14px] font-medium text-[#3F2B46]">Каталог 3D</span>
+              <span className="text-[12px] text-[#9C90A2]">01 / 73</span>
             </div>
 
             {/* Category filter tabs */}
-            <div className="mt-3 flex items-center gap-4 text-[0.75rem]">
+            <div className="mt-3 flex items-center gap-4 text-[12px]">
               {cats.map((c) => (
                 <button
                   key={c}
@@ -338,14 +338,14 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center gap-1.5 text-[0.6875rem]">
+                      <div className="flex items-center gap-1.5 text-[12px]">
                         {isAct && <span className="w-1.5 h-1.5 rounded-full bg-[#6B3CF5]" />}
                         <span className={isAct ? 'text-[#6B3CF5] font-medium' : 'text-[#9C90A2]'}>
                           0{idx + 1}
                         </span>
                       </div>
-                      <div className="text-[0.875rem] font-medium text-[#3F2B46] mt-0.5">{item.name}</div>
-                      <div className="text-[0.6875rem] text-[#9C90A2] mt-0.5">
+                      <div className="text-[14px] font-medium text-[#3F2B46] mt-0.5">{item.name}</div>
+                      <div className="text-[12px] text-[#9C90A2] mt-0.5">
                         {item.dims.replace(' мм', '')} · {formatPrice(item.prices[1])}
                       </div>
                     </div>
@@ -363,8 +363,8 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
           {/* Dusk AI Interior Try-On Card (R 24) */}
           <div className="h-[13.25rem] rounded-[1.5rem] bg-[#3F2B46] p-6 text-white flex flex-col justify-between">
             <div>
-              <div className="text-[1rem] font-medium text-white">Примерить в своём зале</div>
-              <p className="mt-1.5 text-[0.75rem] leading-[1.4] text-[#D3CED6]/85">
+              <div className="text-[16px] font-medium text-white">Примерить в своём зале</div>
+              <p className="mt-1.5 text-[12px] leading-[1.4] text-[#D3CED6]/85">
                 Загрузите фото вашего ресторана или отеля — нейросеть аккуратно поставит {activeProduct.name} в ваш свет и перспективу за 15 секунд.
               </p>
             </div>
@@ -381,7 +381,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                 <button
                   type="button"
                   onClick={() => setTryOnOpen(true)}
-                  className="w-full rounded-[0.875rem] border border-dashed border-[#A68BFF]/55 bg-[#6B3CF5]/20 py-2.5 text-[0.75rem] font-medium text-white hover:bg-[#6B3CF5]/35 transition"
+                  className="w-full rounded-[0.875rem] border border-dashed border-[#A68BFF]/55 bg-[#6B3CF5]/20 py-2.5 text-[12px] font-medium text-white hover:bg-[#6B3CF5]/35 transition"
                 >
                   ↑ Загрузить фото интерьера
                 </button>
@@ -390,7 +390,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex-1 rounded-full bg-[#6B3CF5] py-2 text-[0.6875rem] font-medium text-white hover:bg-[#5c2ee8]"
+                    className="flex-1 rounded-full bg-[#6B3CF5] py-2 text-[12px] font-medium text-white hover:bg-[#5c2ee8]"
                   >
                     Свой файл
                   </button>
@@ -399,14 +399,14 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                       key={d.id}
                       type="button"
                       onClick={() => runDemoTryOn(d.img)}
-                      className="rounded-full bg-white/15 px-3 py-2 text-[0.6875rem] text-white hover:bg-white/25"
+                      className="rounded-full bg-white/15 px-3 py-2 text-[12px] text-white hover:bg-white/25"
                     >
                       {d.label.split(' ')[0]}
                     </button>
                   ))}
                 </div>
               )}
-              <div className="mt-2 text-[0.625rem] text-[#D3CED6]/60 text-center">
+              <div className="mt-2 text-[12px] text-[#D3CED6]/60 text-center">
                 Для оценки образа · точный масштаб проверим по плану
               </div>
             </div>

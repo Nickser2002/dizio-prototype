@@ -82,10 +82,10 @@ export default function CatalogPage({
     <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-10 animate-fade-up">
       {/* Центральная шапка каталога: 80px (5rem) от меню сверху и 80px (5rem) до панели фильтров снизу (Figma 1553:1721) */}
       <div className="text-center mx-auto px-4">
-        <h1 className="text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46]">
+        <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
           Каталог мебели
         </h1>
-        <p className="mt-[1.25rem] text-[1rem] leading-[1.35] text-[#69576F] lg:whitespace-nowrap">
+        <p className="mt-[1.25rem] text-[16px] leading-[1.35] text-[#69576F] lg:whitespace-nowrap">
           Наведите на фото, чтобы посмотреть все 5 ракурсов, или выберите оттенок на карточке.
         </p>
       </div>
@@ -100,7 +100,7 @@ export default function CatalogPage({
               setSeatDropdownOpen((v) => !v);
               setSortDropdownOpen(false);
             }}
-            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
               seatDropdownOpen
                 ? 'bg-[#3F2B46] text-white'
                 : seatFilter !== 'all'
@@ -130,7 +130,7 @@ export default function CatalogPage({
                     }
                     setSeatDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.8125rem] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
                     seatFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -157,7 +157,7 @@ export default function CatalogPage({
                     setSeatFilter('all');
                   }
                 }}
-                className={`relative py-1 text-[0.75rem] transition tabular-nums ${
+                className={`relative py-1 text-[14px] transition tabular-nums ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -180,7 +180,7 @@ export default function CatalogPage({
               setSortDropdownOpen((v) => !v);
               setSeatDropdownOpen(false);
             }}
-            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[0.8125rem] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
               sortDropdownOpen
                 ? 'bg-[#3F2B46] text-white'
                 : sortMode !== 'popular'
@@ -207,7 +207,7 @@ export default function CatalogPage({
                     setSortMode(opt.id);
                     setSortDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[0.8125rem] transition ${
+                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
                     sortMode === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -225,10 +225,10 @@ export default function CatalogPage({
       <div className="mt-[2.125rem]">
         {filtered.length === 0 ? (
           <div className="rounded-[1.5rem] bg-[#F6F4F9] p-12 text-center">
-            <div className="text-[1.5rem] font-medium text-[#3F2B46]">
+            <div className="text-[26px] font-medium text-[#3F2B46]">
               По выбранному фильтру позиций не найдено
             </div>
-            <p className="mt-2 text-[1rem] text-[#69576F]">
+            <p className="mt-2 text-[16px] text-[#69576F]">
               Сбросьте параметры фильтрации, чтобы увидеть весь раздел.
             </p>
             <button
@@ -237,7 +237,7 @@ export default function CatalogPage({
                 setSeatFilter('all');
                 setSortMode('popular');
               }}
-              className="mt-6 w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[0.875rem] font-medium text-white"
+              className="mt-6 w-[16rem] h-[3.25rem] rounded-full bg-[#3F2B46] text-[14px] font-medium text-white"
             >
               Сбросить фильтры
             </button>
@@ -265,10 +265,10 @@ export default function CatalogPage({
       <div className="mt-[3.75rem]">
         <div className="rounded-[1.5rem] bg-[#3F2B46] px-8 sm:px-12 py-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-[38rem]">
-            <h3 className="text-[1.75rem] sm:text-[2.25rem] font-medium leading-[1.2]">
+            <h3 className="text-[40px] font-medium leading-[1.2]">
               Не нашли нужный размер или форму?
             </h3>
-            <p className="mt-[0.75rem] text-[1rem] leading-[1.4] text-[#D3CED6]">
+            <p className="mt-[0.75rem] text-[16px] leading-[1.4] text-[#D3CED6]">
               Изготовим диваны, кресла и столы по вашей идее.
             </p>
           </div>
@@ -282,7 +282,7 @@ export default function CatalogPage({
                 withFile: true,
               })
             }
-            className="h-[3.25rem] px-8 rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 inline-flex items-center justify-center"
+            className="h-[3.25rem] px-8 rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 inline-flex items-center justify-center"
           >
             Прислать фото или проект
           </button>

@@ -41,7 +41,7 @@ export function PreloaderOverlay({ onDone }) {
           />
         </div>
       </div>
-      <div className="text-[0.75rem] text-[#9C90A2]">
+      <div className="text-[12px] text-[#9C90A2]">
         Мебель, которая держит слово
       </div>
     </div>
@@ -89,7 +89,7 @@ export function MenuOverlay({
               onClose();
               if (onOpenFavorites) onOpenFavorites();
             }}
-            className="h-[2.375rem] rounded-full bg-[#F6F4F9] px-4 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
+            className="h-[2.375rem] rounded-full bg-[#F6F4F9] px-4 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
           >
             <Solar.Heart className="w-4 h-4" />
             <span>Избранное ({favoritesCount})</span>
@@ -101,7 +101,7 @@ export function MenuOverlay({
               onNavigate({ page: 'cart' });
               onClose();
             }}
-            className="h-[2.375rem] rounded-full bg-[#6B3CF5] px-4 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center gap-2 tabular-nums"
+            className="h-[2.375rem] rounded-full bg-[#6B3CF5] px-4 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center gap-2 tabular-nums"
           >
             <Solar.Cart className="w-4 h-4" />
             <span>Корзина ({cartCount})</span>
@@ -121,7 +121,7 @@ export function MenuOverlay({
       <div className="dizio-container flex-1 grid grid-cols-1 lg:grid-cols-[1fr_28.75rem]">
         <div className="px-6 lg:px-10 py-10 flex flex-col justify-between border-r border-[#3F2B46]/[0.09]">
           <div>
-            <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
               РАЗДЕЛЫ САЙТА
             </div>
             <nav className="mt-6 space-y-3">
@@ -136,14 +136,14 @@ export function MenuOverlay({
                   className="group w-full flex items-baseline justify-between py-2 text-left hover:translate-x-1 transition-transform"
                 >
                   <div className="flex items-baseline gap-5">
-                    <span className="text-[0.75rem] font-medium text-[#9C90A2] tabular-nums">
+                    <span className="text-[12px] font-medium text-[#9C90A2] tabular-nums">
                       {item.num}
                     </span>
-                    <span className="text-[1.5rem] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
+                    <span className="text-[26px] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
                       {item.label}
                     </span>
                   </div>
-                  <span className="text-[0.75rem] text-[#9C90A2] group-hover:text-[#3F2B46] transition">
+                  <span className="text-[12px] text-[#9C90A2] group-hover:text-[#3F2B46] transition">
                     {item.note}
                   </span>
                 </button>
@@ -151,7 +151,7 @@ export function MenuOverlay({
             </nav>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#3F2B46]/[0.09] flex flex-wrap items-center justify-between gap-4 text-[0.75rem] text-[#69576F]">
+          <div className="mt-10 pt-6 border-t border-[#3F2B46]/[0.09] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#69576F]">
             <span>Мебель, которая держит слово</span>
             <div className="flex items-center gap-5">
               {SOCIAL_LINKS.map((soc) => (
@@ -171,7 +171,7 @@ export function MenuOverlay({
 
         <div className="px-6 lg:px-10 py-10 flex flex-col justify-between">
           <div>
-            <div className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9C90A2]">
+            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
               КАТАЛОГ · 5 КАТЕГОРИЙ
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -185,10 +185,10 @@ export function MenuOverlay({
                   }}
                   className="rounded-[1.125rem] bg-[#F6F4F9] px-4 py-3.5 text-left hover:bg-[#EDE7F5] transition"
                 >
-                  <div className="text-[1rem] font-medium text-[#3F2B46]">
+                  <div className="text-[16px] font-medium text-[#3F2B46]">
                     {cat.flatLabel || cat.label}
                   </div>
-                  <div className="mt-1 text-[0.75rem] text-[#69576F]">
+                  <div className="mt-1 text-[12px] text-[#69576F]">
                     {cat.count} · {cat.priceFrom}
                   </div>
                 </button>
@@ -196,10 +196,10 @@ export function MenuOverlay({
             </div>
 
             <div className="mt-7 rounded-[1.5rem] bg-[#3F2B46] p-7 text-white">
-              <div className="text-[1.5rem] font-medium leading-[1.25]">
+              <div className="text-[26px] font-medium leading-[1.25]">
                 Нужна помощь с подбором?
               </div>
-              <p className="mt-2 text-[0.75rem] text-[#D3CED6] leading-[1.45]">
+              <p className="mt-2 text-[12px] text-[#D3CED6] leading-[1.45]">
                 Менеджер {MANAGER_PROFILE.name} подскажет по наличию, пришлёт образцы тканей и посчитает заказ.
               </p>
 
@@ -210,7 +210,7 @@ export function MenuOverlay({
                     onClose();
                     onOpenManager({ title: 'Связаться с менеджером' });
                   }}
-                  className="h-[2.625rem] rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+                  className="h-[2.625rem] rounded-full bg-[#6B3CF5] px-5 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
                 >
                   Оставить телефон
                 </button>
@@ -218,7 +218,7 @@ export function MenuOverlay({
                   href={MANAGER_PROFILE.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="h-[2.625rem] rounded-full bg-white/14 px-4 inline-flex items-center text-[0.75rem] font-medium text-white hover:bg-white/22 transition"
+                  className="h-[2.625rem] rounded-full bg-white/14 px-4 inline-flex items-center text-[12px] font-medium text-white hover:bg-white/22 transition"
                 >
                   Telegram ↗
                 </a>
@@ -285,12 +285,12 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Поиск по моделям, артикулам и проектам..."
-            className="w-full bg-transparent text-[1rem] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
+            className="w-full bg-transparent text-[16px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="text-[0.75rem] text-[#9C90A2] hover:text-[#3F2B46]"
+            className="text-[12px] text-[#9C90A2] hover:text-[#3F2B46]"
           >
             Закрыть
           </button>
@@ -298,7 +298,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
 
         <div className="mt-5 max-h-[26.25rem] overflow-y-auto space-y-5 pr-1">
           <div>
-            <div className="text-[0.75rem] text-[#9C90A2] mb-2.5">
+            <div className="text-[12px] text-[#9C90A2] mb-2.5">
               Модели каталога ({matchedProducts.length})
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -323,10 +323,10 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[1rem] font-medium text-[#3F2B46] truncate">
+                      <div className="text-[16px] font-medium text-[#3F2B46] truncate">
                         {p.name}
                       </div>
-                      <div className="text-[0.75rem] text-[#9C90A2] tabular-nums">
+                      <div className="text-[12px] text-[#9C90A2] tabular-nums">
                         от {formatRub(p.prices[1])}
                       </div>
                     </div>
@@ -341,7 +341,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                         qty: 1,
                       })
                     }
-                    className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[1rem] shrink-0"
+                    className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[16px] shrink-0"
                     title="В корзину"
                   >
                     +
@@ -353,7 +353,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
 
           {matchedProjects.length > 0 && (
             <div>
-              <div className="text-[0.75rem] text-[#9C90A2] mb-2.5">
+              <div className="text-[12px] text-[#9C90A2] mb-2.5">
                 Реализованные проекты
               </div>
               <div className="space-y-2">
@@ -368,14 +368,14 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                     className="w-full rounded-[1rem] bg-white p-3 flex items-center justify-between gap-3 text-left hover:bg-[#F6F4F9] transition"
                   >
                     <div>
-                      <div className="text-[1rem] font-medium text-[#3F2B46]">
+                      <div className="text-[16px] font-medium text-[#3F2B46]">
                         {pr.title}
                       </div>
-                      <div className="text-[0.75rem] text-[#69576F]">
+                      <div className="text-[12px] text-[#69576F]">
                         {[pr.city, pr.badge, pr.designer].filter(Boolean).join(' · ')}
                       </div>
                     </div>
-                    <span className="text-[0.75rem] text-[#6B3CF5]">Открыть →</span>
+                    <span className="text-[12px] text-[#6B3CF5]">Открыть →</span>
                   </button>
                 ))}
               </div>
@@ -423,9 +423,9 @@ export function FavoritesDrawer({
       >
         <div className="flex-1 overflow-y-auto">
           <div className="flex items-center justify-between pb-4 border-b border-[#F0EDF1]">
-            <div className="text-[1.5rem] font-medium text-[#3F2B46]">
+            <div className="text-[26px] font-medium text-[#3F2B46]">
               Избранное{' '}
-              <span className="text-[1rem] text-[#9C90A2] tabular-nums">
+              <span className="text-[16px] text-[#9C90A2] tabular-nums">
                 {favItems.length}
               </span>
             </div>
@@ -450,10 +450,10 @@ export function FavoritesDrawer({
 
           {favItems.length === 0 ? (
             <div className="py-16 text-center">
-              <div className="text-[1rem] font-medium text-[#3F2B46]">
+              <div className="text-[16px] font-medium text-[#3F2B46]">
                 Пока нет сохранённых моделей
               </div>
-              <p className="mt-2 text-[0.75rem] text-[#69576F]">
+              <p className="mt-2 text-[12px] text-[#69576F]">
                 Нажмите на сердечко на любой карточке в каталоге, чтобы отложить модель.
               </p>
             </div>
@@ -499,10 +499,10 @@ export function FavoritesDrawer({
                         />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[0.9375rem] font-medium text-[#3F2B46] truncate">
+                        <div className="text-[14px] font-medium text-[#3F2B46] truncate">
                           {p.name}
                         </div>
-                        <div className="mt-0.5 text-[0.75rem] text-[#69576F] tabular-nums">
+                        <div className="mt-0.5 text-[12px] text-[#69576F] tabular-nums">
                           {p.exactCardPrice ? '' : 'от '}
                           {formatRub(displayPrice)}
                         </div>
@@ -524,7 +524,7 @@ export function FavoritesDrawer({
                                 : null
                             }
                             aria-label="Убавить 1 шт."
-                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition-colors duration-200 flex items-center justify-center text-[0.875rem] leading-none"
+                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition-colors duration-200 flex items-center justify-center text-[14px] leading-none"
                           >
                             −
                           </button>
@@ -535,7 +535,7 @@ export function FavoritesDrawer({
                               onNavigate({ page: 'cart' });
                             }}
                             title="Перейти в корзину"
-                            className="px-1.5 text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums transition-colors duration-200 whitespace-nowrap"
+                            className="px-1.5 text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums transition-colors duration-200 whitespace-nowrap"
                           >
                             {inCartQty}&nbsp;шт.
                           </button>
@@ -557,7 +557,7 @@ export function FavoritesDrawer({
                                   })
                             }
                             aria-label="Добавить 1 шт."
-                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition-colors duration-200 flex items-center justify-center text-[0.875rem] leading-none"
+                            className="w-[1.75rem] h-[1.75rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition-colors duration-200 flex items-center justify-center text-[14px] leading-none"
                           >
                             +
                           </button>
@@ -574,7 +574,7 @@ export function FavoritesDrawer({
                               qty: 1,
                             })
                           }
-                          className="h-[2.125rem] rounded-full bg-[#F6F4F9] px-3.5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200 whitespace-nowrap"
+                          className="h-[2.125rem] rounded-full bg-[#F6F4F9] px-3.5 text-[14px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200 whitespace-nowrap"
                         >
                           + В корзину
                         </button>
@@ -620,7 +620,7 @@ export function FavoritesDrawer({
                 onClose();
                 onNavigate({ page: 'cart' });
               }}
-              className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+              className="h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition"
             >
               Добавить всё в корзину ({favItems.length})
             </button>

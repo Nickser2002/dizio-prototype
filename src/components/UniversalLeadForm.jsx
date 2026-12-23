@@ -74,7 +74,7 @@ export default function UniversalLeadForm({
   const isCart = variant === 'cart';
   const pillBg = isModal ? 'bg-[#F6F4F9]' : 'bg-white';
   const pillHeight = isCart ? 'h-[3.375rem]' : 'h-[4.0625rem]'; // 54px в узкой корзине, 65px в модалке и блоке
-  const pillText = isCart ? 'text-[0.875rem]' : 'text-[1rem]';
+  const pillText = isCart ? 'text-[14px]' : 'text-[16px]';
   const selectedOption =
     CHANNEL_OPTIONS.find((opt) => opt.value === channel) || CHANNEL_OPTIONS[0];
 
@@ -125,13 +125,13 @@ export default function UniversalLeadForm({
     return (
       <div className={outerClass}>
         <div className="py-10 flex flex-col items-start gap-4">
-          <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-3.5 text-[0.75rem] font-medium text-[#6B3CF5]">
+          <span className="inline-flex h-[1.875rem] items-center rounded-full bg-white px-3.5 text-[12px] font-medium text-[#6B3CF5]">
             Заявка принята
           </span>
-          <h3 className="text-[1.75rem] font-medium leading-[1.2] tracking-[-0.02em] text-[#3F2B46]">
+          <h3 className="text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#3F2B46]">
             Свяжемся с вами в течение 15 минут
           </h3>
-          <p className="text-[0.8125rem] leading-[1.5] text-[#69576F]">
+          <p className="text-[14px] leading-[1.5] text-[#69576F]">
             {name ? `${name}, менеджер ` : 'Менеджер '}
             {MANAGER_PROFILE.name}{' '}
             {channel === 'telegram' ? 'напишет в Telegram' : 'перезвонит'} по номеру{' '}
@@ -147,7 +147,7 @@ export default function UniversalLeadForm({
               setName('');
               setPhoneFormatted('');
             }}
-            className="mt-2 h-[3rem] rounded-full bg-white px-5 text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200"
+            className="mt-2 h-[3rem] rounded-full bg-white px-5 text-[14px] font-medium text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition-colors duration-200"
           >
             Отправить ещё одну заявку
           </button>
@@ -183,20 +183,20 @@ export default function UniversalLeadForm({
 
       {/* Заголовок и подзаголовок */}
       {isCart ? (
-        <div className="text-[0.875rem] font-medium leading-[1.3] text-[#3F2B46]">
+        <div className="text-[14px] font-medium leading-[1.3] text-[#3F2B46]">
           {compactTitle}
         </div>
       ) : (
         <div className="flex flex-col gap-[1.25rem]">
           <h3
-            className={`text-[2rem] sm:text-[2.25rem] font-medium leading-[1.2] tracking-[-0.02em] text-[#3F2B46] ${
+            className={`text-[40px] font-medium leading-[1.2] tracking-[-0.02em] text-[#3F2B46] ${
               isModal ? 'pr-12' : ''
             }`}
           >
             Связаться
             <br />с менеджером
           </h3>
-          <p className="text-[0.75rem] font-normal leading-[1.125rem] text-[#69576F]">
+          <p className="text-[12px] font-normal leading-[1.125rem] text-[#69576F]">
             Ответим в Telegram или перезвоним
             <br />в течение 15 минут в рабочее время
           </p>
@@ -287,7 +287,7 @@ export default function UniversalLeadForm({
                       setChannel(opt.value);
                       setDropdownOpen(false);
                     }}
-                    className={`w-full rounded-[0.875rem] px-3.5 py-2.5 text-left text-[0.9375rem] flex items-center justify-between transition-colors duration-150 ${
+                    className={`w-full rounded-[0.875rem] px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between transition-colors duration-150 ${
                       active
                         ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                         : 'text-[#69576F] hover:bg-[#FAF9FC] hover:text-[#3F2B46]'
@@ -329,7 +329,7 @@ export default function UniversalLeadForm({
             />
           )}
         </button>
-        <div className="text-[0.75rem] font-normal leading-[1.0625rem] text-[#69576F]">
+        <div className="text-[12px] font-normal leading-[1.0625rem] text-[#69576F]">
           <span
             onClick={() => setAgreed((v) => !v)}
             className="cursor-pointer select-none"
@@ -357,12 +357,12 @@ export default function UniversalLeadForm({
         <button
           type="submit"
           disabled={!agreed}
-          className="h-[3.375rem] w-full rounded-full bg-[#6B3CF5] px-5 text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center"
+          className="h-[3.375rem] w-full rounded-full bg-[#6B3CF5] px-5 text-[14px] font-medium text-white hover:bg-[#5b2ee6] disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center"
         >
           {submitLabel}
         </button>
 
-        <p className="text-[0.75rem] font-normal leading-[1.0625rem] text-[#9C90A2] text-left">
+        <p className="text-[12px] font-normal leading-[1.0625rem] text-[#9C90A2] text-left">
           Как мы обрабатываем данные — в{' '}
           <a
             href="#privacy-policy"

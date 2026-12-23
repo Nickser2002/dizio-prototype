@@ -97,7 +97,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
         <div className="relative z-10 px-6 lg:px-[2.5rem] h-auto py-8 lg:py-0 lg:h-[9.4375rem] flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#2A232D] lg:border-b-0">
           <a
             href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-            className="text-[1.25rem] sm:text-[1.5rem] font-medium leading-none text-white hover:text-[#A888FF] transition tabular-nums"
+            className="text-[26px] font-medium leading-none text-white hover:text-[#A888FF] transition tabular-nums"
           >
             {MANAGER_PROFILE.phone}
           </a>
@@ -119,7 +119,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
 
           <a
             href={`mailto:${MANAGER_PROFILE.email}`}
-            className="text-[1.25rem] sm:text-[1.5rem] font-medium leading-none text-white hover:text-[#A888FF] transition"
+            className="text-[26px] font-medium leading-none text-white hover:text-[#A888FF] transition"
           >
             {MANAGER_PROFILE.email}
           </a>
@@ -130,8 +130,8 @@ export default function Footer({ onNavigate, onOpenManager }) {
           {/* Левое крыло: Каталог + Дизайнерам и B2B */}
           <div className="px-6 py-8 lg:pl-[2.5rem] lg:pr-6 lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col justify-between gap-10">
             <div>
-              <div className="text-[1rem] font-medium text-white">Каталог</div>
-              <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[0.75rem] text-[#A397AA]">
+              <div className="text-[16px] font-medium text-white">Каталог</div>
+              <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[12px] text-[#A397AA]">
                 {[
                   ['Кресла и полукресла', { page: 'catalog', category: 'Кресла' }],
                   ['Стулья и барные', { page: 'catalog', category: 'Стулья' }],
@@ -155,10 +155,10 @@ export default function Footer({ onNavigate, onOpenManager }) {
             </div>
 
             <div>
-              <div className="text-[1rem] font-medium text-white">
+              <div className="text-[16px] font-medium text-white">
                 Дизайнерам и B2B
               </div>
-              <ul className="mt-[1.875rem] space-y-[0.875rem] text-[0.75rem] text-[#A397AA]">
+              <ul className="mt-[1.875rem] space-y-[0.875rem] text-[12px] text-[#A397AA]">
                 {[
                   ['3D-модели мебели (max / obj)', () => onNavigate({ page: 'catalog', category: 'Все' })],
                   ['Техпаспорта и чертежи (PDF)', () => onNavigate({ page: 'catalog', category: 'Все' })],
@@ -311,10 +311,10 @@ export default function Footer({ onNavigate, onOpenManager }) {
             {/* Правые колонки ссылок (выровнены по правому краю) */}
             <div className="flex flex-col justify-between items-end text-right gap-10 h-full ml-auto">
               <div>
-                <div className="text-[1rem] font-medium text-white">
+                <div className="text-[16px] font-medium text-white">
                   Навигация
                 </div>
-                <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[0.75rem] text-[#A397AA]">
+                <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[12px] text-[#A397AA]">
                   {[
                     ['О компании и производстве', { page: 'home', hash: 'section-faq' }],
                     ['Реализованные проекты', { page: 'projects' }],
@@ -338,10 +338,10 @@ export default function Footer({ onNavigate, onOpenManager }) {
               </div>
 
               <div>
-                <div className="text-[1rem] font-medium text-white">
+                <div className="text-[16px] font-medium text-white">
                   Документы и условия
                 </div>
-                <ul className="mt-[1.875rem] space-y-[0.875rem] text-[0.75rem] text-[#A397AA]">
+                <ul className="mt-[1.875rem] space-y-[0.875rem] text-[12px] text-[#A397AA]">
                   {[
                     'Способы оплаты (с НДС / без НДС)',
                     'Договор поставки и ЭДО',
@@ -374,13 +374,13 @@ export default function Footer({ onNavigate, onOpenManager }) {
         {/* 3. НИЖНИЙ ЯРУС (152px): Копирайт · Юр. ссылки · Режим работы, Яндекс Карты и 2ГИС */}
         <div className="relative z-10 px-6 py-8 lg:px-0 lg:py-0 lg:h-[9.5rem] grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-center gap-6 lg:gap-0 border-t border-[#2A232D] lg:border-t-0">
           {/* Левый нижний блок */}
-          <div className="lg:pl-[2.5rem] lg:pr-4 text-[0.75rem] leading-[1.125rem] text-[#6F6278]">
+          <div className="lg:pl-[2.5rem] lg:pr-4 text-[12px] leading-[1.125rem] text-[#6F6278]">
             <div>Dizio — производство контрактной мебели HoReCa</div>
             <div>Все права защищены · Россия и СНГ</div>
           </div>
 
           {/* Центральный блок юридических ссылок */}
-          <div className="flex flex-col items-start lg:items-center gap-[0.875rem] text-[0.75rem]">
+          <div className="flex flex-col items-start lg:items-center gap-[0.875rem] text-[12px]">
             <div className="flex flex-wrap items-center gap-5 text-[#A397AA]">
               <a
                 href="#privacy"
@@ -429,7 +429,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </div>
 
           {/* Правый нижний блок: Режим работы + Яндекс Карты / 2ГИС / © 2026 Dizio */}
-          <div className="lg:pl-[2.5rem] lg:pr-[2.5rem] flex items-end justify-between gap-4 text-[0.75rem]">
+          <div className="lg:pl-[2.5rem] lg:pr-[2.5rem] flex items-end justify-between gap-4 text-[12px]">
             <div className="leading-[1.125rem] text-[#6F6278] max-w-[12.75rem]">
               <div>Производство мебели для ресторанов, кафе и отелей</div>
               <div>Пн–Пт 9:00–19:00 · Доставка</div>

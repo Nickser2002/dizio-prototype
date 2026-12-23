@@ -367,7 +367,7 @@ export default function App() {
             }}
             className="pointer-events-auto flex-1 min-w-0 h-[4.5rem] rounded-b-[1.5rem] shadow-[0_4px_14px_rgba(63,43,70,0.022)] px-6 flex items-center justify-center"
           >
-            <nav className="flex items-center gap-[1.875rem] text-[0.75rem] xl:text-[0.8125rem] whitespace-nowrap">
+            <nav className="flex items-center gap-[1.875rem] text-[14px] whitespace-nowrap">
               {headerNav.map((item) => {
                 const isActive = item.match.includes(route.page);
                 return (
@@ -419,7 +419,7 @@ export default function App() {
             <div className="flex items-center gap-2.5 whitespace-nowrap">
               <a
                 href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                className="hidden xl:inline-block mr-5 text-[0.75rem] xl:text-[0.8125rem] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/35 hover:text-[#6B3CF5] transition tabular-nums"
+                className="hidden xl:inline-block mr-5 text-[14px] text-[#3F2B46] underline underline-offset-4 decoration-[#3F2B46]/35 hover:text-[#6B3CF5] transition tabular-nums"
               >
                 {MANAGER_PROFILE.phone}
               </a>
@@ -443,7 +443,7 @@ export default function App() {
               >
                 <Solar.Heart className="w-4 h-4" />
                 {favorites.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[1rem] h-[1rem] rounded-full bg-[#3F2B46] px-1 text-[0.625rem] font-medium text-white flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[1.25rem] h-[1.25rem] rounded-full bg-[#3F2B46] px-1 text-[12px] font-medium text-white flex items-center justify-center tabular-nums">
                     {favorites.length}
                   </span>
                 )}
@@ -452,7 +452,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate({ page: 'cart' })}
-                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[0.8125rem] font-medium transition flex items-center gap-2 tabular-nums ${
+                className={`h-[2.5rem] rounded-full pl-3.5 pr-2.5 text-[14px] font-medium transition flex items-center gap-2 tabular-nums ${
                   cartPositionsCount > 0
                     ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
                     : 'bg-[#F6F4F9]/90 text-[#3F2B46] hover:bg-[#EDE7F5]'
@@ -462,7 +462,7 @@ export default function App() {
                 <Solar.Cart className="w-3.5 h-3.5 shrink-0" />
                 <span>Корзина</span>
                 {cartPositionsCount > 0 && (
-                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-[#8862F9] px-1 text-[0.6875rem] font-medium text-white flex items-center justify-center leading-none">
+                  <span className="min-w-[1.25rem] h-[1.25rem] rounded-full bg-[#8862F9] px-1 text-[12px] font-medium text-white flex items-center justify-center leading-none">
                     {cartPositionsCount}
                   </span>
                 )}
@@ -476,7 +476,7 @@ export default function App() {
                     subtitle: 'Оставьте номер — перезвоним или напишем в Telegram.',
                   })
                 }
-                className="h-[2.5rem] rounded-full bg-[#3F2B46] px-4 inline-flex items-center gap-2 text-[0.8125rem] font-medium text-white hover:bg-[#2e1e34] transition"
+                className="h-[2.5rem] rounded-full bg-[#3F2B46] px-4 inline-flex items-center gap-2 text-[14px] font-medium text-white hover:bg-[#2e1e34] transition"
               >
                 <svg
                   style={{ width: '0.8125rem', height: '0.8125rem' }}
@@ -552,7 +552,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate({ page: 'cart' })}
-              className={`h-9 rounded-full px-2.5 text-[0.75rem] font-medium flex items-center gap-1.5 tabular-nums ${
+              className={`h-9 rounded-full px-2.5 text-[14px] font-medium flex items-center gap-1.5 tabular-nums ${
                 cartPositionsCount > 0
                   ? 'bg-[#6B3CF5] text-white'
                   : 'bg-[#F6F4F9] text-[#3F2B46]'
@@ -627,7 +627,7 @@ export default function App() {
       )}
 
       {toast && (
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-[110] rounded-full bg-[#3F2B46] px-5 py-3 text-[0.875rem] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-[110] rounded-full bg-[#3F2B46] px-5 py-3 text-[14px] font-medium text-white shadow-xl flex items-center gap-2.5 animate-fade-up">
           <span className="w-2 h-2 rounded-full bg-[#6B3CF5]" />
           <span>{toast}</span>
         </div>

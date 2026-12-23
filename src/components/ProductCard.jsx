@@ -193,7 +193,7 @@ export default function ProductCard({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="text-[0.75rem] font-medium leading-none">3D</span>
+                <span className="text-[12px] font-medium leading-none">3D</span>
               </button>
             )}
 
@@ -273,10 +273,10 @@ export default function ProductCard({
       <div className="px-[1rem] pt-[1rem] pb-[1rem] flex flex-col">
         {/* Строка 1 (y: 280): Название и цена «от X ₽» (16px Inter Medium #3F2B46) */}
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[1rem] font-medium leading-[1.2] text-[#3F2B46] group-hover/card:text-[#6B3CF5] transition-colors truncate">
+          <span className="text-[16px] font-medium leading-[1.2] text-[#3F2B46] group-hover/card:text-[#6B3CF5] transition-colors truncate">
             {item.name}
           </span>
-          <span className="text-[1rem] font-medium leading-[1.45] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[16px] font-medium leading-[1.45] text-[#3F2B46] tabular-nums shrink-0">
             {item.exactCardPrice
               ? formatRub(displayPrice)
               : `от ${formatRub(displayPrice)}`}
@@ -284,7 +284,7 @@ export default function ProductCard({
         </div>
 
         {/* Строка 2 (y: 309): Только габариты в мм (12px Inter Regular #9C90A2) */}
-        <div className="mt-[0.5625rem] text-[0.75rem] font-normal leading-[1.25] text-[#9C90A2] tabular-nums truncate">
+        <div className="mt-[0.5625rem] text-[12px] font-normal leading-[1.25] text-[#9C90A2] tabular-nums truncate">
           {item.dims}
         </div>
 
@@ -321,7 +321,7 @@ export default function ProductCard({
             })}
           </div>
 
-          <span className="text-[0.75rem] font-normal leading-[1.45] text-[#69576F] truncate text-right">
+          <span className="text-[12px] font-normal leading-[1.45] text-[#69576F] truncate text-right">
             {item.fabricLabel || activeSwatch.name}
           </span>
         </div>
@@ -338,7 +338,7 @@ export default function ProductCard({
                 type="button"
                 onClick={(e) => handleDelta(e, -1)}
                 aria-label="Убавить 1 шт."
-                className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[0.9375rem] leading-none"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center text-[14px] leading-none"
               >
                 −
               </button>
@@ -348,7 +348,7 @@ export default function ProductCard({
                   e.stopPropagation();
                   onNavigate({ page: 'cart' });
                 }}
-                className="px-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
+                className="px-2 text-[14px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
               >
                 В корзине: {inCartQty}&nbsp;шт.
               </button>
@@ -356,7 +356,7 @@ export default function ProductCard({
                 type="button"
                 onClick={(e) => handleDelta(e, 1)}
                 aria-label="Добавить 1 шт."
-                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[0.9375rem] leading-none"
+                className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#6B3CF5] text-white hover:bg-[#5b2ee6] transition flex items-center justify-center text-[14px] leading-none"
               >
                 +
               </button>
@@ -365,7 +365,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={handleAddOne}
-              className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[0.75rem] font-medium leading-[1.45] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+              className="h-[2.75rem] w-full rounded-full bg-[#F6F4F9] text-[14px] font-medium leading-[1.45] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
             >
               + В корзину
             </button>

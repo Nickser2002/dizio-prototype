@@ -195,7 +195,7 @@ export default function ProjectDetailPage({
   return (
     <div className="relative pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up overflow-x-clip">
       {/* Верхняя навигация по краям сетки (слева крошки, справа следующий проект), не сдвигающая отступ 80px до заголовка */}
-      <div className="dizio-container px-[0.625rem] mb-6 lg:mb-0 lg:absolute lg:top-[1.5rem] lg:left-0 lg:right-0 flex flex-wrap items-center justify-between gap-3 text-[0.75rem] text-[#9C90A2]">
+      <div className="dizio-container px-[0.625rem] mb-6 lg:mb-0 lg:absolute lg:top-[1.5rem] lg:left-0 lg:right-0 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -230,7 +230,7 @@ export default function ProjectDetailPage({
 
       {/* Центральный смысловой блок: 80px (5rem) от меню сверху и 80px (5rem) до центрального фото слайдера снизу */}
       <header className="dizio-container px-4 text-center">
-        <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.22] text-[#3F2B46] max-w-[44rem] mx-auto">
+        <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46] max-w-[44rem] mx-auto">
           {project.title}
         </h1>
 
@@ -238,7 +238,7 @@ export default function ProjectDetailPage({
         {(project.city || project.formatFull || project.badge || project.seats) && (
           <div className="mt-[1.375rem] flex flex-wrap items-center justify-center gap-2.5">
             {project.city && (
-              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#3F2B46]">
                 <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M8 8.667a1.667 1.667 0 1 0 0-3.334 1.667 1.667 0 0 0 0 3.334Z"
@@ -256,7 +256,7 @@ export default function ProjectDetailPage({
             )}
 
             {(project.formatFull || project.badge) && (
-              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46]">
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#3F2B46]">
                 <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M2.667 13.333h10.666M4 13.333V4.667c0-.737.597-1.334 1.333-1.334h5.334c.736 0 1.333.597 1.333 1.334v8.666M6.667 6.667h2.666M6.667 9.333h2.666"
@@ -270,7 +270,7 @@ export default function ProjectDetailPage({
             )}
 
             {project.seats && (
-              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-[#3F2B46] tabular-nums">
+              <span className="h-[2.5rem] rounded-full bg-[#F6F4F9] px-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#3F2B46] tabular-nums">
                 <svg className="w-3.5 h-3.5 text-[#6B3CF5]" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M4.667 8.667V5a2.333 2.333 0 0 1 2.333-2.333h2A2.333 2.333 0 0 1 11.333 5v3.667M3.333 7.667c.737 0 1.334.596 1.334 1.333v2h6.666V9a1.333 1.333 0 1 1 2.667 0v2.667c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 11.667V9c0-.737.597-1.333 1.333-1.333Z"
@@ -445,10 +445,10 @@ export default function ProjectDetailPage({
                 </span>
 
                 <div className="mt-5">
-                  <div className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.15] text-[#3F2B46] tabular-nums">
+                  <div className="text-[40px] font-medium leading-[1.15] text-[#3F2B46] tabular-nums">
                     {fact.value}
                   </div>
-                  <p className="mt-2.5 text-[0.75rem] leading-[1.45] text-[#69576F]">
+                  <p className="mt-2.5 text-[12px] leading-[1.45] text-[#69576F]">
                     {fact.label}
                   </p>
                 </div>
@@ -472,7 +472,7 @@ export default function ProjectDetailPage({
                 withFile: true,
               })
             }
-            className="h-[3.25rem] min-w-[16rem] px-7 rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+            className="h-[3.25rem] min-w-[16rem] px-7 rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
           >
             Рассчитать похожий зал
           </button>
@@ -481,7 +481,7 @@ export default function ProjectDetailPage({
             <button
               type="button"
               onClick={() => handleAddWholeKit(true)}
-              className="h-[3.25rem] min-w-[16rem] px-7 rounded-full bg-[#F6F4F9] text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              className="h-[3.25rem] min-w-[16rem] px-7 rounded-full bg-[#F6F4F9] text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
             >
               Открыть мебель в корзине
             </button>
@@ -498,26 +498,26 @@ export default function ProjectDetailPage({
             {project.designerQuote ? (
               <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-8 items-center">
                 <div className="border-b lg:border-b-0 lg:border-r border-white/10 pb-6 lg:pb-0 lg:pr-8">
-                  <div className="text-[1.5rem] font-medium leading-[1.25]">
+                  <div className="text-[26px] font-medium leading-[1.25]">
                     {project.designerName}
                   </div>
                   {project.designerStudio && (
-                    <div className="mt-1.5 text-[0.75rem] text-white/60">
+                    <div className="mt-1.5 text-[12px] text-white/60">
                       {project.designerStudio}
                     </div>
                   )}
                   {project.designerSite && (
-                    <div className="mt-3 text-[0.75rem] text-[#A98BFF]">
+                    <div className="mt-3 text-[12px] text-[#A98BFF]">
                       {project.designerSite}
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <div className="text-[0.75rem] text-[#A98BFF]">
+                  <div className="text-[12px] text-[#A98BFF]">
                     Комментарий автора дизайн-проекта
                   </div>
-                  <blockquote className="mt-3 text-[1.25rem] sm:text-[1.5rem] leading-[1.42] text-white/95">
+                  <blockquote className="mt-3 text-[26px] leading-[1.42] text-white/95">
                     {project.designerQuote}
                   </blockquote>
                 </div>
@@ -526,13 +526,13 @@ export default function ProjectDetailPage({
               /* Компактная архитектурная карточка бюро, когда имя/сайт есть, но прямой цитаты и портрета нет */
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div>
-                  <div className="text-[0.75rem] text-[#A98BFF]">
+                  <div className="text-[12px] text-[#A98BFF]">
                     Архитектурное бюро и проектирование зала
                   </div>
-                  <div className="mt-2 text-[1.5rem] font-medium leading-[1.25]">
+                  <div className="mt-2 text-[26px] font-medium leading-[1.25]">
                     {project.designerName}
                   </div>
-                  <div className="mt-1 text-[0.8125rem] text-white/65">
+                  <div className="mt-1 text-[14px] text-white/65">
                     {[project.designerStudio, project.designerSite]
                       .filter(Boolean)
                       .join(' · ')}
@@ -543,10 +543,10 @@ export default function ProjectDetailPage({
                   <div className="flex flex-wrap items-center gap-6 sm:gap-9">
                     {project.authorStats.map((st, idx) => (
                       <div key={idx}>
-                        <div className="text-[0.9375rem] font-medium text-white">
+                        <div className="text-[14px] font-medium text-white">
                           {st.title}
                         </div>
-                        <div className="mt-0.5 text-[0.75rem] text-white/55">
+                        <div className="mt-0.5 text-[12px] text-white/55">
                           {st.sub}
                         </div>
                       </div>
@@ -559,7 +559,7 @@ export default function ProjectDetailPage({
                   onClick={() =>
                     onNavigate({ page: 'home', hash: 'section-designers' })
                   }
-                  className="h-[2.625rem] px-5 rounded-full bg-white/10 hover:bg-[#6B3CF5] text-[0.75rem] font-medium text-white transition shrink-0 self-start lg:self-center"
+                  className="h-[2.625rem] px-5 rounded-full bg-white/10 hover:bg-[#6B3CF5] text-[12px] font-medium text-white transition shrink-0 self-start lg:self-center"
                 >
                   Условия для дизайнеров →
                 </button>
@@ -574,7 +574,7 @@ export default function ProjectDetailPage({
       {/* ======================================================================= */}
       {hasFurniture ? (
         <section className="dizio-container px-[0.625rem] mt-16">
-          <h2 className="text-center text-[1.75rem] sm:text-[2.25rem] font-medium leading-[1.28] text-[#3F2B46]">
+          <h2 className="text-center text-[40px] font-medium leading-[1.28] text-[#3F2B46]">
             Мебель в этом проекте
           </h2>
 
@@ -607,13 +607,13 @@ export default function ProjectDetailPage({
             {project.customBatch && (
               <div className="rounded-[1.5rem] bg-[#F6F4F9] p-6 flex flex-col justify-between">
                 <div>
-                  <span className="inline-flex h-[1.8125rem] items-center rounded-full bg-white px-3 text-[0.75rem] font-medium text-[#6B3CF5]">
+                  <span className="inline-flex h-[1.8125rem] items-center rounded-full bg-white px-3 text-[12px] font-medium text-[#6B3CF5]">
                     Нестандарт по чертежам
                   </span>
-                  <h3 className="mt-4 text-[1.0625rem] font-medium leading-[1.32] text-[#3F2B46]">
+                  <h3 className="mt-4 text-[16px] font-medium leading-[1.32] text-[#3F2B46]">
                     {project.customBatch.title}
                   </h3>
-                  <p className="mt-2.5 text-[0.75rem] leading-[1.5] text-[#69576F]">
+                  <p className="mt-2.5 text-[12px] leading-[1.5] text-[#69576F]">
                     {project.customBatch.desc}
                   </p>
                 </div>
@@ -627,7 +627,7 @@ export default function ProjectDetailPage({
                       withFile: true,
                     })
                   }
-                  className="mt-6 h-[2.75rem] w-full rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                  className="mt-6 h-[2.75rem] w-full rounded-full bg-white text-[12px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
                 >
                   Рассчитать по чертежу
                 </button>
@@ -640,7 +640,7 @@ export default function ProjectDetailPage({
               <button
                 type="button"
                 onClick={() => handleAddWholeKit(true)}
-                className="h-[3.25rem] px-8 rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+                className="h-[3.25rem] px-8 rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
                 Добавить комплект в корзину
               </button>
@@ -652,10 +652,10 @@ export default function ProjectDetailPage({
         <section className="dizio-container px-[0.625rem] mt-16">
           <div className="rounded-[1.5rem] bg-[#F6F4F9] px-7 sm:px-11 py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-[38rem]">
-              <h2 className="text-[1.5rem] font-medium leading-[1.28] text-[#3F2B46]">
+              <h2 className="text-[26px] font-medium leading-[1.28] text-[#3F2B46]">
                 Понравились решения из проекта «{project.shortTitle}»?
               </h2>
-              <p className="mt-2 text-[0.9375rem] leading-[1.45] text-[#69576F]">
+              <p className="mt-2 text-[14px] leading-[1.45] text-[#69576F]">
                 Подберём серийные модели из каталога Dizio и изготовим диваны, кресла и столы под размеры и палитру вашего зала.
               </p>
             </div>
@@ -664,7 +664,7 @@ export default function ProjectDetailPage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="h-[3.125rem] px-6 rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="h-[3.125rem] px-6 rounded-full bg-white text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
               >
                 Смотреть каталог
               </button>
@@ -677,7 +677,7 @@ export default function ProjectDetailPage({
                     withFile: true,
                   })
                 }
-                className="h-[3.125rem] px-7 rounded-full bg-[#6B3CF5] text-[0.75rem] font-medium text-white hover:bg-[#5b2ee6] transition"
+                className="h-[3.125rem] px-7 rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
               >
                 Подобрать мебель под мой зал
               </button>
@@ -687,7 +687,7 @@ export default function ProjectDetailPage({
       )}
 
       {/* Переход ко всем проектам и следующему кейсу внизу страницы (по краям сетки) */}
-      <div className="dizio-container px-[0.625rem] mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[0.8125rem]">
+      <div className="dizio-container px-[0.625rem] mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[14px]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'projects' })}
@@ -722,7 +722,7 @@ export default function ProjectDetailPage({
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Закрыть фото"
-              className="absolute right-5 top-5 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-[1.25rem] flex items-center justify-center transition"
+              className="absolute right-5 top-5 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-[26px] flex items-center justify-center transition"
             >
               ✕
             </button>
@@ -735,7 +735,7 @@ export default function ProjectDetailPage({
                   setLightboxIdx((i) => (i - 1 + photos.length) % photos.length);
                 }}
                 aria-label="Предыдущее фото"
-                className="absolute left-4 sm:left-7 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/15 hover:bg-[#6B3CF5] text-white text-[1.5rem] flex items-center justify-center transition"
+                className="absolute left-4 sm:left-7 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/15 hover:bg-[#6B3CF5] text-white text-[26px] flex items-center justify-center transition"
               >
                 ‹
               </button>
@@ -756,13 +756,13 @@ export default function ProjectDetailPage({
                   setLightboxIdx((i) => (i + 1) % photos.length);
                 }}
                 aria-label="Следующее фото"
-                className="absolute right-4 sm:right-7 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/15 hover:bg-[#6B3CF5] text-white text-[1.5rem] flex items-center justify-center transition"
+                className="absolute right-4 sm:right-7 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/15 hover:bg-[#6B3CF5] text-white text-[26px] flex items-center justify-center transition"
               >
                 ›
               </button>
             )}
 
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-4 py-1.5 text-[0.75rem] text-white tabular-nums">
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-4 py-1.5 text-[12px] text-white tabular-nums">
               {lightboxIdx + 1} / {photos.length} · {project.title}
             </div>
           </div>,
