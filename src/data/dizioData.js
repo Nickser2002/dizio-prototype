@@ -87,7 +87,7 @@ export const PRODUCTS = [
     "id": "portofino",
     "alias": "k120",
     "figmaRow": 1,
-    "sku": "КРЕ-001",
+    "sku": "ДИВ-011",
     "name": "Кресло Портофино",
     "shortName": "Портофино",
     "category": "Кресла",
@@ -95,7 +95,7 @@ export const PRODUCTS = [
     "specType": "upholstered",
     "has3d": true,
     "hasBlueprint": false,
-    "hasPassport": false,
+    "hasPassport": true,
     "dims": "730 × 800 × 740 мм",
     "seatHeight": "450 мм",
     "fabricLabel": "Велюр Velutto",
@@ -104,8 +104,8 @@ export const PRODUCTS = [
     "materialNote": "Материал каркаса: Металл (черный матовый RAL 9005).",
     "prices": {
       "1": 22000,
-      "2": 24600,
-      "3": 27700
+      "2": 23400,
+      "3": 25700
     },
     "defaultCat": 1,
     "image": "./images/catalog/portofino/1.jpg",
@@ -7801,12 +7801,12 @@ export const CURATED_SETS = [
     image: './images/sets/evening-restaurant.webp',
     tooltipDarkText: false,
     pins: [
-      { x: 18.81, y: 63.05, productId: 'lilia' },
+      { x: 18.81, y: 63.05, productId: 'portofino' },
       { x: 73.73, y: 57.88, productId: 'golum', defaultOpen: true },
       { x: 46.72, y: 53.94, productId: 'allen' },
     ],
     items: [
-      { productId: 'lilia', qty: 24, fabricCat: 1, swatchName: 'Сливочное букле', swatchHex: '#ECE8E1', thumb: './images/prod-lilia.webp' },
+      { productId: 'portofino', qty: 24, fabricCat: 1, swatchName: 'Сливочное букле', swatchHex: '#ECE8E1' },
       { productId: 'golum', qty: 8, fabricCat: 1, swatchName: 'Хвойный велюр', swatchHex: '#2D4732' },
       { productId: 'allen', qty: 12, fabricCat: 1, swatchName: 'Дуб натуральный', swatchHex: '#C9A477' },
     ],

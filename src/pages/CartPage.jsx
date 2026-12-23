@@ -9,6 +9,7 @@ import {
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import { formatCartMaterial } from '../data/upholsteredMeta';
 import UniversalLeadForm from '../components/UniversalLeadForm';
 
 // Порядок карточек в слайдере «Рекомендуем приобрести» (первые 4 — точное совпадение с Figma 1635:714)
@@ -107,18 +108,8 @@ export default function CartPage({
         const rowKey =
           row.key || `${product.id}__${cat}__${row.swatchName || ''}__${idx}`;
 
-        // Формируем аккуратную подпись «Материал, Оттенок, Габариты» без дублирования ткани
-        const materialLabel =
-          product.fabricLabel ||
-          (product.specType === 'table'
-            ? 'ЛДСП / HPL'
-            : FABRIC_TIERS[cat - 1]?.shortLabel || 'Велюр Velutto');
-        const rawSwatch = (row.swatchName || '').trim();
-        const materialAndTone = !rawSwatch
-          ? materialLabel
-          : rawSwatch.toLowerCase().startsWith(materialLabel.toLowerCase())
-          ? rawSwatch
-          : `${materialLabel}, ${rawSwatch}`;
+        // Подпись «Ткань, Оттенок»: выбранная ткань без дубля базовой ткани модели
+        const materialAndTone = formatCartMaterial(product, row.swatchName, cat);
         const subtitle = product.dims
           ? `${materialAndTone}, ${product.dims}`
           : materialAndTone;

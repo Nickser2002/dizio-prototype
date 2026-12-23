@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import QtyInput from '../components/QtyInput';
-import LiliaProductPage from './LiliaProductPage';
+import UpholsteredProductPage from './UpholsteredProductPage';
+import { isUpholsteredFurniture } from '../data/upholsteredMeta';
 import {
   FABRIC_TIERS,
   findProduct,
@@ -9,8 +10,8 @@ import {
 
 export default function ProductPage(props) {
   const prod = findProduct(props.productId || 'k120');
-  if (prod.id === 'lilia') {
-    return <LiliaProductPage {...props} product={prod} />;
+  if (isUpholsteredFurniture(prod)) {
+    return <UpholsteredProductPage {...props} product={prod} />;
   }
   return <LegacyProductPage {...props} />;
 }
