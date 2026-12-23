@@ -262,6 +262,15 @@ export default function LiliaProductPage({
   ];
   const prices = product.prices || { 1: 18200, 2: 19400, 3: 21300 };
   const unitPrice = prices[selectedFabric.category] || prices[2];
+  // Файлы модели для проекта: data-driven. null/undefined → кнопка скрыта; нет обоих → плашка не рендерится.
+  // Реальных 3D/PDF Лилии в public/ пока нет — эталон держит демо-заглушки.
+  const projectFiles = product.projectFiles !== undefined ? product.projectFiles : {
+    model3d: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)') },
+    pdf: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI·ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)') },
+  };
+  const has3d = Boolean(projectFiles && projectFiles.model3d);
+  const hasPdf = Boolean(projectFiles && projectFiles.pdf);
+  const isLightSwatch = (() => { const h = String(selectedColor.hex || '').replace('#', ''); if (h.length !== 6) return false; const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16); return (0.299*r + 0.587*g + 0.114*b) > 225; })();
   const lineTotal = unitPrice * qty;
 
   // Подборка «Вечерний ресторан», в которой реально есть Полукресло Лилия (24 шт.)
@@ -370,6 +379,11 @@ export default function LiliaProductPage({
             ) : (
               <LiliaBlueprintSvg />
             )}
+            {viewMode === 'photo' && (
+              <span data-testid="photo-note" className="absolute bottom-4 left-4 z-20 rounded-full bg-white/90 backdrop-blur-sm px-3.5 py-1.5 text-[12px] leading-[16px] text-[#6E6A75] pointer-events-none">
+                На фото: образец в базовой обивке
+              </span>
+            )}
           </div>
 
           {viewMode === 'photo' && (
@@ -384,23 +398,29 @@ export default function LiliaProductPage({
             </div>
           )}
 
+          {(has3d || hasPdf) && (
           <div className="mt-[10px] h-[51px] rounded-full bg-[#F6F4F9] pl-6 pr-2 flex items-center justify-between">
             <span className="text-[12px] text-[#69576F]">Файлы модели для проекта:</span>
             <div className="flex items-center gap-[5px]">
+              {has3d && (
               <button type="button"
-                onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)')}
+                onClick={() => projectFiles.model3d.onDownload()}
                 className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
                 Скачать 3D (max / obj)
               </button>
+              )}
+              {hasPdf && (
               <button type="button"
-                onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI·ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)')}
+                onClick={() => projectFiles.pdf.onDownload()}
                 className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.8" stroke="currentColor" strokeWidth="1.35"/><path d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
                 Техпаспорт PDF
               </button>
+              )}
             </div>
           </div>
+          )}
         </div>
 
         {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
@@ -499,7 +519,11 @@ export default function LiliaProductPage({
               </div>
               <div className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
-            <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
+            <div data-testid="selected-config" className="mt-4 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
+              <span className={'w-3.5 h-3.5 rounded-full shrink-0' + (isLightSwatch ? ' ring-1 ring-[#D9D4E0]' : '')} style={{ backgroundColor: selectedColor.hex }} />
+              <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{selectedFabric.fullName || selectedFabric.name}{selectedFabric.type ? ', ' + selectedFabric.type : ''} · {selectedColor.name}</span></span>
+            </div>
+            <button type="button" onClick={handleAddToCart} className="mt-3 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
               Добавить в корзину
             </button>
           </div>
