@@ -142,12 +142,12 @@ export default function FabricPickerModal({
       aria-labelledby="fabric-picker-title"
     >
       <div
-        className="w-full max-w-[1300px] max-h-[calc(100vh-32px)] sm:max-h-[calc(100vh-48px)] rounded-[28px] bg-white shadow-[0_24px_80px_rgba(18,10,22,0.32)] flex flex-col overflow-hidden"
+        className="w-full max-w-[1300px] h-[calc(100vh-32px)] max-h-[1240px] sm:h-[calc(100vh-48px)] rounded-[28px] bg-white shadow-[0_24px_80px_rgba(18,10,22,0.32)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         data-fabric-modal
       >
         {/* Шапка */}
-        <div className="px-[30px] pt-[30px] pb-[30px] flex items-start justify-between gap-[16px] shrink-0">
+        <div className="px-[30px] pt-[30px] pb-[30px] [@media(max-height:960px)]:pt-[20px] [@media(max-height:960px)]:pb-[20px] flex items-start justify-between gap-[16px] shrink-0">
           <div className="flex flex-col gap-[10px]">
             <h2
               id="fabric-picker-title"
@@ -285,10 +285,10 @@ export default function FabricPickerModal({
           </div>
 
           {/* Правая карточка выбранной ткани */}
-          <div className="lg:w-[408px] lg:shrink-0 lg:min-h-0 lg:overflow-y-auto mx-[16px] mb-[16px] lg:mx-0 lg:mb-0 rounded-[24px] bg-[#F6F4F9] px-[30px] pt-[30px] pb-[32px] flex flex-col gap-[20px]">
-            <div className="flex flex-col gap-[30px]">
+          <div className="lg:w-[408px] lg:shrink-0 lg:min-h-0 lg:overflow-hidden mx-[16px] mb-[16px] lg:mx-0 lg:mb-0 rounded-[24px] bg-[#F6F4F9] px-[30px] pt-[30px] pb-[32px] [@media(max-height:960px)]:pt-[20px] [@media(max-height:960px)]:pb-[20px] flex flex-col gap-[20px] [@media(max-height:960px)]:gap-[14px]" data-fabric-detail>
+            <div className="flex flex-col gap-[30px] [@media(max-height:960px)]:gap-[16px]">
               <div
-                className="h-[200px] w-full rounded-[16px] overflow-hidden shrink-0"
+                className="h-[200px] [@media(max-height:960px)]:h-[clamp(96px,calc(100vh-702px),150px)] w-full rounded-[16px] overflow-hidden shrink-0"
                 style={{ backgroundColor: draftFabric.previewHex }}
               >
                 {draftFabric.textureImage && (
@@ -379,22 +379,11 @@ export default function FabricPickerModal({
               </div>
             </div>
 
-            {/* Плашка «Палитра пополняется» */}
-            <div className="rounded-[24px] bg-white pl-[20px] pr-[16px] py-[20px] mt-auto">
-              <div className="text-[14px] font-semibold leading-[20px] text-[#3F2B46]">
-                Палитра пополняется
-              </div>
-              <p className="mt-[6px] text-[12px] leading-[18px] text-[#69576F]">
-                Сейчас показаны {draftFabric.swatches.length} базовых оттенков из файла
-                Dizio. Остальные цвета коллекции добавим после выгрузки полных карт
-                поставщика.
-              </p>
-            </div>
           </div>
         </div>
 
         {/* Футер */}
-        <div className="pl-[30px] pr-[32px] py-[30px] border-t border-[#F2EEF7] bg-white flex flex-wrap items-center justify-between gap-[16px] shrink-0">
+        <div className="pl-[30px] pr-[32px] py-[30px] [@media(max-height:960px)]:py-[20px] border-t border-[#F2EEF7] bg-white flex flex-wrap items-center justify-between gap-[16px] shrink-0">
           <div className="flex items-center gap-[14px] px-[2px]">
             <span
               className="w-[44px] h-[44px] rounded-full shrink-0"
