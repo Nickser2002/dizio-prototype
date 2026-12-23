@@ -76,7 +76,8 @@ export default function ExplodedChairScrollSection() {
   const rightRailRef = useRef(null);
   const pinsWrapRef = useRef(null);
   const mobileCardsRef = useRef(null);
-  const hintRef = useRef(null);
+  const titleRef = useRef(null);
+  const hitMapsRef = useRef({});
 
   const [activeId, setActiveId] = useState(null);
   const [interactiveReady, setInteractiveReady] = useState(false);
@@ -99,6 +100,13 @@ export default function ExplodedChairScrollSection() {
       img.decoding = 'async';
       img.onload = () => {
         if (cancelled) return;
+        try {
+          const c = document.createElement('canvas');
+          c.width = 200; c.height = 240;
+          const cx = c.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(img, 0, 0, 200, 240);
+          hitMapsRef.current[layer.id] = cx.getImageData(0, 0, 200, 240).data;
+        } catch (e) {}
         loadedParts += 1;
         if (loadedParts === PART_LAYERS.length) {
           layersLoadedRef.current = true;
@@ -215,8 +223,10 @@ export default function ExplodedChairScrollSection() {
       }
 
       // Scroll hint
-      if (hintRef.current) {
-        hintRef.current.style.opacity = (1 - smoothstep(0.0, 0.14, p)).toFixed(3);
+      if (titleRef.current && canvasRef.current) {
+        const ch = canvasRef.current.getBoundingClientRect().height || 600;
+        const off = lerp(ch * 0.15, 0, explodeT);
+        titleRef.current.style.transform = 'translate3d(0, ' + off.toFixed(1) + 'px, 0)';
       }
     };
 
@@ -266,6 +276,30 @@ export default function ExplodedChairScrollSection() {
     setActiveId((prev) => (prev === id ? null : id));
   };
 
+  const HIT_ORDER = ['easy-clean', 'velour', 'frame', 'legs'];
+  const hitTest = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.floor(((e.clientX - r.left) / r.width) * 200);
+    const y = Math.floor(((e.clientY - r.top) / r.height) * 240);
+    if (x < 0 || y < 0 || x >= 200 || y >= 240) return null;
+    for (const id of HIT_ORDER) {
+      const d = hitMapsRef.current[id];
+      if (d && d[(y * 200 + x) * 4 + 3] > 40) return id;
+    }
+    return null;
+  };
+  const handlePartMove = (e) => {
+    if (!interactiveReady) return;
+    const id = hitTest(e);
+    e.currentTarget.style.cursor = id ? 'pointer' : 'default';
+    if (id !== activeIdRef.current) setActiveId(id);
+  };
+  const handlePartClick = (e) => {
+    if (!interactiveReady) return;
+    const id = hitTest(e);
+    if (id) setActiveId(id);
+  };
+
   const getLayerStyle = (layerId) => {
     const isActive = activeId === layerId;
     const hasActive = activeId !== null;
@@ -277,21 +311,9 @@ export default function ExplodedChairScrollSection() {
       opacity = 0.34;
     }
 
-    let filter = 'none';
-    if (isActive) {
-      if (layerId === 'legs') {
-        filter = 'drop-shadow(0 5px 14px rgba(18, 10, 22, 0.24)) contrast(1.08) brightness(0.96)';
-      } else if (layerId === 'frame') {
-        filter = 'drop-shadow(0 5px 12px rgba(18, 10, 22, 0.18)) contrast(1.06)';
-      } else {
-        filter = 'drop-shadow(0 8px 20px rgba(18, 10, 22, 0.10))';
-      }
-    }
-
     return {
       opacity,
-      filter,
-      transition: 'opacity 260ms ease, filter 260ms ease',
+      transition: 'opacity 260ms ease',
     };
   };
 
@@ -318,7 +340,7 @@ export default function ExplodedChairScrollSection() {
             : 'rounded-l-[24px] border border-r-0 pl-[clamp(24px,3.6vw,52px)] pr-[clamp(28px,8.5vw,124px)]',
           'py-6 transition-[background-color,border-color,color,box-shadow] duration-300 ease-out outline-none',
           isActive
-            ? 'bg-[#120A16] border-[#120A16] shadow-[0_22px_50px_-24px_rgba(18,10,22,0.5)]'
+            ? 'bg-[#120A16] border-[#120A16] shadow-[0_16px_40px_-24px_rgba(18,10,22,0.18)]'
             : 'bg-white border-[#F0EDF1] hover:border-[#120A16]',
         ].join(' ')}
       >
@@ -346,11 +368,11 @@ export default function ExplodedChairScrollSection() {
     <section
       id="section-exploded-chair"
       ref={sectionRef}
-      className="relative w-full h-[270vh] bg-white"
+      className="relative w-full h-[270vh] bg-[#FAF9FC]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-white flex flex-col justify-between pt-[84px] lg:pt-[96px] pb-3 lg:pb-4">
+      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[84px] lg:pt-[96px] pb-3 lg:pb-4">
         {/* Заголовок секции */}
-        <div className="relative z-20 px-4 text-center shrink-0">
+        <div ref={titleRef} className="relative z-20 px-4 text-center shrink-0 will-change-transform">
           <h2 className="text-[1.75rem] sm:text-[2rem] lg:text-[2.25rem] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
             Сделано под нагрузку зала
           </h2>
@@ -385,7 +407,7 @@ export default function ExplodedChairScrollSection() {
           </div>
 
           {/* Контейнер стула (точное соотношение 1200x1440 = 5:6) */}
-          <div className="relative z-10 h-[46vh] md:h-[74vh] lg:h-[77vh] max-h-[760px] aspect-[5/6] shrink-0 select-none">
+          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[46vh] md:h-[74vh] lg:h-[77vh] max-h-[760px] aspect-[5/6] shrink-0 select-none">
             {/* Скролл-последовательность 36 кадров */}
             <canvas
               ref={canvasRef}
@@ -411,7 +433,7 @@ export default function ExplodedChairScrollSection() {
                     zIndex: layer.zIndex,
                     ...getLayerStyle(layer.id),
                   }}
-                  className="absolute inset-0 w-full h-full object-contain will-change-[opacity,filter]"
+                  className="absolute inset-0 w-full h-full object-contain will-change-[opacity]"
                 />
               ))}
             </div>
@@ -511,13 +533,6 @@ export default function ExplodedChairScrollSection() {
           </div>
         </div>
 
-        {/* Подсказка про скролл в начале секции */}
-        <div
-          ref={hintRef}
-          className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.75rem] tracking-[0.02em] text-[#8E7F96] z-20"
-        >
-          Скролльте вниз — разбор конструкции
-        </div>
       </div>
     </section>
   );
