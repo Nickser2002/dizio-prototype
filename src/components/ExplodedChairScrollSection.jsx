@@ -341,7 +341,7 @@ export default function ExplodedChairScrollSection() {
           'py-6 transition-[background-color,border-color,color,box-shadow] duration-300 ease-out outline-none',
           isActive
             ? 'bg-[#120A16] border-[#120A16] shadow-[0_16px_40px_-24px_rgba(18,10,22,0.18)]'
-            : 'bg-white border-[#F0EDF1] hover:border-[#120A16]',
+            : 'bg-transparent border-[#E5E1EA] hover:border-[#120A16]',
         ].join(' ')}
       >
         <h3
@@ -511,7 +511,7 @@ export default function ExplodedChairScrollSection() {
                     'text-left rounded-2xl px-3.5 py-3 border transition-colors duration-250',
                     isActive
                       ? 'bg-[#120A16] border-[#120A16]'
-                      : 'bg-white border-[#F0EDF1]',
+                      : 'bg-transparent border-[#E5E1EA]',
                   ].join(' ')}
                 >
                   <div
