@@ -48,9 +48,44 @@ const INITIAL_CART = [
   },
 ];
 
+function parseRouteFromLocation() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qProd = params.get('product');
+    if (qProd) return { page: 'product', productId: qProd };
+    const rawHash = (window.location.hash || '').replace(/^#\/?/, '');
+    if (!rawHash) return { page: 'home' };
+    const parts = rawHash.split('/').filter(Boolean);
+    if (parts[0] === 'product' && parts[1]) {
+      return { page: 'product', productId: decodeURIComponent(parts[1]) };
+    }
+    if (parts[0] === 'catalog') {
+      return { page: 'catalog', category: parts[1] ? decodeURIComponent(parts[1]) : 'Все' };
+    }
+    if (parts[0] === 'cart') return { page: 'cart' };
+    if (parts[0] === 'projects') return { page: 'projects' };
+    if (parts[0] === 'project' && parts[1]) {
+      return { page: 'project', projectId: decodeURIComponent(parts[1]) };
+    }
+  } catch {
+    // fallback to home
+  }
+  return { page: 'home' };
+}
+
+function routeToHash(r) {
+  if (!r || r.page === 'home') return '#/';
+  if (r.page === 'product' && r.productId) return '#/product/' + encodeURIComponent(r.productId);
+  if (r.page === 'catalog') return r.category && r.category !== 'Все' ? '#/catalog/' + encodeURIComponent(r.category) : '#/catalog';
+  if (r.page === 'cart') return '#/cart';
+  if (r.page === 'projects') return '#/projects';
+  if (r.page === 'project' && r.projectId) return '#/project/' + encodeURIComponent(r.projectId);
+  return '#/';
+}
+
 export default function App() {
   const [preloaderVisible, setPreloaderVisible] = useState(true);
-  const [route, setRoute] = useState({ page: 'home' });
+  const [route, setRoute] = useState(() => parseRouteFromLocation());
   const [cart, setCart] = useState(INITIAL_CART);
   const [favorites, setFavorites] = useState(['portofino']);
 
@@ -72,8 +107,26 @@ export default function App() {
     }, 3000);
   }, []);
 
+  useEffect(() => {
+    const syncRoute = () => setRoute(parseRouteFromLocation());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
+
   const navigate = useCallback((nextRoute) => {
     setRoute(nextRoute);
+    try {
+      const targetHash = routeToHash(nextRoute);
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetHash);
+      }
+    } catch {
+      // ignore
+    }
     if (nextRoute.hash) {
       setTimeout(() => {
         const el = document.getElementById(nextRoute.hash);

@@ -1297,7 +1297,7 @@ export const PRODUCTS = [
     "hasBlueprint": false,
     "hasPassport": false,
     "dims": "530 × 590 × 840 мм",
-    "seatHeight": "450 мм",
+    "seatHeight": "480 мм",
     "fabricLabel": "Велюр Velutto",
     "defaultSwatchIdx": 0,
     "frameSpec": "Металл (черный матовый RAL 9005)",

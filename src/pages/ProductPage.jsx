@@ -1,11 +1,20 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import LiliaProductPage from './LiliaProductPage';
 import {
   FABRIC_TIERS,
   findProduct,
   formatRub,
 } from '../data/dizioData';
 
-export default function ProductPage({
+export default function ProductPage(props) {
+  const prod = findProduct(props.productId || 'k120');
+  if (prod.id === 'lilia') {
+    return <LiliaProductPage {...props} product={prod} />;
+  }
+  return <LegacyProductPage {...props} />;
+}
+
+function LegacyProductPage({
   productId = 'k120',
   onNavigate,
   onAddToCart,
