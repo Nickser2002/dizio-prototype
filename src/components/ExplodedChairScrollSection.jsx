@@ -370,7 +370,7 @@ export default function ExplodedChairScrollSection() {
       ref={sectionRef}
       className="relative w-full h-[270vh] bg-[#FAF9FC]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[84px] lg:pt-[96px] pb-3 lg:pb-4">
+      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[clamp(84px,calc(17vh-7px),146px)] pb-3 lg:pb-4">
         {/* Заголовок секции */}
         <div ref={titleRef} className="relative z-20 px-4 text-center shrink-0 will-change-transform">
           <h2 className="text-[1.75rem] sm:text-[2rem] lg:text-[2.25rem] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
@@ -407,7 +407,7 @@ export default function ExplodedChairScrollSection() {
           </div>
 
           {/* Контейнер стула (точное соотношение 1200x1440 = 5:6) */}
-          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[46vh] md:h-[74vh] lg:h-[77vh] max-h-[760px] aspect-[5/6] shrink-0 select-none">
+          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[46vh] md:h-[min(74vh,calc(100vh-200px))] lg:h-[min(77vh,calc(100vh-210px))] max-h-[760px] aspect-[5/6] shrink-0 select-none">
             {/* Скролл-последовательность 36 кадров */}
             <canvas
               ref={canvasRef}
