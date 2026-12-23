@@ -202,3 +202,23 @@
     transform: none !important;
   }
 }
+
+/* Apple/iOS-скругления (corner smoothing 60%, суперэллипс) для карточек, блоков, превью и модалок.
+   Кружки, свотчи и пилюли остаются ровными (corner-shape: round). */
+@supports (corner-shape: squircle) {
+  * {
+    corner-shape: squircle;
+    corner-shape: superellipse(1.6);
+  }
+
+  .rounded-full,
+  [class*='rounded-full'],
+  [class*='rounded-[50%]'],
+  [class*='rounded-[100%]'],
+  [style*='border-radius: 50%'],
+  [style*='border-radius:50%'],
+  [style*='border-radius: 9999'],
+  [style*='border-radius:9999'] {
+    corner-shape: round !important;
+  }
+}

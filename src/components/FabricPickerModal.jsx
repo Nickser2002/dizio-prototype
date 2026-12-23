@@ -6,6 +6,37 @@ import {
   formatMartindaleShort,
 } from '../data/fabricsData';
 import { formatRub } from '../data/dizioData';
+import {
+  Layers,
+  Star,
+  Award,
+  Wallet,
+  ShieldCheck,
+  Sparkles,
+  Heart,
+  Pen,
+  Tag,
+} from './SolarIcons';
+
+// Иконка под бейдж коллекции (комментарий Никиты в Figma: «вставь сюда иконки соответствующие»)
+const BADGE_ICONS = {
+  'Топ продаж': Star,
+  'Топ HoReCa': Award,
+  'Бюджетный': Wallet,
+  'Антивандальная': ShieldCheck,
+  'Трендовый': Sparkles,
+  'Мягкий': Heart,
+  'Плюшевый': Heart,
+  'Повышенная плотность': Layers,
+  'Дизайнерское': Pen,
+  'Износостойкая': ShieldCheck,
+  'Спец. уход': Sparkles,
+};
+
+function BadgeIcon({ icon: Icon, size = 14 }) {
+  if (!Icon) return null;
+  return <Icon size={size} strokeWidth={1.6} className="shrink-0" aria-hidden="true" />;
+}
 
 export default function FabricPickerModal({
   isOpen,
@@ -99,43 +130,40 @@ export default function FabricPickerModal({
     { cat: 3, label: `Кат. 3, ${formatRub(prices[3])}` },
   ];
 
-  const colorCountLabel = (n) => {
-    if (n === 1) return '1 цвет в таблице';
-    if (n >= 2 && n <= 4) return `${n} цвета в таблице`;
-    return `${n} цветов в таблице`;
-  };
+  const badgeLabel = draftFabric.badge;
+  const BadgeGlyph = badgeLabel ? BADGE_ICONS[badgeLabel] || Tag : null;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-[#120A16]/60 backdrop-blur-[5px]"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-[16px] sm:p-[24px] bg-[#120A16]/60 backdrop-blur-[5px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="fabric-picker-title"
     >
       <div
-        className="w-full max-w-[74rem] max-h-[93vh] rounded-[1.75rem] bg-white shadow-[0_24px_80px_rgba(18,10,22,0.32)] flex flex-col overflow-hidden"
+        className="w-full max-w-[1300px] max-h-[calc(100vh-32px)] sm:max-h-[calc(100vh-48px)] rounded-[28px] bg-white shadow-[0_24px_80px_rgba(18,10,22,0.32)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        data-fabric-modal
       >
-        {/* Шапка попапа — больше воздуха */}
-        <div className="px-7 sm:px-8 pt-6 sm:pt-7 pb-5 flex items-start justify-between gap-4 border-b border-[#F2EEF7]">
-          <div>
+        {/* Шапка */}
+        <div className="px-[30px] pt-[30px] pb-[30px] flex items-start justify-between gap-[16px] shrink-0">
+          <div className="flex flex-col gap-[10px]">
             <h2
               id="fabric-picker-title"
-              className="text-[26px] font-semibold leading-tight text-[#1E1324]"
+              className="text-[26px] font-semibold leading-[33px] text-[#1E1324]"
             >
               Выбор ткани и цвета
             </h2>
-            <p className="mt-1.5 text-[14px] text-[#8E8296]">
-              {product?.name || 'Полукресло Лилия'}, {product?.sku || 'КРЕ-001'},{' '}
-              {FABRICS_CATALOG.length} коллекций из таблицы Dizio
+            <p className="text-[14px] leading-[21px] text-[#8E8296]">
+              {product?.name || 'Полукресло Лилия'}, {product?.sku || 'КРЕ-001'}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className="w-10 h-10 rounded-full bg-[#F4F1F8] text-[#3F2B46] hover:bg-[#EAE4F3] transition flex items-center justify-center shrink-0"
+            className="w-[40px] h-[40px] rounded-full bg-[#F4F1F8] text-[#3F2B46] hover:bg-[#EAE4F3] transition flex items-center justify-center shrink-0"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
@@ -148,46 +176,31 @@ export default function FabricPickerModal({
           </button>
         </div>
 
-        {/* Фильтры по категориям */}
-        <div className="px-7 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#F2EEF7] bg-white">
-          <div className="flex flex-wrap items-center gap-2.5">
-            {filterPills.map((pill) => {
-              const isAct = catFilter === pill.cat;
-              return (
-                <button
-                  key={pill.cat}
-                  type="button"
-                  onClick={() => handleFilterClick(pill.cat)}
-                  className={`h-10 px-4.5 rounded-full text-[14px] font-medium transition tabular-nums ${
-                    isAct
-                      ? 'bg-[#120A16] text-white'
-                      : 'bg-[#F4F1F8] text-[#3F2B46] hover:bg-[#EAE4F3]'
-                  }`}
-                >
-                  {pill.label}
-                </button>
-              );
-            })}
-          </div>
-          <div className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#F4F0FF] text-[#6B3CF5] text-[12px] font-medium">
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M2.5 7.2L5.6 10.2L11.5 3.8"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>Easy Clean, все {FABRICS_CATALOG.length}</span>
-          </div>
-        </div>
+        {/* Тело: слева фильтры и сетка тканей, справа карточка выбранной ткани */}
+        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row lg:pr-[30px]">
+          {/* Левая колонка */}
+          <div className="lg:flex-1 lg:min-w-0 lg:min-h-0 lg:overflow-y-auto flex flex-col gap-[30px] px-[30px] pb-[30px]">
+            <div className="flex flex-wrap items-center gap-[10px] shrink-0">
+              {filterPills.map((pill) => {
+                const isAct = catFilter === pill.cat;
+                return (
+                  <button
+                    key={pill.cat}
+                    type="button"
+                    onClick={() => handleFilterClick(pill.cat)}
+                    className={`h-[40px] px-[18px] rounded-full text-[14px] font-medium leading-[20px] transition tabular-nums ${
+                      isAct
+                        ? 'bg-[#120A16] text-white'
+                        : 'bg-[#F4F1F8] text-[#3F2B46] hover:bg-[#EAE4F3]'
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Основная 2-колоночная область */}
-        <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-[1fr_25rem]">
-          {/* Левая часть: просторная сетка 14 коллекций (белые карточки на белом фоне → тонкий бордер допустим) */}
-          <div className="p-7 sm:p-8 bg-white">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[16px]">
               {visibleFabrics.map((fab) => {
                 const isSelected = fab.id === draftFabric.id;
                 const fabPrice = prices[fab.category] || basePrice;
@@ -196,31 +209,32 @@ export default function FabricPickerModal({
                     key={fab.id}
                     type="button"
                     onClick={() => handleSelectFabric(fab)}
-                    className={`rounded-[1.125rem] p-4 text-left transition flex flex-col justify-between gap-3.5 ${
+                    aria-pressed={isSelected}
+                    className={`rounded-[24px] p-[16px] text-left transition flex flex-col gap-[14px] ${
                       isSelected
-                        ? 'bg-[#120A16] ring-2 ring-[#6B3CF5] text-white'
+                        ? 'bg-[#120A16] text-white border border-[#120A16]'
                         : 'bg-white border border-[#ECE7F2] hover:border-[#C5B6DC] text-[#1E1324]'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-[12px] w-full">
                       <div
-                        className="w-9 h-9 rounded-[0.625rem] shrink-0 overflow-hidden"
+                        className="w-[36px] h-[36px] rounded-[10px] shrink-0 overflow-hidden"
                         style={{ backgroundColor: fab.previewHex }}
                       >
                         {fab.textureImage && (
                           <img
                             src={fab.textureImage}
-                            alt={fab.name}
+                            alt=""
                             className="w-full h-full object-cover"
                           />
                         )}
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-[14px] font-semibold leading-tight truncate">
+                      <div className="min-w-0 flex flex-col gap-[4px]">
+                        <div className="text-[14px] font-semibold leading-[18px] truncate">
                           {fab.name}
                         </div>
                         <div
-                          className={`mt-1 text-[12px] leading-tight truncate ${
+                          className={`text-[12px] leading-[15px] truncate ${
                             isSelected ? 'text-white/65' : 'text-[#8E8296]'
                           }`}
                         >
@@ -229,12 +243,12 @@ export default function FabricPickerModal({
                       </div>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[16px] font-semibold tabular-nums">
+                    <div className="flex items-center justify-between gap-[8px] w-full">
+                      <span className="text-[16px] font-semibold leading-[22px] tabular-nums">
                         {formatRub(fabPrice)}
                       </span>
                       <span
-                        className={`text-[12px] tabular-nums ${
+                        className={`text-[12px] leading-[16px] tabular-nums ${
                           isSelected ? 'text-white/65' : 'text-[#9C90A2]'
                         }`}
                       >
@@ -242,13 +256,13 @@ export default function FabricPickerModal({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
+                    <div className="flex items-center justify-between gap-[8px] w-full h-[16px]">
+                      <div className="flex items-center gap-[6px]">
                         {fab.swatches.map((sw) => (
                           <span
                             key={sw.name}
                             title={sw.name}
-                            className="w-3 h-3 rounded-full shrink-0"
+                            className="w-[12px] h-[12px] rounded-full shrink-0"
                             style={{
                               backgroundColor: sw.hex,
                               boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.1)',
@@ -257,7 +271,7 @@ export default function FabricPickerModal({
                         ))}
                       </div>
                       <span
-                        className={`text-[12px] font-medium ${
+                        className={`text-[12px] font-medium leading-[16px] ${
                           isSelected ? 'text-[#B89BFF]' : 'text-[#9C90A2]'
                         }`}
                       >
@@ -270,11 +284,11 @@ export default function FabricPickerModal({
             </div>
           </div>
 
-          {/* Правая панель выбранной коллекции: контрастная подложка #F4F1F8 → белые элементы БЕЗ бордеров */}
-          <div className="p-7 sm:p-8 bg-[#F4F1F8] flex flex-col gap-5">
-            <div className="flex items-start gap-4">
+          {/* Правая карточка выбранной ткани */}
+          <div className="lg:w-[408px] lg:shrink-0 lg:min-h-0 lg:overflow-y-auto mx-[16px] mb-[16px] lg:mx-0 lg:mb-0 rounded-[24px] bg-[#F6F4F9] px-[30px] pt-[30px] pb-[32px] flex flex-col gap-[20px]">
+            <div className="flex flex-col gap-[30px]">
               <div
-                className="w-16 h-16 rounded-[1rem] shrink-0 overflow-hidden"
+                className="h-[200px] w-full rounded-[16px] overflow-hidden shrink-0"
                 style={{ backgroundColor: draftFabric.previewHex }}
               >
                 {draftFabric.textureImage && (
@@ -285,60 +299,54 @@ export default function FabricPickerModal({
                   />
                 )}
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-2.5 py-0.5 rounded-full bg-white text-[#6B3CF5] text-[12px] font-medium">
+
+              <div className="flex flex-col">
+                <div className="flex flex-wrap items-center gap-[6px]">
+                  <span className="h-[40px] px-[14px] rounded-full bg-white text-[#1E1324] text-[12px] font-medium leading-[16px] inline-flex items-center justify-center gap-[6px] whitespace-nowrap">
+                    <BadgeIcon icon={Layers} />
                     Категория {draftFabric.category}
                   </span>
-                  {draftFabric.badge && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#120A16] text-white text-[12px] font-medium">
-                      {draftFabric.badge}
+                  {badgeLabel && (
+                    <span className="h-[40px] px-[14px] rounded-full bg-[#120A16] text-white text-[12px] font-medium leading-[16px] inline-flex items-center justify-center gap-[6px] whitespace-nowrap">
+                      <BadgeIcon icon={BadgeGlyph} />
+                      {badgeLabel}
                     </span>
                   )}
                 </div>
-                <div className="mt-2 text-[26px] font-semibold leading-tight text-[#1E1324]">
-                  {draftFabric.fullName || draftFabric.name}
-                </div>
-                <div className="mt-1 text-[14px] text-[#7D6E86]">
-                  {draftFabric.type.charAt(0).toUpperCase() + draftFabric.type.slice(1)},{' '}
-                  {draftFabric.textureDesc}, {draftFabric.pricePerMeter} ₽/м
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <div className="text-[26px] font-semibold leading-[33px] text-[#1E1324]">
+                    {draftFabric.name}
+                  </div>
+                  <div className="text-[14px] leading-[20px] text-[#7D6E86]">
+                    {draftFabric.type.charAt(0).toUpperCase() + draftFabric.type.slice(1)},{' '}
+                    {draftFabric.textureDesc}, {draftFabric.pricePerMeter} ₽/м
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* 3 мини-плашки параметров — белые на #F4F1F8, БЕЗ бордеров */}
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-[0.875rem] bg-white px-3 py-2.5">
-                <div className="text-[12px] text-[#9C90A2]">Мартиндейл</div>
-                <div className="mt-1 text-[14px] font-semibold text-[#1E1324] tabular-nums">
+            {/* Параметры: белые плашки на #F6F4F9, без бордеров */}
+            <div className="grid grid-cols-2 gap-[5px]">
+              <div className="rounded-[14px] bg-white h-[70px] pl-[20px] pr-[10px] py-[10px] flex flex-col justify-center gap-[5px]">
+                <div className="text-[12px] leading-[16px] text-[#9C90A2]">Мартиндейл</div>
+                <div className="text-[14px] font-medium leading-[20px] text-[#1E1324] tabular-nums">
                   {formatMartindaleShort(draftFabric.martindale)}
                 </div>
               </div>
-              <div className="rounded-[0.875rem] bg-white px-3 py-2.5">
-                <div className="text-[12px] text-[#9C90A2]">Защита</div>
-                <div className="mt-1 text-[14px] font-semibold text-[#1E1324]">
-                  Easy Clean
-                </div>
-              </div>
-              <div className="rounded-[0.875rem] bg-white px-3 py-2.5">
-                <div className="text-[12px] text-[#9C90A2]">Образец</div>
-                <div className="mt-1 text-[14px] font-semibold text-[#1E1324]">
-                  {draftFabric.sampleInStock ? 'В наличии' : 'Под запрос'}
+              <div className="rounded-[14px] bg-white h-[70px] pl-[20px] pr-[10px] py-[10px] flex flex-col justify-center gap-[4px]">
+                <div className="text-[12px] leading-[16px] text-[#9C90A2]">Защита</div>
+                <div className="text-[14px] font-medium leading-[20px] text-[#1E1324]">
+                  {draftFabric.easyClean ? 'Easy Clean' : 'Стандарт'}
                 </div>
               </div>
             </div>
 
-            {/* Оттенки из таблицы — белые на #F4F1F8, БЕЗ серых бордеров */}
-            <div>
-              <div className="flex items-baseline justify-between gap-2 mb-3">
-                <span className="text-[16px] font-semibold text-[#1E1324]">
-                  Оттенок, {draftColor.name}
-                </span>
-                <span className="text-[12px] text-[#8E8296]">
-                  {colorCountLabel(draftFabric.swatches.length)}
-                </span>
+            {/* Оттенки */}
+            <div className="flex flex-col gap-[12px]">
+              <div className="text-[16px] font-medium leading-[22px] text-[#1E1324]">
+                Оттенок, {draftColor.name}
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-[5px]">
                 {draftFabric.swatches.map((sw) => {
                   const isAct = sw.name === draftColor.name;
                   return (
@@ -346,14 +354,15 @@ export default function FabricPickerModal({
                       key={sw.name}
                       type="button"
                       onClick={() => setDraftColorName(sw.name)}
-                      className={`rounded-[0.875rem] px-3.5 py-3 text-left flex items-center gap-2.5 transition ${
+                      aria-pressed={isAct}
+                      className={`px-[14px] py-[12px] text-left flex items-center gap-[10px] transition ${
                         isAct
-                          ? 'bg-[#35233B] text-white'
-                          : 'bg-white text-[#3F2B46] hover:bg-[#FCFBFE]'
+                          ? 'rounded-[12px] bg-[#35233B] text-white'
+                          : 'rounded-[14px] bg-white text-[#3F2B46] hover:bg-[#FCFBFE]'
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full shrink-0"
+                        className="w-[16px] h-[16px] rounded-full shrink-0"
                         style={{
                           backgroundColor: sw.hex,
                           boxShadow: isAct
@@ -361,7 +370,7 @@ export default function FabricPickerModal({
                             : 'inset 0 0 0 1px rgba(0,0,0,0.12)',
                         }}
                       />
-                      <span className="text-[14px] font-medium truncate">
+                      <span className="text-[14px] font-medium leading-[20px] truncate">
                         {sw.name}
                       </span>
                     </button>
@@ -370,50 +379,35 @@ export default function FabricPickerModal({
               </div>
             </div>
 
-            {/* Честная плашка «Палитра пополняется» — БЕЗ бордера */}
-            <div className="rounded-[1rem] bg-[#EAE4F3]/75 p-4">
-              <div className="text-[14px] font-semibold text-[#3F2B46]">
+            {/* Плашка «Палитра пополняется» */}
+            <div className="rounded-[24px] bg-white pl-[20px] pr-[16px] py-[20px] mt-auto">
+              <div className="text-[14px] font-semibold leading-[20px] text-[#3F2B46]">
                 Палитра пополняется
               </div>
-              <p className="mt-1.5 text-[12px] leading-[1.5] text-[#69576F]">
+              <p className="mt-[6px] text-[12px] leading-[18px] text-[#69576F]">
                 Сейчас показаны {draftFabric.swatches.length} базовых оттенков из файла
                 Dizio. Остальные цвета коллекции добавим после выгрузки полных карт
                 поставщика.
               </p>
             </div>
-
-            {/* Плашка «На фото показан образец» — белая на #F4F1F8, БЕЗ бордера */}
-            <div className="rounded-[1rem] bg-white p-3.5 flex items-center gap-3.5 mt-auto">
-              <img
-                src="./images/lilia-card/1.jpg"
-                alt={product?.name || 'Полукресло Лилия'}
-                className="w-11 h-11 rounded-[0.625rem] object-cover bg-[#F6F4F9] shrink-0"
-              />
-              <p className="text-[12px] leading-[1.45] text-[#7D6E86]">
-                На фото в карточке показан образец модели. Точный оттенок обивки
-                подтвердим живым образцом перед запуском.
-              </p>
-            </div>
           </div>
         </div>
 
-        {/* Нижний футер попапа */}
-        <div className="px-7 sm:px-8 py-5 border-t border-[#F2EEF7] bg-white flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <span className="w-9 h-9 rounded-full p-[3px] ring-2 ring-[#6B3CF5] flex items-center justify-center shrink-0">
-              <span
-                className="w-full h-full rounded-full"
-                style={{
-                  backgroundColor: draftColor.hex,
-                  boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)',
-                }}
-              />
-            </span>
-            <div>
-              <div className="text-[16px] font-semibold text-[#1E1324]">
+        {/* Футер */}
+        <div className="pl-[30px] pr-[32px] py-[30px] border-t border-[#F2EEF7] bg-white flex flex-wrap items-center justify-between gap-[16px] shrink-0">
+          <div className="flex items-center gap-[14px] px-[2px]">
+            <span
+              className="w-[44px] h-[44px] rounded-full shrink-0"
+              style={{
+                backgroundColor: draftColor.hex,
+                boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
+              }}
+            />
+            <div className="flex flex-col gap-[5px]">
+              <div className="text-[16px] font-semibold leading-[22px] text-[#1E1324]">
                 {draftFabric.name}, {draftColor.name}, Категория {draftFabric.category}
               </div>
-              <div className="text-[14px] text-[#8E8296] tabular-nums">
+              <div className="text-[14px] leading-[20px] text-[#8E8296] tabular-nums">
                 {formatRub(activePrice)} / шт. без НДС,{' '}
                 {priceDiff > 0
                   ? `+${formatRub(priceDiff)} к базовой цене`
@@ -422,18 +416,18 @@ export default function FabricPickerModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="flex items-center gap-[12px] ml-auto">
             <button
               type="button"
               onClick={onClose}
-              className="h-11 px-6 rounded-full bg-[#F4F1F8] text-[14px] font-medium text-[#3F2B46] hover:bg-[#EAE4F3] transition"
+              className="h-[44px] px-[24px] rounded-full bg-[#F4F1F8] text-[14px] font-medium leading-[20px] text-[#3F2B46] hover:bg-[#EAE4F3] transition"
             >
               Отмена
             </button>
             <button
               type="button"
               onClick={handleApply}
-              className="h-11 px-7 rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition"
+              className="h-[44px] px-[28px] rounded-full bg-[#6B3CF5] text-[14px] font-medium leading-[20px] text-white hover:bg-[#5B2EE6] transition"
             >
               Применить ткань
             </button>
