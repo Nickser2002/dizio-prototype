@@ -450,7 +450,7 @@ export default function LiliaProductPage({
                         );
                       })}
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
-                        className={'h-[22px] w-10 rounded-full text-[12px] font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
+                        className={'w-[22px] h-[22px] p-0 shrink-0 rounded-full flex items-center justify-center text-[14px] leading-none font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
                     </div>
                     <div className="mt-4 mb-[9px] flex items-center justify-between">
                       <span className="text-[16px] leading-[20px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
