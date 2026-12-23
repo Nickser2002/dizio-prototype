@@ -247,16 +247,9 @@ export default function FabricPickerModal({
                       <span className="text-[16px] font-semibold leading-[22px] tabular-nums">
                         {formatRub(fabPrice)}
                       </span>
-                      <span
-                        className={`text-[12px] leading-[16px] tabular-nums ${
-                          isSelected ? 'text-white/65' : 'text-[#9C90A2]'
-                        }`}
-                      >
-                        {formatMartindaleShort(fab.martindale)}
-                      </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-[8px] w-full h-[16px]">
+                    <div className="flex items-center gap-[6px] w-full h-[16px]">
                       <div className="flex items-center gap-[6px]">
                         {fab.swatches.map((sw) => (
                           <span
@@ -270,13 +263,6 @@ export default function FabricPickerModal({
                           />
                         ))}
                       </div>
-                      <span
-                        className={`text-[12px] font-medium leading-[16px] ${
-                          isSelected ? 'text-[#B89BFF]' : 'text-[#9C90A2]'
-                        }`}
-                      >
-                        {fab.swatches.length} цв.
-                      </span>
                     </div>
                   </button>
                 );
