@@ -317,9 +317,9 @@ export default function LiliaProductPage({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-5 pt-10 sm:pt-14 pb-24 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-10 sm:pt-14 pb-24 animate-fade-up">
       {/* Хлебные крошки и артикул */}
-      <div className="px-5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
           <button
             type="button"
@@ -343,10 +343,10 @@ export default function LiliaProductPage({
       </div>
 
       {/* ===== БЛОК 1 · ВЕРХНИЙ ЭКРАН строго по Figma 1752:877: левая 700 px, gap 40, правая 640 px; обе колонки заканчиваются на y=793 ===== */}
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[700px_640px] gap-10 items-start">
+      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start">
         {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
         <div>
-          <div className="relative w-full h-[480px] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
+          <div className="relative w-full aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             <div
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
               className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
@@ -364,7 +364,7 @@ export default function LiliaProductPage({
               activeThumb >= 3 ? (
                 <img src={angles[activeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
-                <img src={angles[activeThumb]} alt={product.name} className="w-[584px] h-[379px] mt-[22px] object-contain select-none" />
+                <img src={angles[activeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain select-none" />
               )
             ) : (
               <LiliaBlueprintSvg />
@@ -387,13 +387,13 @@ export default function LiliaProductPage({
             <div className="flex items-center gap-[5px]">
               <button type="button"
                 onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)')}
-                className="w-[200px] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
+                className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
                 Скачать 3D (max / obj)
               </button>
               <button type="button"
                 onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI·ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)')}
-                className="w-[200px] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
+                className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.8" stroke="currentColor" strokeWidth="1.35"/><path d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
                 Техпаспорт PDF
               </button>
@@ -426,16 +426,16 @@ export default function LiliaProductPage({
                 <div key={fab.id} role="button" tabIndex={0}
                   onClick={() => pick(isAct ? selectedColor.name : fab.swatches[0].name)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(isAct ? selectedColor.name : fab.swatches[0].name); } }}
-                  className={'h-[288px] rounded-[20px] p-[6px] cursor-pointer transition flex flex-col ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
-                  <div className="relative h-[102px] w-full rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
+                  className={'rounded-[20px] p-[6px] cursor-pointer transition flex flex-col ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
+                  <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
                     {fab.textureImage && <img src={fab.textureImage} alt={fab.name + ', ' + fab.type} className="w-full h-full object-cover" />}
                     {fab.popularBadge && (
                       <span className="absolute top-2 right-2 h-6 rounded-full bg-white px-[10px] inline-flex items-center text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
                     )}
                   </div>
-                  <div className="px-[9px] flex flex-col flex-1">
+                  <div className="px-[9px] flex flex-col">
                     <div className="mt-3 text-[12px] leading-[15px] font-medium">{fab.name}, {fab.type}</div>
-                    <div className={'mt-[36px] text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
+                    <div className={'mt-4 text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
                       {isAct ? 'Цвет: ' + selectedColor.name : fab.swatches.length + ' ' + pluralShade(fab.swatches.length) + ':'}
                     </div>
                     <div className="mt-[13px] h-6 flex items-center gap-[7px]">
@@ -451,7 +451,7 @@ export default function LiliaProductPage({
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
                         className={'h-[22px] w-10 rounded-full text-[12px] font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
                     </div>
-                    <div className="mt-auto mb-[9px] flex items-center justify-between">
+                    <div className="mt-4 mb-[9px] flex items-center justify-between">
                       <span className="text-[16px] leading-[19px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
                       <div className="relative group/mart inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                         <span className={'text-[11px] tabular-nums ' + (isAct ? 'text-white/65' : 'text-[#9C90A2]')}>{formatMartindaleShort(fab.martindale)}</span>
@@ -480,7 +480,7 @@ export default function LiliaProductPage({
           )}
 
           {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
-          <div className="mt-[10px] h-[156px] rounded-[24px] bg-[#F6F4F9] p-5">
+          <div className="mt-4 rounded-[24px] bg-[#F6F4F9] p-5">
             <div className="h-11 flex items-center">
               <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between">
                 <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full text-[#69576F] hover:bg-[#F6F4F9] flex items-center justify-center text-[16px]">−</button>
