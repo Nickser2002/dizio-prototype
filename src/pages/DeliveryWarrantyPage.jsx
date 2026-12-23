@@ -105,7 +105,7 @@ export default function DeliveryWarrantyPage({
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6 pb-8 hairline-b">
           <div className="max-w-[46.25rem]">
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-              КОНТРАКТНЫЕ УСЛОВИЯ ПОСТАВКИ · РФ И СНГ
+              КОНТРАКТНЫЕ УСЛОВИЯ ПОСТАВКИ, РФ И СНГ
             </div>
             <h1 className="mt-2 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
               Сроки в рабочих днях, безналичный расчёт с НДС 20%, логистика и гарантия 36 месяцев
@@ -119,12 +119,12 @@ export default function DeliveryWarrantyPage({
       </div>
 
       {/* =================================================================== */}
-      {/* 01 · LEAD TIMES IN WORKING DAYS & CONTRACT PENALTY RESPONSIBILITY   */}
+      {/* 01 — LEAD TIMES IN WORKING DAYS & CONTRACT PENALTY RESPONSIBILITY   */}
       {/* =================================================================== */}
       <section className="mt-10 px-[0.625rem]">
         <div className="px-4 pb-6">
           <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-            01 · СРОКИ ПРОИЗВОДСТВА И ОТВЕТСТВЕННОСТЬ
+            01 — СРОКИ ПРОИЗВОДСТВА И ОТВЕТСТВЕННОСТЬ
           </div>
           <h2 className="mt-1.5 text-[26px] font-medium text-[#3F2B46]">
             Из чего складывается реальный срок в рабочих днях
@@ -196,13 +196,13 @@ export default function DeliveryWarrantyPage({
       </section>
 
       {/* =================================================================== */}
-      {/* 02 · B2B INVOICING WITH 20% VAT & EDO (NO ONLINE ACQUIRING)         */}
+      {/* 02 — B2B INVOICING WITH 20% VAT & EDO (NO ONLINE ACQUIRING)         */}
       {/* =================================================================== */}
       <section className="mt-14 px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#F6F4F9] p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[440px_1fr] gap-10 items-start">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-              02 · ОПЛАТА И ДОКУМЕНТООБОРОТ
+              02 — ОПЛАТА И ДОКУМЕНТООБОРОТ
             </div>
             <h2 className="mt-2 text-[26px] font-medium leading-[1.22] text-[#3F2B46]">
               Почему мы работаем по счёту с НДС 20% и ЭДО без онлайн-эквайринга
@@ -218,22 +218,22 @@ export default function DeliveryWarrantyPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-[0.625rem]">
             {[
               {
-                step: 'ШАГ 01 · ВЕДОМОСТЬ И РЕКВИЗИТЫ',
+                step: 'ШАГ 01 — ВЕДОМОСТЬ И РЕКВИЗИТЫ',
                 title: 'Проверка комплектации менеджером',
                 text: 'Собираете позиции в корзину на сайте или присылаете файл. Менеджер Максим сверяет совместимость высот столов и кресел, наличие буковых каркасов и метраж ткани.',
               },
               {
-                step: 'ШАГ 02 · ДОГОВОР И СЧЁТ С НДС 20%',
+                step: 'ШАГ 02 — ДОГОВОР И СЧЁТ С НДС 20%',
                 title: 'Фиксация спецификации в ЭДО',
                 text: 'Подписываем договор поставки и развёрнутую спецификацию с артикулами обивок в Диадок или СБИС. Авансовый платёж запускает заказ в производственный график.',
               },
               {
-                step: 'ШАГ 03 · ПРИЁМКА И ФОТО ОТК',
+                step: 'ШАГ 03 — ПРИЁМКА И ФОТО ОТК',
                 title: 'Фотоотчёт готовой партии из цеха',
                 text: 'Перед упаковкой отправляем реальные фотографии вашей партии со стенда ОТК. Закрывающий платёж проводится по готовности изделий к отгрузке.',
               },
               {
-                step: 'ШАГ 04 · ЗАКРЫВАЮЩИЕ ДОКУМЕНТЫ',
+                step: 'ШАГ 04 — ЗАКРЫВАЮЩИЕ ДОКУМЕНТЫ',
                 title: 'УПД, сертификаты и паспорта изделий',
                 text: 'Передаём оригинал УПД для вычета НДС 20%, декларации соответствия ЕАЭС, протоколы испытаний тканей (включая FR для отелей) и гарантийный талон.',
               },
@@ -253,12 +253,12 @@ export default function DeliveryWarrantyPage({
       </section>
 
       {/* =================================================================== */}
-      {/* 03 · AUTOMATED CARGO VOLUME (M3) CALCULATOR & 5-LAYER HALL CRATING  */}
+      {/* 03 — AUTOMATED CARGO VOLUME (M3) CALCULATOR & 5-LAYER HALL CRATING  */}
       {/* =================================================================== */}
       <section className="mt-14 px-[0.625rem]">
         <div className="px-4 pb-6">
           <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-            03 · ЛОГИСТИКА И УПАКОВКА ПО ЗОНАМ ЗАЛА
+            03 — ЛОГИСТИКА И УПАКОВКА ПО ЗОНАМ ЗАЛА
           </div>
           <h2 className="mt-1.5 text-[26px] font-medium text-[#3F2B46]">
             Автоматический расчёт объёма груза в м³ и пятислойная защита партии
@@ -271,7 +271,7 @@ export default function DeliveryWarrantyPage({
             <div>
               <div className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.05em] text-[#A68BFF]">
                 <Calculator size={13} />
-                <span>КАЛЬКУЛЯТОР КУБАТУРЫ ТАРЫ · АВТОМАТИЧЕСКИЙ РАСЧЁТ</span>
+                <span>КАЛЬКУЛЯТОР КУБАТУРЫ ТАРЫ, АВТОМАТИЧЕСКИЙ РАСЧЁТ</span>
               </div>
               <h3 className="mt-2 text-[26px] font-medium leading-[1.25]">
                 Оцените объём партии для логистики в ваш регион
@@ -382,11 +382,11 @@ export default function DeliveryWarrantyPage({
                   ПРИМЕР МАРКИРОВКИ КОРОБА НА ОБЪЕКТЕ
                 </div>
                 <div className="mt-1 font-medium text-[#3F2B46]">
-                  ЗОНА: ОСНОВНОЙ ЗАЛ · ОКНА · Место 14 из 64 · Кресло Лилия (Кат. 3)
+                  ЗОНА: ОСНОВНОЙ ЗАЛ, ОКНА, Место 14 из 64 — Кресло Лилия (Кат. 3)
                 </div>
               </div>
               <span className="rounded-full bg-[#F6F4F9] px-3.5 py-1.5 text-[12px] font-medium text-[#3F2B46]">
-                ОТК: проверено · Мастер И. Петров
+                ОТК: проверено, Мастер И. Петров
               </span>
             </div>
           </div>
@@ -394,14 +394,14 @@ export default function DeliveryWarrantyPage({
       </section>
 
       {/* =================================================================== */}
-      {/* 04 · 36-MONTH CONTRACT HORECA FRAME WARRANTY                        */}
+      {/* 04 — 36-MONTH CONTRACT HORECA FRAME WARRANTY                        */}
       {/* =================================================================== */}
       <section className="mt-14 px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#F6F4F9] p-8 lg:p-10">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-7 hairline-b">
             <div className="max-w-[42.5rem]">
               <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-                04 · КОММЕРЧЕСКАЯ ГАРАНТИЯ HORECA · 36 МЕСЯЦЕВ
+                04 — КОММЕРЧЕСКАЯ ГАРАНТИЯ HORECA, 36 МЕСЯЦЕВ
               </div>
               <h2 className="mt-1.5 text-[26px] font-medium leading-[1.2] text-[#3F2B46]">
                 Гарантия 36 месяцев действует именно в коммерческом зале ресторана и отеля

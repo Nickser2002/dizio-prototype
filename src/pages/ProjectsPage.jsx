@@ -113,7 +113,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                       {badgeParts.length > 0 && (
                         <div className="absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2 pr-16">
                           <span className="h-[1.875rem] rounded-full bg-white/92 backdrop-blur-md px-3.5 inline-flex items-center text-[12px] font-medium text-[#3F2B46] tabular-nums">
-                            {badgeParts.join(' · ')}
+                            {badgeParts.join(', ')}
                           </span>
                         </div>
                       )}

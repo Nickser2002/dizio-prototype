@@ -93,10 +93,10 @@ export default function FabricPickerModal({
   };
 
   const filterPills = [
-    { cat: 0, label: `Все ткани · ${FABRICS_CATALOG.length}` },
-    { cat: 1, label: `Кат. 1 · ${formatRub(prices[1])}` },
-    { cat: 2, label: `Кат. 2 · ${formatRub(prices[2])}` },
-    { cat: 3, label: `Кат. 3 · ${formatRub(prices[3])}` },
+    { cat: 0, label: `Все ткани, ${FABRICS_CATALOG.length}` },
+    { cat: 1, label: `Кат. 1, ${formatRub(prices[1])}` },
+    { cat: 2, label: `Кат. 2, ${formatRub(prices[2])}` },
+    { cat: 3, label: `Кат. 3, ${formatRub(prices[3])}` },
   ];
 
   const colorCountLabel = (n) => {
@@ -127,7 +127,7 @@ export default function FabricPickerModal({
               Выбор ткани и цвета
             </h2>
             <p className="mt-1.5 text-[14px] text-[#8E8296]">
-              {product?.name || 'Полукресло Лилия'} · {product?.sku || 'КРЕ-001'} ·{' '}
+              {product?.name || 'Полукресло Лилия'}, {product?.sku || 'КРЕ-001'},{' '}
               {FABRICS_CATALOG.length} коллекций из таблицы Dizio
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function FabricPickerModal({
                 strokeLinejoin="round"
               />
             </svg>
-            <span>Easy Clean · все {FABRICS_CATALOG.length}</span>
+            <span>Easy Clean, все {FABRICS_CATALOG.length}</span>
           </div>
         </div>
 
@@ -224,7 +224,7 @@ export default function FabricPickerModal({
                             isSelected ? 'text-white/65' : 'text-[#8E8296]'
                           }`}
                         >
-                          {fab.type} · Кат. {fab.category}
+                          {fab.type}, Кат. {fab.category}
                         </div>
                       </div>
                     </div>
@@ -300,8 +300,8 @@ export default function FabricPickerModal({
                   {draftFabric.fullName || draftFabric.name}
                 </div>
                 <div className="mt-1 text-[14px] text-[#7D6E86]">
-                  {draftFabric.type.charAt(0).toUpperCase() + draftFabric.type.slice(1)} ·{' '}
-                  {draftFabric.textureDesc} · {draftFabric.pricePerMeter} ₽/м
+                  {draftFabric.type.charAt(0).toUpperCase() + draftFabric.type.slice(1)},{' '}
+                  {draftFabric.textureDesc}, {draftFabric.pricePerMeter} ₽/м
                 </div>
               </div>
             </div>
@@ -332,7 +332,7 @@ export default function FabricPickerModal({
             <div>
               <div className="flex items-baseline justify-between gap-2 mb-3">
                 <span className="text-[16px] font-semibold text-[#1E1324]">
-                  Оттенок · {draftColor.name}
+                  Оттенок, {draftColor.name}
                 </span>
                 <span className="text-[12px] text-[#8E8296]">
                   {colorCountLabel(draftFabric.swatches.length)}
@@ -411,10 +411,10 @@ export default function FabricPickerModal({
             </span>
             <div>
               <div className="text-[16px] font-semibold text-[#1E1324]">
-                {draftFabric.name} · {draftColor.name} · Категория {draftFabric.category}
+                {draftFabric.name}, {draftColor.name}, Категория {draftFabric.category}
               </div>
               <div className="text-[14px] text-[#8E8296] tabular-nums">
-                {formatRub(activePrice)} / шт. без НДС ·{' '}
+                {formatRub(activePrice)} / шт. без НДС,{' '}
                 {priceDiff > 0
                   ? `+${formatRub(priceDiff)} к базовой цене`
                   : 'Базовая цена'}

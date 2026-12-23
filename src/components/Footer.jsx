@@ -35,7 +35,7 @@ const D_SHOWCASE_ITEMS = [
  * Актуальный тёмный архитектурный подвал сайта (#120A16, R24 сверху) по макету Figma 1776:2528:
  * - Архитектурная модульная сетка из тонких контуров #2A232D со скруглением 24px
  * - По центру — крупная буква D (#1B1121) с вписанной мебелью: 5 композиций буквы D с мебелью, вращающиеся вокруг вертикальной оси каждые 4 секунды
- * - Сверху: +7 (495) 142-88-40 · белый логотип DIZIO · project@dizio.ru
+ * - Сверху: +7 (495) 142-88-40 — белый логотип DIZIO, project@dizio.ru
  * - 4 смысловые колонки: Каталог, Дизайнерам и B2B, Навигация, Документы и условия + 3 круглые кнопки соцсетей
  * - Нижняя полоса: Политика конфиденциальности, Обработка персональных данных, Настройки cookie, Карта сайта, Яндекс Карты / 2ГИС
  */
@@ -93,7 +93,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           <div className="absolute left-[70.9028%] -right-[100vw] -bottom-[1.5rem] h-[11rem] rounded-tl-[1.5rem] border-l border-t border-[#2A232D]" />
         </div>
 
-        {/* 1. ВЕРХНИЙ ЯРУС (151px): Телефон · Белый логотип DIZIO · Почта */}
+        {/* 1. ВЕРХНИЙ ЯРУС (151px): Телефон, Белый логотип DIZIO, Почта */}
         <div className="relative z-10 px-6 lg:px-[2.5rem] h-auto py-8 lg:py-0 lg:h-[9.4375rem] flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#2A232D] lg:border-b-0">
           <a
             href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
@@ -125,7 +125,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </a>
         </div>
 
-        {/* 2. ЦЕНТРАЛЬНЫЙ ЯРУС (572px): Левые колонки · Центральный бокс с лупом 3 букв D · Правые колонки и соцсети */}
+        {/* 2. ЦЕНТРАЛЬНЫЙ ЯРУС (572px): Левые колонки, Центральный бокс с лупом 3 букв D, Правые колонки и соцсети */}
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-stretch">
           {/* Левое крыло: Каталог + Дизайнерам и B2B */}
           <div className="px-6 py-8 lg:pl-[2.5rem] lg:pr-6 lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col justify-between gap-10">
@@ -371,12 +371,12 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </div>
         </div>
 
-        {/* 3. НИЖНИЙ ЯРУС (152px): Копирайт · Юр. ссылки · Режим работы, Яндекс Карты и 2ГИС */}
+        {/* 3. НИЖНИЙ ЯРУС (152px): Копирайт, Юр. ссылки, Режим работы, Яндекс Карты и 2ГИС */}
         <div className="relative z-10 px-6 py-8 lg:px-0 lg:py-0 lg:h-[9.5rem] grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-center gap-6 lg:gap-0 border-t border-[#2A232D] lg:border-t-0">
           {/* Левый нижний блок */}
           <div className="lg:pl-[2.5rem] lg:pr-4 text-[12px] leading-[1.125rem] text-[#6F6278]">
             <div>Dizio — производство контрактной мебели HoReCa</div>
-            <div>Все права защищены · Россия и СНГ</div>
+            <div>Все права защищены, Россия и СНГ</div>
           </div>
 
           {/* Центральный блок юридических ссылок */}
@@ -432,8 +432,8 @@ export default function Footer({ onNavigate, onOpenManager }) {
           <div className="lg:pl-[2.5rem] lg:pr-[2.5rem] flex items-end justify-between gap-4 text-[12px]">
             <div className="leading-[1.125rem] text-[#6F6278] max-w-[12.75rem]">
               <div>Производство мебели для ресторанов, кафе и отелей</div>
-              <div>Пн–Пт 9:00–19:00 · Доставка</div>
-              <div>по РФ и СНГ · НДС 20% и ЭДО</div>
+              <div>Пн–Пт 9:00–19:00 — Доставка</div>
+              <div>по РФ и СНГ, НДС 20% и ЭДО</div>
             </div>
 
             <div className="text-right shrink-0">

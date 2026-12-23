@@ -20,7 +20,7 @@ import {
 } from './components/Overlays';
 import * as Solar from './components/SolarIcons';
 
-// Стартовая корзина с 3 разноплановыми позициями HoReCa (по актуальному макету Figma 1553:2182: 3 поз. · 42 шт. = 723 480 ₽)
+// Стартовая корзина с 3 разноплановыми позициями HoReCa (по актуальному макету Figma 1553:2182: 3 поз., 42 шт. = 723 480 ₽)
 const INITIAL_CART = [
   {
     key: 'dolce__1__Тёмный орех',
@@ -356,7 +356,7 @@ export default function App() {
 
       {/* Шапка сайта из 3 отдельных стеклянных секций со скруглением снизу R24 без серых бордеров (по макету Figma 1553:889..891) */}
       <header className="sticky top-0 z-[70] w-full bg-transparent pointer-events-none">
-        {/* Десктоп: Левая секция (flex-1) · Центральная секция логотипа (185px) · Правая секция (flex-1) */}
+        {/* Десктоп: Левая секция (flex-1), Центральная секция логотипа (185px), Правая секция (flex-1) */}
         <div className="hidden lg:flex w-full items-stretch gap-[1px]">
           {/* 1. Левая стеклянная секция — навигация по центру секции (gap 30px) */}
           <div

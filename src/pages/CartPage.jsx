@@ -63,7 +63,7 @@ function CartCheckbox({ checked, indeterminate = false, onClick, label }) {
  * - Левая колонка (964px на 1440):
  *   1) Панель управления корзиной (1635:663): «Корзина N», кнопка «Свернуть / Развернуть» с шевроном,
  *      чекбокс «Выбрать все» + действие «Удалить выбранные»
- *   2) Карточки позиций (1553:2227): чекбокс выбора, миниатюра 82×82 R16 #F6F4F9, название + материал · тон · габариты,
+ *   2) Карточки позиций (1553:2227): чекбокс выбора, миниатюра 82×82 R16 #F6F4F9, название + материал, тон, габариты,
  *      степпер 152×44 («− / N шт. / +»), сумма и цена за шт., кнопка Избранное (сердце) и кнопка Удалить (Solar Trash Bin)
  *   3) Встроенный в левую колонку блок-слайдер «Рекомендуем приобрести» (1635:714) со стрелками ← / → и актуальными ProductCard
  * - Правая колонка (416px на 1440):
@@ -107,7 +107,7 @@ export default function CartPage({
         const rowKey =
           row.key || `${product.id}__${cat}__${row.swatchName || ''}__${idx}`;
 
-        // Формируем аккуратную подпись «Материал · Оттенок · Габариты» без дублирования ткани
+        // Формируем аккуратную подпись «Материал, Оттенок, Габариты» без дублирования ткани
         const materialLabel =
           product.fabricLabel ||
           (product.specType === 'table'
@@ -118,9 +118,9 @@ export default function CartPage({
           ? materialLabel
           : rawSwatch.toLowerCase().startsWith(materialLabel.toLowerCase())
           ? rawSwatch
-          : `${materialLabel} · ${rawSwatch}`;
+          : `${materialLabel}, ${rawSwatch}`;
         const subtitle = product.dims
-          ? `${materialAndTone} · ${product.dims}`
+          ? `${materialAndTone}, ${product.dims}`
           : materialAndTone;
 
         return {
@@ -313,7 +313,7 @@ export default function CartPage({
             </h2>
 
             <p className="mt-2.5 text-[14px] leading-[1.5] text-[#69576F]">
-              Расчёт партии ({submittedOrder.positionsCount}&nbsp;поз. ·{' '}
+              Расчёт партии ({submittedOrder.positionsCount}&nbsp;поз.,{' '}
               {submittedOrder.unitsCount}&nbsp;шт. на сумму{' '}
               <span className="font-medium text-[#3F2B46] tabular-nums">
                 {formatRub(submittedOrder.totalRub)}
@@ -387,7 +387,7 @@ export default function CartPage({
                     onClick={handleLoadSample}
                     className="h-[3rem] rounded-full bg-[#F6F4F9] px-6 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
                   >
-                    Загрузить пример (3 поз. · 42 шт.)
+                    Загрузить пример (3 поз., 42 шт.)
                   </button>
                 </div>
               </div>
@@ -613,7 +613,7 @@ export default function CartPage({
                                 title="Удалить из корзины"
                                 className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
                               >
-                                {/* Точная иконка Solar · Trash Bin из Figma 1635:686 */}
+                                {/* Точная иконка Solar, Trash Bin из Figma 1635:686 */}
                                 <svg
                                   style={{ width: '1rem', height: '1rem' }}
                                   viewBox="0 0 16 16"
@@ -791,7 +791,7 @@ export default function CartPage({
               <div className="mt-5 space-y-[0.9375rem] text-[12px] leading-[1.32]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[#69576F]">
-                    Товары ({summary.positionsCount}&nbsp;поз. · {summary.totalUnits}
+                    Товары ({summary.positionsCount}&nbsp;поз., {summary.totalUnits}
                     &nbsp;шт.)
                   </span>
                   <span className="font-medium text-[#3F2B46] tabular-nums">
@@ -953,7 +953,7 @@ export default function CartPage({
 
               <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
                 <span className="text-[12px] text-[#69576F]">
-                  {MANAGER_PROFILE.name} · {MANAGER_PROFILE.phone} ·{' '}
+                  {MANAGER_PROFILE.name}, {MANAGER_PROFILE.phone},{' '}
                   {MANAGER_PROFILE.email}
                 </span>
                 <span className="text-[16px] font-medium text-[#3F2B46] tabular-nums">

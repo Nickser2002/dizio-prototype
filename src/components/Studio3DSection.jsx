@@ -98,7 +98,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
             {/* Mode pills */}
             <div className="flex items-center gap-1.5">
               {[
-                { id: '3d', label: '3D · 360°' },
+                { id: '3d', label: '3D, 360°' },
                 { id: 'blueprint', label: 'Чертёж мм' },
                 { id: 'wireframe', label: 'Сетка' },
               ].map((m) => (
@@ -135,7 +135,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
               </div>
               <div>
                 <div className="text-[12px] text-white/40 uppercase">Форматы</div>
-                <div className="text-[12px] font-medium text-white/90 mt-0.5">max · obj · fbx · pdf</div>
+                <div className="text-[12px] font-medium text-white/90 mt-0.5">max, obj, fbx, pdf</div>
               </div>
             </div>
 
@@ -156,7 +156,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[14.375rem] h-[14.375rem] object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] transition-all duration-300"
                 />
                 <div className="absolute top-4 left-4 rounded-full bg-[#150A19]/75 backdrop-blur px-3.5 py-1.5 text-[12px] text-white/90">
-                  ИИ-примерка · {activeProduct.name}
+                  ИИ-примерка, {activeProduct.name}
                 </div>
                 <button
                   type="button"
@@ -189,7 +189,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   <line x1="310" y1="282" x2="310" y2="294" stroke="#FFFFFF" strokeOpacity="0.6" />
                 </svg>
                 <div className="text-[12px] text-white/55 mt-1">
-                  Ортогональная проекция 1:10 · {activeProduct.dims}
+                  Ортогональная проекция 1:10 — {activeProduct.dims}
                 </div>
               </div>
             ) : (
@@ -240,7 +240,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                   />
                 </div>
                 <div className="mt-2 flex items-center gap-3 text-[12px] text-white/45">
-                  <span>{angle}° · потяните для вращения на 360°</span>
+                  <span>{angle}°, потяните для вращения на 360°</span>
                   <input
                     type="range"
                     min="0"
@@ -259,11 +259,11 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
           <div className="relative z-10 flex items-center justify-between px-8 py-6 border-t border-white/[0.08]">
             <div>
               <div className="text-[14px] font-medium text-white">
-                0{PRODUCTS.findIndex((p) => p.id === activeProduct.id) + 1} &nbsp; {activeProduct.name} ·{' '}
+                0{PRODUCTS.findIndex((p) => p.id === activeProduct.id) + 1} &nbsp; {activeProduct.name},{' '}
                 {formatPrice(activeProduct.prices[1])}
               </div>
               <div className="text-[12px] text-white/45 mt-0.5">
-                1:1 масштаб · чистая развёртка под любую ткань
+                1:1 масштаб, чистая развёртка под любую ткань
               </div>
             </div>
 
@@ -346,7 +346,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                       </div>
                       <div className="text-[14px] font-medium text-[#3F2B46] mt-0.5">{item.name}</div>
                       <div className="text-[12px] text-[#9C90A2] mt-0.5">
-                        {item.dims.replace(' мм', '')} · {formatPrice(item.prices[1])}
+                        {item.dims.replace(' мм', '')}, {formatPrice(item.prices[1])}
                       </div>
                     </div>
                     <img
@@ -407,7 +407,7 @@ export default function Studio3DSection({ onOpenProduct, onToast }) {
                 </div>
               )}
               <div className="mt-2 text-[12px] text-[#D3CED6]/60 text-center">
-                Для оценки образа · точный масштаб проверим по плану
+                Для оценки образа, точный масштаб проверим по плану
               </div>
             </div>
           </div>

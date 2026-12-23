@@ -220,7 +220,7 @@ export default function LiliaProductPage({
   const [viewMode, setViewMode] = useState('photo'); // 'photo' | 'dims'
   const [activeThumb, setActiveThumb] = useState(0);
 
-  // Выбор ткани и цвета — по умолчанию Velutto · Беж (Кат. 2 · 19 400 ₽)
+  // Выбор ткани и цвета — по умолчанию Velutto, Беж (Кат. 2, 19 400 ₽)
   const [selectedFabricId, setSelectedFabricId] = useState('velutto');
   const [selectedColorName, setSelectedColorName] = useState('Беж');
 
@@ -265,8 +265,8 @@ export default function LiliaProductPage({
   // Файлы модели для проекта: data-driven. null/undefined → кнопка скрыта; нет обоих → плашка не рендерится.
   // Реальных 3D/PDF Лилии в public/ пока нет — эталон держит демо-заглушки.
   const projectFiles = product.projectFiles !== undefined ? product.projectFiles : {
-    model3d: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)') },
-    pdf: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI·ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)') },
+    model3d: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI,ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)') },
+    pdf: { onDownload: () => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI,ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)') },
   };
   const has3d = Boolean(projectFiles && projectFiles.model3d);
   const hasPdf = Boolean(projectFiles && projectFiles.pdf);
@@ -299,7 +299,7 @@ export default function LiliaProductPage({
     setSelectedColorName(colorName);
     const fab = getFabricById(fabId);
     if (onToast) {
-      onToast(`Выбрана обивка: ${fab.name} · ${colorName}`);
+      onToast(`Выбрана обивка: ${fab.name}, ${colorName}`);
     }
   };
 
@@ -307,7 +307,7 @@ export default function LiliaProductPage({
     onAddToCart({
       productId: product.id,
       fabricCat: selectedFabric.category,
-      swatchName: `${selectedFabric.name} · ${selectedColor.name}`,
+      swatchName: `${selectedFabric.name}, ${selectedColor.name}`,
       swatchHex: selectedColor.hex,
       qty,
     });
@@ -352,8 +352,8 @@ export default function LiliaProductPage({
         <span className="tabular-nums text-[#9C90A2]">Артикул: {product.sku || 'КРЕ-001'}</span>
       </div>
 
-      {/* ===== БЛОК 1 · ВЕРХНИЙ ЭКРАН строго по Figma 1752:877: левая 700 px, gap 40, правая 640 px; обе колонки заканчиваются на y=793 ===== */}
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start">
+      {/* ===== БЛОК 1, ВЕРХНИЙ ЭКРАН строго по Figma 1752:877: левая 700 px, gap 40, правая 640 px; обе колонки заканчиваются на y=793 ===== */}
+      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start lg:items-stretch">
         {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
         <div>
           <div className="relative w-full aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
@@ -424,7 +424,7 @@ export default function LiliaProductPage({
         </div>
 
         {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
-        <div className="relative">
+        <div className="relative flex flex-col h-full">
           <h1 className="pt-5 text-[40px] leading-[48px] font-medium text-[#2F1E36]">{product.name}</h1>
           <div className="mt-5 h-[29px] flex items-end gap-5">
             <span className="text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
@@ -471,7 +471,7 @@ export default function LiliaProductPage({
                         );
                       })}
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
-                        className={'w-[22px] h-[22px] p-0 shrink-0 rounded-full flex items-center justify-center text-[14px] leading-none font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
+                        className={'w-[22px] h-[22px] p-0 shrink-0 rounded-full inline-flex items-center justify-center leading-none transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1.5V8.5M1.5 5H8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>
                     </div>
                     <div className="mt-4 mb-[9px] flex items-center justify-between">
                       <span className="text-[16px] leading-[20px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
@@ -493,8 +493,8 @@ export default function LiliaProductPage({
               <div className="flex items-center gap-3 min-w-0">
                 <span className="w-7 h-7 rounded-full ring-2 ring-[#B89BFF] shrink-0" style={{ backgroundColor: selectedColor.hex }} />
                 <div className="min-w-0">
-                  <div className="text-[14px] font-medium truncate">Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name} · {selectedColor.name}</div>
-                  <div className="text-[12px] text-white/65">{formatMartindaleShort(selectedFabric.martindale)} · {formatRub(unitPrice)} / шт.</div>
+                  <div className="text-[14px] font-medium truncate">Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name}, {selectedColor.name}</div>
+                  <div className="text-[12px] text-white/65">{formatMartindaleShort(selectedFabric.martindale)}, {formatRub(unitPrice)} / шт.</div>
                 </div>
               </div>
               <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[12px] font-medium text-[#C8B2FF] hover:text-white shrink-0">Изменить →</button>
@@ -502,7 +502,7 @@ export default function LiliaProductPage({
           )}
 
           {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
-          <div className="mt-4 rounded-[24px] bg-[#F6F4F9] p-5">
+          <div data-testid="order-block" className="mt-4 flex-1 flex flex-col rounded-[24px] bg-[#F6F4F9] p-5">
             <div className="h-11 flex items-center">
               <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between">
                 <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
@@ -519,18 +519,18 @@ export default function LiliaProductPage({
               </div>
               <div className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
-            <div data-testid="selected-config" className="mt-4 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
+            <div data-testid="selected-config" className="mt-auto pt-6 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
               <span className={'w-3.5 h-3.5 rounded-full shrink-0' + (isLightSwatch ? ' ring-1 ring-[#D9D4E0]' : '')} style={{ backgroundColor: selectedColor.hex }} />
-              <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{selectedFabric.fullName || selectedFabric.name}{selectedFabric.type ? ', ' + selectedFabric.type : ''} · {selectedColor.name}</span></span>
+              <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{selectedFabric.fullName || selectedFabric.name}{selectedFabric.type ? ' (' + selectedFabric.type + ')' : ''}, {selectedColor.name}</span></span>
             </div>
-            <button type="button" onClick={handleAddToCart} className="mt-3 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
+            <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
               Добавить в корзину
             </button>
           </div>
         </div>
       </div>
 
-      {/* ===== БЛОК 2 · ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
+      {/* ===== БЛОК 2, ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
       <section className="mt-28 sm:mt-32">
         <div className="flex items-center gap-8 border-b border-[#EAE5F0]">
           {[
@@ -683,7 +683,7 @@ export default function LiliaProductPage({
         )}
       </section>
 
-      {/* ===== БЛОК 3 · ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (только 1 карточка подборки «Вечерний ресторан», воздух ~3×) ===== */}
+      {/* ===== БЛОК 3, ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (только 1 карточка подборки «Вечерний ресторан», воздух ~3×) ===== */}
       <section className="mt-28 sm:mt-32">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
           Где используется эта мебель

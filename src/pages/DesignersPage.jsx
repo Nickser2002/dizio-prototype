@@ -27,7 +27,7 @@ export default function DesignersPage({
 
   return (
     <div className="dizio-container pt-6 pb-14 space-y-16 animate-fade-up">
-      {/* 01 · ОФФЕР И ОБРАЩЕНИЕ К ДИЗАЙНЕРУ / АРХИТЕКТОРУ */}
+      {/* 01 — ОФФЕР И ОБРАЩЕНИЕ К ДИЗАЙНЕРУ / АРХИТЕКТОРУ */}
       <section className="px-[0.625rem]">
         <div className="px-4 pb-4 text-[12px] text-[#9C90A2]">
           <button
@@ -99,7 +99,7 @@ export default function DesignersPage({
         </div>
       </section>
 
-      {/* 02 · УСЛОВИЯ СОТРУДНИЧЕСТВА (КАК МЫ РАБОТАЕМ С ВАМИ) */}
+      {/* 02 — УСЛОВИЯ СОТРУДНИЧЕСТВА (КАК МЫ РАБОТАЕМ С ВАМИ) */}
       <section className="px-[0.625rem]">
         <div className="px-3 pb-7">
           <h2 className="text-[40px] font-medium text-[#3F2B46]">
@@ -154,7 +154,7 @@ export default function DesignersPage({
         </div>
       </section>
 
-      {/* 03 · КАК СТРОИТСЯ ВЗАИМОДЕЙСТВИЕ ПО ПРОЕКТУ (4 ШАГА) */}
+      {/* 03 — КАК СТРОИТСЯ ВЗАИМОДЕЙСТВИЕ ПО ПРОЕКТУ (4 ШАГА) */}
       <section className="px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#3F2B46] p-7 sm:p-10 text-white">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
@@ -203,7 +203,7 @@ export default function DesignersPage({
         </div>
       </section>
 
-      {/* 04 · БЫСТРОЕ СКАЧИВАНИЕ 3D-МОДЕЛЕЙ И ЧЕРТЕЖЕЙ (БЕЗ РЕГИСТРАЦИИ) */}
+      {/* 04 — БЫСТРОЕ СКАЧИВАНИЕ 3D-МОДЕЛЕЙ И ЧЕРТЕЖЕЙ (БЕЗ РЕГИСТРАЦИИ) */}
       <section className="px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#F6F4F9] p-6 sm:p-9">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
@@ -306,7 +306,7 @@ export default function DesignersPage({
         </div>
       </section>
 
-      {/* 05 · АНКЕТА ПАРТНЁРА И ЗАКАЗ ОБРАЗЦОВ В СТУДИЮ */}
+      {/* 05 — АНКЕТА ПАРТНЁРА И ЗАКАЗ ОБРАЗЦОВ В СТУДИЮ */}
       <section id="partner-join-form" className="px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#F6F4F9] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-[1fr_27.5rem] gap-8 items-center">
           <div>

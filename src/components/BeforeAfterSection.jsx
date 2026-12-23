@@ -18,7 +18,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
       <div className="flex items-end justify-between px-4 pb-8">
         <div>
           <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-            04 · ПРОИЗВОДСТВО ПО ЭСКИЗАМ
+            04 — ПРОИЗВОДСТВО ПО ЭСКИЗАМ
           </div>
           <h2 className="mt-2 text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
             Нет нужной модели —<br />
@@ -57,7 +57,7 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
             className="w-[21.25rem] h-[21.25rem] object-contain"
           />
           <div className="absolute right-7 top-6 text-[12px] font-medium text-[#3F2B46]">
-            ПОСЛЕ · ГОТОВЫЙ ОБРАЗЕЦ
+            ПОСЛЕ, ГОТОВЫЙ ОБРАЗЕЦ
           </div>
           <div className="absolute right-7 bottom-6 text-[12px] text-[#69576F]">
             От 20 рабочих дней в любой ткани
@@ -133,13 +133,13 @@ export default function BeforeAfterSection({ onOpenQuiz }) {
               <line x1="54" y1="298" x2="54" y2="310" stroke="#3F2B46" strokeOpacity="0.55" />
               <line x1="284" y1="298" x2="284" y2="310" stroke="#3F2B46" strokeOpacity="0.55" />
               <text x="118" y="322" fill="#3F2B46" fillOpacity="0.72" fontSize="12" fontWeight="500">
-                W 620 × D 640 · шаг ±100 мм
+                W 620 × D 640, шаг ±100 мм
               </text>
             </svg>
           </div>
 
           <div className="absolute left-7 top-6 text-[12px] font-medium text-[#9C90A2]">
-            ДО · ВАШ ЭСКИЗ ИЛИ РЕНДЕР
+            ДО, ВАШ ЭСКИЗ ИЛИ РЕНДЕР
           </div>
           <div className="absolute left-7 bottom-6 text-[12px] text-[#9C90A2]">
             Габариты, посадка и узлы под ваш план

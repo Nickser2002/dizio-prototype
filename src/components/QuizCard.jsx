@@ -65,9 +65,9 @@ export default function QuizCard({ initialTask = 'Рассчитать КП по
         <div className="flex items-center justify-between gap-4">
           <div className="grid grid-cols-3 gap-4 flex-1">
             {[
-              [1, '01 · Задача и роль'],
-              [2, '02 · Объект и файл'],
-              [3, '03 · Контакты'],
+              [1, '01 — Задача и роль'],
+              [2, '02 — Объект и файл'],
+              [3, '03 — Контакты'],
             ].map(([n, label]) => (
               <button
                 key={n}
@@ -210,7 +210,7 @@ export default function QuizCard({ initialTask = 'Рассчитать КП по
                 <span className="text-[14px] font-medium text-[#6B3CF5]">
                   {fileName ? `✓ ${fileName}` : '↑ Прикрепить файл проекта'}
                 </span>
-                <span className="mt-1 text-[12px] text-[#9C90A2]">PDF, XLSX, DWG, JPG · до 25 МБ</span>
+                <span className="mt-1 text-[12px] text-[#9C90A2]">PDF, XLSX, DWG, JPG, до 25 МБ</span>
               </button>
 
               <div className="rounded-[1rem] bg-white p-4 h-[6.5rem] flex flex-col justify-between">

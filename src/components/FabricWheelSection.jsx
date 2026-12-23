@@ -17,7 +17,7 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
       <div className="flex items-end justify-between px-4 pb-6">
         <div>
           <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-            06 · МАТЕРИАЛЫ И ОБРАЗЦЫ
+            06 — МАТЕРИАЛЫ И ОБРАЗЦЫ
           </div>
           <h2 className="mt-2 text-[26px] font-medium leading-[1.22] text-[#3F2B46]">
             Ткани на 3+ года работы зала<br />
@@ -60,7 +60,7 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
           {[
             ['01', 'Базовая категория', 'от 25 000 циклов', 'Кофейни, пекарни и спокойные залы с умеренной посадкой.'],
             ['02', 'Основная для HoReCa', 'от 50 000 циклов', 'Рестораны и бистро с ежедневной вечерней посадкой.'],
-            ['03', 'Повышенная нагрузка', 'от 75 000 циклов · Easy Clean', 'Бары, лобби отелей и зоны высокой проходимости.'],
+            ['03', 'Повышенная нагрузка', 'от 75 000 циклов, Easy Clean', 'Бары, лобби отелей и зоны высокой проходимости.'],
             ['04', 'Пошив в вашей ткани', 'любой каталог и поставщик', 'Пришлите артикул — проверим и рассчитаем партию за 2 часа.'],
           ].map(([num, title, metric, desc], idx) => (
             <div key={num} className={idx > 0 ? 'hairline-t pt-4' : ''}>
@@ -87,14 +87,14 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
                 style={{ backgroundColor: activeSwatch.hex }}
               />
               <span className="text-[12px] font-medium text-[#3F2B46] truncate">
-                № {String(activeSwatch.id).padStart(2, '0')} · {activeSwatch.name}
+                № {String(activeSwatch.id).padStart(2, '0')}, {activeSwatch.name}
               </span>
             </div>
             <div className="mt-1.5 text-[12px] text-[#69576F]">
-              {activeSwatch.cat} · {activeSwatch.cycles}
+              {activeSwatch.cat}, {activeSwatch.cycles}
             </div>
             <div className="mt-1 text-[12px] font-medium text-[#6B3CF5]">
-              ● {activeSwatch.easyClean ? 'Easy Clean · есть в боксе' : 'Есть в сэмпл-боксе'}
+              ● {activeSwatch.easyClean ? 'Easy Clean, есть в боксе' : 'Есть в сэмпл-боксе'}
             </div>
           </div>
 
@@ -154,7 +154,7 @@ export default function FabricWheelSection({ onOpenSampleBox }) {
         <div className="rounded-[1.5rem] bg-[#3F2B46] p-6 text-white h-[38.75rem] flex flex-col justify-between">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#D3CED6]/75">
-              БЕСПЛАТНЫЙ СЭМПЛ-БОКС · ЧТО ВНУТРИ
+              БЕСПЛАТНЫЙ СЭМПЛ-БОКС, ЧТО ВНУТРИ
             </div>
 
             <div className="mt-5 space-y-5">

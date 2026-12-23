@@ -203,13 +203,13 @@ export default function UniversalLeadForm({
         </div>
       )}
 
-      {/* 3 поля ввода: Имя · +7 (000) 000-00-00 · Способ связи */}
+      {/* 3 поля ввода: Имя, +7 (000) 000-00-00 — Способ связи */}
       <div
         className={`flex flex-col ${
           isModal ? 'gap-[0.625rem]' : isCart ? 'gap-[0.625rem]' : 'gap-[0.75rem]'
         } w-full`}
       >
-        {/* 1. Поле · Имя */}
+        {/* 1. Поле, Имя */}
         <div
           className={`${pillBg} ${pillHeight} w-full rounded-full px-[1.25rem] flex items-center focus-within:ring-2 focus-within:ring-[#6B3CF5]/30 transition`}
         >
@@ -223,7 +223,7 @@ export default function UniversalLeadForm({
           />
         </div>
 
-        {/* 2. Поле · Телефон (+7 Medium #3F2B46 + маска (000) 000-00-00) */}
+        {/* 2. Поле, Телефон (+7 Medium #3F2B46 + маска (000) 000-00-00) */}
         <div
           onClick={() => phoneInputRef.current?.focus()}
           className={`${pillBg} ${pillHeight} w-full rounded-full px-[1.25rem] flex items-center gap-[0.375rem] cursor-text focus-within:ring-2 focus-within:ring-[#6B3CF5]/30 transition`}
@@ -247,7 +247,7 @@ export default function UniversalLeadForm({
           />
         </div>
 
-        {/* 3. Поле · Способ связи */}
+        {/* 3. Поле, Способ связи */}
         <div ref={dropdownRef} className="relative w-full">
           <button
             type="button"

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 
 /**
- * Dizio Brand Tokens (from `tokens.json` & `Файл бренда Dizio.md` · 2026-12-01)
+ * Dizio Brand Tokens (from `tokens.json` & `Файл бренда Dizio.md`, 2026-12-01)
  * Icon rule: Solar Linear, stroke = size / 16 (1.5px inside a 24x24 viewBox).
  */
 export const DIZIO_BRAND_TOKENS = {

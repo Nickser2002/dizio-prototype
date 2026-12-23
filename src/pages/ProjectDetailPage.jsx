@@ -535,7 +535,7 @@ export default function ProjectDetailPage({
                   <div className="mt-1 text-[14px] text-white/65">
                     {[project.designerStudio, project.designerSite]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(', ')}
                   </div>
                 </div>
 
@@ -763,7 +763,7 @@ export default function ProjectDetailPage({
             )}
 
             <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-4 py-1.5 text-[12px] text-white tabular-nums">
-              {lightboxIdx + 1} / {photos.length} · {project.title}
+              {lightboxIdx + 1} / {photos.length}, {project.title}
             </div>
           </div>,
           document.body

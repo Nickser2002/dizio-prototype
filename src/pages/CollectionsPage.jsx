@@ -16,7 +16,7 @@ const VENUE_COLLECTIONS = [
   {
     id: 'coffee-24',
     tab: 'Кофейня 24 места',
-    badge: 'КОФЕЙНЯ И ПЕКАРНЯ · 24 МЕСТА',
+    badge: 'КОФЕЙНЯ И ПЕКАРНЯ, 24 МЕСТА',
     title: 'Кофейня 24 места — быстрый старт из задела буковых каркасов',
     seats: 24,
     area: '55–75 м²',
@@ -52,7 +52,7 @@ const VENUE_COLLECTIONS = [
   {
     id: 'bistro-48',
     tab: 'Бистро 48 мест',
-    badge: 'ГОРОДСКОЕ БИСТРО · 48 МЕСТ',
+    badge: 'ГОРОДСКОЕ БИСТРО, 48 МЕСТ',
     title: 'Бистро 48 мест — высокая оборачиваемость 5–6 посадок в день',
     seats: 48,
     area: '120–150 м²',
@@ -95,7 +95,7 @@ const VENUE_COLLECTIONS = [
   {
     id: 'restaurant-72',
     tab: 'Вечерний ресторан 72 места',
-    badge: 'РЕСТОРАН A LA CARTE · 72 МЕСТА',
+    badge: 'РЕСТОРАН A LA CARTE, 72 МЕСТА',
     title: 'Вечерний ресторан 72 места — глубокая посадка на 2–3 часа',
     seats: 72,
     area: '180–230 м²',
@@ -130,14 +130,14 @@ const VENUE_COLLECTIONS = [
         productId: 'sona-800',
         role: 'Круглые столы Ø800',
         qty: 12,
-        swatchName: 'Массив бука · Тёплый орех',
+        swatchName: 'Массив бука, Тёплый орех',
         swatchHex: '#8E7358',
       },
       {
         productId: 'sona-black',
         role: 'Прямоугольные столы 1400×800 для диванов',
         qty: 8,
-        swatchName: 'Массив бука · Венге',
+        swatchName: 'Массив бука, Венге',
         swatchHex: '#212832',
       },
     ],
@@ -145,7 +145,7 @@ const VENUE_COLLECTIONS = [
   {
     id: 'hotel-lobby-32',
     tab: 'Лобби отеля 32 места',
-    badge: 'ОТЕЛЬ 4–5* · ЛОББИ И ЛАУНЖ · 32 МЕСТА',
+    badge: 'ОТЕЛЬ 4–5*, ЛОББИ И ЛАУНЖ, 32 МЕСТА',
     title: 'Лобби отеля 32 места — круглосуточный ресурс 24/7 и ткани FR',
     seats: 32,
     area: '140–210 м²',
@@ -180,7 +180,7 @@ const VENUE_COLLECTIONS = [
         productId: 'sona-800',
         role: 'Сервировочные и кофейные столы',
         qty: 8,
-        swatchName: 'Натуральный бук · матовый лак',
+        swatchName: 'Натуральный бук, матовый лак',
         swatchHex: '#C89B6E',
       },
     ],
@@ -188,9 +188,9 @@ const VENUE_COLLECTIONS = [
 ];
 
 const FABRIC_TIER_LABELS = {
-  1: '1 кат. · 350–500 ₽/м',
-  2: '2 кат. · 500–1 000 ₽/м · Easy Clean',
-  3: '3 кат. · 1 000–3 000 ₽/м · 75к циклов',
+  1: '1 кат., 350–500 ₽/м',
+  2: '2 кат., 500–1 000 ₽/м, Easy Clean',
+  3: '3 кат., 1 000–3 000 ₽/м, 75к циклов',
 };
 
 export default function CollectionsPage({
@@ -262,7 +262,7 @@ export default function CollectionsPage({
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-              КОМПЛЕКТАЦИЯ ЗАЛА В ОДИН КЛИК · СОГЛАСОВАННЫЕ ВЫСОТЫ СТОЛОВ И ПОСАДКИ
+              КОМПЛЕКТАЦИЯ ЗАЛА В ОДИН КЛИК, СОГЛАСОВАННЫЕ ВЫСОТЫ СТОЛОВ И ПОСАДКИ
             </div>
             <h1 className="mt-1.5 text-[40px] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Готовые подборки под ключ
@@ -370,7 +370,7 @@ export default function CollectionsPage({
                   <div className="hairline-t pt-2.5">
                     <div className="text-[#9C90A2]">Объём в упаковке</div>
                     <div className="font-medium text-[#3F2B46] mt-0.5 tabular-nums">
-                      {col.volumeM3} · {totalPieces} изд.
+                      {col.volumeM3}, {totalPieces} изд.
                     </div>
                   </div>
                 </div>

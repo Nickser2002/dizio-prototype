@@ -71,7 +71,7 @@ function LegacyProductPage({
   const getTierLabel = () =>
     isTable
       ? activeSwatch.name
-      : `${activeSwatch.name} · ${FABRIC_TIERS[fabricCat - 1]?.shortLabel || ''}`;
+      : `${activeSwatch.name}, ${FABRIC_TIERS[fabricCat - 1]?.shortLabel || ''}`;
 
   const handleAddOne = () => {
     onAddToCart({
@@ -245,7 +245,7 @@ function LegacyProductPage({
                   />
                 </svg>
                 <div className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
-                  {product.dims} · посадка {product.seatHeight}
+                  {product.dims}, посадка {product.seatHeight}
                 </div>
                 <div className="mt-1.5 text-[12px] text-[#69576F]">
                   Ортогональный чертёж в масштабе доступен в техпаспорте PDF
@@ -325,7 +325,7 @@ function LegacyProductPage({
               {formatRub(unitPrice)}
             </span>
             <span className="text-[14px] text-[#69576F] tabular-nums">
-              за 1 шт. с НДС{product.fabricLabel ? ` · ${product.fabricLabel}` : ''}
+              за 1 шт. с НДС{product.fabricLabel ? `, ${product.fabricLabel}` : ''}
             </span>
           </div>
 
@@ -492,19 +492,19 @@ function LegacyProductPage({
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Размеры и посадка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">
-                {product.dims} · сиденье {product.seatHeight}
+                {product.dims}, сиденье {product.seatHeight}
               </span>
             </div>
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Вес изделия и упаковка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">
-                {formattedWeight}&nbsp;кг · объём {formattedVolume}&nbsp;м³
+                {formattedWeight}&nbsp;кг, объём {formattedVolume}&nbsp;м³
               </span>
             </div>
             <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Каркас и гарантия</span>
               <span className="text-[#3F2B46] text-right">
-                {product.frameSpec} · гарантия 3 года
+                {product.frameSpec}, гарантия 3 года
               </span>
             </div>
           </div>

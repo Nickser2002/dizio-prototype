@@ -173,7 +173,7 @@ export function MenuOverlay({
         <div className="px-6 lg:px-10 py-10 flex flex-col justify-between">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-              КАТАЛОГ · 5 КАТЕГОРИЙ
+              КАТАЛОГ, 5 КАТЕГОРИЙ
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {HERO_CATEGORIES.map((cat) => (
@@ -190,7 +190,7 @@ export function MenuOverlay({
                     {cat.flatLabel || cat.label}
                   </div>
                   <div className="mt-1 text-[12px] text-[#69576F]">
-                    {cat.count} · {cat.priceFrom}
+                    {cat.count}, {cat.priceFrom}
                   </div>
                 </button>
               ))}
@@ -373,7 +373,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                         {pr.title}
                       </div>
                       <div className="text-[12px] text-[#69576F]">
-                        {[pr.city, pr.badge, pr.designer].filter(Boolean).join(' · ')}
+                        {[pr.city, pr.badge, pr.designer].filter(Boolean).join(', ')}
                       </div>
                     </div>
                     <span className="text-[12px] text-[#6B3CF5]">Открыть →</span>
@@ -476,7 +476,7 @@ export function FavoritesDrawer({
                   hex: '#D8CCB8',
                 };
                 const swatchLabel = p.fabricLabel
-                  ? `${p.fabricLabel} · ${firstSwatch.name}`
+                  ? `${p.fabricLabel}, ${firstSwatch.name}`
                   : firstSwatch.name;
 
                 return (

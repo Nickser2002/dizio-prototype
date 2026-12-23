@@ -1,10 +1,10 @@
-// Dizio · Чистовые данные Спринта 1 (Прототип v3 — по макетам Figma 1475:3460)
-// Шкала шрифтов в макете: 36 / 24 / 16 / 12 · Спокойный живой язык без нейрослопа.
+// Dizio, Чистовые данные Спринта 1 (Прототип v3 — по макетам Figma 1475:3460)
+// Шкала шрифтов в макете: 36 / 24 / 16 / 12 — Спокойный живой язык без нейрослопа.
 
 export const FABRIC_TIERS = [
   {
     id: 1,
-    label: '1 категория · Базовая ткань',
+    label: '1 категория, Базовая ткань',
     shortLabel: 'Базовая ткань',
     pricePerMeter: '350–500 ₽/м',
     cycles: '25 000 циклов',
@@ -13,7 +13,7 @@ export const FABRIC_TIERS = [
   },
   {
     id: 2,
-    label: '2 категория · С защитой Easy Clean',
+    label: '2 категория, С защитой Easy Clean',
     shortLabel: 'С защитой Easy Clean',
     pricePerMeter: '500–1 000 ₽/м',
     cycles: '50 000 циклов',
@@ -22,8 +22,8 @@ export const FABRIC_TIERS = [
   },
   {
     id: 3,
-    label: '3 категория · Плотная ткань 75 000',
-    shortLabel: 'Плотная ткань · 75 000',
+    label: '3 категория, Плотная ткань 75 000',
+    shortLabel: 'Плотная ткань, 75 000',
     pricePerMeter: '1 000–3 000 ₽/м',
     cycles: '75 000 циклов',
     macroImage: './images/macro-plum-velvet.jpg',
@@ -7882,12 +7882,12 @@ export const PROJECTS = [
     "seats": "424–474 посадочных места",
     "seatsShort": "424–474 места",
     "leadTime": "45 рабочих дней",
-    "heroMeta": "Казань · 424–474 места · 45 рабочих дней",
+    "heroMeta": "Казань, 424–474 места, 45 рабочих дней",
     "shortSummary": "412 предметов за 45 дней: диваны (56 шт.), столы (83 шт.), стулья (257 шт.) и нестандарт (16 шт.)",
     "summary": "Комплектация зала в Казани: 412 предметов — 56 диванов (Мистик NEW, Misticos, Голум), 83 стола (Классик КР, Мистик), 257 стульев (Тео, Терра, Марк) и 16 нестандартных изделий в велюре Velvet Lux (93, 71, 73).",
-    "designer": "Голубева Н.Ю. · бюро «УГЛАК»",
+    "designer": "Голубева Н.Ю., бюро «УГЛАК»",
     "designerName": "Голубева Н.Ю.",
-    "designerStudio": "Проектировщик · бюро «УГЛАК»",
+    "designerStudio": "Проектировщик, бюро «УГЛАК»",
     "designerSite": "ugolok-design.ru",
     "designerQuote": null,
     "coverPos": "center 58%",
@@ -7953,7 +7953,7 @@ export const PROJECTS = [
       {
         "icon": "bureau",
         "value": "УГЛАК",
-        "label": "Проектировщик: Голубева Н.Ю. · ugolok-design.ru"
+        "label": "Проектировщик: Голубева Н.Ю., ugolok-design.ru"
       }
     ],
     "authorStats": [
@@ -7962,11 +7962,11 @@ export const PROJECTS = [
         "sub": "модели Тео, Терра и Марк"
       },
       {
-        "title": "56 диванов · 83 стола",
+        "title": "56 диванов, 83 стола",
         "sub": "Голум, Мистик и Классик КР"
       },
       {
-        "title": "Velvet Lux · 3 цвета",
+        "title": "Velvet Lux, 3 цвета",
         "sub": "оттенки 93, 71 и 73 в зале"
       }
     ],
@@ -8010,7 +8010,7 @@ export const PROJECTS = [
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Старый Оскол · Ресторан",
+    "heroMeta": "Старый Оскол, Ресторан",
     "shortSummary": null,
     "summary": null,
     "designer": null,
@@ -8071,7 +8071,7 @@ export const PROJECTS = [
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Хабаровск · Ресторан",
+    "heroMeta": "Хабаровск, Ресторан",
     "shortSummary": null,
     "summary": null,
     "designer": null,
@@ -8156,7 +8156,7 @@ export const PROJECTS = [
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Рязань · Ресторан",
+    "heroMeta": "Рязань, Ресторан",
     "shortSummary": null,
     "summary": null,
     "designer": null,
@@ -8265,7 +8265,7 @@ export const PROJECTS = [
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Москва · Ресторан",
+    "heroMeta": "Москва, Ресторан",
     "shortSummary": "Комплектация ресторана сети «The Бык» в Москве: стул «Дарк» и полукресло «Dolche» в экокоже на буковых ножках",
     "summary": "Комплектация мясного ресторана сети «The Бык» в Москве: стул «Дарк» (экокожа boom midnight чёрный, бук «старинный орех») и полукресло «Dolche» (экокожа DOMUS chocolate, бук «светлый орех»). Точка и объём уточняются.",
     "designer": null,
@@ -8368,14 +8368,14 @@ export const PROJECTS = [
         "productId": "stul-dark",
         "qty": 1,
         "fabricCat": 1,
-        "swatchName": "Экокожа boom midnight чёрный · бук «старинный орех»",
+        "swatchName": "Экокожа boom midnight чёрный, бук «старинный орех»",
         "swatchHex": "#1E1E20"
       },
       {
         "productId": "dolce",
         "qty": 1,
         "fabricCat": 1,
-        "swatchName": "Экокожа DOMUS chocolate · бук «светлый орех»",
+        "swatchName": "Экокожа DOMUS chocolate, бук «светлый орех»",
         "swatchHex": "#5A3E31"
       }
     ],
@@ -8446,7 +8446,7 @@ export const PROJECTS = [
     "seats": null,
     "seatsShort": null,
     "leadTime": null,
-    "heroMeta": "Москва · Парк развлечений",
+    "heroMeta": "Москва, Парк развлечений",
     "shortSummary": null,
     "summary": null,
     "designer": null,
@@ -8613,14 +8613,14 @@ export const FAQS = [
 
 export const MANAGER_PROFILE = {
   name: 'Максим',
-  fullName: 'Максим · менеджер проектов Dizio',
+  fullName: 'Максим, менеджер проектов Dizio',
   role: 'Комплектация ресторанов, кафе и отелей',
   telegram: '@dizio_maksim',
   telegramUrl: 'https://t.me/dizio_projects',
   phone: '+7 (495) 142-88-40',
   email: 'project@dizio.ru',
   hours: 'Пн–Пт, 9:00–19:00',
-  workLine: 'Производство в России · Пн–Пт, 9:00–19:00',
+  workLine: 'Производство в России, Пн–Пт, 9:00–19:00',
   avatarInitials: 'М',
 };
 

@@ -24,11 +24,11 @@ const MAP_VENUES = [
     badge: 'Ресторан',
     seats: '120 посадочных мест',
     area: '280 м²',
-    logistics: 'Собственный фургон фабрики · ночная выгрузка за 1 смену',
+    logistics: 'Собственный фургон фабрики, ночная выгрузка за 1 смену',
     designer: 'Бюро «Форма и Свет», Анна Соколова',
     image: './images/interior-evening-lounge.jpg',
     modelIds: ['lilia', 'alto', 'sona-800'],
-    batchText: '64 изделия · 24 рабочих дня',
+    batchText: '64 изделия, 24 рабочих дня',
   },
   {
     id: 'moscow-grand',
@@ -44,7 +44,7 @@ const MAP_VENUES = [
     designer: 'Бюро «Ателье Пространств», Павел Морозов',
     image: './images/table-fluted-sona.jpg',
     modelIds: ['sona-black', 'sona-800', 'lilia'],
-    batchText: '52 изделия · 28 рабочих дней',
+    batchText: '52 изделия, 28 рабочих дней',
   },
   {
     id: 'spb-white',
@@ -56,7 +56,7 @@ const MAP_VENUES = [
     badge: 'Ресторан',
     seats: '84 посадочных места',
     area: '210 м²',
-    logistics: 'Прямой рейс 1 сутки в пятислойном коробе · 18.2 м³',
+    logistics: 'Прямой рейс 1 сутки в пятислойном коробе, 18.2 м³',
     designer: 'Архитектурное бюро «Север», Дарья Ковалёва',
     image: './images/interior-white-boucle-hall.jpg',
     modelIds: ['lilia-velour', 'lilia', 'alto'],
@@ -72,11 +72,11 @@ const MAP_VENUES = [
     badge: 'Гастробар',
     seats: '56 посадочных мест',
     area: '165 м²',
-    logistics: 'Мультимодальная поставка с таможенным сопровождением · паллетный борт',
+    logistics: 'Мультимодальная поставка с таможенным сопровождением, паллетный борт',
     designer: 'Студия «Вест Архитектс»',
     image: './images/chair-ochre-daylight.jpg',
     modelIds: ['nora', 'lilia', 'bistro-700'],
-    batchText: '44 изделия · 22 рабочих дня',
+    batchText: '44 изделия, 22 рабочих дня',
   },
   {
     id: 'kazan-botanika',
@@ -88,11 +88,11 @@ const MAP_VENUES = [
     badge: 'Бистро',
     seats: '48 посадочных мест',
     area: '140 м²',
-    logistics: 'Выделенный фургон 16 м³ · 2 дня в пути · маркировка по залам',
+    logistics: 'Выделенный фургон 16 м³, 2 дня в пути, маркировка по залам',
     designer: 'Архитектурная студия «Линия», Марат Валеев',
     image: './images/interior-cafe-bistro.jpg',
     modelIds: ['nora', 'mid', 'bistro-700'],
-    batchText: '38 изделий · 20 рабочих дней',
+    batchText: '38 изделий, 20 рабочих дней',
   },
   {
     id: 'sochi-atrium',
@@ -104,11 +104,11 @@ const MAP_VENUES = [
     badge: 'Лобби отеля',
     seats: '64 посадочных места',
     area: '320 м²',
-    logistics: 'Фура с гидробортом по М-4 · ткани стандарта FR с сертификатами',
+    logistics: 'Фура с гидробортом по М-4, ткани стандарта FR с сертификатами',
     designer: 'Бюро «Атриум Проект», Елена Кравцова',
     image: './images/interior-hotel-lobby.jpg',
     modelIds: ['lilia', 'felini', 'sona-800'],
-    batchText: '44 изделия · 22 рабочих дня',
+    batchText: '44 изделия, 22 рабочих дня',
   },
   {
     id: 'ekb-dusk',
@@ -120,11 +120,11 @@ const MAP_VENUES = [
     badge: 'Бар и лаунж',
     seats: '60 посадочных мест',
     area: '190 м²',
-    logistics: 'Магистральная ТК в жёсткой обрешётке · 4 суток · 100% страховка',
+    logistics: 'Магистральная ТК в жёсткой обрешётке, 4 суток, 100% страховка',
     designer: 'Студия «Контур», Илья Громов',
     image: './images/hero-velvet-detail.jpg',
     modelIds: ['rockwell', 'alto', 'sona-black'],
-    batchText: '42 изделия · 25 рабочих дней',
+    batchText: '42 изделия, 25 рабочих дней',
   },
   {
     id: 'vladivostok-port',
@@ -136,11 +136,11 @@ const MAP_VENUES = [
     badge: 'Ресторан у моря',
     seats: '92 посадочных места',
     area: '245 м²',
-    logistics: 'Ж/д контейнер в 5-слойной влагозащитной упаковке · 11 суток без сколов',
+    logistics: 'Ж/д контейнер в 5-слойной влагозащитной упаковке, 11 суток без сколов',
     designer: 'Бюро «Тихий Океан Проект»',
     image: './images/interior-evening-lounge.jpg',
     modelIds: ['lilia', 'felini', 'sona-black'],
-    batchText: '58 изделий · 24 рабочих дня + логистика',
+    batchText: '58 изделий, 24 рабочих дня + логистика',
   },
 ];
 
@@ -216,7 +216,7 @@ export default function MapObjectsPage({
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-              ГЕОГРАФИЯ ПОСТАВОК Dizio · ОТ КАЛИНИНГРАДА ДО ВЛАДИВОСТОКА
+              ГЕОГРАФИЯ ПОСТАВОК Dizio, ОТ КАЛИНИНГРАДА ДО ВЛАДИВОСТОКА
             </div>
             <h1 className="mt-1.5 text-[40px] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Карта объектов Dizio по России
@@ -258,10 +258,10 @@ export default function MapObjectsPage({
             <div>
               <div className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.05em] text-[#A68BFF]">
                 <MapPin size={13} />
-                <span>ИНТЕРАКТИВНАЯ КАРТА ОТГРУЗОК · НАЖМИТЕ НА МАРКЕР ГОРОДА</span>
+                <span>ИНТЕРАКТИВНАЯ КАРТА ОТГРУЗОК, НАЖМИТЕ НА МАРКЕР ГОРОДА</span>
               </div>
               <div className="text-[14px] text-white/85 mt-0.5">
-                Активный город: <span className="font-medium text-white">{activeVenue.city}</span> · {activeVenue.venue}
+                Активный город: <span className="font-medium text-white">{activeVenue.city}</span>, {activeVenue.venue}
               </div>
             </div>
             <div className="flex items-center gap-4 text-[12px] text-white/60">
@@ -425,7 +425,7 @@ export default function MapObjectsPage({
                 className="w-full h-full object-cover"
               />
               <span className="absolute left-3.5 top-3.5 rounded-full bg-white/92 backdrop-blur px-3 py-1 text-[12px] font-medium text-[#3F2B46]">
-                {activeVenue.city} · {activeVenue.badge}
+                {activeVenue.city}, {activeVenue.badge}
               </span>
               <span className="absolute right-3.5 top-3.5 rounded-full bg-[#150A19]/78 backdrop-blur px-3 py-1 text-[12px] font-medium text-white tabular-nums">
                 {activeVenue.seats}
@@ -448,7 +448,7 @@ export default function MapObjectsPage({
               <div className="hairline-t py-2 flex justify-between gap-3">
                 <span className="text-[#9C90A2]">Площадь и партия</span>
                 <span className="font-medium text-[#3F2B46] text-right tabular-nums">
-                  {activeVenue.area} · {activeVenue.batchText}
+                  {activeVenue.area}, {activeVenue.batchText}
                 </span>
               </div>
               <div className="hairline-t py-2 flex justify-between gap-3">

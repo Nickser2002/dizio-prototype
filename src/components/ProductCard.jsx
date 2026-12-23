@@ -8,7 +8,7 @@ import { formatRub } from '../data/dizioData';
  * - Корпус 341 × 459, #FFFFFF, R24, без внешней рамки
  * - Сцена фото: отступ 6px сверху/слева/справа (329 × 258, R18, фон #F5F3F8)
  * - 5 ракурсов при наведении курсора без клика + точное кадрирование [x, y, w, h] каждого ракурса из Figma
- * - Справа сверху: пилюля «3D» (29px, иконка Solar Linear · Box Minimalistic 16×16) + круглая кнопка Избранное (29×29)
+ * - Справа сверху: пилюля «3D» (29px, иконка Solar Linear, Box Minimalistic 16×16) + круглая кнопка Избранное (29×29)
  * - Снизу по центру: стеклянный пагинатор 80×16 (R8, rgba(255,255,255,0.38) + blur 16px) с 5 точками #6B3CF5 (8 / 6 / 4 px)
  * - Без плашки «В наличии» и без веса в кг
  * - Заголовок 16px Medium + цена «от X ₽» 16px Medium
@@ -78,7 +78,7 @@ export default function ProductCard({
       productId: item.id,
       fabricCat: cat,
       swatchName: item.fabricLabel
-        ? `${item.fabricLabel} · ${activeSwatch.name}`
+        ? `${item.fabricLabel}, ${activeSwatch.name}`
         : activeSwatch.name,
       swatchHex: activeSwatch.hex,
       qty: 1,
@@ -92,7 +92,7 @@ export default function ProductCard({
       onChangeProductQty(item.id, delta, {
         fabricCat: cat,
         swatchName: item.fabricLabel
-          ? `${item.fabricLabel} · ${activeSwatch.name}`
+          ? `${item.fabricLabel}, ${activeSwatch.name}`
           : activeSwatch.name,
         swatchHex: activeSwatch.hex,
       });
@@ -174,7 +174,7 @@ export default function ProductCard({
                 title="Скачать 3D-модель"
                 className="h-[1.8125rem] px-[0.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition inline-flex items-center justify-center gap-[0.375rem]"
               >
-                {/* Solar · Linear · Box Minimalistic (16×16 из Figma 1581:92) */}
+                {/* Solar, Linear, Box Minimalistic (16×16 из Figma 1581:92) */}
                 <svg
                   style={{ width: '1rem', height: '1rem' }}
                   viewBox="0 0 16 16"
@@ -230,7 +230,7 @@ export default function ProductCard({
             )}
           </div>
 
-          {/* Пагинатор · белое стекло 80×16 (R8, #FFFFFF 38%, backdrop-blur 16px, 5 точек #6B3CF5) */}
+          {/* Пагинатор, белое стекло 80×16 (R8, #FFFFFF 38%, backdrop-blur 16px, 5 точек #6B3CF5) */}
           {angles.length > 1 && (
             <div
               onClick={(e) => e.stopPropagation()}

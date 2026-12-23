@@ -15,9 +15,9 @@ import {
 } from '../components/SolarIcons';
 
 const DEMO_CHIPS = [
-  { code: 'DZ-104', label: 'DZ-104 · Ресторан Терраса' },
-  { code: 'DZ-089', label: 'DZ-089 · Бистро Ботаника' },
-  { code: 'DZ-112', label: 'DZ-112 · Отель Атриум' },
+  { code: 'DZ-104', label: 'DZ-104, Ресторан Терраса' },
+  { code: 'DZ-089', label: 'DZ-089, Бистро Ботаника' },
+  { code: 'DZ-112', label: 'DZ-112, Отель Атриум' },
 ];
 
 const DEMO_ORDERS = {
@@ -26,23 +26,23 @@ const DEMO_ORDERS = {
     venue: 'Ресторан «Терраса»',
     city: 'Москва',
     projectId: 'terrace',
-    contractDate: 'Договор поставки #104-ДЗ · НДС 20%',
-    shipDate: '24 декабря · точно в графике',
+    contractDate: 'Договор поставки #104-ДЗ, НДС 20%',
+    shipDate: '24 декабря, точно в графике',
     progressPct: 78,
     currentStageIdx: 2,
-    volumeM3: '18.4 м³ · 11 паллетомест',
-    manager: 'Максим · проектный отдел Dizio',
+    volumeM3: '18.4 м³, 11 паллетомест',
+    manager: 'Максим, проектный отдел Dizio',
     items: [
-      { productId: 'lilia', qty: 42, spec: 'Велюр Кашемир · 3 кат. Easy Clean · бук Орех' },
-      { productId: 'alto', qty: 10, spec: 'Велюр Хвоя · 3 кат. Easy Clean · бук Орех' },
-      { productId: 'sona-800', qty: 12, spec: 'Стол Ø800 · тонировка бука Тёплый орех' },
+      { productId: 'lilia', qty: 42, spec: 'Велюр Кашемир, 3 кат. Easy Clean, бук Орех' },
+      { productId: 'alto', qty: 10, spec: 'Велюр Хвоя, 3 кат. Easy Clean, бук Орех' },
+      { productId: 'sona-800', qty: 12, spec: 'Стол Ø800, тонировка бука Тёплый орех' },
     ],
     stages: [
       {
         num: '01',
-        title: '01 · Торцовка и столярка бука',
+        title: '01 — Торцовка и столярка бука',
         status: 'done',
-        date: '02.12 — 08.12 · завершено',
+        date: '02.12 — 08.12 — завершено',
         master: 'Начальник столярного участка А. Ковалёв',
         report:
           'Отобран сухой массив кавказского бука (влажность 8.1%). Выполнена ЧПУ-зарезка шиповых соединений для 42 кресел Лилия и 10 каркасов диванов Альто, проведена силовая склейка на клей D4.',
@@ -50,9 +50,9 @@ const DEMO_ORDERS = {
       },
       {
         num: '02',
-        title: '02 · Покраска и раскрой ткани',
+        title: '02 — Покраска и раскрой ткани',
         status: 'done',
-        date: '09.12 — 14.12 · завершено',
+        date: '09.12 — 14.12 — завершено',
         master: 'Мастер малярной камеры С. Миронов',
         report:
           'Нанесена тонировка «Тёплый орех» и два слоя матового двухкомпонентного полиуретанового лака. В раскройном цеху раскроен единый рулон велюра 3 категории Easy Clean без теплового разнотона.',
@@ -60,9 +60,9 @@ const DEMO_ORDERS = {
       },
       {
         num: '03',
-        title: '03 · Обивка и фото ОТК',
+        title: '03 — Обивка и фото ОТК',
         status: 'active',
-        date: '15.12 — 21.12 · идёт приёмка (52 из 64 изд.)',
+        date: '15.12 — 21.12 — идёт приёмка (52 из 64 изд.)',
         master: 'Инженер ОТК И. Петров',
         report:
           'Формованный ППУ марки HR установлен на все 42 кресла Лилия. Проверена симметрия двойной отстрочки и высота посадки 460 мм со столом Сона Ø800. Готовые изделия проходят фотофиксацию на стенде ОТК.',
@@ -70,9 +70,9 @@ const DEMO_ORDERS = {
       },
       {
         num: '04',
-        title: '04 · Упаковка и отгрузка',
+        title: '04 — Упаковка и отгрузка',
         status: 'pending',
-        date: '22.12 — 24.12 · плановая сдача',
+        date: '22.12 — 24.12 — плановая сдача',
         master: 'Склад готовой продукции и логистика',
         report:
           'Подготовлены пятислойные гофрокороба и ярлыки зонирования («Основной зал», «Лаунж у бара»). Выделенный фургон фабрики забронирован на ночное окно разгрузки 24 декабря.',
@@ -85,21 +85,21 @@ const DEMO_ORDERS = {
     venue: 'Городское бистро «Ботаника»',
     city: 'Казань',
     projectId: 'botanika',
-    contractDate: 'Договор поставки #089-ДЗ · НДС 20%',
-    shipDate: 'Отгружено день в день · партия сдана',
+    contractDate: 'Договор поставки #089-ДЗ, НДС 20%',
+    shipDate: 'Отгружено день в день, партия сдана',
     progressPct: 100,
     currentStageIdx: 3,
-    volumeM3: '11.2 м³ · 7 паллетомест',
-    manager: 'Максим · проектный отдел Dizio',
+    volumeM3: '11.2 м³, 7 паллетомест',
+    manager: 'Максим, проектный отдел Dizio',
     items: [
-      { productId: 'nora', qty: 24, spec: 'Рогожка Песок · 2 кат. · натуральный бук' },
-      { productId: 'mid', qty: 6, spec: 'Массив бука Орех · 2 кат.' },
-      { productId: 'bistro-700', qty: 8, spec: 'Стол Ø700 · HPL Графит + бук' },
+      { productId: 'nora', qty: 24, spec: 'Рогожка Песок, 2 кат., натуральный бук' },
+      { productId: 'mid', qty: 6, spec: 'Массив бука Орех, 2 кат.' },
+      { productId: 'bistro-700', qty: 8, spec: 'Стол Ø700, HPL Графит + бук' },
     ],
     stages: [
       {
         num: '01',
-        title: '01 · Торцовка и столярка бука',
+        title: '01 — Торцовка и столярка бука',
         status: 'done',
         date: 'Завершено за 3 дня (из складского задела каркасов)',
         master: 'Начальник столярного участка А. Ковалёв',
@@ -109,7 +109,7 @@ const DEMO_ORDERS = {
       },
       {
         num: '02',
-        title: '02 · Покраска и раскрой ткани',
+        title: '02 — Покраска и раскрой ткани',
         status: 'done',
         date: 'Завершено по графику',
         master: 'Мастер малярной камеры С. Миронов',
@@ -119,7 +119,7 @@ const DEMO_ORDERS = {
       },
       {
         num: '03',
-        title: '03 · Обивка и фото ОТК',
+        title: '03 — Обивка и фото ОТК',
         status: 'done',
         date: '38 из 38 изделий приняты ОТК',
         master: 'Инженер ОТК И. Петров',
@@ -129,9 +129,9 @@ const DEMO_ORDERS = {
       },
       {
         num: '04',
-        title: '04 · Упаковка и отгрузка',
+        title: '04 — Упаковка и отгрузка',
         status: 'done',
-        date: 'Доставлено в Казань · УПД подписан в ЭДО',
+        date: 'Доставлено в Казань, УПД подписан в ЭДО',
         master: 'Отдел региональной логистики Dizio',
         report:
           'Партия упакована в 5-слойный картон и паллетный борт, доставлена выделенным фургоном в Казань за 2 суток. Акт приёмки без замечаний, закрывающий УПД проведён через Диадок.',
@@ -144,23 +144,23 @@ const DEMO_ORDERS = {
     venue: 'Курортный отель «Атриум 4*»',
     city: 'Сочи',
     projectId: 'atrium',
-    contractDate: 'Договор поставки #112-ДЗ · НДС 20%',
-    shipDate: '19 января · в плановом графике',
+    contractDate: 'Договор поставки #112-ДЗ, НДС 20%',
+    shipDate: '19 января, в плановом графике',
     progressPct: 52,
     currentStageIdx: 1,
-    volumeM3: '19.6 м³ · 12 паллетомест',
-    manager: 'Максим · проектный отдел Dizio',
+    volumeM3: '19.6 м³, 12 паллетомест',
+    manager: 'Максим, проектный отдел Dizio',
     items: [
-      { productId: 'lilia', qty: 20, spec: 'Букле Сливочный FR · 3 кат. · 75 000 циклов' },
-      { productId: 'felini', qty: 16, spec: 'Рогожка Шалфей FR · 3 кат. · лобби 24/7' },
-      { productId: 'sona-800', qty: 8, spec: 'Сервировочный стол Ø800 · натуральный бук' },
+      { productId: 'lilia', qty: 20, spec: 'Букле Сливочный FR, 3 кат., 75 000 циклов' },
+      { productId: 'felini', qty: 16, spec: 'Рогожка Шалфей FR, 3 кат., лобби 24/7' },
+      { productId: 'sona-800', qty: 8, spec: 'Сервировочный стол Ø800, натуральный бук' },
     ],
     stages: [
       {
         num: '01',
-        title: '01 · Торцовка и столярка бука',
+        title: '01 — Торцовка и столярка бука',
         status: 'done',
-        date: 'Завершено · 36 усиленных каркасов готовы',
+        date: 'Завершено, 36 усиленных каркасов готовы',
         master: 'Начальник столярного участка А. Ковалёв',
         report:
           'Собраны усиленные фанерно-буковые короба для круглосуточной зоны ожидания лобби 4*. Проведены испытания жёсткости угловых соединений.',
@@ -168,9 +168,9 @@ const DEMO_ORDERS = {
       },
       {
         num: '02',
-        title: '02 · Покраска и раскрой ткани',
+        title: '02 — Покраска и раскрой ткани',
         status: 'active',
-        date: 'В работе · раскрой негорючих тканей FR',
+        date: 'В работе, раскрой негорючих тканей FR',
         master: 'Мастер раскройного участка Е. Захарова',
         report:
           'Принята партия сертифицированного текстиля 3 категории со стандартом негорючести FR для гостиниц. Идёт автоматизированный раскрой чехлов кресел Фелини и тонировка буковых опор.',
@@ -178,7 +178,7 @@ const DEMO_ORDERS = {
       },
       {
         num: '03',
-        title: '03 · Обивка и фото ОТК',
+        title: '03 — Обивка и фото ОТК',
         status: 'pending',
         date: 'Следующий этап по графику',
         master: 'Инженер ОТК И. Петров',
@@ -188,7 +188,7 @@ const DEMO_ORDERS = {
       },
       {
         num: '04',
-        title: '04 · Упаковка и отгрузка',
+        title: '04 — Упаковка и отгрузка',
         status: 'pending',
         date: 'Отправка фурой с гидробортом в Сочи',
         master: 'Склад готовой продукции и логистика',
@@ -264,7 +264,7 @@ export default function OrderTrackerPage({
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-              ПРОЗРАЧНЫЙ КОНТРОЛЬ СРОКА · 4 УЧАСТКА ЦЕХА И ФОТО ОТК
+              ПРОЗРАЧНЫЙ КОНТРОЛЬ СРОКА, 4 УЧАСТКА ЦЕХА И ФОТО ОТК
             </div>
             <h1 className="mt-1.5 text-[40px] font-medium tracking-[-0.02em] text-[#3F2B46]">
               Трекер производства заказа
@@ -278,7 +278,7 @@ export default function OrderTrackerPage({
       </div>
 
       {/* =================================================================== */}
-      {/* 01 · ORDER CODE SEARCH BAR + 3 CLICKABLE DEMO CHIPS                 */}
+      {/* 01 — ORDER CODE SEARCH BAR + 3 CLICKABLE DEMO CHIPS                 */}
       {/* =================================================================== */}
       <section className="mt-7 px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-[#F6F4F9] p-6 lg:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -333,7 +333,7 @@ export default function OrderTrackerPage({
       </section>
 
       {/* =================================================================== */}
-      {/* 02 · LIVE ORDER HEADER + 4 PRODUCTION STAGES                        */}
+      {/* 02 — LIVE ORDER HEADER + 4 PRODUCTION STAGES                        */}
       {/* =================================================================== */}
       <section className="mt-4 px-[0.625rem]">
         <div className="rounded-[1.5rem] bg-white p-7 lg:p-8">
@@ -347,10 +347,10 @@ export default function OrderTrackerPage({
                 <span className="text-[#9C90A2]">{order.contractDate}</span>
               </div>
               <h2 className="mt-2.5 text-[26px] font-medium text-[#3F2B46]">
-                {order.venue} · {order.city}
+                {order.venue}, {order.city}
               </h2>
               <div className="mt-1 text-[14px] text-[#69576F]">
-                Ведёт заказ: <span className="font-medium text-[#3F2B46]">{order.manager}</span> · Объём партии: {order.volumeM3}
+                Ведёт заказ: <span className="font-medium text-[#3F2B46]">{order.manager}</span>, Объём партии: {order.volumeM3}
               </div>
             </div>
 
@@ -444,7 +444,7 @@ export default function OrderTrackerPage({
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 hairline-b">
                   <div className="text-[12px] font-medium tracking-[0.04em] text-[#6B3CF5]">
-                    ЖУРНАЛ УЧАСТКА · {activeStage.title.toUpperCase()}
+                    ЖУРНАЛ УЧАСТКА, {activeStage.title.toUpperCase()}
                   </div>
                   <div className="text-[12px] text-[#69576F]">{activeStage.master}</div>
                 </div>
@@ -466,7 +466,7 @@ export default function OrderTrackerPage({
                         className="w-full h-full object-cover"
                       />
                       <span className="absolute left-3 bottom-3 rounded-full bg-[#150A19]/75 backdrop-blur px-3 py-1 text-[12px] font-medium text-white">
-                        Фотофиксация участка · {order.code}
+                        Фотофиксация участка, {order.code}
                       </span>
                     </div>
                   ))}
