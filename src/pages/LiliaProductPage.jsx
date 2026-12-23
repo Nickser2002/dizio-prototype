@@ -12,6 +12,8 @@ import {
 import FabricPickerModal from '../components/FabricPickerModal';
 import LiliaBlueprintSvg from '../components/LiliaBlueprintSvg';
 
+function pluralShade(n){const a=n%10,b=n%100;if(a===1&&b!==11)return 'оттенок';if(a>=2&&a<=4&&(b<10||b>=20))return 'оттенка';return 'оттенков';}
+
 const QTY_PRESETS = [12, 24, 48, 96];
 
 function triggerStubDownload(filename, content, onToast, toastText) {
@@ -508,7 +510,7 @@ export default function LiliaProductPage({
           </div>
 
           {/* Секция выбора обивки — растягивается, чтобы заполнить высоту правой колонки с воздухом */}
-          <div className="mt-6 pt-6 border-t border-[#EEEAF4] flex-1 flex flex-col">
+          <div className="mt-6 pt-6 border-t border-[#EEEAF4]">
             <div className="flex items-center justify-between gap-3 mb-3.5">
               <span className="text-[0.8125rem] font-medium text-[#3F2B46]">
                 Материал обивки (самые популярные)
@@ -523,7 +525,7 @@ export default function LiliaProductPage({
             </div>
 
             {/* 3 вытянутые карточки популярных тканей по обновлённому 1752:877 (без «Кат.», циклы внизу справа + ? тултип) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {popularFabrics.map((fab) => {
                 const isAct = selectedFabric.id === fab.id;
                 const fabPrice = prices[fab.category] || prices[1];
@@ -553,7 +555,7 @@ export default function LiliaProductPage({
                         );
                       }
                     }}
-                    className={`rounded-[1.25rem] p-3 cursor-pointer transition flex flex-col justify-between min-h-[17rem] ${
+                    className={`rounded-[1.25rem] p-3 cursor-pointer transition flex flex-col justify-between ${
                       isAct
                         ? 'bg-[#35233B] text-white'
                         : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]'
@@ -581,7 +583,7 @@ export default function LiliaProductPage({
                       </div>
                     </div>
 
-                    <div className="mt-auto pt-5 px-0.5">
+                    <div className="pt-6 px-0.5">
                       <div
                         className={`text-[0.72rem] mb-2 truncate ${
                           isAct ? 'text-white/80' : 'text-[#8E8296]'
@@ -589,7 +591,7 @@ export default function LiliaProductPage({
                       >
                         {isAct
                           ? `Цвет: ${selectedColor.name}`
-                          : `${fab.swatches.length} оттенков:`}
+                          : `${fab.swatches.length} ${pluralShade(fab.swatches.length)}:`}
                       </div>
 
                       {/* Свотчи + кнопка открытия попапа на этой ткани */}
@@ -711,7 +713,7 @@ export default function LiliaProductPage({
           </div>
 
           {/* Блок тиража и кнопки «Добавить в корзину» — БЕЗ бордеров у счётчика и пилюль */}
-          <div className="mt-4 rounded-[1.5rem] bg-[#F6F4F9] p-4">
+          <div className="mt-6 lg:mt-auto rounded-[1.5rem] bg-[#F6F4F9] p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {/* Счётчик - [12 шт.] + без бордера */}
