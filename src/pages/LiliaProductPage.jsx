@@ -364,7 +364,7 @@ export default function LiliaProductPage({
               activeThumb >= 3 ? (
                 <img src={angles[activeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
-                <img src={angles[activeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain select-none" />
+                <img src={angles[activeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain scale-[1.4] select-none" />
               )
             ) : (
               <LiliaBlueprintSvg />
@@ -376,7 +376,7 @@ export default function LiliaProductPage({
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={'Ракурс ' + (idx + 1)}
                   className={'h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition ' + (idx === activeThumb ? 'ring-2 ring-inset ring-[#6B3CF5]' : 'hover:ring-2 hover:ring-inset hover:ring-[#D9CFE8]')}>
-                  <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2')} />
+                  <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2 scale-[1.4]')} />
                 </button>
               ))}
             </div>
