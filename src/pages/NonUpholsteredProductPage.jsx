@@ -4,7 +4,7 @@ import { CURATED_SETS, PRODUCTS, findProduct, formatRub } from '../data/dizioDat
 import ProductCard from '../components/ProductCard';
 import HardFurnitureBlueprintSvg from '../components/HardFurnitureBlueprintSvg';
 import { InlineCuratedSetCard } from './UpholsteredProductPage';
-import { getNonUpholsteredMeta } from '../data/nonUpholsteredMeta';
+import { getNonUpholsteredMeta, getTopMaterials, getTopDecorTexture, getBodyTexture } from '../data/nonUpholsteredMeta';
 
 // Карточка мебели без обивки (столы и стулья без обивки) на визуальной базе эталона мягкой мебели.
 // Все материалы, цвета, цены и габариты берутся из nonUpholsteredMeta (таблица Максима, dizio_v4.xlsx).
@@ -92,6 +92,104 @@ function OptionSection({ title, note, options, value, onChange, testId }) {
   );
 }
 
+// Крупная визуальная карточка в стиле карточек популярных тканей (UpholsteredProductPage):
+// сверху превью текстуры, ниже название, подпись и кружки вариантов.
+function TextureCard({ image, alt, title, subtitle, price, active, onSelect, swatches, swatchActiveName, onPickSwatch, swatchPrefix, testId }) {
+  const clickable = Boolean(onSelect);
+  return (
+    <div
+      data-testid={testId}
+      role={clickable ? 'button' : undefined}
+      tabIndex={clickable ? 0 : undefined}
+      aria-pressed={clickable ? active : undefined}
+      onClick={clickable ? onSelect : undefined}
+      onKeyDown={clickable ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(); } } : undefined}
+      className={'rounded-[20px] p-[6px] transition flex flex-col ' + (clickable ? 'cursor-pointer ' : '') + (active ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] text-[#2F1E36]' + (clickable ? ' hover:bg-[#EFEBF5]' : ''))}
+    >
+      <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-[#E6E1EA] shrink-0">
+        {image && <img src={image} alt={alt || title} className="w-full h-full object-cover" />}
+      </div>
+      <div className="px-[9px] flex flex-col flex-1">
+        <div className="mt-3 text-[14px] leading-[18px] font-medium">{title}</div>
+        {subtitle && (
+          <div className={'mt-[6px] text-[12px] leading-[15px] ' + (active ? 'text-white/75' : 'text-[#8E8296]')}>{subtitle}</div>
+        )}
+        {swatches && swatches.length > 0 && (
+          <div className="mt-[12px] min-h-6 flex flex-wrap items-center gap-[7px]">
+            {swatches.map((sw) => {
+              const on = sw.name === swatchActiveName;
+              return (
+                <button
+                  key={sw.name}
+                  type="button"
+                  title={sw.name}
+                  aria-label={(swatchPrefix || title) + ': ' + sw.name}
+                  aria-pressed={on}
+                  onClick={(e) => { e.stopPropagation(); onPickSwatch && onPickSwatch(sw.name); }}
+                  className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? (active ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]') : 'hover:scale-110')}
+                  style={{ backgroundColor: sw.hex, boxShadow: !on && (sw.glass || isLight(sw.hex)) ? 'inset 0 0 0 1px #D9D4DF' : undefined }}
+                />
+              );
+            })}
+          </div>
+        )}
+        {price && (
+          <div className="mt-3 mb-[9px] flex items-center justify-between">
+            <span className="text-[16px] leading-[20px] font-semibold tabular-nums">{price}</span>
+          </div>
+        )}
+        {!price && <div className="mb-[9px]" />}
+      </div>
+    </div>
+  );
+}
+
+// Компактная светлая плашка каркаса: описание опоры из таблицы и цвета каркаса
+function FramePlate({ note, options, value, onChange, materialOnly }) {
+  const single = !options || options.length <= 1;
+  return (
+    <div data-testid="frame-section" className="rounded-[20px] bg-[#F7F5FA] px-5 py-4">
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Каркас</span>
+        {note && <span className="text-[12px] leading-[15px] text-[#9C90A2] text-right">{note}</span>}
+      </div>
+      {materialOnly ? null : (
+        <div className="mt-3 flex flex-wrap gap-[8px]">
+          {options.map((opt, idx) => {
+            const active = !single && idx === value;
+            if (single) {
+              return (
+                <div key={opt.name} className="h-9 rounded-full bg-white pl-[9px] pr-4 inline-flex items-center gap-[9px]">
+                  <ColorDot color={opt} size={20} />
+                  <span className="text-[14px] leading-[18px] font-medium text-[#2F1E36]">{opt.name}</span>
+                </div>
+              );
+            }
+            return (
+              <button
+                key={opt.name}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onChange(idx)}
+                className={'h-9 rounded-full pl-[9px] pr-4 inline-flex items-center gap-[9px] transition ' + (active ? 'bg-[#35233B] text-white' : 'bg-white text-[#2F1E36] hover:bg-[#EFEBF5]')}
+              >
+                <ColorDot color={opt} size={20} />
+                <span className="text-[14px] leading-[18px] font-medium">{opt.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function gridColsClass(n) {
+  if (n >= 3) return 'grid-cols-3';
+  if (n === 2) return 'grid-cols-2';
+  return 'grid-cols-1';
+}
+
 export default function NonUpholsteredProductPage({
   product,
   onNavigate,
@@ -111,6 +209,9 @@ export default function NonUpholsteredProductPage({
   const [frameIdx, setFrameIdx] = useState(0);
   const [colorIdx, setColorIdx] = useState(0);
   const [bodyIdx, setBodyIdx] = useState(0);
+  const [materialIdx, setMaterialIdx] = useState(0);
+  // Декор, показанный на каждой карточке материала столешницы
+  const [cardDecorByMaterial, setCardDecorByMaterial] = useState({});
   const [qty, setQty] = useState(12);
 
   useEffect(() => {
@@ -120,6 +221,8 @@ export default function NonUpholsteredProductPage({
     setFrameIdx(0);
     setColorIdx(0);
     setBodyIdx(0);
+    setMaterialIdx(0);
+    setCardDecorByMaterial({});
     setQty(12);
   }, [product.id]);
 
@@ -136,6 +239,10 @@ export default function NonUpholsteredProductPage({
   const generic = isTable && meta.colorOptions && meta.colorOptions.length ? meta.colorOptions[Math.min(colorIdx, meta.colorOptions.length - 1)] : null;
   const body = !isTable && meta.bodyColors && meta.bodyColors.length ? meta.bodyColors[Math.min(bodyIdx, meta.bodyColors.length - 1)] : null;
 
+  const topMaterials = isTable ? getTopMaterials(meta) : [];
+  const topOptions = isTable && meta.topOptions ? meta.topOptions : [];
+  const materialName = topMaterials.length > 1 ? topMaterials[Math.min(materialIdx, topMaterials.length - 1)] : null;
+
   const wholesale = qty >= WHOLESALE_FROM;
   const unitPrice = wholesale ? meta.price10 : meta.price1;
   const lineTotal = unitPrice * qty;
@@ -143,7 +250,8 @@ export default function NonUpholsteredProductPage({
   // Выбранная комплектация одной строкой
   const configParts = [];
   if (isTable) {
-    if (top) configParts.push('Столешница: ' + top.name);
+    if (top) configParts.push('Столешница: ' + (materialName ? materialName + ', ' : '') + top.name);
+    else if (materialName && meta.topMaterial) configParts.push('Столешница: ' + meta.topMaterial);
     else if (meta.topMaterial) configParts.push('Столешница: ' + meta.topMaterial);
     if (frame) configParts.push('Каркас: ' + frame.name);
     if (generic) configParts.push('Цвет: ' + generic.name);
@@ -330,71 +438,137 @@ export default function NonUpholsteredProductPage({
 
           <div className="mt-[24px] -mx-5 h-px bg-[#EEEAF4]" />
 
-          <div className="mt-[20px] flex flex-col gap-[18px]">
+          <div className="mt-[20px] mb-6 flex flex-col gap-[18px]">
             {isTable ? (
               <>
-                {meta.topOptions && meta.topOptions.length > 0 ? (
-                  <OptionSection
-                    testId="top-section"
-                    title="Столешница"
-                    note={top && top.name !== meta.topMaterial ? meta.topMaterial : null}
-                    options={meta.topOptions}
-                    value={topIdx}
-                    onChange={setTopIdx}
-                  />
-                ) : (
-                  <div data-testid="top-section">
-                    <div className="h-[18px] flex items-center">
-                      <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
+                {/* Столешница: крупные карточки материалов (если в таблице два материала) или карточки декоров (один материал) */}
+                <div data-testid="top-section">
+                  <div className="h-[18px] flex items-center justify-between gap-4">
+                    <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
+                    {topMaterials.length === 1 && topOptions.length > 1 && (
+                      <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
+                    )}
+                  </div>
+
+                  {topMaterials.length > 1 ? (
+                    <div className={'mt-[12px] grid gap-[9px] ' + gridColsClass(topMaterials.length)} data-testid="material-cards">
+                      {topMaterials.map((matName, mi) => {
+                        const isAct = mi === materialIdx;
+                        const shownDecor = isAct ? top : topOptions[Math.min(cardDecorByMaterial[mi] ?? topIdx, topOptions.length - 1)];
+                        return (
+                          <TextureCard
+                            key={matName}
+                            testId={'material-card-' + mi}
+                            image={getTopDecorTexture(meta, shownDecor ? shownDecor.name : '')}
+                            alt={matName + (shownDecor ? ', ' + shownDecor.name : '')}
+                            title={matName}
+                            subtitle={shownDecor ? (isAct ? 'Декор: ' : '') + shownDecor.name : null}
+                            price={formatRub(unitPrice)}
+                            active={isAct}
+                            onSelect={() => {
+                              setMaterialIdx(mi);
+                              if (!isAct && cardDecorByMaterial[mi] !== undefined) setTopIdx(cardDecorByMaterial[mi]);
+                            }}
+                            swatches={topOptions.length > 1 ? topOptions : null}
+                            swatchActiveName={shownDecor ? shownDecor.name : ''}
+                            swatchPrefix={matName}
+                            onPickSwatch={(name) => {
+                              const di = Math.max(0, topOptions.findIndex((o) => o.name === name));
+                              setCardDecorByMaterial((prev) => ({ ...prev, [mi]: di }));
+                              setMaterialIdx(mi);
+                              setTopIdx(di);
+                            }}
+                          />
+                        );
+                      })}
                     </div>
-                    <div className="mt-[10px] flex flex-wrap gap-[8px]">
-                      <div className="h-10 rounded-full bg-[#F6F4F9] px-4 inline-flex items-center">
-                        <span className="text-[14px] leading-[18px] font-medium text-[#2F1E36]">{meta.topMaterial}</span>
+                  ) : meta.topMaterial === 'Стекло' ? (
+                    <div className="mt-[12px]" data-testid="glass-card">
+                      <div className="rounded-[20px] bg-[#F6F4F9] p-[6px] flex items-stretch gap-4">
+                        <div className="w-[44%] aspect-[16/9] rounded-[14px] overflow-hidden bg-[#E6E1EA] shrink-0">
+                          <img src={getTopDecorTexture(meta, 'Стекло')} alt="Стекло" className="w-full h-full object-cover" />
+                        </div>
+                        <div className="flex flex-col justify-center pr-3">
+                          <div className="text-[16px] leading-[20px] font-medium text-[#2F1E36]">Стекло</div>
+                          <div className="mt-[6px] text-[12px] leading-[15px] text-[#8E8296]">Столешница</div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  ) : topOptions.length > 0 ? (
+                    <div className={'mt-[12px] grid gap-[9px] ' + (topOptions.length === 4 ? 'grid-cols-2' : gridColsClass(Math.min(topOptions.length, 3)))} data-testid="decor-cards">
+                      {topOptions.map((opt, di) => (
+                        <TextureCard
+                          key={opt.name}
+                          testId={'decor-card-' + di}
+                          image={getTopDecorTexture(meta, opt.name)}
+                          alt={opt.name}
+                          title={opt.name}
+                          subtitle={topMaterials[0]}
+                          active={di === topIdx}
+                          onSelect={() => setTopIdx(di)}
+                        />
+                      ))}
+                    </div>
+                  ) : generic ? (
+                    <div className={'mt-[12px] grid gap-[9px] ' + gridColsClass(Math.min(meta.colorOptions.length, 3))} data-testid="color-section">
+                      {meta.colorOptions.map((opt, ci) => (
+                        <TextureCard
+                          key={opt.name}
+                          testId={'color-card-' + ci}
+                          image={getTopDecorTexture(meta, opt.name)}
+                          alt={opt.name}
+                          title={opt.name}
+                          subtitle={'Столешница ' + meta.topMaterial}
+                          active={ci === colorIdx}
+                          onSelect={() => setColorIdx(ci)}
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Каркас */}
                 {meta.frameColors && meta.frameColors.length > 0 ? (
-                  <OptionSection
-                    testId="frame-section"
-                    title="Каркас"
-                    note={meta.frameMaterial}
-                    options={meta.frameColors}
-                    value={frameIdx}
-                    onChange={setFrameIdx}
-                  />
+                  <FramePlate note={meta.frameMaterial} options={meta.frameColors} value={frameIdx} onChange={setFrameIdx} />
                 ) : (
-                  <div data-testid="frame-section">
-                    <div className="h-[18px] flex items-center">
-                      <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Каркас</span>
-                    </div>
-                    <div className="mt-[10px] flex flex-wrap gap-[8px]">
-                      <div className="h-10 rounded-full bg-[#F6F4F9] px-4 inline-flex items-center">
-                        <span className="text-[14px] leading-[18px] font-medium text-[#2F1E36]">{meta.frameMaterial}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                {meta.colorOptions && meta.colorOptions.length > 0 && (
-                  <OptionSection
-                    testId="color-section"
-                    title="Цвет"
-                    note={null}
-                    options={meta.colorOptions}
-                    value={colorIdx}
-                    onChange={setColorIdx}
-                  />
+                  <FramePlate note={meta.frameMaterial} materialOnly />
                 )}
               </>
             ) : (
-              <OptionSection
-                testId="body-section"
-                title="Материал и цвет"
-                note={meta.bodyMaterial}
-                options={meta.bodyColors}
-                value={bodyIdx}
-                onChange={setBodyIdx}
-              />
+              <div data-testid="body-section">
+                <div className="h-[18px] flex items-center justify-between gap-4">
+                  <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Материал и цвет</span>
+                </div>
+                <div className="mt-[12px] rounded-[20px] bg-[#F6F4F9] p-[6px] flex items-stretch gap-5" data-testid="body-card">
+                  <div className="w-[46%] aspect-[4/3] rounded-[14px] overflow-hidden bg-[#E6E1EA] shrink-0">
+                    {body && <img src={getBodyTexture(meta, body.name)} alt={meta.bodyMaterial + ', ' + body.name} className="w-full h-full object-cover" />}
+                  </div>
+                  <div className="flex flex-col justify-center py-3 pr-4 min-w-0">
+                    <div className="text-[16px] leading-[20px] font-medium text-[#2F1E36]">{meta.bodyMaterial}</div>
+                    {body && <div className="mt-[6px] text-[12px] leading-[15px] text-[#8E8296]">Цвет: {body.name}</div>}
+                    {meta.bodyColors && meta.bodyColors.length > 1 && (
+                      <div className="mt-[14px] flex flex-wrap items-center gap-[8px]">
+                        {meta.bodyColors.map((sw, bi) => {
+                          const on = body && sw.name === body.name;
+                          return (
+                            <button
+                              key={sw.name}
+                              type="button"
+                              title={sw.name}
+                              aria-label={meta.bodyMaterial + ': ' + sw.name}
+                              aria-pressed={Boolean(on)}
+                              onClick={() => setBodyIdx(bi)}
+                              className={'w-[26px] h-[26px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]' : 'hover:scale-110')}
+                              style={{ backgroundColor: sw.hex, boxShadow: !on && (sw.glass || isLight(sw.hex)) ? 'inset 0 0 0 1px #D9D4DF' : undefined }}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
+                    <div className="mt-[16px] text-[16px] leading-[20px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</div>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
 

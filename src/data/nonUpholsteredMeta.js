@@ -207,6 +207,66 @@ export const NON_UPHOLSTERED_META = {
   },
 };
 
+// Текстуры материалов: public/images/materials (480×480). Базовые макро-текстуры, древесные и цветные
+// варианты перекрашены в Lab с сохранением фактуры.
+const MAT = './images/materials/';
+const TOP_DECOR_TEXTURES = {
+  'Светлый дуб': 'ldsp-svetlyy-dub',
+  'Дуб': 'ldsp-dub',
+  'Дуб бардолино': 'ldsp-dub-bardolino',
+  'Светлое дерево': 'ldsp-svetloe-derevo',
+  'Орех': 'ldsp-oreh',
+  'Венге': 'ldsp-venge',
+  'Белый': 'plain-belyy',
+  'Чёрный': 'plain-chernyy',
+  'Стекло': 'glass',
+};
+const WOOD_BODY_TEXTURES = {
+  'Натуральный': 'wood-naturalnyy',
+  'Натуральное дерево': 'wood-naturalnoe-derevo',
+  'Белый': 'wood-belyy',
+  'Чёрный': 'wood-chernyy',
+  'Красный': 'wood-krasnyy',
+  'Синий': 'wood-siniy',
+  'Жёлтый': 'wood-zheltyy',
+  'Золотой': 'wood-zolotoy',
+  'Серебро': 'wood-serebro',
+};
+const METAL_BODY_TEXTURES = {
+  'Чёрный глянец': 'metal-chernyy-glyanec',
+  'Белый глянец': 'metal-belyy-glyanec',
+  'Красный глянец': 'metal-krasnyy-glyanec',
+  'Серебро': 'metal-serebro',
+};
+
+// Материалы столешницы для крупных карточек. Если в таблице указано «ЛДСП / HPL», это два материала
+// на выбор с одной ценой из таблицы. Иначе один материал.
+export function getTopMaterials(meta) {
+  if (!meta || meta.kind !== 'table') return [];
+  const m = String(meta.topMaterial || '');
+  if (/^ЛДСП\s*\/\s*HPL/.test(m)) return ['ЛДСП', 'HPL'];
+  return [m.replace(/\s*\(.*\)\s*$/, '')];
+}
+
+export function getTopDecorTexture(meta, decorName) {
+  if (meta && meta.topMaterial === 'Стекло') return MAT + 'glass.jpg';
+  if (meta && meta.colorOptions && meta.colorOptions.length) {
+    // Стол Крак: в таблице указан только цвет без уточнения части изделия
+    return MAT + (decorName === 'Чёрный' ? 'plain-chernyy' : 'plain-belyy') + '.jpg';
+  }
+  const f = TOP_DECOR_TEXTURES[decorName];
+  return f ? MAT + f + '.jpg' : MAT + 'ldsp-dub.jpg';
+}
+
+export function getBodyTexture(meta, colorName) {
+  if (!meta || meta.kind !== 'chair') return null;
+  const m = String(meta.bodyMaterial || '');
+  if (/поликарбонат/i.test(m)) return MAT + 'polycarbonate.jpg';
+  const map = /металл/i.test(m) ? METAL_BODY_TEXTURES : WOOD_BODY_TEXTURES;
+  const f = map[colorName] || Object.values(map)[0];
+  return MAT + f + '.jpg';
+}
+
 export function getNonUpholsteredMeta(product) {
   if (!product) return null;
   return NON_UPHOLSTERED_META[product.id] || null;
