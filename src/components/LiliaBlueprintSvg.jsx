@@ -31,17 +31,17 @@ export default function LiliaBlueprintSvg() {
           {/* 530 */}
           <line x1="32" y1="226" x2="32" y2="344" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" /> <line x1="210" y1="226" x2="210" y2="344" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="36" y1="338" x2="206" y2="338" stroke="#8C8791" strokeWidth="1.2" markerStart="url(#bpA)" markerEnd="url(#bpB)" />
-          <rect x="87" y="327" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#DEDBE1" strokeWidth="1" />
+          <rect x="87" y="327" width="68" height="22" rx="11" fill="#FFFFFF" />
           <text x="121" y="342" textAnchor="middle" fill="#4A4550" fontSize="12" fontWeight="500">530 мм</text>
           {/* 840 */}
           <line x1="-24" y1="25" x2="120" y2="25" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" /> <line x1="-24" y1="310" x2="10" y2="310" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="-16" y1="29" x2="-16" y2="306" stroke="#8C8791" strokeWidth="1.2" markerStart="url(#bpA)" markerEnd="url(#bpB)" />
-          <rect x="-50" y="157" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#DEDBE1" strokeWidth="1" />
+          <rect x="-50" y="157" width="68" height="22" rx="11" fill="#FFFFFF" />
           <text x="-16" y="172" textAnchor="middle" fill="#4A4550" fontSize="12" fontWeight="500">840 мм</text>
           {/* 480 */}
           <line x1="196" y1="144" x2="262" y2="144" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="254" y1="148" x2="254" y2="306" stroke="#8C8791" strokeWidth="1.2" markerStart="url(#bpA)" markerEnd="url(#bpB)" />
-          <rect x="220" y="217" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#DEDBE1" strokeWidth="1" />
+          <rect x="220" y="217" width="68" height="22" rx="11" fill="#FFFFFF" />
           <text x="254" y="232" textAnchor="middle" fill="#4A4550" fontSize="12" fontWeight="500">480 мм</text>
         </g>
 
@@ -61,7 +61,7 @@ export default function LiliaBlueprintSvg() {
           {/* 590 */}
           <line x1="36" y1="226" x2="36" y2="344" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" /> <line x1="238" y1="180" x2="238" y2="344" stroke="#CFCCD2" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="40" y1="338" x2="234" y2="338" stroke="#8C8791" strokeWidth="1.2" markerStart="url(#bpA)" markerEnd="url(#bpB)" />
-          <rect x="103" y="327" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#DEDBE1" strokeWidth="1" />
+          <rect x="103" y="327" width="68" height="22" rx="11" fill="#FFFFFF" />
           <text x="137" y="342" textAnchor="middle" fill="#4A4550" fontSize="12" fontWeight="500">590 мм</text>
         </g>
 
