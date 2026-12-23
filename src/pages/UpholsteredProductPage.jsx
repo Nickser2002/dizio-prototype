@@ -11,6 +11,7 @@ import {
   formatMartindaleShort,
 } from '../data/fabricsData';
 import FabricPickerModal from '../components/FabricPickerModal';
+import ProductCard from '../components/ProductCard';
 import FurnitureBlueprintSvg from '../components/FurnitureBlueprintSvg';
 import {
   getSeatHeightMm,
@@ -222,7 +223,11 @@ export default function UpholsteredProductPage({
   product,
   onNavigate,
   onAddToCart,
+  onChangeProductQty,
   onToast,
+  cart = [],
+  favorites = [],
+  onToggleFavorite,
 }) {
   const [viewMode, setViewMode] = useState('photo'); // 'photo' | 'dims'
   const [activeThumb, setActiveThumb] = useState(0);
@@ -274,7 +279,8 @@ export default function UpholsteredProductPage({
   }, [product]);
   const angleLabels = product.angleLabels || [];
   const safeThumb = Math.min(activeThumb, Math.max(0, angles.length - 1));
-  const isDetailShot = (idx) => /детал|интерьер/i.test(angleLabels[idx] || '');
+  // Кадры 1–3: студийные ракурсы (показываем крупно, целиком). Кадры 4–5: крупный план и интерьер (заполняют контейнер)
+  const isDetailShot = (idx) => idx >= 3 || /детал|интерьер/i.test(angleLabels[idx] || '');
   const dims = useMemo(() => parseDims(product.dims), [product]);
   const seatHeightMm = getSeatHeightMm(product);
   const blueprintKind = getBlueprintKind(product);
@@ -414,7 +420,7 @@ export default function UpholsteredProductPage({
               isDetailShot(safeThumb) ? (
                 <img src={angles[safeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
-                <img src={angles[safeThumb]} alt={product.name} className="w-[88%] h-[88%] object-contain select-none" />
+                <img src={angles[safeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain scale-[1.4] select-none" />
               )
             ) : (
               <FurnitureBlueprintSvg product={product} kind={blueprintKind} dims={dims} seatHeight={seatHeightMm} />
@@ -434,7 +440,7 @@ export default function UpholsteredProductPage({
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={angleLabels[idx] || 'Ракурс ' + (idx + 1)}
                   className="group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition">
-                  <img src={src} alt="" className={'w-full h-full ' + (isDetailShot(idx) ? 'object-cover' : 'object-contain p-2')} />
+                  <img src={src} alt="" className={'w-full h-full ' + (isDetailShot(idx) ? 'object-cover' : 'object-contain p-2 scale-[1.4]')} />
                   <span aria-hidden="true" className={'pointer-events-none absolute inset-0 z-10 rounded-[16px] border-2 transition ' + (idx === safeThumb ? 'border-[#6B3CF5]' : 'border-transparent group-hover:border-[#D9CFE8]')} />
                 </button>
               ))}
@@ -736,30 +742,19 @@ export default function UpholsteredProductPage({
             Похожие модели
           </h2>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
             {similarModels.map((m) => (
-              <button
+              <ProductCard
                 key={m.id}
-                type="button"
-                onClick={() => onNavigate({ page: 'product', productId: m.id })}
-                className="group rounded-[1.5rem] bg-white p-[0.5rem] pb-[1.125rem] text-left transition hover:-translate-y-0.5"
-              >
-                <div className="relative w-full aspect-square rounded-[1.125rem] bg-[#F6F4F9] flex items-center justify-center overflow-hidden">
-                  <img
-                    src={(m.angles && m.angles[0]) || m.image}
-                    alt={m.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-[86%] h-[86%] object-contain"
-                  />
-                </div>
-                <div className="mt-[0.875rem] px-[0.625rem] text-[16px] font-medium leading-[1.25] text-[#3F2B46] truncate">
-                  {m.name}
-                </div>
-                <div className="mt-[0.375rem] px-[0.625rem] text-[14px] leading-[1.3] text-[#9C90A2] tabular-nums">
-                  от {formatRub(m.prices[1])}
-                </div>
-              </button>
+                item={m}
+                onNavigate={onNavigate}
+                onAddToCart={onAddToCart}
+                onChangeProductQty={onChangeProductQty}
+                onToast={onToast}
+                cart={cart}
+                favorites={favorites}
+                onToggleFavorite={onToggleFavorite}
+              />
             ))}
           </div>
         </section>
