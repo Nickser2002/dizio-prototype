@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import QtyInput from '../components/QtyInput';
 import UpholsteredProductPage from './UpholsteredProductPage';
+import NonUpholsteredProductPage from './NonUpholsteredProductPage';
+import { getNonUpholsteredMeta } from '../data/nonUpholsteredMeta';
 import { isUpholsteredFurniture } from '../data/upholsteredMeta';
 import {
   CURATED_SETS,
@@ -16,6 +18,9 @@ export default function ProductPage(props) {
   const prod = findProduct(props.productId || 'k120');
   if (isUpholsteredFurniture(prod)) {
     return <UpholsteredProductPage {...props} product={prod} />;
+  }
+  if (getNonUpholsteredMeta(prod)) {
+    return <NonUpholsteredProductPage {...props} product={prod} />;
   }
   return <LegacyProductPage {...props} />;
 }

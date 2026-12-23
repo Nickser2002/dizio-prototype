@@ -10,6 +10,7 @@ import {
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
 import { formatCartMaterial } from '../data/upholsteredMeta';
+import { getNonUpholsteredUnitPrice } from '../data/nonUpholsteredMeta';
 import UniversalLeadForm from '../components/UniversalLeadForm';
 
 // Порядок карточек в слайдере «Рекомендуем приобрести» (первые 4 — точное совпадение с Figma 1635:714)
@@ -103,7 +104,9 @@ export default function CartPage({
           ? Number(row.fabricCat)
           : product.defaultCat || 1;
         const qty = Math.max(1, Number(row.qty) || 1);
-        const unitPrice = product.prices[cat] || product.prices[1];
+        // Мебель без обивки: цена за штуку из таблицы (от 10 шт. оптовая цена)
+        const hardPrice = getNonUpholsteredUnitPrice(product, qty);
+        const unitPrice = hardPrice || product.prices[cat] || product.prices[1];
         const lineTotal = unitPrice * qty;
         const rowKey =
           row.key || `${product.id}__${cat}__${row.swatchName || ''}__${idx}`;

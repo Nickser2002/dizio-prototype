@@ -147,6 +147,10 @@ export function formatCartMaterial(product, swatchName, fabricCat) {
   const raw = String(swatchName || '').trim();
   const base = String((product && product.fabricLabel) || '').trim();
   if (!product) return raw;
+  // Мебель без обивки: в swatchName уже записана выбранная комплектация целиком
+  if (/^(Столешница|Каркас|Цвет):/.test(raw) || (!isUpholsteredFurniture(product) && product.specType !== 'table' && raw)) {
+    return raw;
+  }
   if (product.specType === 'table') {
     if (!raw) return base;
     if (base && raw.toLowerCase().startsWith(base.toLowerCase())) return raw;
