@@ -317,9 +317,9 @@ export default function LiliaProductPage({
   };
 
   return (
-    <div className="dizio-container max-w-[82rem] px-4 sm:px-6 pt-10 sm:pt-14 pb-24 animate-fade-up">
+    <div className="max-w-[1440px] mx-auto px-5 pt-10 sm:pt-14 pb-24 animate-fade-up">
       {/* Хлебные крошки и артикул */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#9C90A2]">
+      <div className="px-5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
           <button
             type="button"
@@ -342,435 +342,162 @@ export default function LiliaProductPage({
         <span className="tabular-nums text-[#9C90A2]">Артикул: {product.sku || 'КРЕ-001'}</span>
       </div>
 
-      {/* ===== БЛОК 1 · ВЕРХНИЙ ЭКРАН: ГАЛЕРЕЯ + КОНФИГУРАТОР (равная нижняя силовая линия) ===== */}
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] gap-6 lg:gap-8 items-stretch">
-        {/* ЛЕВАЯ КОЛОНКА — ГАЛЕРЕЯ */}
-        <div className="flex flex-col">
-          <div className="relative rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden aspect-[4/3.15] flex items-center justify-center">
-            {/* Стеклянный переключатель Фотографии / Размеры (мм) без бордера */}
+      {/* ===== БЛОК 1 · ВЕРХНИЙ ЭКРАН строго по Figma 1752:877: левая 700 px, gap 40, правая 640 px; обе колонки заканчиваются на y=793 ===== */}
+      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[700px_640px] gap-10 items-start">
+        {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
+        <div>
+          <div className="relative w-full h-[480px] rounded-[24px] bg-[#F6F4F9] overflow-hidden flex items-center justify-center">
             <div
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-              }}
-              className="absolute top-4 left-4 z-20 inline-flex items-center rounded-full p-1"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
+              className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
             >
-              <button
-                type="button"
-                onClick={() => setViewMode('photo')}
-                className={`h-8 px-4 rounded-full text-[0.75rem] font-medium transition ${
-                  viewMode === 'photo'
-                    ? 'bg-[#3F2B46] text-white'
-                    : 'text-[#3F2B46] hover:text-[#1E1324]'
-                }`}
-              >
+              <button type="button" onClick={() => setViewMode('photo')}
+                className={'h-8 w-[114px] rounded-full text-[13px] font-medium transition ' + (viewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                 Фотографии
               </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('dims')}
-                className={`h-8 px-4 rounded-full text-[0.75rem] font-medium transition ${
-                  viewMode === 'dims'
-                    ? 'bg-[#3F2B46] text-white'
-                    : 'text-[#3F2B46] hover:text-[#1E1324]'
-                }`}
-              >
+              <button type="button" onClick={() => setViewMode('dims')}
+                className={'h-8 w-[120px] rounded-full text-[13px] font-medium transition ' + (viewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                 Размеры (мм)
               </button>
             </div>
-
             {viewMode === 'photo' ? (
-              <img
-                src={angles[activeThumb] || angles[0]}
-                alt={`${product.name} — ракурс ${activeThumb + 1}`}
-                className={`w-full h-full select-none ${
-                  activeThumb >= 3 ? 'object-cover' : 'object-cover mix-blend-multiply'
-                }`}
-              />
+              activeThumb >= 3 ? (
+                <img src={angles[activeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
+              ) : (
+                <img src={angles[activeThumb]} alt={product.name} className="w-[584px] h-[379px] mt-[22px] object-contain mix-blend-multiply select-none" />
+              )
             ) : (
               <LiliaBlueprintSvg />
             )}
           </div>
 
-          {/* Нижний ряд миниатюр — скрываем в режиме «Размеры (мм)» */}
           {viewMode === 'photo' && (
-            <div className="mt-3 grid grid-cols-5 gap-2.5">
-              {angles.map((src, idx) => {
-                const isAct = idx === activeThumb;
-                return (
-                  <button
-                    key={src + idx}
-                    type="button"
-                    onClick={() => setActiveThumb(idx)}
-                    aria-label={`Ракурс ${idx + 1}`}
-                    className={`aspect-[4/3] rounded-[0.875rem] bg-[#F6F4F9] overflow-hidden transition flex items-center justify-center ${
-                      isAct
-                        ? 'ring-2 ring-[#6B3CF5]'
-                        : 'hover:ring-2 hover:ring-[#D9CFE8]'
-                    }`}
-                  >
-                    <img
-                      src={src}
-                      alt=""
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                );
-              })}
+            <div className="mt-[10px] grid grid-cols-5 gap-[10px]">
+              {angles.map((src, idx) => (
+                <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={'Ракурс ' + (idx + 1)}
+                  className={'h-[95px] rounded-[16px] bg-[#F6F4F9] overflow-hidden transition ' + (idx === activeThumb ? 'ring-2 ring-inset ring-[#6B3CF5]' : 'hover:ring-2 hover:ring-inset hover:ring-[#D9CFE8]')}>
+                  <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2 mix-blend-multiply')} />
+                </button>
+              ))}
             </div>
           )}
 
-          {/* Файлы модели для проекта — 2 кнопки строго одинаковой ширины БЕЗ бордеров */}
-          <div className="mt-auto pt-3.5">
-            <div className="rounded-[1.125rem] bg-[#F6F4F9] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-[0.8125rem] text-[#69576F] shrink-0">
-                Файлы модели для проекта:
-              </span>
-              <div className="grid grid-cols-2 gap-2.5 w-full sm:w-[25rem]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    triggerStubDownload(
-                      'DI-ZIO_Lilia_KRE-001_3D_model_info.txt',
-                      'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм, посадка 480 мм.\nФорматы в архиве проекта: .max (3ds Max / Corona / V-Ray), .obj, .fbx.\n',
-                      onToast,
-                      'Файл загружается: 3D-модель Лилия (max / obj)'
-                    )
-                  }
-                  className="h-9 px-3 rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="shrink-0">
-                    <path
-                      d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>Скачать 3D (max / obj)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    triggerStubDownload(
-                      'DI-ZIO_Lilia_KRE-001_Techpassport.txt',
-                      'DI·ZIO — Технический паспорт изделия\nМодель: Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм · Высота сиденья: 480 мм\nКаркас: Металл, чёрный матовый (RAL 9005)\nГарантия: 3 года по договору\n',
-                      onToast,
-                      'Файл загружается: Техпаспорт PDF (КРЕ-001)'
-                    )
-                  }
-                  className="h-9 px-3 rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="shrink-0">
-                    <rect
-                      x="3"
-                      y="1.75"
-                      width="10"
-                      height="12.5"
-                      rx="1.8"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                    />
-                    <path
-                      d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  <span>Техпаспорт PDF</span>
-                </button>
-              </div>
+          <div className="mt-[10px] h-[51px] rounded-[16px] bg-[#F6F4F9] pl-5 pr-2 flex items-center justify-between">
+            <span className="text-[12px] text-[#69576F]">Файлы модели для проекта:</span>
+            <div className="flex items-center gap-[5px]">
+              <button type="button"
+                onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_3D.txt', 'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: 3D-модель Лилия (max / obj)')}
+                className="w-[200px] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
+                Скачать 3D (max / obj)
+              </button>
+              <button type="button"
+                onClick={() => triggerStubDownload('DI-ZIO_Lilia_KRE-001_Techpassport.txt', 'DI·ZIO — Техпаспорт Полукресло Лилия (КРЕ-001)\n', onToast, 'Файл загружается: Техпаспорт PDF (КРЕ-001)')}
+                className="w-[200px] h-[35px] rounded-full bg-white text-[13px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.8" stroke="currentColor" strokeWidth="1.35"/><path d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
+                Техпаспорт PDF
+              </button>
             </div>
           </div>
         </div>
 
-        {/* ПРАВАЯ КОЛОНКА — РАСТЯНУТА РОВНО ДО НИЖНЕЙ ГРАНИЦЫ ЛЕВОЙ КОЛОНКИ */}
-        <div className="flex flex-col h-full">
-          <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.16] text-[#2F1E36]">
-            {product.name}
-          </h1>
-
-          {/* Цена (без плашки «Под заказ») */}
-          <div className="mt-3 flex items-baseline gap-2.5">
-            <span className="text-[1.625rem] font-semibold text-[#2F1E36] tabular-nums">
-              {formatRub(unitPrice)}
-            </span>
-            <span className="text-[0.8125rem] text-[#9C90A2]">
-              за 1 шт. без НДС
-            </span>
+        {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
+        <div className="relative">
+          <h1 className="pt-5 text-[36px] leading-[44px] font-medium text-[#2F1E36]">{product.name}</h1>
+          <div className="mt-5 h-[29px] flex items-end gap-5">
+            <span className="text-[24px] leading-[29px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
+            <span className="pb-[2px] text-[12px] leading-[15px] text-[#9C90A2]">за 1 шт. без НДС</span>
+          </div>
+          <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
+          <div className="mt-[21px] h-[15px] flex items-center justify-between">
+            <span className="text-[12px] leading-[15px] font-medium text-[#3F2B46]">Материал обивки (самые популярные)</span>
+            <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[12px] leading-[15px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">все 14 тканей →</button>
           </div>
 
-          {/* Секция выбора обивки — растягивается, чтобы заполнить высоту правой колонки с воздухом */}
-          <div className="mt-6 pt-6 border-t border-[#EEEAF4] flex-1 flex flex-col">
-            <div className="flex items-center justify-between gap-3 mb-3.5">
-              <span className="text-[0.8125rem] font-medium text-[#3F2B46]">
-                Материал обивки (самые популярные)
-              </span>
-              <button
-                type="button"
-                onClick={() => handleOpenPopup(selectedFabric.id)}
-                className="text-[0.8125rem] font-medium text-[#6B3CF5] hover:text-[#5528D8] transition whitespace-nowrap"
-              >
-                все 14 тканей →
-              </button>
-            </div>
-
-            {/* 3 вытянутые карточки популярных тканей по обновлённому 1752:877 (без «Кат.», циклы внизу справа + ? тултип) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
-              {popularFabrics.map((fab) => {
-                const isAct = selectedFabric.id === fab.id;
-                const fabPrice = prices[fab.category] || prices[1];
-                const visibleSwatches = fab.swatches.slice(0, 4);
-                const tooltipText =
-                  fab.martindale >= 60000
-                    ? 'Тест Мартиндейла на истираемость. 60 000 циклов — повышенная износостойкость для залов с интенсивной посадкой.'
-                    : 'Тест Мартиндейла на истираемость. 40 000 циклов — контрактный класс для ресторанов и кафе с ежедневной посадкой.';
-
-                return (
-                  <div
-                    key={fab.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() =>
-                      handleSelectPopularFabric(
-                        fab,
-                        isAct ? selectedColor.name : fab.swatches[0].name
-                      )
-                    }
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleSelectPopularFabric(
-                          fab,
-                          isAct ? selectedColor.name : fab.swatches[0].name
+          <div className="mt-[15px] grid grid-cols-3 gap-[9px]">
+            {popularFabrics.map((fab) => {
+              const isAct = selectedFabric.id === fab.id;
+              const fabPrice = prices[fab.category] || prices[1];
+              const tip = fab.martindale >= 60000
+                ? 'Тест Мартиндейла на истираемость. 60 000 циклов — повышенная износостойкость для залов с интенсивной посадкой.'
+                : 'Тест Мартиндейла на истираемость. 40 000 циклов — контрактный класс для ресторанов и кафе с ежедневной посадкой.';
+              const pick = (name) => handleSelectPopularFabric(fab, name);
+              return (
+                <div key={fab.id} role="button" tabIndex={0}
+                  onClick={() => pick(isAct ? selectedColor.name : fab.swatches[0].name)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(isAct ? selectedColor.name : fab.swatches[0].name); } }}
+                  className={'h-[288px] rounded-[20px] p-[6px] cursor-pointer transition flex flex-col ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
+                  <div className="relative h-[102px] w-full rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
+                    {fab.textureImage && <img src={fab.textureImage} alt={fab.name + ', ' + fab.type} className="w-full h-full object-cover" />}
+                    {fab.popularBadge && (
+                      <span className="absolute top-2 right-2 h-6 rounded-full bg-white px-[10px] inline-flex items-center text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
+                    )}
+                  </div>
+                  <div className="px-[9px] flex flex-col flex-1">
+                    <div className="mt-3 text-[12px] leading-[15px] font-medium">{fab.name}, {fab.type}</div>
+                    <div className={'mt-[36px] text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
+                      {isAct ? 'Цвет: ' + selectedColor.name : fab.swatches.length + ' ' + pluralShade(fab.swatches.length) + ':'}
+                    </div>
+                    <div className="mt-[13px] h-6 flex items-center gap-[7px]">
+                      {fab.swatches.slice(0, 4).map((sw) => {
+                        const on = isAct && selectedColor.name === sw.name;
+                        return (
+                          <button key={sw.name} type="button" title={sw.name} aria-label={fab.name + ': ' + sw.name}
+                            onClick={(e) => { e.stopPropagation(); pick(sw.name); }}
+                            className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'hover:scale-110')}
+                            style={{ backgroundColor: sw.hex, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)' }} />
                         );
-                      }
-                    }}
-                    className={`rounded-[1.25rem] p-3 cursor-pointer transition flex flex-col ${
-                      isAct
-                        ? 'bg-[#35233B] text-white'
-                        : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]'
-                    }`}
-                  >
-                    <div className="flex-1 flex flex-col">
-                      {/* Превью текстуры ткани */}
-                      <div className="relative flex-1 min-h-[6.75rem] w-full rounded-[0.875rem] overflow-hidden bg-[#D5C9BC]">
-                        {fab.textureImage && (
-                          <img
-                            src={fab.textureImage}
-                            alt={`${fab.name}, ${fab.type}`}
-                            className="w-full h-full object-cover"
-                          />
-                        )}
-                        {fab.popularBadge && (
-                          <span className="absolute top-2 right-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[0.6875rem] font-medium text-[#2F1E36]">
-                            {fab.popularBadge}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-3 px-0.5 text-[0.8125rem] font-medium leading-snug">
-                        {fab.name}, {fab.type}
-                      </div>
+                      })}
+                      <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
+                        className={'h-[22px] w-10 rounded-full text-[12px] font-medium transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}>+</button>
                     </div>
-
-                    <div className="pt-6 px-0.5">
-                      <div
-                        className={`text-[0.72rem] mb-2 truncate ${
-                          isAct ? 'text-white/80' : 'text-[#8E8296]'
-                        }`}
-                      >
-                        {isAct
-                          ? `Цвет: ${selectedColor.name}`
-                          : `${fab.swatches.length} ${pluralShade(fab.swatches.length)}:`}
+                    <div className="mt-auto mb-[9px] flex items-center justify-between">
+                      <span className="text-[16px] leading-[19px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
+                      <div className="relative group/mart inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                        <span className={'text-[11px] tabular-nums ' + (isAct ? 'text-white/65' : 'text-[#9C90A2]')}>{formatMartindaleShort(fab.martindale)}</span>
+                        <span aria-label="Что такое циклы Мартиндейла"
+                          className={'w-[14px] h-[14px] rounded-full inline-flex items-center justify-center text-[10px] font-semibold cursor-help ' + (isAct ? 'bg-white/20 text-white group-hover/mart:bg-[#6B3CF5]' : 'bg-white text-[#8E8296] group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white')}>?</span>
+                        <div role="tooltip" className="pointer-events-none opacity-0 translate-y-1 group-hover/mart:opacity-100 group-hover/mart:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 z-30 w-[216px] rounded-[12px] bg-[#1E1324] text-white px-3 py-[10px] text-[11.5px] leading-[1.45] font-normal shadow-[0_10px_28px_rgba(18,10,22,0.28)]">{tip}</div>
                       </div>
-
-                      {/* Свотчи + кнопка открытия попапа на этой ткани */}
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {visibleSwatches.map((sw) => {
-                          const isSwAct = isAct && selectedColor.name === sw.name;
-                          return (
-                            <button
-                              key={sw.name}
-                              type="button"
-                              title={sw.name}
-                              aria-label={`${fab.name}: ${sw.name}`}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSelectPopularFabric(fab, sw.name);
-                              }}
-                              className={`w-5 h-5 rounded-full transition flex items-center justify-center ${
-                                isSwAct
-                                  ? 'ring-2 ring-[#B89BFF] ring-offset-1 ring-offset-[#35233B]'
-                                  : 'hover:scale-110'
-                              }`}
-                            >
-                              <span
-                                className="w-full h-full rounded-full"
-                                style={{
-                                  backgroundColor: sw.hex,
-                                  boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)',
-                                }}
-                              />
-                            </button>
-                          );
-                        })}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenPopup(fab.id);
-                          }}
-                          title={`Все оттенки ${fab.name}`}
-                          className={`h-5 px-2 rounded-full text-[0.6875rem] font-medium transition ${
-                            isAct
-                              ? 'bg-white/15 text-white hover:bg-white/25'
-                              : 'bg-white text-[#69576F] hover:text-[#6B3CF5]'
-                          }`}
-                        >
-                          +
-                        </button>
-                      </div>
-
-                      {/* Нижняя строка: Цена слева + Циклы Мартиндейла с ? тултипом справа */}
-                      <div className="mt-4 flex items-center justify-between gap-1.5">
-                        <span className="text-[0.9375rem] font-semibold tabular-nums whitespace-nowrap">
-                          {formatRub(fabPrice)}
-                        </span>
-
-                        <div
-                          className="relative group/mart inline-flex items-center gap-1"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span
-                            className={`text-[0.7rem] tabular-nums whitespace-nowrap ${
-                              isAct ? 'text-white/65' : 'text-[#9C90A2]'
-                            }`}
-                          >
-                            {formatMartindaleShort(fab.martindale)}
-                          </span>
-                          <span
-                            aria-label="Что такое циклы Мартиндейла"
-                            className={`w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[0.625rem] font-semibold leading-none cursor-help transition ${
-                              isAct
-                                ? 'bg-white/18 text-white/85 group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white'
-                                : 'bg-white text-[#8E8296] group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white'
-                            }`}
-                          >
-                            ?
-                          </span>
-
-                          {/* Аккуратный hover-тултип про циклы Мартиндейла */}
-                          <div
-                            role="tooltip"
-                            className="pointer-events-none opacity-0 translate-y-1 group-hover/mart:opacity-100 group-hover/mart:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 z-30 w-[13.5rem] rounded-[0.75rem] bg-[#1E1324] text-white px-3 py-2.5 text-[0.72rem] leading-[1.45] font-normal shadow-[0_10px_28px_rgba(18,10,22,0.28)]"
-                          >
-                            {tooltipText}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Активная плашка, если выбрана одна из остальных 11 тканей каталога */}
-            {!isPopularSelected && (
-              <div className="mt-3 rounded-[1rem] bg-[#35233B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span
-                    className="w-7 h-7 rounded-full ring-2 ring-[#B89BFF] shrink-0"
-                    style={{ backgroundColor: selectedColor.hex }}
-                  />
-                  <div className="min-w-0">
-                    <div className="text-[0.8125rem] font-medium truncate">
-                      Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name} · {selectedColor.name}
-                    </div>
-                    <div className="text-[0.72rem] text-white/65">
-                      {formatMartindaleShort(selectedFabric.martindale)} · {formatRub(unitPrice)} / шт.
                     </div>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleOpenPopup(selectedFabric.id)}
-                  className="text-[0.75rem] font-medium text-[#C8B2FF] hover:text-white transition shrink-0"
-                >
-                  Изменить →
-                </button>
-              </div>
-            )}
+              );
+            })}
           </div>
 
-          {/* Блок тиража и кнопки «Добавить в корзину» — БЕЗ бордеров у счётчика и пилюль */}
-          <div className="mt-3 rounded-[1.5rem] bg-[#F6F4F9] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                {/* Счётчик - [12 шт.] + без бордера */}
-                <div className="inline-flex items-center h-9 rounded-full bg-white px-1">
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Уменьшить количество"
-                    className="w-7 h-7 rounded-full text-[#69576F] hover:bg-[#F6F4F9] transition flex items-center justify-center text-[1rem]"
-                  >
-                    −
-                  </button>
-                  <span className="min-w-[3.75rem] text-center text-[0.8125rem] font-medium text-[#2F1E36] tabular-nums">
-                    {qty} шт.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Увеличить количество"
-                    className="w-7 h-7 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] transition flex items-center justify-center text-[1rem]"
-                  >
-                    +
-                  </button>
-                </div>
-
-                {/* Быстрые пресеты тиража — без бордеров */}
-                <div className="flex items-center gap-1.5">
-                  {QTY_PRESETS.map((preset) => {
-                    const isAct = qty === preset;
-                    return (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => setQty(preset)}
-                        className={`h-9 px-3 rounded-full text-[0.75rem] font-medium transition tabular-nums ${
-                          isAct
-                            ? 'bg-[#35233B] text-white'
-                            : 'bg-white text-[#69576F] hover:text-[#2F1E36]'
-                        }`}
-                      >
-                        {preset} шт.
-                      </button>
-                    );
-                  })}
+          {!isPopularSelected && (
+            <div className="absolute left-0 right-0 top-[192px] z-10 rounded-[20px] bg-[#35233B] text-white px-4 py-3 flex items-center justify-between gap-3 shadow-[0_12px_32px_rgba(18,10,22,0.25)]">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-7 h-7 rounded-full ring-2 ring-[#B89BFF] shrink-0" style={{ backgroundColor: selectedColor.hex }} />
+                <div className="min-w-0">
+                  <div className="text-[13px] font-medium truncate">Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name} · {selectedColor.name}</div>
+                  <div className="text-[12px] text-white/65">{formatMartindaleShort(selectedFabric.martindale)} · {formatRub(unitPrice)} / шт.</div>
                 </div>
               </div>
-
-              <div className="text-[1.375rem] font-semibold text-[#2F1E36] tabular-nums ml-auto">
-                {formatRub(lineTotal)}
-              </div>
+              <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[12px] font-medium text-[#C8B2FF] hover:text-white shrink-0">Изменить →</button>
             </div>
+          )}
 
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className="mt-3.5 h-[3.25rem] w-full rounded-full bg-[#6B3CF5] text-[0.875rem] font-medium text-white hover:bg-[#5B2EE6] transition flex items-center justify-center"
-            >
+          {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
+          <div className="mt-[10px] h-[156px] rounded-[24px] bg-[#F6F4F9] p-5">
+            <div className="h-11 flex items-center">
+              <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full text-[#69576F] hover:bg-[#F6F4F9] flex items-center justify-center text-[16px]">−</button>
+                <span className="text-[13px] font-medium text-[#2F1E36] tabular-nums">{qty} шт.</span>
+                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
+              </div>
+              <div className="ml-[15px] flex items-center gap-[5px]">
+                {QTY_PRESETS.map((preset) => (
+                  <button key={preset} type="button" onClick={() => setQty(preset)}
+                    className={'w-16 h-9 rounded-full text-[13px] font-medium tabular-nums transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
+                    {preset} шт.
+                  </button>
+                ))}
+              </div>
+              <div className="ml-auto text-[24px] leading-[31px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
+            </div>
+            <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
               Добавить в корзину
             </button>
           </div>
