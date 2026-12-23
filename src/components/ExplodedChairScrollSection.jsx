@@ -468,16 +468,19 @@ export default function ExplodedChairScrollSection() {
                     className="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full outline-none group"
                   >
                     <span
+                      style={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.38)',
+                        backdropFilter: 'blur(8px)',
+                        WebkitBackdropFilter: 'blur(8px)',
+                      }}
                       className={[
-                        'w-[26px] h-[26px] rounded-full flex items-center justify-center transition-all duration-250',
-                        isActive
-                          ? 'bg-white shadow-[0_4px_16px_rgba(107,60,245,0.28)] ring-2 ring-[#6B3CF5]/30 scale-110'
-                          : 'bg-white/85 backdrop-blur-[4px] shadow-[0_2px_10px_rgba(18,10,22,0.12)] ring-1 ring-[#3F2B46]/10 group-hover:scale-105',
+                        'w-[1.625rem] h-[1.625rem] rounded-full flex items-center justify-center transition-transform duration-150',
+                        isActive ? 'scale-110' : 'group-hover:scale-105',
                       ].join(' ')}
                     >
                       <span
                         className={[
-                          'w-[8px] h-[8px] rounded-full transition-colors duration-250',
+                          'w-[0.5rem] h-[0.5rem] rounded-full transition-colors duration-150',
                           isActive ? 'bg-[#6B3CF5]' : 'bg-[#3F2B46]',
                         ].join(' ')}
                       />
