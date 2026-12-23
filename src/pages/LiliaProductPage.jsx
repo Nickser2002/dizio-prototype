@@ -185,10 +185,10 @@ function InlineCuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                     {item.qty}&nbsp;шт.
                   </span>
                 </div>
-                <div className="mt-[0.75rem] px-[0.5rem] text-[12px] font-medium leading-[1.32] text-[#3F2B46] truncate">
+                <div className="mt-[0.75rem] px-[0.5rem] text-[16px] font-medium leading-[1.25] text-[#3F2B46] truncate">
                   {item.prod.name}
                 </div>
-                <div className="mt-[0.2rem] px-[0.5rem] text-[12px] font-normal leading-[1.32] text-[#9C90A2] tabular-nums">
+                <div className="mt-[0.375rem] px-[0.5rem] text-[14px] font-normal leading-[1.3] text-[#9C90A2] tabular-nums">
                   {formatRub(item.unitPrice)} / шт.
                 </div>
               </button>

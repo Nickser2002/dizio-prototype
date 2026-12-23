@@ -285,10 +285,10 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                   </span>
                 </div>
 
-                <div className="mt-[0.9375rem] px-[0.5625rem] text-[12px] font-medium leading-[1.32] text-[#3F2B46] truncate">
+                <div className="mt-[0.9375rem] px-[0.5625rem] text-[16px] font-medium leading-[1.25] text-[#3F2B46] truncate">
                   {item.prod.name}
                 </div>
-                <div className="mt-[0.3125rem] px-[0.5625rem] text-[12px] font-normal leading-[1.32] text-[#9C90A2] tabular-nums">
+                <div className="mt-[0.375rem] px-[0.5625rem] text-[14px] font-normal leading-[1.3] text-[#9C90A2] tabular-nums">
                   {formatRub(item.unitPrice)} / шт.
                 </div>
               </button>
