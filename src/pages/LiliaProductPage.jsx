@@ -317,7 +317,7 @@ export default function LiliaProductPage({
   };
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-10 sm:pt-14 pb-24 animate-fade-up">
+    <div className="dizio-container px-[0.625rem] pt-10 sm:pt-14 pb-6 animate-fade-up">
       {/* Хлебные крошки и артикул */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
@@ -410,8 +410,8 @@ export default function LiliaProductPage({
           </div>
           <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
           <div className="mt-[21px] h-[15px] flex items-center justify-between">
-            <span className="text-[12px] leading-[15px] font-medium text-[#3F2B46]">Материал обивки (самые популярные)</span>
-            <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[12px] leading-[15px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">все 14 тканей →</button>
+            <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Материал обивки (самые популярные)</span>
+            <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">все 14 тканей →</button>
           </div>
 
           <div className="mt-[15px] grid grid-cols-3 gap-[9px]">
@@ -434,7 +434,7 @@ export default function LiliaProductPage({
                     )}
                   </div>
                   <div className="px-[9px] flex flex-col">
-                    <div className="mt-3 text-[12px] leading-[15px] font-medium">{fab.name}, {fab.type}</div>
+                    <div className="mt-3 text-[14px] leading-[18px] font-medium">{fab.name}, {fab.type}</div>
                     <div className={'mt-4 text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
                       {isAct ? 'Цвет: ' + selectedColor.name : fab.swatches.length + ' ' + pluralShade(fab.swatches.length) + ':'}
                     </div>

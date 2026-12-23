@@ -131,7 +131,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           <div className="px-6 py-8 lg:pl-[2.5rem] lg:pr-6 lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col justify-between gap-10">
             <div>
               <div className="text-[16px] font-medium text-white">Каталог</div>
-              <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[12px] text-[#A397AA]">
+              <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[14px] text-[#A397AA]">
                 {[
                   ['Кресла и полукресла', { page: 'catalog', category: 'Кресла' }],
                   ['Стулья и барные', { page: 'catalog', category: 'Стулья' }],
@@ -158,7 +158,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
               <div className="text-[16px] font-medium text-white">
                 Дизайнерам и B2B
               </div>
-              <ul className="mt-[1.875rem] space-y-[0.875rem] text-[12px] text-[#A397AA]">
+              <ul className="mt-[1.875rem] space-y-[0.875rem] text-[14px] text-[#A397AA]">
                 {[
                   ['3D-модели мебели (max / obj)', () => onNavigate({ page: 'catalog', category: 'Все' })],
                   ['Техпаспорта и чертежи (PDF)', () => onNavigate({ page: 'catalog', category: 'Все' })],
@@ -314,7 +314,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 <div className="text-[16px] font-medium text-white">
                   Навигация
                 </div>
-                <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[12px] text-[#A397AA]">
+                <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[14px] text-[#A397AA]">
                   {[
                     ['О компании и производстве', { page: 'home', hash: 'section-faq' }],
                     ['Реализованные проекты', { page: 'projects' }],
@@ -341,7 +341,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 <div className="text-[16px] font-medium text-white">
                   Документы и условия
                 </div>
-                <ul className="mt-[1.875rem] space-y-[0.875rem] text-[12px] text-[#A397AA]">
+                <ul className="mt-[1.875rem] space-y-[0.875rem] text-[14px] text-[#A397AA]">
                   {[
                     'Способы оплаты (с НДС / без НДС)',
                     'Договор поставки и ЭДО',
