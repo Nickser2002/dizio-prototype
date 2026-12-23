@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   FABRICS_CATALOG,
   getFabricById,
@@ -104,9 +105,9 @@ export default function FabricPickerModal({
     return `${n} цветов в таблице`;
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 bg-[#120A16]/65 backdrop-blur-[4px] animate-fade-up"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6 bg-[#120A16]/65 backdrop-blur-[4px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -376,7 +377,7 @@ export default function FabricPickerModal({
             {/* Плашка «На фото показан образец» */}
             <div className="rounded-[0.875rem] border border-[#EAE5F0] bg-white p-3 flex items-center gap-3">
               <img
-                src={product?.angles?.[0] || './images/catalog/lilia/1.jpg'}
+                src={'./images/lilia-card/1.jpg'}
                 alt={product?.name || 'Полукресло Лилия'}
                 className="w-10 h-10 rounded-[0.5rem] object-cover bg-[#F6F4F9] shrink-0"
               />
@@ -428,6 +429,7 @@ export default function FabricPickerModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

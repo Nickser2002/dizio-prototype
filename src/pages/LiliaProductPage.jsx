@@ -252,7 +252,7 @@ export default function LiliaProductPage({
 
   const isPopularSelected = POPULAR_FABRIC_IDS.includes(selectedFabric.id);
 
-  const angles = product.angles?.length ? product.angles : ['./images/catalog/lilia/1.jpg'];
+  const angles = ['./images/lilia-card/1.jpg', './images/lilia-card/2.jpg', './images/lilia-card/3.jpg', './images/lilia-card/4.jpg', './images/lilia-card/5.jpg'];
   const prices = product.prices || { 1: 18200, 2: 19400, 3: 21300 };
   const unitPrice = prices[selectedFabric.category] || prices[2];
   const lineTotal = unitPrice * qty;
@@ -380,7 +380,7 @@ export default function LiliaProductPage({
                 <img
                   src={angles[activeThumb] || angles[0]}
                   alt={`${product.name} — ракурс ${activeThumb + 1}`}
-                  className="w-full h-full object-contain p-6 sm:p-8 mix-blend-multiply select-none"
+                  className={`w-full h-full select-none ${activeThumb >= 3 ? 'object-cover' : 'object-cover mix-blend-multiply'}`}
                 />
                 {/* Аккуратная полупрозрачная плашка выбранной ткани */}
                 <div
