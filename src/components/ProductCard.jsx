@@ -163,16 +163,9 @@ export default function ProductCard({
           {/* Верхние кнопки справа (x: 222 / 290, top: 10px, right: 10px, gap: 5px): 3D + Избранное */}
           <div className="absolute right-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.3125rem]">
             {item.has3d && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (onToast) {
-                    onToast(`3D-модель «${item.name}» (3ds Max / OBJ) скачивается`);
-                  }
-                }}
-                title="Скачать 3D-модель"
-                className="h-[1.8125rem] px-[0.75rem] rounded-full bg-white text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition inline-flex items-center justify-center gap-[0.375rem]"
+              <span
+                aria-label="Есть 3D-модель"
+                className="h-[1.8125rem] px-[0.75rem] rounded-full bg-white text-[#3F2B46] pointer-events-none select-none inline-flex items-center justify-center gap-[0.375rem]"
               >
                 {/* Solar, Linear, Box Minimalistic (16×16 из Figma 1581:92) */}
                 <svg
@@ -195,7 +188,7 @@ export default function ProductCard({
                   />
                 </svg>
                 <span className="text-[12px] font-medium leading-none">3D</span>
-              </button>
+              </span>
             )}
 
             {onToggleFavorite && (

@@ -658,6 +658,9 @@ export function ManagerModal({ payload = {}, onClose, onToast }) {
         <UniversalLeadForm
           variant="modal"
           initialChannel={payload.channel === 'phone' ? 'phone' : 'telegram'}
+          withFile={Boolean(payload.withFile)}
+          title={payload.withFile && payload.title ? payload.title : null}
+          subtitle={payload.withFile && payload.subtitle ? payload.subtitle : null}
           onClose={onClose}
           onToast={onToast}
         />

@@ -283,7 +283,8 @@ function LegacyProductPage({
             })}
           </div>
 
-          {/* Файлы 3D и PDF */}
+          {/* Файлы модели для проекта: показываем только то, что есть у модели; если нет ни 3D, ни PDF, плашка скрыта */}
+          {(product.has3d || product.hasPassport) && (
           <div className="mt-[0.875rem] h-auto sm:h-[3.875rem] rounded-[1.25rem] bg-[#F6F4F9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
             <span className="text-[14px] text-[#69576F]">
               Файлы модели для проекта:
@@ -301,6 +302,7 @@ function LegacyProductPage({
                   ↓ Скачать 3D (max / obj)
                 </button>
               )}
+              {product.hasPassport && (
               <button
                 type="button"
                 onClick={() =>
@@ -310,8 +312,10 @@ function LegacyProductPage({
               >
                 Техпаспорт PDF
               </button>
+              )}
             </div>
           </div>
+          )}
         </div>
 
         {/* Правая колонка */}

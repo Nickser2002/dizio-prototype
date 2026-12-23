@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Close as SolarClose } from './SolarIcons';
 import { MANAGER_PROFILE } from '../data/dizioData';
 
 // 5 композиций буквы D с мебелью из Figma (страница «Сайт» 1217:2: 1840:7161, 7160, 7159, 7174, 7190),
@@ -39,8 +40,168 @@ const D_SHOWCASE_ITEMS = [
  * - 4 смысловые колонки: Каталог, Дизайнерам и B2B, Навигация, Документы и условия + 3 круглые кнопки соцсетей
  * - Нижняя полоса: Политика конфиденциальности, Обработка персональных данных, Настройки cookie, Карта сайта, Яндекс Карты / 2ГИС
  */
+const COOKIE_KEY = 'dizio_cookie_analytics';
+
+// Лёгкая информационная модалка для юридических ссылок и документов (не форма менеджера)
+function InfoModal({ info, onClose }) {
+  const isCookie = info.kind === 'cookie';
+  const [analytics, setAnalytics] = useState(() => {
+    try {
+      return window.localStorage.getItem(COOKIE_KEY) === 'on';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const saveCookie = (value) => {
+    try {
+      window.localStorage.setItem(COOKIE_KEY, value ? 'on' : 'off');
+    } catch {
+      // ignore
+    }
+    onClose();
+  };
+
+  return (
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[95] bg-[#150A19]/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={info.title}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-[29.25rem] rounded-[1.5rem] bg-white p-[1.5rem] shadow-2xl animate-fade-up"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Закрыть окно"
+          className="absolute top-[1.25rem] right-[1.25rem] w-[2.75rem] h-[2.75rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition-colors duration-200 flex items-center justify-center"
+        >
+          <SolarClose className="w-4 h-4" />
+        </button>
+
+        <div className="text-[12px] leading-[1.125rem] text-[#9C90A2]">{info.label || 'Документы и условия'}</div>
+        <h3 className="mt-2 pr-12 text-[26px] font-medium leading-[1.25] text-[#3F2B46]">{info.title}</h3>
+
+        <div className="mt-4 flex flex-col gap-3 text-[14px] leading-[1.45] text-[#69576F]">
+          {info.paragraphs.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+        </div>
+
+        {isCookie ? (
+          <>
+            <div className="mt-5 rounded-[1.25rem] bg-[#F6F4F9] p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-[14px] font-medium text-[#3F2B46]">Необходимые cookie</div>
+                  <div className="mt-0.5 text-[12px] leading-[1.125rem] text-[#69576F]">Нужны для работы корзины и форм</div>
+                </div>
+                <span className="text-[12px] text-[#9C90A2] shrink-0">Всегда включены</span>
+              </div>
+              <div className="h-px bg-[#3F2B46]/[0.09]" />
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-[14px] font-medium text-[#3F2B46]">Аналитические cookie</div>
+                  <div className="mt-0.5 text-[12px] leading-[1.125rem] text-[#69576F]">Помогают понять, как пользуются сайтом</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={analytics}
+                  aria-label="Аналитические cookie"
+                  onClick={() => setAnalytics((v) => !v)}
+                  className={`relative w-[2.75rem] h-[1.625rem] rounded-full shrink-0 transition-colors duration-200 ${analytics ? 'bg-[#6B3CF5]' : 'bg-[#D3CED6]'}`}
+                >
+                  <span
+                    className={`absolute top-[0.1875rem] w-[1.25rem] h-[1.25rem] rounded-full bg-white shadow transition-[left] duration-200 ${analytics ? 'left-[1.3125rem]' : 'left-[0.1875rem]'}`}
+                  />
+                </button>
+              </div>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => saveCookie(false)}
+                className="h-[3.25rem] rounded-full bg-[#F6F4F9] text-[14px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+              >
+                Только необходимые
+              </button>
+              <button
+                type="button"
+                onClick={() => saveCookie(analytics)}
+                className="h-[3.25rem] rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition"
+              >
+                Сохранить выбор
+              </button>
+            </div>
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-6 h-[3.25rem] w-full rounded-full bg-[#3F2B46] text-[14px] font-medium text-white hover:bg-[#2c1d31] transition"
+          >
+            Понятно
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const BACKEND_NOTE = 'Официальный текст документа опубликуем на этапе запуска сайта на домене dizio.ru. Пока прототип работает без отправки данных на сервер.';
+
+const LEGAL_INFO = {
+  privacy: {
+    label: 'Документы и условия',
+    title: 'Политика конфиденциальности',
+    paragraphs: [
+      'Здесь будет политика конфиденциальности Dizio: какие данные собирает сайт, зачем они нужны и как их защищают.',
+      BACKEND_NOTE,
+    ],
+  },
+  personal: {
+    label: 'Документы и условия',
+    title: 'Обработка персональных данных',
+    paragraphs: [
+      'Контактные данные из форм нужны только для расчёта заказа и связи менеджера с вами.',
+      'Текст согласия на обработку персональных данных по 152-ФЗ подключим вместе с официальными документами при запуске.',
+    ],
+  },
+  cookie: {
+    kind: 'cookie',
+    label: 'Документы и условия',
+    title: 'Настройки cookie',
+    paragraphs: [
+      'Выберите, можно ли использовать аналитические cookie. Выбор сохраняется в этом браузере, счётчики аналитики подключим на этапе запуска.',
+    ],
+  },
+};
+
+const DOC_INFO = {
+  'Способы оплаты (с НДС / без НДС)': 'Условия оплаты для юрлиц и ИП с НДС и без НДС, реквизиты для счёта.',
+  'Договор поставки и ЭДО': 'Шаблон договора поставки и порядок работы через ЭДО.',
+  'Гарантия 3 года по договору': 'Условия гарантии 3 года на каркас, сварные швы и пошив.',
+  'Декларации и сертификаты': 'Декларации и сертификаты на материалы и готовую мебель.',
+  'Правила эксплуатации мебели': 'Рекомендации по уходу за тканями, массивом и каркасами.',
+  'Реквизиты юрлица': 'Реквизиты юрлица Dizio для договора и оплаты.',
+};
+
 export default function Footer({ onNavigate, onOpenManager }) {
   const [flipStep, setFlipStep] = useState(0);
+  const [infoModal, setInfoModal] = useState(null);
 
   // Предзагрузка всех 5 композиций, чтобы при первом обороте не было мигания
   useEffect(() => {
@@ -66,11 +227,20 @@ export default function Footer({ onNavigate, onOpenManager }) {
   const backItem =
     D_SHOWCASE_ITEMS[(isEven ? (flipStep === 0 ? 1 : flipStep - 1) : flipStep) % count];
 
+  // Заявки (бокс образцов, расчёт) по-прежнему открывают форму менеджера
   const openInfoModal = (title, subtitle) => {
     if (onOpenManager) {
       onOpenManager({ title, subtitle });
     }
   };
+
+  const openLegal = (key) => setInfoModal(LEGAL_INFO[key]);
+  const openDoc = (lbl) =>
+    setInfoModal({
+      label: 'Документы и условия',
+      title: lbl,
+      paragraphs: [DOC_INFO[lbl], 'Файл документа добавим на этапе запуска сайта. Если он нужен уже сейчас, запросите его у менеджера.'],
+    });
 
   return (
     <footer
@@ -167,7 +337,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                     () =>
                       openInfoModal(
                         'Заказать бокс образцов тканей и бука',
-                        'Отправим веер тканей Easy Clean и выкрасы массива курьером в ваше бюро.'
+                        'Отправим бокс с образцами тканей Easy Clean и выкрасами массива курьером в ваше бюро.'
                       ),
                   ],
                   ['Условия для дизайнеров (10%)', () => onNavigate({ page: 'home', hash: 'section-designers' })],
@@ -316,11 +486,10 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 </div>
                 <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[14px] text-[#A397AA]">
                   {[
-                    ['О компании и производстве', { page: 'home', hash: 'section-faq' }],
+                    ['О компании и производстве', { page: 'home', hash: 'section-production' }],
                     ['Реализованные проекты', { page: 'projects' }],
                     ['Дизайнерам интерьера', { page: 'home', hash: 'section-designers' }],
-                    ['Как проходит заказ', { page: 'home', hash: 'section-sets' }],
-                    ['Доставка и сборка', { page: 'home', hash: 'section-faq' }],
+                    ['Как проходит заказ', { page: 'home', hash: 'section-order' }],
                     ['Частые вопросы', { page: 'home', hash: 'section-faq' }],
                     ['Корзина', { page: 'cart' }],
                   ].map(([lbl, dest]) => (
@@ -353,12 +522,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                     <li key={lbl}>
                       <button
                         type="button"
-                        onClick={() =>
-                          openInfoModal(
-                            lbl,
-                            'Пришлём шаблон договора поставки, реквизиты ООО «МЕБЕЛЬ-С» и сертификаты в Telegram или на почту.'
-                          )
-                        }
+                        onClick={() => openDoc(lbl)}
                         className="hover:text-white transition text-right"
                       >
                         {lbl}
@@ -386,10 +550,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 href="#privacy"
                 onClick={(e) => {
                   e.preventDefault();
-                  openInfoModal(
-                    'Политика конфиденциальности',
-                    'Персональные данные обрабатываются ООО «МЕБЕЛЬ-С» строго в соответствии с 152-ФЗ.'
-                  );
+                  openLegal('privacy');
                 }}
                 className="underline underline-offset-4 hover:text-white transition"
               >
@@ -399,10 +560,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                 href="#personal-data"
                 onClick={(e) => {
                   e.preventDefault();
-                  openInfoModal(
-                    'Обработка персональных данных',
-                    'Используем контактные данные только для расчёта вашего заказа и связи с менеджером.'
-                  );
+                  openLegal('personal');
                 }}
                 className="underline underline-offset-4 hover:text-white transition"
               >
@@ -413,18 +571,14 @@ export default function Footer({ onNavigate, onOpenManager }) {
             <div className="flex flex-wrap items-center gap-5 text-[#6F6278]">
               <a
                 href="#cookies"
-                onClick={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegal('cookie');
+                }}
                 className="underline underline-offset-4 hover:text-[#A397AA] transition"
               >
                 Настройки cookie
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="underline underline-offset-4 hover:text-[#A397AA] transition"
-              >
-                Карта сайта
-              </button>
             </div>
           </div>
 
@@ -432,8 +586,9 @@ export default function Footer({ onNavigate, onOpenManager }) {
           <div className="lg:pl-[2.5rem] lg:pr-[2.5rem] flex items-end justify-between gap-4 text-[12px]">
             <div className="leading-[1.125rem] text-[#6F6278] max-w-[12.75rem]">
               <div>Производство мебели для ресторанов, кафе и отелей</div>
-              <div>Пн–Пт 9:00–19:00 — Доставка</div>
-              <div>по РФ и СНГ, НДС 20% и ЭДО</div>
+              <div>Пн–Пт 9:00–19:00</div>
+              <div>Доставка по РФ и СНГ,</div>
+              <div>НДС 20% и ЭДО</div>
             </div>
 
             <div className="text-right shrink-0">
@@ -462,6 +617,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </div>
         </div>
       </div>
+      {infoModal && <InfoModal info={infoModal} onClose={() => setInfoModal(null)} />}
     </footer>
   );
 }

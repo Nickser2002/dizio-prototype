@@ -1130,7 +1130,7 @@ export default function HomePage({
               onClick={() =>
                 onOpenManager({
                   title: 'Прислать фото или проект',
-                  subtitle: 'Оставьте телефон и прикрепите визуализацию, чертёж или список.',
+                  subtitle: 'Оставьте контакт и прикрепите визуализацию, чертёж или список.',
                   withFile: true,
                 })
               }
@@ -1165,7 +1165,7 @@ export default function HomePage({
           {[
             [ShieldCheck, '3 года', 'Гарантия по договору', 'На каркас, сварные швы и пошив каждого изделия в партии.'],
             [Clock, '7+ лет', 'Срок службы в зале', 'Расчётный ресурс при ежедневной ресторанной посадке.'],
-            [Layers, '100 000', 'Циклов Мартиндейла', 'Коммерческий велюр, шенилл и букле под трафик вашего зала.'],
+            [Layers, '60 000', 'Циклов Мартиндейла', 'Коммерческий велюр, шенилл и букле под трафик вашего зала.'],
             [BadgeCheck, 'ОТК', 'Проверка до упаковки', 'Мастер проверяет геометрию и швы каждого предмета перед отгрузкой.'],
           ].map(([Icon, num, ttl, sub]) => (
             <div key={num} className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] flex flex-col">
@@ -1185,7 +1185,9 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 06 — СОБСТВЕННОЕ ПРОИЗВОДСТВО                                   */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+      <section
+        id="section-production"
+        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
         <div className="text-center max-w-[42.5rem] mx-auto">
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Собственное производство
@@ -1259,7 +1261,7 @@ export default function HomePage({
         </div>
 
         {/* 3 швейцарские колонки внизу блока производства */}
-        <div className="mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-[0.625rem]">
           {[
             [
               '01',
@@ -1277,10 +1279,10 @@ export default function HomePage({
               'Отправляем готовую мебель до вашего зала.',
             ],
           ].map(([n, ttl, txt]) => (
-            <div key={n} className="pt-[0.875rem] border-t border-[#3F2B46]/[0.09]">
-              <div className="text-[14px] text-[#9C90A2] tabular-nums">{n}</div>
-              <div className="mt-[0.5rem] text-[16px] font-medium text-[#3F2B46]">{ttl}</div>
-              <p className="mt-[0.375rem] text-[14px] leading-[1.42] text-[#69576F] max-w-[18.75rem]">
+            <div key={n} className="pt-[1.125rem] border-t border-[#3F2B46]/[0.09] pr-6">
+              <div className="text-[12px] leading-[1.3] text-[#9C90A2] tabular-nums">{n}</div>
+              <div className="mt-[0.625rem] text-[26px] font-medium leading-[1.25] text-[#3F2B46]">{ttl}</div>
+              <p className="mt-[0.625rem] text-[16px] leading-[1.4] text-[#69576F] max-w-[24rem]">
                 {txt}
               </p>
             </div>
@@ -1344,7 +1346,7 @@ export default function HomePage({
                 {
                   title: 'Бокс тканей',
                   icon: './images/designers/icon-palette.svg',
-                  desc: 'Доставим веер тканей Easy Clean и выкрасы массива курьером в студию.',
+                  desc: 'Доставим бокс с образцами тканей Easy Clean и выкрасами массива курьером в студию.',
                   descMaxW: 'max-w-[18.125rem]',
                 },
               ].map((card) => (
@@ -1555,7 +1557,9 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 09 — КАК ПРОХОДИТ ЗАКАЗ (4 ШАГА С ИКОНКАМИ SOLAR LINEAR)        */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[10rem]">
+      <section
+        id="section-order"
+        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
         <div className="text-center max-w-[46.25rem] mx-auto">
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Как проходит заказ

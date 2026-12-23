@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MANAGER_PROFILE } from '../data/dizioData';
+import { Paperclip as SolarPaperclip, Close as SolarClose } from './SolarIcons';
 
 const CHANNEL_OPTIONS = [
   { value: 'telegram', label: 'Написать в Telegram' },
@@ -35,6 +36,9 @@ export default function UniversalLeadForm({
   variant = 'modal', // 'modal' | 'inline' | 'cart'
   initialChannel = 'telegram',
   submitLabel = 'Связаться с менеджером',
+  withFile = false,
+  title = null,
+  subtitle = null,
   compactTitle = 'Отправить на расчёт',
   onClose,
   onToast,
@@ -48,6 +52,32 @@ export default function UniversalLeadForm({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [agreed, setAgreed] = useState(true);
   const [submitted, setSubmitted] = useState(false);
+  const [tgContact, setTgContact] = useState('');
+  const [file, setFile] = useState(null);
+  const fileInputRef = useRef(null);
+  const isTelegram = channel === 'telegram';
+
+  // При выборе Telegram контакт может быть @username или номером телефона
+  const handleTgContactChange = (raw) => {
+    const v = String(raw || '');
+    if (/^[\d\s()+-]*$/.test(v) && /\d/.test(v)) {
+      setTgContact(formatRuPhoneInput(v));
+    } else {
+      setTgContact(v.replace(/^\s+/, ''));
+    }
+  };
+  const tgIsPhone = /^[\d\s()+-]*$/.test(tgContact) && /\d/.test(tgContact);
+  const contactValue = isTelegram
+    ? tgIsPhone
+      ? `+7 ${tgContact}`
+      : tgContact.trim()
+        ? tgContact.trim().startsWith('@') || /^\+?\d/.test(tgContact.trim())
+          ? tgContact.trim()
+          : `@${tgContact.trim()}`
+        : ''
+    : phoneFormatted
+      ? `+7 ${phoneFormatted}`
+      : '';
 
   const phoneInputRef = useRef(null);
   const dropdownRef = useRef(null);
@@ -90,12 +120,13 @@ export default function UniversalLeadForm({
     e.preventDefault();
     if (!agreed) return;
 
-    const fullPhone = phoneFormatted ? `+7 ${phoneFormatted}` : '+7';
+    const fullPhone = contactValue || '+7';
     if (onSubmitSuccess) {
       onSubmitSuccess({
         name: name.trim(),
         phone: fullPhone,
         channel,
+        fileName: file ? file.name : null,
       });
       return;
     }
@@ -134,9 +165,9 @@ export default function UniversalLeadForm({
           <p className="text-[14px] leading-[1.5] text-[#69576F]">
             {name ? `${name}, менеджер ` : 'Менеджер '}
             {MANAGER_PROFILE.name}{' '}
-            {channel === 'telegram' ? 'напишет в Telegram' : 'перезвонит'} по номеру{' '}
+            {channel === 'telegram' ? 'напишет в Telegram' : 'перезвонит'}{' '}
             <span className="font-medium text-[#3F2B46] tabular-nums">
-              +7 {phoneFormatted}
+              {contactValue}
             </span>
             .
           </p>
@@ -193,12 +224,24 @@ export default function UniversalLeadForm({
               isModal ? 'pr-12' : ''
             }`}
           >
-            Связаться
-            <br />с менеджером
+            {title ? (
+              title
+            ) : (
+              <>
+                Связаться
+                <br />с менеджером
+              </>
+            )}
           </h3>
           <p className="text-[12px] font-normal leading-[1.125rem] text-[#69576F]">
-            Ответим в Telegram или перезвоним
-            <br />в течение 15 минут в рабочее время
+            {subtitle ? (
+              subtitle
+            ) : (
+              <>
+                Ответим в Telegram или перезвоним
+                <br />в течение 15 минут в рабочее время
+              </>
+            )}
           </p>
         </div>
       )}
@@ -223,29 +266,48 @@ export default function UniversalLeadForm({
           />
         </div>
 
-        {/* 2. Поле, Телефон (+7 Medium #3F2B46 + маска (000) 000-00-00) */}
-        <div
-          onClick={() => phoneInputRef.current?.focus()}
-          className={`${pillBg} ${pillHeight} w-full rounded-full px-[1.25rem] flex items-center gap-[0.375rem] cursor-text focus-within:ring-2 focus-within:ring-[#6B3CF5]/30 transition`}
-        >
-          <span
-            className={`${pillText} font-medium text-[#3F2B46] select-none shrink-0`}
+        {/* 2. Поле, Контакт: телефон при звонке, @username или телефон при Telegram */}
+        {isTelegram ? (
+          <div
+            onClick={() => phoneInputRef.current?.focus()}
+            className={`${pillBg} ${pillHeight} w-full rounded-full px-[1.25rem] flex items-center cursor-text focus-within:ring-2 focus-within:ring-[#6B3CF5]/30 transition`}
           >
-            +7
-          </span>
-          <input
-            ref={phoneInputRef}
-            type="tel"
-            required
-            inputMode="tel"
-            value={phoneFormatted}
-            onChange={(e) => setPhoneFormatted(formatRuPhoneInput(e.target.value))}
-            placeholder="(000) 000-00-00"
-            pattern="\(\d{3}\)\s\d{3}-\d{2}-\d{2}"
-            title="Введите 10 цифр номера телефона"
-            className={`w-full bg-transparent ${pillText} font-normal text-[#3F2B46] placeholder:text-[#9C90A2] outline-none tabular-nums`}
-          />
-        </div>
+            <input
+              ref={phoneInputRef}
+              type="text"
+              required
+              autoComplete="off"
+              value={tgIsPhone && tgContact ? `+7 ${tgContact}` : tgContact}
+              onChange={(e) => handleTgContactChange(e.target.value.replace(/^\+7\s?/, ''))}
+              placeholder="@username или +7 (000) 000-00-00"
+              title="Укажите @username в Telegram или номер телефона"
+              className={`w-full bg-transparent ${pillText} font-normal text-[#3F2B46] placeholder:text-[#9C90A2] outline-none`}
+            />
+          </div>
+        ) : (
+          <div
+            onClick={() => phoneInputRef.current?.focus()}
+            className={`${pillBg} ${pillHeight} w-full rounded-full px-[1.25rem] flex items-center gap-[0.375rem] cursor-text focus-within:ring-2 focus-within:ring-[#6B3CF5]/30 transition`}
+          >
+            <span
+              className={`${pillText} font-medium text-[#3F2B46] select-none shrink-0`}
+            >
+              +7
+            </span>
+            <input
+              ref={phoneInputRef}
+              type="tel"
+              required
+              inputMode="tel"
+              value={phoneFormatted}
+              onChange={(e) => setPhoneFormatted(formatRuPhoneInput(e.target.value))}
+              placeholder="(000) 000-00-00"
+              pattern="\(\d{3}\)\s\d{3}-\d{2}-\d{2}"
+              title="Введите 10 цифр номера телефона"
+              className={`w-full bg-transparent ${pillText} font-normal text-[#3F2B46] placeholder:text-[#9C90A2] outline-none tabular-nums`}
+            />
+          </div>
+        )}
 
         {/* 3. Поле, Способ связи */}
         <div ref={dropdownRef} className="relative w-full">
@@ -303,6 +365,56 @@ export default function UniversalLeadForm({
             </div>
           )}
         </div>
+        {/* 4. Прикрепление файла (необязательно), например «Прислать фото или проект» */}
+        {withFile && (
+          <div className="w-full">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,.pdf,.dwg,.dxf,.zip,.rar,.3ds,.max,.obj,.fbx,.skp,.doc,.docx,.xls,.xlsx"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files && e.target.files[0];
+                if (f) setFile(f);
+              }}
+            />
+            {file ? (
+              <div
+                className={`${pillBg} min-h-[3.375rem] w-full rounded-full pl-[1.25rem] pr-[0.5rem] py-[0.375rem] flex items-center justify-between gap-3`}
+              >
+                <span className="flex items-center gap-[0.625rem] min-w-0">
+                  <SolarPaperclip className="w-[1.125rem] h-[1.125rem] shrink-0 text-[#6B3CF5]" />
+                  <span className="text-[14px] text-[#3F2B46] truncate" title={file.name}>
+                    {file.name}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFile(null);
+                    if (fileInputRef.current) fileInputRef.current.value = '';
+                  }}
+                  aria-label="Убрать прикреплённый файл"
+                  className={`w-[2.5rem] h-[2.5rem] rounded-full ${isModal ? 'bg-white' : 'bg-[#F6F4F9]'} hover:bg-[#3F2B46] hover:text-white text-[#69576F] transition-colors duration-200 flex items-center justify-center shrink-0`}
+                >
+                  <SolarClose className="w-[0.875rem] h-[0.875rem]" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className={`${pillBg} min-h-[3.375rem] w-full rounded-full px-[1.25rem] flex items-center gap-[0.625rem] text-left hover:text-[#6B3CF5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6B3CF5]/30 transition`}
+              >
+                <SolarPaperclip className="w-[1.125rem] h-[1.125rem] shrink-0 text-[#6B3CF5]" />
+                <span className="text-[14px] font-normal text-[#69576F] truncate">
+                  Прикрепить фото, чертёж, 3D или PDF
+                </span>
+                <span className="ml-auto text-[12px] text-[#9C90A2] shrink-0">необязательно</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Чекбокс 152-ФЗ (20×20, rounded 6px, #6B3CF5 + Solar Check 13×13) */}

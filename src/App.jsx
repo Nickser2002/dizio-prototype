@@ -128,10 +128,17 @@ export default function App() {
       // ignore
     }
     if (nextRoute.hash) {
-      setTimeout(() => {
+      // Плавный скролл к секции, в том числе при переходе с другой страницы (ждём, пока главная отрисуется)
+      let tries = 0;
+      const scrollToSection = () => {
         const el = document.getElementById(nextRoute.hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 70);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tries++ < 20) {
+          setTimeout(scrollToSection, 80);
+        }
+      };
+      setTimeout(scrollToSection, 70);
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
