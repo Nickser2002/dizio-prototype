@@ -1,3 +1,4 @@
+import { ShieldCheck, Clock, Layers, BadgeCheck } from 'lucide-react';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -1162,23 +1163,19 @@ export default function HomePage({
         {/* 4 карточки фактов с цифрами */}
         <div className="mt-[0.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {[
-            ['3 года', 'Гарантия по договору', 'На каркас и пошив каждого изделия.'],
-            ['7+ лет', 'Срок службы в зале', 'При ежедневной посадке и уходе по инструкции.'],
-            ['75 000', 'Циклов истирания ткани', 'Три категории: 25, 50 и 75 тысяч циклов.'],
-            ['ОТК', 'Проверка каждого изделия', 'Мастер ставит подпись на бирке перед отгрузкой.'],
-          ].map(([num, ttl, sub]) => (
-            <div
-              key={num}
-              className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] min-h-[11.625rem] flex flex-col justify-between"
-            >
-              <div className="text-[2.25rem] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
-                {num}
+            [ShieldCheck, '3 года', 'Гарантия по договору', 'На каркас, сварные швы и пошив каждого изделия в партии.'],
+            [Clock, '7+ лет', 'Срок службы в зале', 'Расчётный ресурс при ежедневной ресторанной посадке.'],
+            [Layers, '100 000', 'Циклов Мартиндейла', 'Коммерческий велюр, шенилл и букле под трафик вашего зала.'],
+            [BadgeCheck, 'ОТК', 'Проверка до упаковки', 'Мастер проверяет геометрию и швы каждого предмета перед отгрузкой.'],
+          ].map(([Icon, num, ttl, sub]) => (
+            <div key={num} className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] flex flex-col">
+              <div className="flex items-center gap-[12px] h-[34px]">
+                <Icon size={24} strokeWidth={1.8} color="#6B3CF5" className="shrink-0" />
+                <div className="text-[26px] font-medium leading-[1.3] text-[#3F2B46] tabular-nums">{num}</div>
               </div>
-              <div className="mt-4">
-                <div className="text-[1rem] font-medium text-[#3F2B46]">{ttl}</div>
-                <div className="mt-[0.5rem] text-[0.875rem] leading-[1.38] text-[#69576F]">
-                  {sub}
-                </div>
+              <div className="mt-[32px]">
+                <div className="text-[17px] font-medium leading-[1.3] text-[#3F2B46] whitespace-nowrap">{ttl}</div>
+                <div className="mt-[8px] text-[13px] leading-[1.4] text-[#69576F] min-h-[2.8em]">{sub}</div>
               </div>
             </div>
           ))}
