@@ -251,7 +251,6 @@ export default function LiliaProductPage({
     []
   );
 
-  const isPopularSelected = POPULAR_FABRIC_IDS.includes(selectedFabric.id);
 
   const angles = [
     './images/lilia-card/1.jpg',
@@ -487,18 +486,6 @@ export default function LiliaProductPage({
             })}
           </div>
 
-          {!isPopularSelected && (
-            <div className="absolute left-0 right-0 top-[192px] z-10 rounded-[20px] bg-[#35233B] text-white px-4 py-3 flex items-center justify-between gap-3 shadow-[0_12px_32px_rgba(18,10,22,0.25)]">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-7 h-7 rounded-full ring-2 ring-[#B89BFF] shrink-0" style={{ backgroundColor: selectedColor.hex }} />
-                <div className="min-w-0">
-                  <div className="text-[14px] font-medium truncate">Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name}, {selectedColor.name}</div>
-                  <div className="text-[12px] text-white/65">{formatMartindaleShort(selectedFabric.martindale)}, {formatRub(unitPrice)} / шт.</div>
-                </div>
-              </div>
-              <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[12px] font-medium text-[#C8B2FF] hover:text-white shrink-0">Изменить →</button>
-            </div>
-          )}
 
           {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
           <div data-testid="order-block" className="mt-4 flex-1 flex flex-col rounded-[24px] bg-[#F6F4F9] p-5">
