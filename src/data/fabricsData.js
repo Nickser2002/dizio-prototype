@@ -21,8 +21,8 @@ export const FABRICS_CATALOG = [
     swatches: [
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/fiji__bezh.jpg' },
       { name: 'Коричневый', hex: '#6F4E37', image: './images/fabrics/swatches/fiji__korichnevyy.jpg' },
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/fiji__grafit.jpg' },
-      { name: 'Чёрный', hex: '#1F1E22', image: './images/fabrics/swatches/fiji__chernyy.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/fiji__grafit.jpg' },
+      { name: 'Чёрный', hex: '#29282D', image: './images/fabrics/swatches/fiji__chernyy.jpg' },
       { name: 'Синий', hex: '#354B6E', image: './images/fabrics/swatches/fiji__siniy.jpg' },
     ],
   },
@@ -42,9 +42,9 @@ export const FABRICS_CATALOG = [
     textureImage: './images/fabrics/nitro.jpg',
     previewHex: '#3D3D42',
     swatches: [
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/nitro__grafit.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/nitro__grafit.jpg' },
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/nitro__bezh.jpg' },
-      { name: 'Чёрный', hex: '#1F1E22', image: './images/fabrics/swatches/nitro__chernyy.jpg' },
+      { name: 'Чёрный', hex: '#29282D', image: './images/fabrics/swatches/nitro__chernyy.jpg' },
     ],
   },
   {
@@ -63,9 +63,9 @@ export const FABRICS_CATALOG = [
     textureImage: './images/fabrics/easy-clean-eco.jpg',
     previewHex: '#36373D',
     swatches: [
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/easy-clean-eco__grafit.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/easy-clean-eco__grafit.jpg' },
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/easy-clean-eco__bezh.jpg' },
-      { name: 'Чёрный', hex: '#1F1E22', image: './images/fabrics/swatches/easy-clean-eco__chernyy.jpg' },
+      { name: 'Чёрный', hex: '#29282D', image: './images/fabrics/swatches/easy-clean-eco__chernyy.jpg' },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const FABRICS_CATALOG = [
     textureImage: './images/fabrics/bum-terra.jpg',
     previewHex: '#B86043',
     swatches: [
-      { name: 'Терракота', hex: '#B86043', image: './images/fabrics/swatches/bum-terra__terrakota.jpg' },
+      { name: 'Терракота', hex: '#D76A39', image: './images/fabrics/swatches/bum-terra__terrakota.jpg' },
       { name: 'Коричневый', hex: '#6F4E37', image: './images/fabrics/swatches/bum-terra__korichnevyy.jpg' },
     ],
   },
@@ -107,9 +107,9 @@ export const FABRICS_CATALOG = [
     swatches: [
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/velutto__bezh.jpg' },
       { name: 'Серый', hex: '#9B9CA3', image: './images/fabrics/swatches/velutto__seryy.jpg' },
-      { name: 'Оливка', hex: '#65714A', image: './images/fabrics/swatches/velutto__olivka.jpg' },
-      { name: 'Терракота', hex: '#B86043', image: './images/fabrics/swatches/velutto__terrakota.jpg' },
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/velutto__grafit.jpg' },
+      { name: 'Оливка', hex: '#4A5E24', image: './images/fabrics/swatches/velutto__olivka.jpg' },
+      { name: 'Терракота', hex: '#D76A39', image: './images/fabrics/swatches/velutto__terrakota.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/velutto__grafit.jpg' },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const FABRICS_CATALOG = [
       { name: 'Серый', hex: '#9B9CA3', image: './images/fabrics/swatches/vinuela__seryy.jpg' },
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/vinuela__bezh.jpg' },
       { name: 'Коричневый', hex: '#6F4E37', image: './images/fabrics/swatches/vinuela__korichnevyy.jpg' },
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/vinuela__grafit.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/vinuela__grafit.jpg' },
     ],
   },
   {
@@ -153,7 +153,7 @@ export const FABRICS_CATALOG = [
       { name: 'Тауп', hex: '#9C8B7E', image: './images/fabrics/swatches/furla__taup.jpg' },
       { name: 'Серый', hex: '#9B9CA3', image: './images/fabrics/swatches/furla__seryy.jpg' },
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/furla__bezh.jpg' },
-      { name: 'Оливка', hex: '#65714A', image: './images/fabrics/swatches/furla__olivka.jpg' },
+      { name: 'Оливка', hex: '#4A5E24', image: './images/fabrics/swatches/furla__olivka.jpg' },
     ],
   },
   {
@@ -215,7 +215,7 @@ export const FABRICS_CATALOG = [
     previewHex: '#8E7D6A',
     swatches: [
       { name: 'Изумруд', hex: '#1E5641', image: './images/fabrics/swatches/velvet-lux__izumrud.jpg' },
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/velvet-lux__grafit.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/velvet-lux__grafit.jpg' },
       { name: 'Бордо', hex: '#6D1F30', image: './images/fabrics/swatches/velvet-lux__bordo.jpg' },
     ],
   },
@@ -236,8 +236,8 @@ export const FABRICS_CATALOG = [
     previewHex: '#F1EDE4',
     swatches: [
       { name: 'Молочный', hex: '#F1EDE4', image: './images/fabrics/swatches/boucle-contract__molochnyy.jpg' },
-      { name: 'Оливка', hex: '#65714A', image: './images/fabrics/swatches/boucle-contract__olivka.jpg' },
-      { name: 'Терракота', hex: '#B86043', image: './images/fabrics/swatches/boucle-contract__terrakota.jpg' },
+      { name: 'Оливка', hex: '#4A5E24', image: './images/fabrics/swatches/boucle-contract__olivka.jpg' },
+      { name: 'Терракота', hex: '#D76A39', image: './images/fabrics/swatches/boucle-contract__terrakota.jpg' },
     ],
   },
   {
@@ -299,8 +299,8 @@ export const FABRICS_CATALOG = [
     textureImage: './images/fabrics/natural-leather.jpg',
     previewHex: '#232227',
     swatches: [
-      { name: 'Чёрный', hex: '#1F1E22', image: './images/fabrics/swatches/natural-leather__chernyy.jpg' },
-      { name: 'Графит', hex: '#3D3D42', image: './images/fabrics/swatches/natural-leather__grafit.jpg' },
+      { name: 'Чёрный', hex: '#29282D', image: './images/fabrics/swatches/natural-leather__chernyy.jpg' },
+      { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/natural-leather__grafit.jpg' },
       { name: 'Коньяк', hex: '#9A5630', image: './images/fabrics/swatches/natural-leather__konyak.jpg' },
     ],
   },
