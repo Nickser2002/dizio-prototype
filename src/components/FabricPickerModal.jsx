@@ -268,10 +268,10 @@ export default function FabricPickerModal({
           </div>
 
           {/* Правая карточка выбранной ткани */}
-          <div className="lg:w-[408px] lg:shrink-0 lg:min-h-0 lg:overflow-hidden mx-[16px] mb-[16px] lg:mx-0 lg:mb-0 rounded-[24px] bg-[#F6F4F9] px-[30px] pt-[30px] pb-[32px] [@media(max-height:960px)]:pt-[20px] [@media(max-height:960px)]:pb-[20px] flex flex-col gap-[20px] [@media(max-height:960px)]:gap-[14px]" data-fabric-detail>
+          <div className="lg:w-[408px] lg:shrink-0 lg:self-start lg:h-fit lg:max-h-full lg:overflow-hidden mx-[16px] mb-[16px] lg:mx-0 lg:mb-0 rounded-[24px] bg-[#F6F4F9] px-[30px] pt-[30px] pb-[30px] [@media(max-height:960px)]:pt-[20px] [@media(max-height:960px)]:pb-[20px] flex flex-col gap-[20px] [@media(max-height:960px)]:gap-[14px]" data-fabric-detail>
             <div className="flex flex-col gap-[30px] [@media(max-height:960px)]:gap-[16px]">
               <div
-                className="h-[200px] [@media(max-height:960px)]:h-[clamp(96px,calc(100vh-702px),150px)] w-full rounded-[16px] overflow-hidden shrink-0"
+                className="h-[200px] [@media(max-height:960px)]:h-[clamp(96px,calc(100vh-702px),180px)] w-full rounded-[16px] overflow-hidden shrink-0"
                 style={{ backgroundColor: draftFabric.previewHex }}
               >
                 {draftFabric.textureImage && (
