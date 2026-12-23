@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import QtyInput from '../components/QtyInput';
 import { createPortal } from 'react-dom';
 import {
   FABRIC_TIERS,
@@ -547,9 +548,7 @@ export default function CartPage({
                               >
                                 −
                               </button>
-                              <span className="text-[14px] font-medium leading-[1.32] text-[#3F2B46] tabular-nums">
-                                {row.qty}&nbsp;шт.
-                              </span>
+                              <QtyInput value={row.qty} onCommit={(n) => onUpdateCartItem(row.idx, { qty: n })} className="leading-[1.32] text-[#3F2B46]" />
                               <button
                                 type="button"
                                 onClick={() =>

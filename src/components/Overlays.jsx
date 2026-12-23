@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import QtyInput from './QtyInput';
 import {
   PRODUCTS,
   PROJECTS,
@@ -528,17 +529,19 @@ export function FavoritesDrawer({
                           >
                             −
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onClose();
-                              onNavigate({ page: 'cart' });
-                            }}
-                            title="Перейти в корзину"
-                            className="px-1.5 text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] tabular-nums transition-colors duration-200 whitespace-nowrap"
-                          >
-                            {inCartQty}&nbsp;шт.
-                          </button>
+                          <QtyInput
+                            value={inCartQty}
+                            className="px-1.5 text-[#3F2B46]"
+                            onCommit={(n) =>
+                              onChangeProductQty
+                                ? onChangeProductQty(p.id, n - inCartQty, {
+                                    fabricCat: p.defaultCat || 1,
+                                    swatchName: swatchLabel,
+                                    swatchHex: firstSwatch.hex,
+                                  })
+                                : null
+                            }
+                          />
                           <button
                             type="button"
                             onClick={() =>

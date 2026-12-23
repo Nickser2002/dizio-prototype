@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import QtyInput from './QtyInput';
 import { formatRub } from '../data/dizioData';
 
 /**
@@ -342,16 +343,10 @@ export default function ProductCard({
               >
                 −
               </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onNavigate({ page: 'cart' });
-                }}
-                className="px-2 text-[14px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
-              >
-                В корзине: {inCartQty}&nbsp;шт.
-              </button>
+              <span className="px-2 text-[14px] font-medium text-[#3F2B46] tabular-nums inline-flex items-baseline">
+                <button type="button" onClick={(e) => { e.stopPropagation(); onNavigate({ page: 'cart' }); }} className="hover:text-[#6B3CF5] transition">В корзине:</button>&nbsp;
+                <QtyInput value={inCartQty} onCommit={(n) => handleDelta({ stopPropagation() {} }, n - inCartQty)} />
+              </span>
               <button
                 type="button"
                 onClick={(e) => handleDelta(e, 1)}

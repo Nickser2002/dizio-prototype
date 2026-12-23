@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import QtyInput from '../components/QtyInput';
 import LiliaProductPage from './LiliaProductPage';
 import {
   FABRIC_TIERS,
@@ -462,13 +463,10 @@ function LegacyProductPage({
                 >
                   −
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'cart' })}
-                  className="px-3 text-[14px] font-medium text-[#3F2B46] tabular-nums hover:text-[#6B3CF5] transition"
-                >
-                  В корзине: {inCartQty}&nbsp;шт.
-                </button>
+                <span className="px-3 text-[14px] font-medium text-[#3F2B46] tabular-nums inline-flex items-baseline">
+                  <button type="button" onClick={() => onNavigate({ page: 'cart' })} className="hover:text-[#6B3CF5] transition">В корзине:</button>&nbsp;
+                  <QtyInput value={inCartQty} onCommit={(n) => handleDelta(n - inCartQty)} />
+                </span>
                 <button
                   type="button"
                   onClick={() => handleDelta(1)}
