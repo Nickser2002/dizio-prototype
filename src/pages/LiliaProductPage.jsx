@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import {
-  PRODUCTS,
   CURATED_SETS,
   findProduct,
   formatRub,
@@ -32,7 +31,7 @@ function triggerStubDownload(filename, content, onToast, toastText) {
   if (onToast) onToast(toastText);
 }
 
-// Карточка готовой подборки с интерактивными стеклянными точками (как на главной)
+// Карточка готовой подборки с интерактивными стеклянными точками (как на главной; белая на #FAF9FC → без внешнего бордера)
 function InlineCuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
   const defaultPinIdx = Math.max(
     0,
@@ -51,7 +50,7 @@ function InlineCuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
   const totalSum = enrichedItems.reduce((acc, r) => acc + r.lineSum, 0);
 
   return (
-    <div className="rounded-[1.5rem] bg-white pt-[0.75rem] pb-[1.25rem] flex flex-col justify-between border border-[#F0ECF6]">
+    <div className="rounded-[1.5rem] bg-white pt-[0.75rem] pb-[1.25rem] flex flex-col justify-between">
       <div>
         <div className="px-[0.75rem]">
           <div className="relative w-full aspect-[670/406] rounded-[1.125rem] overflow-hidden bg-[#F6F4F9]">
@@ -213,7 +212,6 @@ export default function LiliaProductPage({
   product,
   onNavigate,
   onAddToCart,
-  onOpenManager,
   onToast,
 }) {
   const [viewMode, setViewMode] = useState('photo'); // 'photo' | 'dims'
@@ -252,7 +250,13 @@ export default function LiliaProductPage({
 
   const isPopularSelected = POPULAR_FABRIC_IDS.includes(selectedFabric.id);
 
-  const angles = ['./images/lilia-card/1.jpg', './images/lilia-card/2.jpg', './images/lilia-card/3.jpg', './images/lilia-card/4.jpg', './images/lilia-card/5.jpg'];
+  const angles = [
+    './images/lilia-card/1.jpg',
+    './images/lilia-card/2.jpg',
+    './images/lilia-card/3.jpg',
+    './images/lilia-card/4.jpg',
+    './images/lilia-card/5.jpg',
+  ];
   const prices = product.prices || { 1: 18200, 2: 19400, 3: 21300 };
   const unitPrice = prices[selectedFabric.category] || prices[2];
   const lineTotal = unitPrice * qty;
@@ -265,14 +269,6 @@ export default function LiliaProductPage({
       ) || CURATED_SETS[0],
     []
   );
-
-  // Похожие модели для зала (реальные кресла/полукресла из каталога)
-  const similarModels = useMemo(() => {
-    const ids = ['dolce', 'pong', 'hank', 'teo'];
-    return ids
-      .map((id) => PRODUCTS.find((p) => p.id === id))
-      .filter(Boolean);
-  }, []);
 
   const handleOpenPopup = (focusId) => {
     setPopupFocusFabricId(focusId || selectedFabric.id);
@@ -319,7 +315,7 @@ export default function LiliaProductPage({
   };
 
   return (
-    <div className="dizio-container max-w-[82rem] px-4 sm:px-6 pt-6 pb-16 animate-fade-up">
+    <div className="dizio-container max-w-[82rem] px-4 sm:px-6 pt-10 sm:pt-14 pb-24 animate-fade-up">
       {/* Хлебные крошки и артикул */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
@@ -344,20 +340,27 @@ export default function LiliaProductPage({
         <span className="tabular-nums text-[#9C90A2]">Артикул: {product.sku || 'КРЕ-001'}</span>
       </div>
 
-      {/* ===== ВЕРХНИЙ ЭКРАН: ГАЛЕРЕЯ + КОНФИГУРАТОР ===== */}
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] gap-6 lg:gap-8 items-start">
+      {/* ===== БЛОК 1 · ВЕРХНИЙ ЭКРАН: ГАЛЕРЕЯ + КОНФИГУРАТОР (равная нижняя силовая линия) ===== */}
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] gap-6 lg:gap-8 items-stretch">
         {/* ЛЕВАЯ КОЛОНКА — ГАЛЕРЕЯ */}
-        <div>
-          <div className="relative rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden aspect-[4/3.1] flex items-center justify-center">
-            {/* Переключатель Фотографии / Размеры (мм) */}
-            <div className="absolute top-4 left-4 z-20 inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm p-1 shadow-[0_2px_10px_rgba(63,43,70,0.06)]">
+        <div className="flex flex-col">
+          <div className="relative rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden aspect-[4/3.15] flex items-center justify-center">
+            {/* Стеклянный переключатель Фотографии / Размеры (мм) без бордера */}
+            <div
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.45)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+              }}
+              className="absolute top-4 left-4 z-20 inline-flex items-center rounded-full p-1"
+            >
               <button
                 type="button"
                 onClick={() => setViewMode('photo')}
                 className={`h-8 px-4 rounded-full text-[0.75rem] font-medium transition ${
                   viewMode === 'photo'
                     ? 'bg-[#3F2B46] text-white'
-                    : 'text-[#69576F] hover:text-[#3F2B46]'
+                    : 'text-[#3F2B46] hover:text-[#1E1324]'
                 }`}
               >
                 Фотографии
@@ -368,7 +371,7 @@ export default function LiliaProductPage({
                 className={`h-8 px-4 rounded-full text-[0.75rem] font-medium transition ${
                   viewMode === 'dims'
                     ? 'bg-[#3F2B46] text-white'
-                    : 'text-[#69576F] hover:text-[#3F2B46]'
+                    : 'text-[#3F2B46] hover:text-[#1E1324]'
                 }`}
               >
                 Размеры (мм)
@@ -376,31 +379,13 @@ export default function LiliaProductPage({
             </div>
 
             {viewMode === 'photo' ? (
-              <>
-                <img
-                  src={angles[activeThumb] || angles[0]}
-                  alt={`${product.name} — ракурс ${activeThumb + 1}`}
-                  className={`w-full h-full select-none ${activeThumb >= 3 ? 'object-cover' : 'object-cover mix-blend-multiply'}`}
-                />
-                {/* Аккуратная полупрозрачная плашка выбранной ткани */}
-                <div
-                  style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.84)',
-                    backdropFilter: 'blur(10px)',
-                    WebkitBackdropFilter: 'blur(10px)',
-                  }}
-                  className="absolute bottom-3.5 left-4 z-10 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.75rem] text-[#3F2B46] border border-white/80 shadow-[0_2px_12px_rgba(63,43,70,0.06)]"
-                >
-                  <span
-                    className="w-3 h-3 rounded-full border border-black/15 shrink-0"
-                    style={{ backgroundColor: selectedColor.hex }}
-                  />
-                  <span>
-                    Выбрано: <strong className="font-medium">{selectedFabric.name} · {selectedColor.name}</strong>
-                    <span className="text-[#8E8296]"> · на фото образец модели</span>
-                  </span>
-                </div>
-              </>
+              <img
+                src={angles[activeThumb] || angles[0]}
+                alt={`${product.name} — ракурс ${activeThumb + 1}`}
+                className={`w-full h-full select-none ${
+                  activeThumb >= 3 ? 'object-cover' : 'object-cover mix-blend-multiply'
+                }`}
+              />
             ) : (
               <LiliaBlueprintSvg />
             )}
@@ -417,10 +402,10 @@ export default function LiliaProductPage({
                     type="button"
                     onClick={() => setActiveThumb(idx)}
                     aria-label={`Ракурс ${idx + 1}`}
-                    className={`aspect-[4/3] rounded-[0.875rem] bg-[#F6F4F9] overflow-hidden border-2 transition flex items-center justify-center ${
+                    className={`aspect-[4/3] rounded-[0.875rem] bg-[#F6F4F9] overflow-hidden transition flex items-center justify-center ${
                       isAct
-                        ? 'border-[#6B3CF5]'
-                        : 'border-transparent hover:border-[#D9CFE8]'
+                        ? 'ring-2 ring-[#6B3CF5]'
+                        : 'hover:ring-2 hover:ring-[#D9CFE8]'
                     }`}
                   >
                     <img
@@ -434,100 +419,97 @@ export default function LiliaProductPage({
             </div>
           )}
 
-          {/* Файлы модели для проекта */}
-          <div className="mt-3.5 rounded-[1.125rem] bg-[#F6F4F9] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[0.8125rem] text-[#69576F]">
-              Файлы модели для проекта:
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  triggerStubDownload(
-                    'DI-ZIO_Lilia_KRE-001_3D_model_info.txt',
-                    'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм, посадка 480 мм.\nФорматы в архиве проекта: .max (3ds Max / Corona / V-Ray), .obj, .fbx.\n',
-                    onToast,
-                    'Файл загружается: 3D-модель Лилия (max / obj)'
-                  )
-                }
-                className="h-9 px-4 rounded-full bg-white border border-[#E7E2EE] text-[0.75rem] font-medium text-[#3F2B46] hover:border-[#6B3CF5] hover:text-[#6B3CF5] transition inline-flex items-center gap-2"
-              >
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>Скачать 3D (max / obj)</span>
-              </button>
+          {/* Файлы модели для проекта — 2 кнопки строго одинаковой ширины БЕЗ бордеров */}
+          <div className="mt-auto pt-3.5">
+            <div className="rounded-[1.125rem] bg-[#F6F4F9] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-[0.8125rem] text-[#69576F] shrink-0">
+                Файлы модели для проекта:
+              </span>
+              <div className="grid grid-cols-2 gap-2.5 w-full sm:w-[25rem]">
+                <button
+                  type="button"
+                  onClick={() =>
+                    triggerStubDownload(
+                      'DI-ZIO_Lilia_KRE-001_3D_model_info.txt',
+                      'DI·ZIO — 3D-модель Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм, посадка 480 мм.\nФорматы в архиве проекта: .max (3ds Max / Corona / V-Ray), .obj, .fbx.\n',
+                      onToast,
+                      'Файл загружается: 3D-модель Лилия (max / obj)'
+                    )
+                  }
+                  className="h-9 px-3 rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                    <path
+                      d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>Скачать 3D (max / obj)</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  triggerStubDownload(
-                    'DI-ZIO_Lilia_KRE-001_Techpassport.txt',
-                    'DI·ZIO — Технический паспорт изделия\nМодель: Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм · Высота сиденья: 480 мм\nКаркас: Металл, чёрный матовый (RAL 9005)\nГарантия: 3 года по договору\n',
-                    onToast,
-                    'Файл загружается: Техпаспорт PDF (КРЕ-001)'
-                  )
-                }
-                className="h-9 px-4 rounded-full bg-white border border-[#E7E2EE] text-[0.75rem] font-medium text-[#3F2B46] hover:border-[#6B3CF5] hover:text-[#6B3CF5] transition inline-flex items-center gap-2"
-              >
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="3"
-                    y="1.75"
-                    width="10"
-                    height="12.5"
-                    rx="1.8"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                  />
-                  <path
-                    d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>Техпаспорт PDF</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    triggerStubDownload(
+                      'DI-ZIO_Lilia_KRE-001_Techpassport.txt',
+                      'DI·ZIO — Технический паспорт изделия\nМодель: Полукресло Лилия (КРЕ-001)\nГабариты: 530 × 590 × 840 мм · Высота сиденья: 480 мм\nКаркас: Металл, чёрный матовый (RAL 9005)\nГарантия: 3 года по договору\n',
+                      onToast,
+                      'Файл загружается: Техпаспорт PDF (КРЕ-001)'
+                    )
+                  }
+                  className="h-9 px-3 rounded-full bg-white text-[0.75rem] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                    <rect
+                      x="3"
+                      y="1.75"
+                      width="10"
+                      height="12.5"
+                      rx="1.8"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                    />
+                    <path
+                      d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span>Техпаспорт PDF</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* ПРАВАЯ КОЛОНКА — КОНФИГУРАТОР И КОРЗИНА */}
-        <div>
+        {/* ПРАВАЯ КОЛОНКА — РАСТЯНУТА РОВНО ДО НИЖНЕЙ ГРАНИЦЫ ЛЕВОЙ КОЛОНКИ */}
+        <div className="flex flex-col h-full">
           <h1 className="text-[2rem] sm:text-[2.25rem] font-medium leading-[1.16] text-[#2F1E36]">
             {product.name}
           </h1>
 
-          {/* Цена и срок производства */}
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[1.625rem] font-semibold text-[#2F1E36] tabular-nums">
-                {formatRub(unitPrice)}
-              </span>
-              <span className="text-[0.8125rem] text-[#9C90A2]">
-                за 1 шт. без НДС
-              </span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EEFF] px-3 py-1 text-[0.75rem] font-medium text-[#6B3CF5]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#6B3CF5]" />
-              Под заказ · 14–21 день
+          {/* Цена (без плашки «Под заказ») */}
+          <div className="mt-3 flex items-baseline gap-2.5">
+            <span className="text-[1.625rem] font-semibold text-[#2F1E36] tabular-nums">
+              {formatRub(unitPrice)}
+            </span>
+            <span className="text-[0.8125rem] text-[#9C90A2]">
+              за 1 шт. без НДС
             </span>
           </div>
 
-          <div className="mt-5 pt-5 border-t border-[#EEEAF4]">
-            <div className="flex items-center justify-between gap-3 mb-3">
+          {/* Секция выбора обивки — растягивается, чтобы заполнить высоту правой колонки с воздухом */}
+          <div className="mt-6 pt-6 border-t border-[#EEEAF4] flex-1 flex flex-col">
+            <div className="flex items-center justify-between gap-3 mb-3.5">
               <span className="text-[0.8125rem] font-medium text-[#3F2B46]">
                 Материал обивки (самые популярные)
               </span>
@@ -540,12 +522,16 @@ export default function LiliaProductPage({
               </button>
             </div>
 
-            {/* 3 ровные карточки популярных тканей */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {/* 3 вытянутые карточки популярных тканей по обновлённому 1752:877 (без «Кат.», циклы внизу справа + ? тултип) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
               {popularFabrics.map((fab) => {
                 const isAct = selectedFabric.id === fab.id;
                 const fabPrice = prices[fab.category] || prices[1];
                 const visibleSwatches = fab.swatches.slice(0, 4);
+                const tooltipText =
+                  fab.martindale >= 60000
+                    ? 'Тест Мартиндейла на истираемость. 60 000 циклов — повышенная износостойкость для залов с интенсивной посадкой.'
+                    : 'Тест Мартиндейла на истираемость. 40 000 циклов — контрактный класс для ресторанов и кафе с ежедневной посадкой.';
 
                 return (
                   <div
@@ -567,15 +553,15 @@ export default function LiliaProductPage({
                         );
                       }
                     }}
-                    className={`rounded-[1.25rem] p-2.5 cursor-pointer transition border flex flex-col justify-between ${
+                    className={`rounded-[1.25rem] p-3 cursor-pointer transition flex flex-col justify-between min-h-[17rem] ${
                       isAct
-                        ? 'bg-[#35233B] border-[#35233B] text-white'
-                        : 'bg-[#F6F4F9] border-transparent hover:border-[#D9CFE8] text-[#2F1E36]'
+                        ? 'bg-[#35233B] text-white'
+                        : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]'
                     }`}
                   >
                     <div>
                       {/* Превью текстуры ткани */}
-                      <div className="relative h-[5.75rem] w-full rounded-[0.875rem] overflow-hidden bg-[#D5C9BC]">
+                      <div className="relative h-[6.75rem] w-full rounded-[0.875rem] overflow-hidden bg-[#D5C9BC]">
                         {fab.textureImage && (
                           <img
                             src={fab.textureImage}
@@ -590,23 +576,14 @@ export default function LiliaProductPage({
                         )}
                       </div>
 
-                      <div className="mt-2.5 px-1">
-                        <div className="text-[0.8125rem] font-medium leading-tight">
-                          {fab.name}, {fab.type}
-                        </div>
-                        <div
-                          className={`mt-0.5 text-[0.6875rem] ${
-                            isAct ? 'text-white/60' : 'text-[#9C90A2]'
-                          }`}
-                        >
-                          Кат. {fab.category} · {formatMartindaleShort(fab.martindale)}
-                        </div>
+                      <div className="mt-3 px-0.5 text-[0.8125rem] font-medium leading-snug">
+                        {fab.name}, {fab.type}
                       </div>
                     </div>
 
-                    <div className="mt-3 px-1">
+                    <div className="mt-auto pt-5 px-0.5">
                       <div
-                        className={`text-[0.72rem] mb-1.5 truncate ${
+                        className={`text-[0.72rem] mb-2 truncate ${
                           isAct ? 'text-white/80' : 'text-[#8E8296]'
                         }`}
                       >
@@ -636,8 +613,11 @@ export default function LiliaProductPage({
                               }`}
                             >
                               <span
-                                className="w-full h-full rounded-full border border-black/15"
-                                style={{ backgroundColor: sw.hex }}
+                                className="w-full h-full rounded-full"
+                                style={{
+                                  backgroundColor: sw.hex,
+                                  boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)',
+                                }}
                               />
                             </button>
                           );
@@ -659,8 +639,42 @@ export default function LiliaProductPage({
                         </button>
                       </div>
 
-                      <div className="mt-3 text-[0.9375rem] font-semibold tabular-nums">
-                        {formatRub(fabPrice)}
+                      {/* Нижняя строка: Цена слева + Циклы Мартиндейла с ? тултипом справа */}
+                      <div className="mt-4 flex items-center justify-between gap-1.5">
+                        <span className="text-[0.9375rem] font-semibold tabular-nums whitespace-nowrap">
+                          {formatRub(fabPrice)}
+                        </span>
+
+                        <div
+                          className="relative group/mart inline-flex items-center gap-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span
+                            className={`text-[0.7rem] tabular-nums whitespace-nowrap ${
+                              isAct ? 'text-white/65' : 'text-[#9C90A2]'
+                            }`}
+                          >
+                            {formatMartindaleShort(fab.martindale)}
+                          </span>
+                          <span
+                            aria-label="Что такое циклы Мартиндейла"
+                            className={`w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[0.625rem] font-semibold leading-none cursor-help transition ${
+                              isAct
+                                ? 'bg-white/18 text-white/85 group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white'
+                                : 'bg-white text-[#8E8296] group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white'
+                            }`}
+                          >
+                            ?
+                          </span>
+
+                          {/* Аккуратный hover-тултип про циклы Мартиндейла */}
+                          <div
+                            role="tooltip"
+                            className="pointer-events-none opacity-0 translate-y-1 group-hover/mart:opacity-100 group-hover/mart:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 z-30 w-[13.5rem] rounded-[0.75rem] bg-[#1E1324] text-white px-3 py-2.5 text-[0.72rem] leading-[1.45] font-normal shadow-[0_10px_28px_rgba(18,10,22,0.28)]"
+                          >
+                            {tooltipText}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -673,7 +687,7 @@ export default function LiliaProductPage({
               <div className="mt-3 rounded-[1rem] bg-[#35233B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className="w-7 h-7 rounded-full border-2 border-[#B89BFF] shrink-0"
+                    className="w-7 h-7 rounded-full ring-2 ring-[#B89BFF] shrink-0"
                     style={{ backgroundColor: selectedColor.hex }}
                   />
                   <div className="min-w-0">
@@ -681,7 +695,7 @@ export default function LiliaProductPage({
                       Выбрано из каталога: {selectedFabric.fullName || selectedFabric.name} · {selectedColor.name}
                     </div>
                     <div className="text-[0.72rem] text-white/65">
-                      Кат. {selectedFabric.category} · {formatMartindaleShort(selectedFabric.martindale)} · {formatRub(unitPrice)} / шт.
+                      {formatMartindaleShort(selectedFabric.martindale)} · {formatRub(unitPrice)} / шт.
                     </div>
                   </div>
                 </div>
@@ -696,12 +710,12 @@ export default function LiliaProductPage({
             )}
           </div>
 
-          {/* Блок тиража и кнопки «Добавить в корзину» */}
+          {/* Блок тиража и кнопки «Добавить в корзину» — БЕЗ бордеров у счётчика и пилюль */}
           <div className="mt-4 rounded-[1.5rem] bg-[#F6F4F9] p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                {/* Счётчик - [12 шт.] + */}
-                <div className="inline-flex items-center h-9 rounded-full bg-white px-1 border border-[#ECE7F4]">
+                {/* Счётчик - [12 шт.] + без бордера */}
+                <div className="inline-flex items-center h-9 rounded-full bg-white px-1">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -723,7 +737,7 @@ export default function LiliaProductPage({
                   </button>
                 </div>
 
-                {/* Быстрые пресеты тиража */}
+                {/* Быстрые пресеты тиража — без бордеров */}
                 <div className="flex items-center gap-1.5">
                   {QTY_PRESETS.map((preset) => {
                     const isAct = qty === preset;
@@ -761,9 +775,9 @@ export default function LiliaProductPage({
         </div>
       </div>
 
-      {/* ===== ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО ===== */}
-      <section className="mt-12">
-        <div className="flex items-center gap-7 border-b border-[#EAE5F0]">
+      {/* ===== БЛОК 2 · ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
+      <section className="mt-28 sm:mt-32">
+        <div className="flex items-center gap-8 border-b border-[#EAE5F0]">
           {[
             { id: 'specs', label: 'Характеристики' },
             { id: 'about', label: 'О модели' },
@@ -789,7 +803,7 @@ export default function LiliaProductPage({
 
         {/* ТАБ 1: Характеристики */}
         {activeTab === 'specs' && (
-          <div className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-[1rem] font-medium text-[#2F1E36] mb-3">
                 Габариты и назначение
@@ -803,7 +817,7 @@ export default function LiliaProductPage({
                   ['Тип', 'Полукресло'],
                   ['Где применяется', 'Кофейня, лаунж, отель, лобби, ресторан'],
                 ].map(([label, value]) => (
-                  <div key={label} className="py-3 flex items-baseline justify-between gap-4">
+                  <div key={label} className="py-3.5 flex items-baseline justify-between gap-4">
                     <dt className="text-[#9C90A2]">{label}</dt>
                     <dd className="text-[#2F1E36] font-medium text-right">{value}</dd>
                   </div>
@@ -816,44 +830,47 @@ export default function LiliaProductPage({
                 Материалы и обивка
               </h2>
               <dl className="divide-y divide-[#EFEBF5] text-[0.875rem]">
-                <div className="py-3 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Каркас</dt>
                   <dd className="text-[#2F1E36] font-medium text-right">
                     Металл, чёрный матовый (RAL 9005)
                   </dd>
                 </div>
-                <div className="py-3 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Обивка</dt>
                   <dd className="text-[#2F1E36] font-medium text-right">
                     {selectedFabric.fullName || selectedFabric.name} ({selectedFabric.type}), кат. {selectedFabric.category}
                   </dd>
                 </div>
-                <div className="py-3 flex items-center justify-between gap-4">
+                <div className="py-3.5 flex items-center justify-between gap-4">
                   <dt className="text-[#9C90A2]">Выбранный оттенок</dt>
                   <dd className="text-[#2F1E36] font-medium inline-flex items-center gap-2">
                     <span
-                      className="w-3.5 h-3.5 rounded-full border border-black/15"
-                      style={{ backgroundColor: selectedColor.hex }}
+                      className="w-3.5 h-3.5 rounded-full"
+                      style={{
+                        backgroundColor: selectedColor.hex,
+                        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.14)',
+                      }}
                     />
                     <span>{selectedColor.name}</span>
                   </dd>
                 </div>
-                <div className="py-3 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Износостойкость</dt>
                   <dd className="text-[#2F1E36] font-medium text-right tabular-nums">
                     {Number(selectedFabric.martindale).toLocaleString('ru-RU')} циклов Мартиндейла
                   </dd>
                 </div>
-                <div className="py-3 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Защита</dt>
                   <dd className="text-[#2F1E36] font-medium text-right">
-                    Easy Clean · лёгкая чистка пятен
+                    Easy Clean
                   </dd>
                 </div>
-                <div className="py-3 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Живой образец ткани</dt>
                   <dd className="text-[#2F1E36] font-medium text-right">
-                    {selectedFabric.sampleInStock ? 'В наличии на производстве' : 'Под запрос'}
+                    {selectedFabric.sampleInStock ? 'В наличии' : 'Под запрос'}
                   </dd>
                 </div>
               </dl>
@@ -861,194 +878,68 @@ export default function LiliaProductPage({
           </div>
         )}
 
-        {/* ТАБ 2: О модели */}
+        {/* ТАБ 2: О модели — только проверенные факты из таблицы Dizio (без выдуманного копирайта) */}
         {activeTab === 'about' && (
-          <div className="mt-7 max-w-[48rem] space-y-4 text-[0.9375rem] leading-[1.6] text-[#4C3954]">
+          <div className="mt-8 max-w-[44rem] space-y-3 text-[0.9375rem] leading-[1.6] text-[#4C3954]">
             <p>
-              «Лилия» — компактное полукресло с обхватывающей спинкой, рассчитанное на
-              долгую посадку гостей в ресторанах, кофейнях, лаунж-зонах и отельных лобби.
-              Ширина 530 мм позволяет ставить модель плотно вокруг стандартных обеденных
-              столов, сохраняя удобную поддержку спины и локтей.
+              Полукресло «Лилия» (артикул КРЕ-001) — модель для залов HoReCa: кофейни,
+              лаунж-зоны, отели, лобби и рестораны.
             </p>
             <p>
-              В основе — сварной металлический каркас с матовым порошковым покрытием RAL 9005,
-              устойчивым к сколам и ежедневной уборке зала. Наполнитель сиденья держит форму
-              при высокой проходимости, а любая из 14 контрактных тканей каталога Dizio
-              имеет пропитку Easy Clean.
-            </p>
-            <p className="text-[#8E8296] text-[0.875rem]">
-              Перед запуском партии в цех отправляем живые образцы выбранной обивки,
-              чтобы утвердить оттенок при освещении вашего зала.
+              Габариты 530 × 590 × 840 мм, высота посадки 480 мм. Каркас выполнен из
+              металла с чёрным матовым покрытием RAL 9005. Доступно исполнение в любой
+              из 14 контрактных тканей каталога Dizio с защитой Easy Clean.
             </p>
           </div>
         )}
 
-        {/* ТАБ 3: Гарантия и качество */}
+        {/* ТАБ 3: Гарантия и качество — белые карточки на #FAF9FC БЕЗ бордеров, без фейковых PDF */}
         {activeTab === 'warranty' && (
-          <div className="mt-7 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8">
-            <div className="space-y-4">
-              <div className="rounded-[1.25rem] bg-white border border-[#EFEBF5] p-5">
-                <div className="text-[1rem] font-medium text-[#2F1E36]">
-                  Гарантия 3 года по договору
-                </div>
-                <p className="mt-1.5 text-[0.875rem] leading-[1.55] text-[#69576F]">
-                  Распространяется на прочность каркаса, сварные узлы и качество пошива
-                  каждого полукресла при коммерческой эксплуатации в залах HoReCa.
-                </p>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-[1.25rem] bg-white p-6">
+              <div className="text-[1rem] font-medium text-[#2F1E36]">
+                Гарантия 3 года по договору
               </div>
-              <div className="rounded-[1.25rem] bg-white border border-[#EFEBF5] p-5">
-                <div className="text-[1rem] font-medium text-[#2F1E36]">
-                  Проверка ОТК перед упаковкой
-                </div>
-                <p className="mt-1.5 text-[0.875rem] leading-[1.55] text-[#69576F]">
-                  Каждая единица проходит контроль геометрии, устойчивости опор и натяжения
-                  обивки. При необходимости делаем фотоотчёт готовой партии до отгрузки.
-                </p>
-              </div>
+              <p className="mt-2 text-[0.875rem] leading-[1.55] text-[#69576F]">
+                Распространяется на каркас и пошив каждого изделия при коммерческой
+                эксплуатации в залах HoReCa.
+              </p>
             </div>
-
-            <div className="rounded-[1.25rem] bg-[#F6F4F9] p-5">
-              <div className="text-[0.9375rem] font-medium text-[#2F1E36] mb-3">
-                Документы для комплектации и договора
+            <div className="rounded-[1.25rem] bg-white p-6">
+              <div className="text-[1rem] font-medium text-[#2F1E36]">
+                Проверка ОТК до упаковки
               </div>
-              <div className="space-y-2.5">
-                {[
-                  {
-                    title: 'Декларация соответствия ЕАЭС',
-                    meta: 'PDF · для коммерческих объектов',
-                    file: 'DI-ZIO_Declaration_EAEU.txt',
-                  },
-                  {
-                    title: 'Руководство по эксплуатации и уходу',
-                    meta: 'PDF · чистка тканей Easy Clean',
-                    file: 'DI-ZIO_Care_Guide.txt',
-                  },
-                  {
-                    title: 'Гарантийный лист (3 года)',
-                    meta: 'PDF · образец приложения к договору',
-                    file: 'DI-ZIO_Warranty_3y.txt',
-                  },
-                ].map((doc) => (
-                  <button
-                    key={doc.title}
-                    type="button"
-                    onClick={() =>
-                      triggerStubDownload(
-                        doc.file,
-                        `DI·ZIO — ${doc.title}\nМодель: Полукресло Лилия (КРЕ-001)\n`,
-                        onToast,
-                        `Документ загружается: ${doc.title}`
-                      )
-                    }
-                    className="w-full rounded-[0.875rem] bg-white border border-[#EAE5F0] px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-[#6B3CF5] transition"
-                  >
-                    <div>
-                      <div className="text-[0.8125rem] font-medium text-[#2F1E36]">
-                        {doc.title}
-                      </div>
-                      <div className="text-[0.72rem] text-[#9C90A2]">{doc.meta}</div>
-                    </div>
-                    <span className="text-[0.75rem] font-medium text-[#6B3CF5] shrink-0">
-                      Скачать
-                    </span>
-                  </button>
-                ))}
+              <p className="mt-2 text-[0.875rem] leading-[1.55] text-[#69576F]">
+                Контроль геометрии, устойчивости опор и качества обивки перед отгрузкой
+                партии со склада производства.
+              </p>
+            </div>
+            <div className="rounded-[1.25rem] bg-[#F4F1F8] p-6">
+              <div className="text-[1rem] font-medium text-[#2F1E36]">
+                Документы на изделие
               </div>
+              <p className="mt-2 text-[0.875rem] leading-[1.55] text-[#69576F]">
+                Руководство по эксплуатации, гарантийные обязательства и декларация
+                соответствия будут прикреплены в карточку после выгрузки комплекта
+                документов со стороны производства.
+              </p>
             </div>
           </div>
         )}
       </section>
 
-      {/* ===== ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ ===== */}
-      <section className="mt-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-          <h2 className="text-[1.5rem] font-medium text-[#2F1E36]">
-            Где используется эта мебель
-          </h2>
-          <span className="text-[0.8125rem] text-[#9C90A2]">
-            Готовая подборка с «Полукреслом Лилия» и похожие модели для зала
-          </span>
-        </div>
+      {/* ===== БЛОК 3 · ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (только 1 карточка подборки «Вечерний ресторан», воздух ~3×) ===== */}
+      <section className="mt-28 sm:mt-32">
+        <h2 className="text-[1.5rem] font-medium text-[#2F1E36] mb-7">
+          Где используется эта мебель
+        </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Левая карточка: реальная подборка «Вечерний ресторан» с Лилией */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <InlineCuratedSetCard
             set={liliaSet}
             onOpenSetInCart={handleOpenSetInCart}
             onNavigate={onNavigate}
           />
-
-          {/* Правая карточка: Похожие модели для зала (без чужой подборки без Лилии) */}
-          <div className="rounded-[1.5rem] bg-white p-5 sm:p-6 border border-[#F0ECF6] flex flex-col justify-between">
-            <div>
-              <div className="flex items-baseline justify-between gap-3">
-                <div>
-                  <h3 className="text-[1.375rem] font-medium text-[#3F2B46]">
-                    Похожие модели для зала
-                  </h3>
-                  <p className="mt-1 text-[0.8125rem] text-[#9C90A2]">
-                    Кресла и стулья в близких габаритах для ресторанов и кофеен
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-3.5">
-                {similarModels.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onNavigate({ page: 'product', productId: item.id })}
-                    className="group rounded-[1.125rem] border border-[#F0ECF6] hover:border-[#D5C6FA] bg-white p-2.5 text-left transition flex flex-col"
-                  >
-                    <div className="aspect-[4/3] w-full rounded-[0.875rem] bg-[#F6F4F9] flex items-center justify-center overflow-hidden p-3">
-                      <img
-                        src={item.angles?.[0] || item.image}
-                        alt={item.name}
-                        loading="lazy"
-                        className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <div className="mt-2.5 px-1">
-                      <div className="text-[0.875rem] font-medium text-[#2F1E36] truncate">
-                        {item.name}
-                      </div>
-                      <div className="mt-0.5 flex items-baseline justify-between gap-2">
-                        <span className="text-[0.8125rem] font-semibold text-[#3F2B46] tabular-nums">
-                          от {formatRub(item.prices[1])}
-                        </span>
-                        <span className="text-[0.7rem] text-[#9C90A2] truncate">
-                          {item.sku}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'catalog', category: 'Кресла' })}
-                className="flex-1 h-[3.25rem] rounded-full bg-[#F6F4F9] text-[0.8125rem] font-medium text-[#3F2B46] hover:bg-[#ECE7F4] transition flex items-center justify-center"
-              >
-                Все кресла в каталоге →
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenManager({
-                    title: 'Подбор ткани и расчёт партии «Лилия»',
-                    subtitle: `Выбрано: ${selectedFabric.name} · ${selectedColor.name}, ${qty} шт. (${formatRub(lineTotal)})`,
-                    withFile: true,
-                  })
-                }
-                className="h-[3.25rem] px-5 rounded-full border border-[#E3DCEB] text-[0.8125rem] font-medium text-[#3F2B46] hover:border-[#6B3CF5] hover:text-[#6B3CF5] transition"
-              >
-                Запросить образцы
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
