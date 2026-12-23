@@ -375,14 +375,15 @@ export default function LiliaProductPage({
             <div className="mt-[10px] grid grid-cols-5 gap-[10px]">
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={'Ракурс ' + (idx + 1)}
-                  className={'h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition ' + (idx === activeThumb ? 'ring-2 ring-inset ring-[#6B3CF5]' : 'hover:ring-2 hover:ring-inset hover:ring-[#D9CFE8]')}>
+                  className="group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition">
                   <img src={src} alt="" className={'w-full h-full ' + (idx >= 3 ? 'object-cover' : 'object-contain p-2 scale-[1.4]')} />
+                  <span aria-hidden="true" className={'pointer-events-none absolute inset-0 z-10 rounded-[16px] border-2 transition ' + (idx === activeThumb ? 'border-[#6B3CF5]' : 'border-transparent group-hover:border-[#D9CFE8]')} />
                 </button>
               ))}
             </div>
           )}
 
-          <div className="mt-[10px] h-[51px] rounded-[16px] bg-[#F6F4F9] pl-5 pr-2 flex items-center justify-between">
+          <div className="mt-[10px] h-[51px] rounded-full bg-[#F6F4F9] pl-6 pr-2 flex items-center justify-between">
             <span className="text-[12px] text-[#69576F]">Файлы модели для проекта:</span>
             <div className="flex items-center gap-[5px]">
               <button type="button"
