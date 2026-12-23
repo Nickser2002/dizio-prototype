@@ -256,10 +256,7 @@ export default function FabricPickerModal({
                             key={sw.name}
                             title={sw.name}
                             className="w-[12px] h-[12px] rounded-full shrink-0"
-                            style={{
-                              backgroundColor: sw.hex,
-                              boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.1)',
-                            }}
+                            style={{ backgroundColor: sw.hex }}
                           />
                         ))}
                       </div>
@@ -349,12 +346,7 @@ export default function FabricPickerModal({
                     >
                       <span
                         className="w-[16px] h-[16px] rounded-full shrink-0"
-                        style={{
-                          backgroundColor: sw.hex,
-                          boxShadow: isAct
-                            ? '0 0 0 1.5px rgba(255,255,255,0.45)'
-                            : 'inset 0 0 0 1px rgba(0,0,0,0.12)',
-                        }}
+                        style={{ backgroundColor: sw.hex }}
                       />
                       <span className="text-[14px] font-medium leading-[20px] truncate">
                         {sw.name}
@@ -373,10 +365,7 @@ export default function FabricPickerModal({
           <div className="flex items-center gap-[14px] px-[2px]">
             <span
               className="w-[44px] h-[44px] rounded-full shrink-0"
-              style={{
-                backgroundColor: draftColor.hex,
-                boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
-              }}
+              style={{ backgroundColor: draftColor.hex }}
             />
             <div className="flex flex-col gap-[5px]">
               <div className="text-[16px] font-semibold leading-[22px] text-[#1E1324]">

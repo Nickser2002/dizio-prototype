@@ -270,7 +270,6 @@ export default function LiliaProductPage({
   };
   const has3d = Boolean(projectFiles && projectFiles.model3d);
   const hasPdf = Boolean(projectFiles && projectFiles.pdf);
-  const isLightSwatch = (() => { const h = String(selectedColor.hex || '').replace('#', ''); if (h.length !== 6) return false; const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16); return (0.299*r + 0.587*g + 0.114*b) > 225; })();
   const lineTotal = unitPrice * qty;
 
   // Подборка «Вечерний ресторан», в которой реально есть Полукресло Лилия (24 шт.)
@@ -467,7 +466,7 @@ export default function LiliaProductPage({
                           <button key={sw.name} type="button" title={sw.name} aria-label={fab.name + ': ' + sw.name}
                             onClick={(e) => { e.stopPropagation(); pick(sw.name); }}
                             className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'hover:scale-110')}
-                            style={{ backgroundColor: sw.hex, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)' }} />
+                            style={{ backgroundColor: sw.hex }} />
                         );
                       })}
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
@@ -520,7 +519,7 @@ export default function LiliaProductPage({
               <div className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
             <div data-testid="selected-config" className="mt-auto pt-6 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
-              <span className={'w-3.5 h-3.5 rounded-full shrink-0' + (isLightSwatch ? ' ring-1 ring-[#D9D4E0]' : '')} style={{ backgroundColor: selectedColor.hex }} />
+              <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: selectedColor.hex }} />
               <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{selectedFabric.fullName || selectedFabric.name}{selectedFabric.type ? ' (' + selectedFabric.type + ')' : ''}, {selectedColor.name}</span></span>
             </div>
             <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
@@ -602,10 +601,7 @@ export default function LiliaProductPage({
                   <dd className="text-[#2F1E36] font-medium inline-flex items-center gap-2">
                     <span
                       className="w-3.5 h-3.5 rounded-full"
-                      style={{
-                        backgroundColor: selectedColor.hex,
-                        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.14)',
-                      }}
+                      style={{ backgroundColor: selectedColor.hex }}
                     />
                     <span>{selectedColor.name}</span>
                   </dd>
