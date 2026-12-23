@@ -483,7 +483,7 @@ export default function LiliaProductPage({
           <div className="mt-4 rounded-[24px] bg-[#F6F4F9] p-5">
             <div className="h-11 flex items-center">
               <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full text-[#69576F] hover:bg-[#F6F4F9] flex items-center justify-center text-[16px]">−</button>
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
                 <span className="text-[14px] font-medium text-[#2F1E36] tabular-nums">{qty} шт.</span>
                 <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
               </div>
