@@ -95,10 +95,7 @@ export default function App() {
   const [managerModal, setManagerModal] = useState(null);
   const [toast, setToast] = useState(null);
 
-  useEffect(() => {
-    const t = setTimeout(() => setPreloaderVisible(false), 950);
-    return () => clearTimeout(t);
-  }, []);
+  // Прелоадер сам вызывает onDone после счётчика, паузы и растворения
 
   const showToast = useCallback((msg) => {
     setToast(msg);

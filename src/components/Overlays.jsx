@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
 import QtyInput from './QtyInput';
 import {
   PRODUCTS,
@@ -13,38 +13,165 @@ import * as Solar from './SolarIcons';
 import UniversalLeadForm from './UniversalLeadForm';
 
 /**
- * Прелоадер (1316:60): логотип DIZIO по центру, полоска 1.5px (0 → 100%) и слоган
+ * Прелоадер (Figma 1932:7338): тёмный фон #120A16, линия по центру экрана (трек #9C90A2, активная часть #F0EDF1, 1px),
+ * счётчик процентов снизу по центру (Inter Regular, белый, цифры 212px, знак % 64px на макете 1920×1080).
+ * Логотип DIZIO сверху стоит ровно на месте логотипа шапки: координаты синхронизируются с реальным <img> шапки.
+ * После 100% фон, линия и проценты растворяются, а логотип плавно меняет цвет с белого на тёмный цвет шапки.
  */
+const PRELOADER_COUNT_MS = 1250;
+const PRELOADER_HOLD_MS = 140;
+const PRELOADER_FADE_MS = 500;
+
+function DizioLogoSvg({ fill, style }) {
+  return (
+    <svg viewBox="0 0 311 78" fill="none" xmlns="http://www.w3.org/2000/svg" style={style} aria-hidden="true">
+      <path d="M43.8779 0.00292969C65.5977 0.272858 83.1201 17.6292 83.1201 39C83.1201 60.5391 65.3209 78 43.3643 78H17.5439V60.4902H0V42.9795H26.3154C31.1598 42.9795 35.0867 46.8992 35.0869 51.7344V60.3096H43.3643C55.3612 60.3096 65.0869 50.7688 65.0869 39C65.0869 27.2312 55.3612 17.6904 43.3643 17.6904H17.5439V0H43.3643L43.8779 0.00292969Z" fill={fill} />
+      <path d="M109.352 78H91.3174V0H109.352V78Z" fill={fill} />
+      <path d="M180.666 0C185.646 2.13537e-07 189.683 3.96055 189.683 8.8457V18.4951L148.459 60.3096H189.815V78H132.436C127.456 77.9998 123.419 74.0393 123.419 69.1543V60.3096L166.4 17.6904H123.286V0H180.666Z" fill={fill} />
+      <path d="M223.291 78H205.258V0H223.291V78Z" fill={fill} />
+      <path d="M271.244 0C293.201 4.85382e-05 311 17.4609 311 39C311 60.5391 293.201 78 271.244 78C249.288 78 231.488 60.5391 231.488 39C231.488 17.4609 249.288 0 271.244 0ZM271.244 17.6904C259.247 17.6904 249.521 27.2312 249.521 39C249.521 50.7688 259.247 60.3096 271.244 60.3096C283.241 60.3095 292.967 50.7688 292.967 39C292.967 27.2312 283.241 17.6905 271.244 17.6904Z" fillRule="evenodd" clipRule="evenodd" fill={fill} />
+    </svg>
+  );
+}
+
 export function PreloaderOverlay({ onDone }) {
-  const [pct, setPct] = useState(12);
+  const [progress, setProgress] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const [logoRect, setLogoRect] = useState(null);
+  const speedRef = useRef(1);
+  const leavingRef = useRef(false);
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+
+  // Позиция логотипа = позиция видимого логотипа в шапке сайта (с точностью до пикселя на любой ширине)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const imgs = Array.from(document.querySelectorAll('header img[alt="DIZIO"]'));
+      const visible = imgs.find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      });
+      if (visible) {
+        const r = visible.getBoundingClientRect();
+        setLogoRect({ top: r.top, left: r.left, width: r.width, height: r.height });
+      }
+    };
+    measure();
+    // Логотип шапки может получить размер только после загрузки SVG или позже при монтировании
+    let rafId = 0;
+    let tries = 0;
+    const retry = () => {
+      tries += 1;
+      measure();
+      if (tries < 240) rafId = requestAnimationFrame(retry);
+    };
+    rafId = requestAnimationFrame(retry);
+    const imgs = Array.from(document.querySelectorAll('header img[alt="DIZIO"]'));
+    imgs.forEach((el) => el.addEventListener('load', measure));
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(rafId);
+      imgs.forEach((el) => el.removeEventListener('load', measure));
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPct(100), 50);
-    return () => clearTimeout(t1);
+    let raf = 0;
+    let elapsed = 0;
+    let last = performance.now();
+    let holdTimer = 0;
+    let doneTimer = 0;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const tick = (now) => {
+      elapsed += (now - last) * speedRef.current;
+      last = now;
+      const t = Math.min(1, elapsed / PRELOADER_COUNT_MS);
+      setProgress(easeOutCubic(t) * 100);
+      if (t < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        holdTimer = window.setTimeout(() => {
+          leavingRef.current = true;
+          setLeaving(true);
+          doneTimer = window.setTimeout(() => doneRef.current && doneRef.current(), PRELOADER_FADE_MS + 20);
+        }, PRELOADER_HOLD_MS);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(holdTimer);
+      clearTimeout(doneTimer);
+    };
   }, []);
+
+  // Клик по прелоадеру мягко ускоряет завершение
+  const handleClick = () => {
+    if (!leavingRef.current) speedRef.current = 4;
+  };
+
+  const pct = Math.round(progress);
+  const fadeStyle = {
+    opacity: leaving ? 0 : 1,
+    transition: 'opacity ' + PRELOADER_FADE_MS + 'ms ease-out',
+  };
+  const logoFade = { transition: 'opacity ' + PRELOADER_FADE_MS + 'ms ease-out' };
 
   return (
     <div
-      onClick={onDone}
-      className="fixed inset-0 z-[120] bg-[#FAF9FC] flex flex-col items-center justify-between py-12 px-6 select-none"
+      onClick={handleClick}
+      data-preloader
+      data-leaving={leaving ? 'true' : 'false'}
+      className="fixed inset-0 z-[120] select-none overflow-hidden"
+      style={{ pointerEvents: leaving ? 'none' : 'auto', cursor: 'default' }}
     >
-      <div />
-      <div className="flex flex-col items-center">
-        <img
-          src="./images/dizio-logo-dark.svg"
-          alt="DIZIO"
-          className="h-[1.75rem] w-auto"
+      {/* Тёмный фон */}
+      <div className="absolute inset-0 bg-[#120A16]" style={fadeStyle} />
+
+      {/* Линия загрузки по центру экрана: отступ 50/1920 ширины с каждой стороны, толщина 1px */}
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[1px] w-[94.7917%]"
+        style={fadeStyle}
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 bg-[#9C90A2]" />
+        <div
+          className="absolute left-0 top-0 h-full bg-[#F0EDF1]"
+          style={{ width: progress + '%' }}
+          data-preloader-bar
         />
-        <div className="mt-6 w-[11.25rem] h-[1.5px] rounded-full bg-[#3F2B46]/10 overflow-hidden">
-          <div
-            style={{ width: `${pct}%` }}
-            className="h-full bg-[#6B3CF5] transition-all duration-700 ease-out"
+      </div>
+
+      {/* Проценты снизу по центру */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2 text-white tabular-nums leading-none whitespace-nowrap"
+        style={{
+          ...fadeStyle,
+          bottom: '4.63vh',
+          fontFamily: "'Inter', sans-serif",
+          fontWeight: 400,
+        }}
+        data-preloader-pct
+      >
+        <span style={{ fontSize: 'min(11.0417vw, 19.63vh)', letterSpacing: '0.03em' }}>{pct}</span>
+        <span style={{ fontSize: 'min(3.3333vw, 5.926vh)', letterSpacing: '0.03em' }}>%</span>
+      </div>
+
+      {/* Логотип DIZIO ровно на месте логотипа шапки: белый слой поверх тёмного, при растворении белый уходит */}
+      {logoRect && (
+        <div
+          className="absolute"
+          data-preloader-logo
+          style={{ top: logoRect.top, left: logoRect.left, width: logoRect.width, height: logoRect.height }}
+        >
+          <DizioLogoSvg fill="#3F2B46" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />
+          <DizioLogoSvg
+            fill="#FFFFFF"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', opacity: leaving ? 0 : 1, ...logoFade }}
           />
         </div>
-      </div>
-      <div className="text-[12px] text-[#9C90A2]">
-        Мебель, которая держит слово
-      </div>
+      )}
     </div>
   );
 }
