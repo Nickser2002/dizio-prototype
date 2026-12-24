@@ -190,7 +190,6 @@ export const PRODUCTS = [
     "alias": null,
     "figmaRow": 5,
     "sku": "СТУ-001",
-    "blueprintImage": "./images/blueprints/stul-teo.png",
     "name": "Стул Тео",
     "shortName": "Тео",
     "category": "Стулья",
