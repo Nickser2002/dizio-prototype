@@ -12,6 +12,7 @@ import ProductCard from '../components/ProductCard';
 import { formatCartMaterial, isUpholsteredFurniture, getUpholsteredUnitPrice } from '../data/upholsteredMeta';
 import { getNonUpholsteredUnitPrice } from '../data/nonUpholsteredMeta';
 import UniversalLeadForm from '../components/UniversalLeadForm';
+import { downloadCartPdf } from '../utils/cartPdf';
 
 // Порядок карточек в слайдере «Рекомендуем приобрести» (первые 4 — точное совпадение с Figma 1635:714)
 const RECOMMENDED_IDS = [
@@ -89,6 +90,7 @@ export default function CartPage({
   const [deselectedKeys, setDeselectedKeys] = useState([]);
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
+  const [pdfBuilding, setPdfBuilding] = useState(false);
 
   // Горизонтальный слайдер «Рекомендуем приобрести» внутри левой колонки
   const recTrackRef = useRef(null);
@@ -287,6 +289,20 @@ export default function CartPage({
   }, [submittedOrder, showPdfModal]);
 
   const pdfRows = selectedRows.length > 0 ? selectedRows : enrichedRows;
+
+  // Настоящий PDF dizio-korzina.pdf прямо в браузере по текущему содержимому корзины
+  const handleDownloadPdf = async () => {
+    if (pdfBuilding || pdfRows.length === 0) return;
+    setPdfBuilding(true);
+    try {
+      await downloadCartPdf({ rows: pdfRows, withVat: vatMode === 'with_vat' });
+    } catch (err) {
+      console.error('Не удалось собрать PDF', err);
+      if (onToast) onToast('Не удалось собрать PDF, попробуйте ещё раз');
+    } finally {
+      setPdfBuilding(false);
+    }
+  };
 
   return (
     <div className="dizio-container px-[0.625rem] pt-[2.25rem] lg:pt-[2.5rem] pb-14 animate-fade-up">
@@ -912,10 +928,11 @@ export default function CartPage({
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => window.print()}
-                    className="h-[2.25rem] rounded-full bg-[#6B3CF5] px-5 text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                    onClick={handleDownloadPdf}
+                    disabled={pdfBuilding}
+                    className="h-[2.25rem] min-w-[9.5rem] rounded-full bg-[#6B3CF5] px-5 text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition disabled:opacity-70"
                   >
-                    ↓ Скачать PDF
+                    {pdfBuilding ? 'Собираем PDF…' : '↓ Скачать PDF'}
                   </button>
                   <button
                     type="button"
@@ -979,7 +996,7 @@ export default function CartPage({
 
               <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
                 <span className="text-[12px] text-[#69576F]">
-                  {MANAGER_PROFILE.name}, {MANAGER_PROFILE.phone},{' '}
+                  {MANAGER_PROFILE.phone},{' '}
                   {MANAGER_PROFILE.email}
                 </span>
                 <span className="text-[16px] font-medium text-[#3F2B46] tabular-nums">
