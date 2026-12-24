@@ -1216,7 +1216,14 @@ export default function HomePage({
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
           {/* Круглая кнопка Play 80×80 (Figma 1776:2345) */}
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5rem] h-[5rem] rounded-full bg-white/[0.92] flex items-center justify-center transition group-hover:scale-105">
+          <span
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.38)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+              }}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5rem] h-[5rem] rounded-full flex items-center justify-center transition group-hover:scale-105"
+            >
             <svg className="w-[1.75rem] h-[1.75rem]" viewBox="0 0 28 28" fill="none">
               <path d="M5.5 5.8724V22.1289C5.5 24.823 8.4567 26.526 10.8627 25.2176L25.81 17.0893C28.2856 15.7431 28.2856 12.2582 25.81 10.912L10.8627 2.7837C8.4567 1.4753 5.5 3.1783 5.5 5.8724Z" stroke="#3F2B46" strokeWidth="1.5" />
             </svg>
