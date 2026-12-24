@@ -5,9 +5,26 @@ import ProductCard from '../components/ProductCard';
 import HardFurnitureBlueprintSvg from '../components/HardFurnitureBlueprintSvg';
 import { InlineCuratedSetCard } from './UpholsteredProductPage';
 import { getNonUpholsteredMeta, getTopMaterials, getTopDecorTexture, getBodyTexture } from '../data/nonUpholsteredMeta';
+import TabletopPickerModal from '../components/TabletopPickerModal';
 
 // Карточка мебели без обивки (столы и стулья без обивки) на визуальной базе эталона мягкой мебели.
 // Все материалы, цвета, цены и габариты берутся из nonUpholsteredMeta (таблица Максима, dizio_v4.xlsx).
+
+// «все 4 варианта», «все 5 вариантов»
+function variantWord(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'вариант';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'варианта';
+  return 'вариантов';
+}
+
+// Не больше 3 карточек в ряд: если выбран 4-й или 5-й вариант, он встаёт на место третьей карточки
+function visibleThree(total, selected) {
+  const idx = [];
+  for (let i = 0; i < Math.min(total, 3); i++) idx.push(i);
+  if (selected >= 3 && selected < total) idx[2] = selected;
+  return idx;
+}
 
 const QTY_PRESETS = [12, 24, 48, 96];
 const WHOLESALE_FROM = 10;
@@ -148,7 +165,7 @@ function TextureCard({ image, alt, title, subtitle, price, active, onSelect, swa
 function FramePlate({ note, options, value, onChange, materialOnly }) {
   const single = !options || options.length <= 1;
   return (
-    <div data-testid="frame-section" className="rounded-[20px] bg-[#F7F5FA] px-5 py-4">
+    <div data-testid="frame-section" className="rounded-[20px] bg-[#F7F5FA] px-5 py-[14px]">
       <div className="flex items-baseline justify-between gap-4">
         <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Каркас</span>
         {note && <span className="text-[12px] leading-[15px] text-[#9C90A2] text-right">{note}</span>}
@@ -184,12 +201,6 @@ function FramePlate({ note, options, value, onChange, materialOnly }) {
   );
 }
 
-function gridColsClass(n) {
-  if (n >= 3) return 'grid-cols-3';
-  if (n === 2) return 'grid-cols-2';
-  return 'grid-cols-1';
-}
-
 export default function NonUpholsteredProductPage({
   product,
   onNavigate,
@@ -213,6 +224,7 @@ export default function NonUpholsteredProductPage({
   // Декор, показанный на каждой карточке материала столешницы
   const [cardDecorByMaterial, setCardDecorByMaterial] = useState({});
   const [qty, setQty] = useState(12);
+  const [topPopupOpen, setTopPopupOpen] = useState(false);
 
   useEffect(() => {
     setViewMode('photo');
@@ -224,6 +236,7 @@ export default function NonUpholsteredProductPage({
     setMaterialIdx(0);
     setCardDecorByMaterial({});
     setQty(12);
+    setTopPopupOpen(false);
   }, [product.id]);
 
   const angles = useMemo(() => {
@@ -241,6 +254,10 @@ export default function NonUpholsteredProductPage({
 
   const topMaterials = isTable ? getTopMaterials(meta) : [];
   const topOptions = isTable && meta.topOptions ? meta.topOptions : [];
+  const variantOptions = topOptions.length ? topOptions : (isTable && meta.colorOptions ? meta.colorOptions : []);
+  const variantCount = variantOptions.length;
+  const selectedVariantIdx = topOptions.length ? topIdx : colorIdx;
+  const visibleIdx = visibleThree(variantCount, selectedVariantIdx);
   const materialName = topMaterials.length > 1 ? topMaterials[Math.min(materialIdx, topMaterials.length - 1)] : null;
 
   const wholesale = qty >= WHOLESALE_FROM;
@@ -436,22 +453,29 @@ export default function NonUpholsteredProductPage({
             )}
           </div>
 
-          <div className="mt-[24px] -mx-5 h-px bg-[#EEEAF4]" />
+          <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
 
-          <div className="mt-[20px] mb-6 flex flex-col gap-[18px]">
+          <div className="mt-[21px] flex flex-col gap-[12px]">
             {isTable ? (
               <>
                 {/* Столешница: крупные карточки материалов (если в таблице два материала) или карточки декоров (один материал) */}
                 <div data-testid="top-section">
                   <div className="h-[18px] flex items-center justify-between gap-4">
                     <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
-                    {topMaterials.length === 1 && topOptions.length > 1 && (
-                      <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
-                    )}
+                    <div className="flex items-center gap-4">
+                      {topMaterials.length === 1 && topOptions.length > 1 && (
+                        <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
+                      )}
+                      {variantCount > 3 && (
+                        <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">
+                          все {variantCount} {variantWord(variantCount)} →
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {topMaterials.length > 1 ? (
-                    <div className={'mt-[12px] grid gap-[9px] ' + gridColsClass(topMaterials.length)} data-testid="material-cards">
+                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="material-cards">
                       {topMaterials.map((matName, mi) => {
                         const isAct = mi === materialIdx;
                         const shownDecor = isAct ? top : topOptions[Math.min(cardDecorByMaterial[mi] ?? topIdx, topOptions.length - 1)];
@@ -483,20 +507,14 @@ export default function NonUpholsteredProductPage({
                       })}
                     </div>
                   ) : meta.topMaterial === 'Стекло' ? (
-                    <div className="mt-[12px]" data-testid="glass-card">
-                      <div className="rounded-[20px] bg-[#F6F4F9] p-[6px] flex items-stretch gap-4">
-                        <div className="w-[44%] aspect-[16/9] rounded-[14px] overflow-hidden bg-[#E6E1EA] shrink-0">
-                          <img src={getTopDecorTexture(meta, 'Стекло')} alt="Стекло" className="w-full h-full object-cover" />
-                        </div>
-                        <div className="flex flex-col justify-center pr-3">
-                          <div className="text-[16px] leading-[20px] font-medium text-[#2F1E36]">Стекло</div>
-                          <div className="mt-[6px] text-[12px] leading-[15px] text-[#8E8296]">Столешница</div>
-                        </div>
-                      </div>
+                    <div className="mt-[12px] grid gap-[9px] grid-cols-3" data-testid="glass-card">
+                      <TextureCard image={getTopDecorTexture(meta, 'Стекло')} alt="Стекло" title="Стекло" subtitle="Столешница" />
                     </div>
                   ) : topOptions.length > 0 ? (
-                    <div className={'mt-[12px] grid gap-[9px] ' + (topOptions.length === 4 ? 'grid-cols-2' : gridColsClass(Math.min(topOptions.length, 3)))} data-testid="decor-cards">
-                      {topOptions.map((opt, di) => (
+                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="decor-cards">
+                      {visibleIdx.map((di) => {
+                        const opt = topOptions[di];
+                        return (
                         <TextureCard
                           key={opt.name}
                           testId={'decor-card-' + di}
@@ -507,11 +525,14 @@ export default function NonUpholsteredProductPage({
                           active={di === topIdx}
                           onSelect={() => setTopIdx(di)}
                         />
-                      ))}
+                        );
+                      })}
                     </div>
                   ) : generic ? (
-                    <div className={'mt-[12px] grid gap-[9px] ' + gridColsClass(Math.min(meta.colorOptions.length, 3))} data-testid="color-section">
-                      {meta.colorOptions.map((opt, ci) => (
+                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="color-section">
+                      {visibleIdx.map((ci) => {
+                        const opt = meta.colorOptions[ci];
+                        return (
                         <TextureCard
                           key={opt.name}
                           testId={'color-card-' + ci}
@@ -522,7 +543,8 @@ export default function NonUpholsteredProductPage({
                           active={ci === colorIdx}
                           onSelect={() => setColorIdx(ci)}
                         />
-                      ))}
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>
@@ -590,16 +612,42 @@ export default function NonUpholsteredProductPage({
               </div>
               <div data-testid="line-total" className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
-            <div data-testid="selected-config" className="mt-5 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
+            <div data-testid="selected-config" className="mt-4 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
               {configDot && <ColorDot color={configDot} size={14} />}
               <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{configText}</span></span>
             </div>
-            <button type="button" onClick={handleAddToCart} className="mt-5 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
+            <button type="button" onClick={handleAddToCart} className="mt-4 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
               Добавить в корзину
             </button>
           </div>
         </div>
       </div>
+
+      {isTable && (
+        <TabletopPickerModal
+          isOpen={topPopupOpen}
+          onClose={() => setTopPopupOpen(false)}
+          product={product}
+          options={variantOptions}
+          materials={topMaterials}
+          materialLabel={topMaterials[0] || meta.topMaterial}
+          initialDecorIdx={selectedVariantIdx}
+          initialMaterialIdx={materialIdx}
+          price={unitPrice}
+          getTexture={(name) => getTopDecorTexture(meta, name)}
+          onApply={(di, mi) => {
+            if (topOptions.length) {
+              setTopIdx(di);
+              if (topMaterials.length > 1) {
+                setMaterialIdx(mi);
+                setCardDecorByMaterial((prev) => ({ ...prev, [mi]: di }));
+              }
+            } else {
+              setColorIdx(di);
+            }
+          }}
+        />
+      )}
 
       {/* ХАРАКТЕРИСТИКИ: только факты из таблицы */}
       <section className="mt-28 sm:mt-32" data-testid="specs">
