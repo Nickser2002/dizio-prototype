@@ -265,12 +265,26 @@ export default function CartPage({
     });
     if (onToast) {
       onToast(
-        `Заказ ${code} отправлен менеджеру ${MANAGER_PROFILE.name} (${
+        `Заказ ${code} отправлен менеджеру (${
           channel === 'telegram' ? 'Telegram' : 'звонок'
         })`
       );
     }
   };
+
+  useEffect(() => {
+    if (!submittedOrder) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !showPdfModal) setSubmittedOrder(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [submittedOrder, showPdfModal]);
 
   const pdfRows = selectedRows.length > 0 ? selectedRows : enrichedRows;
 
@@ -297,69 +311,7 @@ export default function CartPage({
         <span className="text-[#9C90A2]">Корзина</span>
       </div>
 
-      {submittedOrder ? (
-        <div className="mt-[1.25rem]">
-          <div className="rounded-[1.5rem] bg-white p-8 sm:p-10 max-w-[52rem]">
-            <span className="inline-flex h-[1.875rem] items-center rounded-full bg-[#F6F4F9] px-4 text-[14px] font-medium text-[#6B3CF5]">
-              Заявка № {submittedOrder.code} отправлена
-            </span>
-
-            <h2 className="mt-4 text-[26px] font-medium leading-[1.3] text-[#3F2B46]">
-              Спасибо, {submittedOrder.clientName}. Менеджер {MANAGER_PROFILE.name} уже получил ваш заказ
-            </h2>
-
-            <p className="mt-2.5 text-[14px] leading-[1.5] text-[#69576F]">
-              Расчёт партии ({submittedOrder.positionsCount}&nbsp;поз.,{' '}
-              {submittedOrder.unitsCount}&nbsp;шт. на сумму{' '}
-              <span className="font-medium text-[#3F2B46] tabular-nums">
-                {formatRub(submittedOrder.totalRub)}
-              </span>
-              ,{' '}
-              <span className="font-medium text-[#3F2B46]">
-                {submittedOrder.vatLabel}
-              </span>
-              ). Свяжемся с вами {submittedOrder.channelLabel} по номеру{' '}
-              <span className="font-medium text-[#3F2B46] tabular-nums">
-                {submittedOrder.clientPhone}
-              </span>{' '}
-              для подтверждения оттенков, скидки от объёма и счёта.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowPdfModal(true)}
-                className="h-[3rem] rounded-full bg-[#3F2B46] px-6 text-[12px] font-medium text-white hover:bg-[#2c1d31] transition inline-flex items-center gap-2"
-              >
-                <img
-                  src="./images/icons/form-pdf.svg"
-                  alt=""
-                  width="16"
-                  height="16"
-                  className="block shrink-0 invert brightness-200"
-                />
-                <span>Сохранить корзину в PDF с картинками</span>
-              </button>
-              <a
-                href={MANAGER_PROFILE.telegramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="h-[3rem] rounded-full bg-[#F6F4F9] px-6 inline-flex items-center text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
-              >
-                Написать в Telegram ↗
-              </a>
-              <button
-                type="button"
-                onClick={() => setSubmittedOrder(null)}
-                className="px-3 text-[12px] font-medium text-[#6B3CF5] hover:underline"
-              >
-                Вернуться к корзине
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-[1.25rem] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_26rem] gap-[1.25rem] items-start">
+      <div className="mt-[1.25rem] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_26rem] gap-[1.25rem] items-start">
           {/* ЛЕВАЯ КОЛОНКА (964px на 1440px): Панель управления + Позиции + Рекомендуем приобрести */}
           <div className="min-w-0">
             {enrichedRows.length === 0 ? (
@@ -854,14 +806,92 @@ export default function CartPage({
             </button>
           </div>
         </div>
-      )}
+
+      {/* Попап подтверждения отправки заявки на расчёт */}
+      {submittedOrder &&
+        createPortal(
+          <div
+            onClick={() => setSubmittedOrder(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart-confirm-title"
+            data-cart-confirm
+            className="fixed inset-0 z-[200] flex items-center justify-center p-[16px] sm:p-[24px] bg-[#120A16]/60 backdrop-blur-[5px]"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[780px] rounded-[28px] bg-white px-[36px] py-[48px] sm:px-[56px] sm:py-[56px] relative text-center shadow-[0_24px_80px_rgba(18,10,22,0.22)] animate-fade-up"
+            >
+              <button
+                type="button"
+                onClick={() => setSubmittedOrder(null)}
+                aria-label="Закрыть"
+                className="absolute top-[20px] right-[20px] w-[36px] h-[36px] rounded-full bg-[#F4F1F8] hover:bg-[#EAE4F3] text-[#3F2B46] transition flex items-center justify-center"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              </button>
+
+              <div className="flex flex-col items-center text-center">
+                <span className="inline-flex h-[30px] items-center rounded-full bg-[#F6F4F9] px-[16px] text-[14px] font-medium text-[#6B3CF5]">
+                  Заявка № {submittedOrder.code} отправлена
+                </span>
+
+                <h2 id="cart-confirm-title" className="mt-[18px] text-[26px] leading-[34px] font-semibold text-[#1E1324]">
+                  {submittedOrder.clientName ? `Спасибо, ${submittedOrder.clientName}.` : 'Спасибо.'} Менеджер уже получил ваш заказ
+                </h2>
+
+                <p className="mt-[12px] max-w-[580px] mx-auto text-[14px] leading-[22px] text-[#6E6A75]">
+                  Расчёт партии ({submittedOrder.positionsCount}&nbsp;поз.,{' '}
+                  {submittedOrder.unitsCount}&nbsp;шт. на сумму{' '}
+                  <span className="font-medium text-[#3F2B46] tabular-nums">
+                    {formatRub(submittedOrder.totalRub)}
+                  </span>
+                  ,{' '}
+                  <span className="font-medium text-[#3F2B46]">
+                    {submittedOrder.vatLabel}
+                  </span>
+                  ). Свяжемся с вами {submittedOrder.channelLabel} по номеру{' '}
+                  <span className="font-medium text-[#3F2B46] tabular-nums">
+                    {submittedOrder.clientPhone}
+                  </span>{' '}
+                  для подтверждения оттенков, скидки от объёма и счёта.
+                </p>
+
+                <div className="mt-[28px] flex flex-wrap items-center justify-center gap-[12px]">
+                  <button
+                    type="button"
+                    onClick={() => setShowPdfModal(true)}
+                    className="h-[48px] px-[24px] rounded-full bg-[#35233B] text-white text-[14px] font-medium hover:bg-[#2c1d31] transition inline-flex items-center gap-[8px]"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="block shrink-0 text-white" aria-hidden="true">
+                      <path d="M7.33333 14.6667H8.66667C11.1808 14.6667 12.4379 14.6667 13.219 13.8856C14 13.1046 14 11.8475 14 9.33333V6.66667C14 4.15251 14 2.89543 13.219 2.11438C12.4379 1.33333 11.1808 1.33333 8.66667 1.33333H7.33333C4.81918 1.33333 3.5621 1.33333 2.78105 2.11438C2 2.89543 2 4.15251 2 6.66667V9.33333C2 11.8475 2 13.1046 2.78105 13.8856C3.5621 14.6667 4.81918 14.6667 7.33333 14.6667Z" stroke="currentColor" strokeWidth="1.5" />
+                      <path d="M5.33333 8H10.6667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <path d="M5.33333 5.33333H10.6667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <path d="M5.33333 10.6667H8.66667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    </svg>
+                    <span>Сохранить корзину в PDF с картинками</span>
+                  </button>
+                  <a
+                    href={MANAGER_PROFILE.telegramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-[48px] px-[24px] rounded-full bg-[#F4F1F8] text-[#3F2B46] text-[14px] font-medium hover:bg-[#EAE4F3] transition inline-flex items-center"
+                  >
+                    Написать в Telegram ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Модалка «Лист PDF-комплектации с фотографиями» */}
       {showPdfModal &&
         createPortal(
           <div
             onClick={() => setShowPdfModal(false)}
-            className="fixed inset-0 z-[90] bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-[210] bg-[#150A19]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
           >
             <div
               onClick={(e) => e.stopPropagation()}
