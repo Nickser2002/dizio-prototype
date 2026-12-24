@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { PROJECTS } from '../data/dizioData';
+import Reveal from '../components/Reveal';
 
 /**
  * Журнальная страница «Реализованные проекты» (по макету Figma 1553:2327)
@@ -36,6 +37,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
   return (
     <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up">
       {/* Центральная шапка: 80px (5rem) от меню сверху и 80px (5rem) до переключателя табов снизу (Figma 1553:2327) */}
+      <Reveal distance={12}>
       <div className="text-center mx-auto px-4">
         <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
           Реализованные проекты
@@ -45,6 +47,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
           Рестораны и семейные парки, укомплектованные мебелью производства Dizio.
         </p>
       </div>
+      </Reveal>
 
       {/* Текстовые табы с подчёркиванием над 1px линией */}
       <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-7">
@@ -81,7 +84,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
               : 'grid-cols-1 lg:grid-cols-[1fr_2.02fr]';
 
           return (
-            <div key={rowIdx} className={`grid ${gridClass} gap-[1.25rem] items-start`}>
+            <Reveal key={rowIdx} className={`grid ${gridClass} gap-[1.25rem] items-start`}>
               {pair.map((proj) => {
                 // Собираем верхнюю пилюлю ТОЛЬКО из реально известных полей
                 const badgeParts = [
@@ -187,7 +190,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
                   </button>
                 </div>
               )}
-            </div>
+            </Reveal>
           );
         })}
       </div>

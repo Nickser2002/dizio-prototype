@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import QtyInput from '../components/QtyInput';
 import { CURATED_SETS, PRODUCTS, findProduct, formatRub } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import HardFurnitureBlueprintSvg from '../components/HardFurnitureBlueprintSvg';
 import { InlineCuratedSetCard } from './UpholsteredProductPage';
 import { getNonUpholsteredMeta, getTopMaterials, getTopDecorTexture, getBodyTexture } from '../data/nonUpholsteredMeta';
@@ -661,7 +662,7 @@ export default function NonUpholsteredProductPage({
       )}
 
       {/* ХАРАКТЕРИСТИКИ: только факты из таблицы */}
-      <section className="mt-28 sm:mt-32" data-testid="specs">
+      <Reveal as="section" className="mt-28 sm:mt-32" data-testid="specs">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Характеристики</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
@@ -695,22 +696,22 @@ export default function NonUpholsteredProductPage({
             </dl>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) */}
       {modelSets.length > 0 && (
-        <section className="mt-28 sm:mt-32">
+        <Reveal as="section" className="mt-28 sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Где используется эта мебель</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {modelSets.map((ms) => (
               <InlineCuratedSetCard key={ms.id} set={ms} productId={product.id} onOpenSetInCart={handleOpenSetInCart} onNavigate={onNavigate} />
             ))}
           </div>
-        </section>
+        </Reveal>
       )}
 
       {/* ПОХОЖИЕ МОДЕЛИ (всегда) */}
-      <section className="mt-28 sm:mt-32">
+      <Reveal as="section" className="mt-28 sm:mt-32">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Похожие модели</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {similarModels.map((m) => (
@@ -727,7 +728,7 @@ export default function NonUpholsteredProductPage({
             />
           ))}
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
 import ProductCard from '../components/ProductCard';
 import ExplodedChairScrollSection from '../components/ExplodedChairScrollSection';
 import UniversalLeadForm from '../components/UniversalLeadForm';
+import Reveal from '../components/Reveal';
 import * as Solar from '../components/SolarIcons';
 
 // Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
@@ -678,7 +679,8 @@ export default function HomePage({
       <section className="dizio-container px-[0.625rem] mt-[5.5rem] relative z-20">
         {/* Верхний ряд: Кресла, Стулья, Столы */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[0.625rem]">
-          {HERO_CATEGORIES.slice(0, 3).map((cat) => (
+          {HERO_CATEGORIES.slice(0, 3).map((cat, i) => (
+            <Reveal key={cat.id} delay={i * 60} className="h-full">
             <button
               key={cat.id}
               type="button"
@@ -709,12 +711,14 @@ export default function HomePage({
                 {cat.count}
               </div>
             </button>
+            </Reveal>
           ))}
         </div>
 
         {/* Нижний ряд: Диваны (2/3) + Подстолья и столешницы (1/3) */}
         <div className="mt-[0.625rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
           {/* Широкая карточка Диваны */}
+          <Reveal delay={180} className="h-full">
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Диваны')}
@@ -744,8 +748,10 @@ export default function HomePage({
               {HERO_CATEGORIES[3].count}
             </div>
           </button>
+          </Reveal>
 
           {/* Подстолья и столешницы */}
+          <Reveal delay={240} className="h-full">
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Подстолья и столешницы')}
@@ -775,6 +781,7 @@ export default function HomePage({
               {HERO_CATEGORIES[4].count}
             </div>
           </button>
+          </Reveal>
         </div>
       </section>
 
@@ -798,14 +805,15 @@ export default function HomePage({
         className="dizio-container px-[0.625rem] scroll-mt-24"
       >
         {/* Заголовок Каталог */}
-        <div className="flex items-start justify-center gap-1.5">
+        <Reveal distance={12} className="flex items-start justify-center gap-1.5">
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Каталог
           </h2>
           <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">
             {homeOnly3d ? PRODUCTS.filter((p) => p.has3d).length : PRODUCTS.length}
           </span>
-        </div>
+        
+        </Reveal>
 
         {/* Строка фильтров и текстовых табов над линией 1px */}
         <div className="mt-[1.625rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
@@ -893,7 +901,26 @@ export default function HomePage({
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white')
             }
           >
-            <Solar.Box strokeWidth={1.5} className="w-[1rem] h-[1rem] shrink-0" />
+            {/* Та же иконка Solar Linear, Box Minimalistic, что на бейдже «3D» карточек товаров */}
+                        <svg
+                          style={{ width: '1rem', height: '1rem' }}
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M10.3851 2.25464L11.7185 2.95435C13.1529 3.70711 13.8701 4.08349 14.2684 4.75983C14.6667 5.43617 14.6667 6.27778 14.6667 7.96101V8.03899C14.6667 9.72222 14.6667 10.5638 14.2684 11.2402C13.8701 11.9165 13.1529 12.2929 11.7185 13.0457L10.3851 13.7454C9.21472 14.3596 8.62951 14.6667 8 14.6667C7.37049 14.6667 6.78528 14.3596 5.61486 13.7454L4.28153 13.0457C2.84708 12.2929 2.12986 11.9165 1.7316 11.2402C1.33333 10.5638 1.33333 9.72222 1.33333 8.03899V7.96101C1.33333 6.27778 1.33333 5.43617 1.7316 4.75983C2.12986 4.08349 2.84708 3.70711 4.28153 2.95435L5.61486 2.25464C6.78528 1.64044 7.37049 1.33333 8 1.33333C8.62951 1.33333 9.21472 1.64044 10.3851 2.25464Z"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                          />
+                          <path
+                            d="M14 5L8 8M8 8L2 5M8 8V14.3333"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
             <span>Только с 3D-моделью</span>
             <span className={'tabular-nums ' + (homeOnly3d ? 'text-white/70' : 'text-[#9C90A2]')}>
               {homeCatTabs3dCount(homeCat)}
@@ -902,7 +929,7 @@ export default function HomePage({
         </div>
 
         {/* Сетка карточек (3 ряда по 4 карточки) */}
-        <div className="mt-[1.875rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+        <Reveal className="mt-[1.875rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {homeProducts.map((item) => (
             <ProductCard
               key={item.id}
@@ -916,10 +943,10 @@ export default function HomePage({
               onToggleFavorite={onToggleFavorite}
             />
           ))}
-        </div>
+        </Reveal>
 
         {/* Кнопка «Перейти к каталогу» 256 × 52 по центру */}
-        <div className="mt-[3rem] flex justify-center">
+        <Reveal distance={12} delay={80} className="mt-[3rem] flex justify-center">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'catalog', category: homeCat })}
@@ -927,7 +954,7 @@ export default function HomePage({
           >
             Перейти к каталогу
           </button>
-        </div>
+        </Reveal>
       </section>
 
       {/* ===================================================================== */}
@@ -937,7 +964,7 @@ export default function HomePage({
         id="section-custom"
         className="dizio-container px-[0.625rem] mt-[8.75rem] scroll-mt-24"
       >
-        <div className="relative h-[42.5rem] sm:h-[49rem] lg:h-[53rem] w-full rounded-[1.5rem] overflow-hidden bg-[#0D0514] flex items-center justify-center px-6">
+        <Reveal className="relative h-[42.5rem] sm:h-[49rem] lg:h-[53rem] w-full rounded-[1.5rem] overflow-hidden bg-[#0D0514] flex items-center justify-center px-6">
           {/* Живой переливающийся mesh/aurora градиент в фирменных глубоких фиолетовых тонах */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             {/* Вращающееся коническое шелковое поле */}
@@ -1120,7 +1147,7 @@ export default function HomePage({
               Написать в Telegram
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ===================================================================== */}
@@ -1139,8 +1166,8 @@ export default function HomePage({
             [Clock, '7+ лет', 'Срок службы в зале', 'Расчётный ресурс при ежедневной ресторанной посадке.'],
             [Layers, '60 000', 'Циклов Мартиндейла', 'Коммерческий велюр, шенилл и букле под трафик вашего зала.'],
             [BadgeCheck, 'ОТК', 'Проверка до упаковки', 'Мастер проверяет геометрию и швы каждого предмета перед отгрузкой.'],
-          ].map(([Icon, num, ttl, sub]) => (
-            <div key={num} className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] flex flex-col">
+          ].map(([Icon, num, ttl, sub], i) => (
+            <Reveal key={num} delay={i * 60} className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] flex flex-col">
               <div className="flex items-center gap-[12px] h-[34px]">
                 <Icon size={24} strokeWidth={1.8} color="#6B3CF5" className="shrink-0" />
                 <div className="text-[26px] font-medium leading-[1.3] text-[#3F2B46] tabular-nums">{num}</div>
@@ -1149,7 +1176,7 @@ export default function HomePage({
                 <div className="text-[16px] font-medium leading-[1.3] text-[#3F2B46] whitespace-nowrap">{ttl}</div>
                 <div className="mt-[8px] text-[14px] leading-[1.4] text-[#69576F] min-h-[2.8em]">{sub}</div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -1160,16 +1187,17 @@ export default function HomePage({
       <section
         id="section-production"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
-        <div className="text-center max-w-[42.5rem] mx-auto">
+        <Reveal distance={12} className="text-center max-w-[42.5rem] mx-auto">
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Собственное производство
           </h2>
           <p className="mt-[0.875rem] text-[16px] leading-[1.45] text-[#69576F]">
             Полный цикл в Кировской области: работа с металлом и деревом, распил, швейный и обивочный цеха.
           </p>
-        </div>
+        </Reveal>
 
         {/* Одна большая карточка с видео цеха (Figma 1776:2339, 1400 × 788, R24) */}
+        <Reveal>
         <button
           type="button"
           onClick={() => setVideoOpen(true)}
@@ -1197,6 +1225,7 @@ export default function HomePage({
             </svg>
           </span>
         </button>
+        </Reveal>
 
         {/* 3 белые карточки 01, 02, 03 (Figma 1776:2372 / 2379 / 2386, 453 × 180, R20) */}
         <div className="mt-[1.25rem] grid grid-cols-1 md:grid-cols-3 gap-[1.25rem]">
@@ -1219,9 +1248,10 @@ export default function HomePage({
               title: 'Доставка по всей России',
               desc: 'Отправляем заказы транспортными компаниями в любой регион или выдаём самовывозом со склада в Кирове.',
             },
-          ].map((card) => (
-            <div
+          ].map((card, i) => (
+            <Reveal
               key={card.n}
+              delay={i * 60}
               className="rounded-[1.25rem] bg-white px-[1.625rem] pt-[1.875rem] pb-[1.75rem] min-h-[11.25rem] flex flex-col"
             >
               <div className="flex items-start justify-between">
@@ -1232,7 +1262,7 @@ export default function HomePage({
               </div>
               <div className="mt-[0.9375rem] text-[16px] font-medium leading-[1.2] text-[#3F2B46]">{card.title}</div>
               <p className="mt-[0.625rem] text-[14px] leading-[1.4] text-[#69576F]">{card.desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -1244,7 +1274,7 @@ export default function HomePage({
         id="section-designers"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden px-6 py-8 sm:px-10 sm:py-10 lg:px-[3.125rem] lg:py-[3.125rem] lg:min-h-[46.125rem] grid grid-cols-1 lg:grid-cols-[minmax(0,42.1875rem)_minmax(0,34.5625rem)] justify-between items-center gap-10 lg:gap-8">
+        <Reveal className="rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden px-6 py-8 sm:px-10 sm:py-10 lg:px-[3.125rem] lg:py-[3.125rem] lg:min-h-[46.125rem] grid grid-cols-1 lg:grid-cols-[minmax(0,42.1875rem)_minmax(0,34.5625rem)] justify-between items-center gap-10 lg:gap-8">
           {/* Левая колонка: бейдж + заголовок + описание + 4 карточки выгод + 2 кнопки */}
           <div className="flex flex-col">
             {/* Надзаголовок с иконкой Linear / Design, Tools / Ruler Pen (16×16, #6B3CF5) */}
@@ -1435,7 +1465,7 @@ export default function HomePage({
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ===================================================================== */}
@@ -1445,12 +1475,12 @@ export default function HomePage({
         id="section-sets"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="flex items-start justify-center gap-1.5">
+        <Reveal distance={12} className="flex items-start justify-center gap-1.5">
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Готовые подборки
           </h2>
           <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">12</span>
-        </div>
+        </Reveal>
 
         {/* Текстовые табы форматов заведений 12px с короткой фиолетовой чертой над общей линией #F0EDF1 */}
         <div className="mt-[1.875rem] pb-[1.1875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
@@ -1477,7 +1507,7 @@ export default function HomePage({
         </div>
 
         {/* По 2 крупные белые карточки подборок в ряд (зазор 12px = 0.75rem) */}
-        <div className="mt-[1.875rem] grid grid-cols-1 lg:grid-cols-2 gap-[0.75rem]">
+        <Reveal className="mt-[1.875rem] grid grid-cols-1 lg:grid-cols-2 gap-[0.75rem]">
           {filteredSets.map((set) => (
             <CuratedSetCard
               key={set.id}
@@ -1486,7 +1516,7 @@ export default function HomePage({
               onNavigate={onNavigate}
             />
           ))}
-        </div>
+        </Reveal>
 
         {setsTab === 'Все' && (
           <div className="mt-[4.5rem] flex justify-center">
@@ -1507,20 +1537,21 @@ export default function HomePage({
       <section
         id="section-order"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
-        <div className="text-center mx-auto">
+        <Reveal distance={12} className="text-center mx-auto">
           <h2 className="text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
             Как проходит заказ
           </h2>
           <p className="mt-[0.75rem] mx-auto max-w-[37rem] text-[16px] leading-[1.4] text-[#69576F]">
             Фиксируем дату отгрузки в договоре и проверяем всю партию в отделе контроля качества перед отправкой.
           </p>
-        </div>
+        </Reveal>
 
         {/* 4 карточки 341 × 249, шаг 12px; линия-коннектор 1px #E6E3E8 идёт от плашки иконки через кружок номера к следующей карточке */}
         <div className="relative mt-[2.5rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {ORDER_STEPS.map((step, idx) => (
-            <div
+            <Reveal
               key={step.num}
+              delay={idx * 60}
               className="relative rounded-[1.5rem] bg-[#F6F4F9] h-[15.5625rem]"
             >
               {/* Белая плашка 44 × 44, r10, с фиолетовой иконкой Solar 22 × 22 */}
@@ -1568,7 +1599,7 @@ export default function HomePage({
               >
                 {step.desc}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -1583,16 +1614,18 @@ export default function HomePage({
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_29rem] gap-5 items-start">
           {/* Левая колонка: 6 вопросов */}
           <div>
-            <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+            <Reveal as="h2" distance={12} className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
               Частые вопросы
-            </h2>
+            </Reveal>
 
             <div className="mt-[1.75rem]">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div
+                  <Reveal
                     key={faq.num}
+                    distance={12}
+                    delay={Math.min(idx, 4) * 60}
                     className={
                       isOpen
                         ? 'rounded-[1.25rem] bg-[#F6F4F9] p-[1.375rem] mb-2'
@@ -1635,14 +1668,16 @@ export default function HomePage({
                         {faq.a}
                       </p>
                     )}
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>
           </div>
 
           {/* Правая колонка: актуальная универсальная форма (по макету Figma 1713:960 / 1654:674) */}
-          <UniversalLeadForm variant="inline" onToast={onToast} />
+          <Reveal delay={120}>
+            <UniversalLeadForm variant="inline" onToast={onToast} />
+          </Reveal>
         </div>
       </section>
 

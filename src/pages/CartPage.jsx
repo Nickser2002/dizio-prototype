@@ -9,6 +9,7 @@ import {
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import { formatCartMaterial, isUpholsteredFurniture, getUpholsteredUnitPrice } from '../data/upholsteredMeta';
 import { getNonUpholsteredUnitPrice } from '../data/nonUpholsteredMeta';
 import UniversalLeadForm from '../components/UniversalLeadForm';
@@ -626,7 +627,7 @@ export default function CartPage({
             )}
 
             {/* 3. Встроенный в левую колонку блок-слайдер «Рекомендуем приобрести» (Figma 1635:714) */}
-            <div className="mt-[1.25rem] rounded-[1.5rem] bg-white p-[1.5rem] overflow-hidden">
+            <Reveal className="mt-[1.25rem] rounded-[1.5rem] bg-white p-[1.5rem] overflow-hidden">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="text-[26px] font-medium leading-[1.2] text-[#3F2B46]">
                   Рекомендуем приобрести
@@ -714,7 +715,7 @@ export default function CartPage({
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* ПРАВАЯ КОЛОНКА (416px на 1440px): «Ваш заказ» + актуальная форма (Figma 1553:2275 + 1654:674) */}

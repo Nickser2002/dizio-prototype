@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import * as Solar from '../components/SolarIcons';
 
 const SEAT_OPTIONS = [
@@ -81,6 +82,7 @@ export default function CatalogPage({
   return (
     <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-10 animate-fade-up">
       {/* Центральная шапка каталога: 80px (5rem) от меню сверху и 80px (5rem) до панели фильтров снизу (Figma 1553:1721) */}
+      <Reveal distance={12}>
       <div className="text-center mx-auto px-4">
         <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46]">
           Каталог мебели
@@ -89,6 +91,7 @@ export default function CatalogPage({
           Наведите на фото, чтобы посмотреть все 5 ракурсов, или выберите оттенок на карточке.
         </p>
       </div>
+      </Reveal>
 
       {/* Панель фильтров и текстовых табов с фиолетовым подчёркиванием */}
       <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
@@ -262,7 +265,7 @@ export default function CatalogPage({
       </div>
 
       {/* Баннер индивидуального заказа (1-в-1 Figma 1656:8815): текст и кнопка слева, фирменный паттерн справа */}
-      <div className="mt-[3.75rem]">
+      <Reveal className="mt-[3.75rem]">
         <div className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#3F2B46] text-white lg:h-[20.5rem]">
           {/* Паттерн из силуэтов мебели Dizio (тайл 1400 × 212 из ноды 1656:8816), бесшовно движется сверху вниз */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -304,7 +307,7 @@ export default function CatalogPage({
             </button>
           </div>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

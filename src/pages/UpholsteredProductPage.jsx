@@ -13,6 +13,7 @@ import {
 } from '../data/fabricsData';
 import FabricPickerModal from '../components/FabricPickerModal';
 import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import FurnitureBlueprintSvg from '../components/FurnitureBlueprintSvg';
 import {
   getSeatHeightMm,
@@ -605,7 +606,7 @@ export default function UpholsteredProductPage({
       </div>
 
       {/* ===== БЛОК 2, ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
-      <section className="mt-28 sm:mt-32">
+      <Reveal as="section" className="mt-28 sm:mt-32">
         <div className="flex items-center gap-8 border-b border-[#EAE5F0]">
           {[
             { id: 'specs', label: 'Характеристики' },
@@ -752,11 +753,11 @@ export default function UpholsteredProductPage({
             </div>
           </div>
         )}
-      </section>
+      </Reveal>
 
       {/* ===== БЛОК 3, ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) ===== */}
       {modelSets.length > 0 && (
-        <section className="mt-28 sm:mt-32">
+        <Reveal as="section" className="mt-28 sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
             Где используется эта мебель
           </h2>
@@ -772,11 +773,11 @@ export default function UpholsteredProductPage({
               />
             ))}
           </div>
-        </section>
+        </Reveal>
       )}
 
       {/* ===== БЛОК 4, ПОХОЖИЕ МОДЕЛИ (всегда) ===== */}
-      <section className="mt-28 sm:mt-32">
+      <Reveal as="section" className="mt-28 sm:mt-32">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
           Похожие модели
         </h2>
@@ -796,7 +797,7 @@ export default function UpholsteredProductPage({
             />
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Единый интерактивный попап выбора ткани и цвета */}
       <FabricPickerModal

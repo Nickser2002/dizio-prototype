@@ -246,3 +246,33 @@
     transform: translate3d(0, -33.3333%, 0);
   }
 }
+
+/* Деликатное появление блоков при скролле (Reveal.jsx). Без класса dz-reveal элемент всегда виден. */
+.dz-reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, var(--dz-reveal-y, 16px), 0);
+}
+
+.dz-reveal-shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dz-reveal-dur, 560ms) cubic-bezier(0.22, 1, 0.36, 1) var(--dz-reveal-delay, 0ms),
+    transform var(--dz-reveal-dur, 560ms) cubic-bezier(0.22, 1, 0.36, 1) var(--dz-reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-reveal-hidden,
+  .dz-reveal-shown {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .dz-reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
