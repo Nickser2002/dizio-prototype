@@ -14,7 +14,7 @@ import UniversalLeadForm from './UniversalLeadForm';
 
 /**
  * Прелоадер (Figma 1932:7338): тёмный фон #120A16, линия по центру экрана (трек #9C90A2, активная часть #F0EDF1, 1px),
- * счётчик процентов снизу по центру (Inter Regular, белый, цифры 212px, знак % 64px на макете 1920×1080).
+ * счётчик процентов снизу по центру (Inter Regular, белый, 26px).
  * Логотип DIZIO сверху стоит ровно на месте логотипа шапки: координаты синхронизируются с реальным <img> шапки.
  * После 100% фон, линия и проценты растворяются, а логотип плавно меняет цвет с белого на тёмный цвет шапки.
  */
@@ -149,13 +149,15 @@ export function PreloaderOverlay({ onDone }) {
         style={{
           ...fadeStyle,
           bottom: '4.63vh',
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
           fontWeight: 400,
+          fontSize: '26px',
+          fontVariantNumeric: 'tabular-nums',
         }}
         data-preloader-pct
       >
-        <span style={{ fontSize: 'min(11.0417vw, 19.63vh)', letterSpacing: '0.03em' }}>{pct}</span>
-        <span style={{ fontSize: 'min(3.3333vw, 5.926vh)', letterSpacing: '0.03em' }}>%</span>
+        <span>{pct}</span>
+        <span>%</span>
       </div>
 
       {/* Логотип DIZIO ровно на месте логотипа шапки: белый слой поверх тёмного, при растворении белый уходит */}

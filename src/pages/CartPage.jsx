@@ -996,6 +996,15 @@ export default function CartPage({
 
               <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
                 <span className="text-[12px] text-[#69576F]">
+                  <a
+                    href="https://dizio.ru"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#5D30F4] hover:underline"
+                  >
+                    dizio.ru
+                  </a>
+                  {', '}
                   {MANAGER_PROFILE.phone},{' '}
                   {MANAGER_PROFILE.email}
                 </span>

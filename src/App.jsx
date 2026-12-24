@@ -83,8 +83,26 @@ function routeToHash(r) {
   return '#/';
 }
 
+// Прелоадер показывается один раз за сессию вкладки (sessionStorage dizio_preloader_shown)
+const PRELOADER_SESSION_KEY = 'dizio_preloader_shown';
+let preloaderDecision = null;
+function shouldShowPreloader() {
+  if (preloaderDecision !== null) return preloaderDecision;
+  try {
+    if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY)) {
+      preloaderDecision = false;
+    } else {
+      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, '1');
+      preloaderDecision = true;
+    }
+  } catch {
+    preloaderDecision = true;
+  }
+  return preloaderDecision;
+}
+
 export default function App() {
-  const [preloaderVisible, setPreloaderVisible] = useState(true);
+  const [preloaderVisible, setPreloaderVisible] = useState(() => shouldShowPreloader());
   const [route, setRoute] = useState(() => parseRouteFromLocation());
   const [cart, setCart] = useState(INITIAL_CART);
   const [favorites, setFavorites] = useState(['portofino']);
