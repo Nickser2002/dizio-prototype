@@ -3,8 +3,8 @@ import { MANAGER_PROFILE } from '../data/dizioData';
 import { Paperclip as SolarPaperclip, Close as SolarClose } from './SolarIcons';
 
 const CHANNEL_OPTIONS = [
-  { value: 'telegram', label: 'Написать в Telegram' },
   { value: 'phone', label: 'Позвонить по телефону' },
+  { value: 'telegram', label: 'Написать в Telegram' },
 ];
 
 export function formatRuPhoneInput(raw) {
@@ -34,7 +34,7 @@ export function formatRuPhoneInput(raw) {
  */
 export default function UniversalLeadForm({
   variant = 'modal', // 'modal' | 'inline' | 'cart'
-  initialChannel = 'telegram',
+  initialChannel = 'phone',
   submitLabel = 'Связаться с менеджером',
   withFile = false,
   title = null,
@@ -47,7 +47,7 @@ export default function UniversalLeadForm({
   const [name, setName] = useState('');
   const [phoneFormatted, setPhoneFormatted] = useState('');
   const [channel, setChannel] = useState(
-    initialChannel === 'phone' ? 'phone' : 'telegram'
+    initialChannel === 'telegram' ? 'telegram' : 'phone'
   );
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [agreed, setAgreed] = useState(true);

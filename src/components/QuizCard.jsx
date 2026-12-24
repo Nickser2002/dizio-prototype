@@ -9,7 +9,7 @@ const TASKS = [
 
 const ROLES = ['Дизайнер интерьера', 'Комплектатор', 'Владелец / управляющий'];
 const SCALES = ['До 20 мест', '20–60 мест', '60+ мест / отель', 'Пока ориентировочно'];
-const CHANNELS = ['Ответить в Telegram', 'Позвонить по телефону', 'Прислать на Email'];
+const CHANNELS = ['Позвонить по телефону', 'Ответить в Telegram', 'Прислать на Email'];
 
 export default function QuizCard({ initialTask = 'Рассчитать КП по файлу', contextNote = '', onSuccess }) {
   const [step, setStep] = useState(1);
@@ -19,7 +19,7 @@ export default function QuizCard({ initialTask = 'Рассчитать КП по
   const [cityDate, setCityDate] = useState('');
   const [fileName, setFileName] = useState('');
   const [cloudLink, setCloudLink] = useState('');
-  const [channel, setChannel] = useState('Ответить в Telegram');
+  const [channel, setChannel] = useState('Позвонить по телефону');
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [email, setEmail] = useState('');
