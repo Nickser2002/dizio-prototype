@@ -448,6 +448,7 @@ export default function HomePage({
       setsTab === 'Все'
         ? CURATED_SETS
         : CURATED_SETS.filter((s) => s.category === setsTab);
+    if (setsTab !== 'Все') return base;
     return showAllSets ? base : base.slice(0, 2);
   }, [setsTab, showAllSets]);
 
@@ -472,13 +473,16 @@ export default function HomePage({
     ];
   }, []);
 
-  const setsTabs = [
-    { id: 'Все', label: 'Все 12' },
-    { id: 'Рестораны', label: 'Рестораны 4' },
-    { id: 'Кофейни и бистро', label: 'Кофейни и бистро 3' },
-    { id: 'Отели и лобби', label: 'Отели и лобби 3' },
-    { id: 'Бары и лаунж', label: 'Бары и лаунж 2' },
-  ];
+  const setsTabs = useMemo(() => {
+    const countOf = (c) => CURATED_SETS.filter((s) => s.category === c).length;
+    return [
+      { id: 'Все', label: `Все ${CURATED_SETS.length}` },
+      { id: 'Рестораны', label: `Рестораны ${countOf('Рестораны')}` },
+      { id: 'Кофейни и бистро', label: `Кофейни и бистро ${countOf('Кофейни и бистро')}` },
+      { id: 'Отели и лобби', label: `Отели и лобби ${countOf('Отели и лобби')}` },
+      { id: 'Бары и лаунж', label: `Бары и лаунж ${countOf('Бары и лаунж')}` },
+    ];
+  }, []);
 
   const sortLabels = {
     popular: 'По популярности',

@@ -321,8 +321,9 @@ export default function UpholsteredProductPage({
     () =>
       CURATED_SETS.find(
         (st) =>
-          st.items.some((it) => it.productId === product.id) ||
-          st.pins.some((pin) => pin.productId === product.id)
+          st.showOnProductPage &&
+          (st.items.some((it) => it.productId === product.id) ||
+            st.pins.some((pin) => pin.productId === product.id))
       ) || null,
     [product.id]
   );
