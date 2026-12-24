@@ -333,6 +333,19 @@ export default function HomePage({
 
   // 06 — Модалка видео с производства
   const [videoOpen, setVideoOpen] = useState(false);
+  useEffect(() => {
+    if (!videoOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setVideoOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [videoOpen]);
 
   // 08 — Готовые подборки
   const [setsTab, setSetsTab] = useState('Все');
@@ -1611,116 +1624,157 @@ export default function HomePage({
         id="section-faq"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_29rem] gap-5 items-start">
-          {/* Левая колонка: 6 вопросов */}
-          <div>
-            <Reveal as="h2" distance={12} className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
-              Частые вопросы
-            </Reveal>
+        {/* Заголовок над обеими колонками (Figma 1958:1262), отступ 36px до контента */}
+        <Reveal as="h2" distance={12} className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+          Частые вопросы
+        </Reveal>
 
-            <div className="mt-[1.75rem]">
-              {FAQS.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <Reveal
-                    key={faq.num}
-                    distance={12}
-                    delay={Math.min(idx, 4) * 60}
-                    className={
-                      isOpen
-                        ? 'rounded-[1.25rem] bg-[#F6F4F9] p-[1.375rem] mb-2'
-                        : 'border-b border-[#3F2B46]/[0.09]'
-                    }
+        <div className="mt-[2.25rem] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_29rem] gap-[1.25rem] items-stretch">
+          {/* Левая колонка: 6 белых карточек вопросов с зазором 5px (Figma 1958:1263) */}
+          <div className="flex flex-col gap-[5px]">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <Reveal
+                  key={faq.num}
+                  distance={12}
+                  delay={Math.min(idx, 4) * 60}
+                  className={`rounded-[1.25rem] bg-white pl-[1.75rem] pr-[1.5rem] ${
+                    isOpen ? 'pt-[1.625rem] pb-[1.75rem]' : 'py-[1.375rem]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 text-left"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className={`w-full flex items-center justify-between gap-4 text-left ${
-                        isOpen ? '' : 'py-[1.25rem] px-[1.375rem]'
-                      }`}
-                    >
-                      <div className="flex items-baseline gap-[1.375rem]">
-                        <span
-                          className={`text-[14px] tabular-nums shrink-0 ${
-                            isOpen ? 'font-medium text-[#6B3CF5]' : 'text-[#9C90A2]'
-                          }`}
-                        >
-                          {faq.num}
-                        </span>
-                        <span className="text-[16px] font-medium leading-[1.35] text-[#3F2B46]">
-                          {faq.q}
-                        </span>
-                      </div>
-
+                    <div className="flex items-center gap-[1.5rem] min-w-0">
                       <span
-                        className={`w-[2rem] h-[2rem] rounded-full flex items-center justify-center text-[16px] shrink-0 transition ${
-                          isOpen
-                            ? 'bg-white text-[#3F2B46]'
-                            : 'bg-[#F6F4F9] text-[#3F2B46]'
+                        className={`w-[1.5rem] shrink-0 text-[12px] font-medium leading-[1.125rem] tabular-nums ${
+                          isOpen ? 'text-[#6B3CF5]' : 'text-[#9C90A2]'
                         }`}
                       >
-                        {isOpen ? '−' : '+'}
+                        {faq.num}
                       </span>
-                    </button>
+                      <span className="text-[16px] font-medium leading-[1.5] text-[#3F2B46]">
+                        {faq.q}
+                      </span>
+                    </div>
 
-                    {isOpen && (
-                      <p className="mt-[0.875rem] pl-[2.375rem] pr-8 text-[14px] leading-[1.52] text-[#69576F]">
-                        {faq.a}
-                      </p>
-                    )}
-                  </Reveal>
-                );
-              })}
-            </div>
+                    <span className="w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] flex items-center justify-center shrink-0">
+                      <img
+                        src={isOpen ? './images/icons/faq-minus.svg' : './images/icons/faq-plus.svg'}
+                        alt=""
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        className="block w-4 h-4"
+                      />
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <p className="mt-[1rem] pl-[3rem] pr-[3.5rem] text-[14px] leading-[1.375rem] text-[#69576F]">
+                      {faq.a}
+                    </p>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
 
-          {/* Правая колонка: актуальная универсальная форма (по макету Figma 1713:960 / 1654:674) */}
-          <Reveal delay={120}>
+          {/* Правая колонка: актуальная форма связи прототипа (по умолчанию «Позвонить по телефону») */}
+          <Reveal delay={120} className="h-full">
             <UniversalLeadForm variant="inline" onToast={onToast} />
           </Reveal>
         </div>
       </section>
 
-      {/* Модалка просмотра видео из цеха */}
+      {/* Попап «ТЗ на съёмку видео с производства» вместо заглушки видео из цеха */}
       {videoOpen &&
         createPortal(
           <div
             onClick={() => setVideoOpen(false)}
-            className="fixed inset-0 z-[90] bg-[#150A19]/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[90] bg-[#150A19]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="video-tz-title"
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[55rem] rounded-[1.5rem] bg-[#150A19] p-4 text-white animate-fade-up"
+              className="relative my-auto w-full max-w-[52rem] rounded-[1.5rem] bg-white p-6 sm:p-8 lg:p-[2.5rem] text-[#3F2B46] animate-fade-up"
             >
-              <div className="flex items-center justify-between px-2 pb-3">
-                <span className="text-[16px] font-medium">
-                  Производство Dizio, от каркаса из бука и фанеры до проверки ОТК
-                </span>
+              <button
+                type="button"
+                onClick={() => setVideoOpen(false)}
+                aria-label="Закрыть"
+                className="absolute top-[1.25rem] right-[1.25rem] w-[2.75rem] h-[2.75rem] rounded-full bg-[#F5F4F9] hover:bg-[#6B3CF5] hover:text-white text-[#3F2B46] transition-colors duration-200 flex items-center justify-center"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              <div className="pr-[3.5rem]">
+                <h3 id="video-tz-title" className="text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#3F2B46]">
+                  ТЗ на съёмку видео с производства
+                </h3>
+                <p className="mt-[0.75rem] max-w-[42rem] text-[14px] leading-[1.45] text-[#69576F]">
+                  Короткий ролик 30–45 секунд в формате 16:9 для главной страницы: показать масштаб фабрики, оборудование, живых мастеров и путь мебели по цехам. Должен хорошо читаться даже без звука.
+                </p>
+              </div>
+
+              <div className="mt-[1.75rem] text-[16px] font-medium leading-[1.3] text-[#3F2B46]">
+                Какие цеха подснять
+              </div>
+              <div className="mt-[0.75rem] flex flex-col gap-[0.5rem]">
+                {[
+                  ['01', 'Металлоцех', 'Сварка, гибка и зачистка каркасов, станки, линия порошковой покраски.'],
+                  ['02', 'Столярный цех и раскрой', 'Раскрой фанеры и листовых материалов, сборка деревянных оснований и столешниц.'],
+                  ['03', 'Швейный и обивочный цех', 'Раскрой ткани, строчка швов, натяжка обивки и финальная сборка мягкой мебели.'],
+                  ['04', 'Цех нестандартной мебели', 'Индивидуальные модели и сложные изделия под проекты заведений.'],
+                  ['05', 'ОТК и упаковка', 'Проверка швов и каркаса перед отправкой, готовая партия на отгрузке.'],
+                ].map(([n, t, d]) => (
+                  <div
+                    key={n}
+                    className="rounded-[1rem] bg-[#F5F4F9] px-[1.125rem] py-[0.75rem] flex gap-[0.875rem]"
+                  >
+                    <span className="pt-[0.125rem] text-[12px] font-medium leading-[1.25rem] text-[#6B3CF5] tabular-nums shrink-0">
+                      {n}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14px] font-medium leading-[1.4] text-[#3F2B46]">{t}</div>
+                      <p className="mt-[0.25rem] text-[14px] leading-[1.4] text-[#69576F]">{d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-[1.5rem] text-[16px] font-medium leading-[1.3] text-[#3F2B46]">
+                Главные акценты в кадре
+              </div>
+              <div className="mt-[0.75rem] grid grid-cols-1 sm:grid-cols-3 gap-[0.625rem]">
+                {[
+                  ['Масштабность', 'Общие пролёты по цехам, ряды готовой мебели и просторные рабочие зоны.'],
+                  ['Этапность', 'Путь одного изделия по шагам: заготовка, каркас, покраска, обивка, готовый стул или диван.'],
+                  ['Станки и люди', 'Крупные планы оборудования и живой работы мастеров, швей и сборщиков в кадре.'],
+                ].map(([t, d]) => (
+                  <div key={t} className="rounded-[1rem] bg-[#F5F4F9] px-[1.125rem] py-[1rem]">
+                    <div className="text-[14px] font-medium leading-[1.4] text-[#3F2B46]">{t}</div>
+                    <p className="mt-[0.375rem] text-[14px] leading-[1.4] text-[#69576F]">{d}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-[1.75rem] flex justify-end">
                 <button
                   type="button"
                   onClick={() => setVideoOpen(false)}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
-                  aria-label="Закрыть видео"
+                  className="h-[3rem] rounded-full bg-[#3F2B46] px-[1.75rem] text-[14px] font-medium text-white hover:bg-[#2c1d31] transition-colors duration-200 flex items-center justify-center"
                 >
-                  ✕
+                  Понятно, закрыть
                 </button>
-              </div>
-              <div className="relative h-[28.75rem] rounded-[1.125rem] overflow-hidden">
-                <img
-                  src="./images/v3/workshop-ceh.jpg"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Цех Dizio"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-[#150A19]/35 flex flex-col items-center justify-center text-center p-6">
-                  <div className="rounded-full bg-white/95 px-5 py-2 text-[14px] font-medium text-[#3F2B46]">
-                    Слот под живое видео с производства Dizio (30–45 сек)
-                  </div>
-                  <p className="mt-3 max-w-[27.5rem] text-[14px] text-white/85">
-                    Раскрой фанеры 18 мм и массива бука, пошив обивки Easy Clean, сборка и личная подпись мастера ОТК на бирке.
-                  </p>
-                </div>
               </div>
             </div>
           </div>,

@@ -150,7 +150,7 @@ export default function UniversalLeadForm({
     ? 'relative w-full max-w-[29.25rem] rounded-[1.5rem] bg-white border border-[#EFEBF3] p-[1.5rem] shadow-2xl animate-fade-up'
     : isCart
     ? 'relative w-full rounded-[1.5rem] bg-[#F6F4F9] p-[1.25rem]'
-    : 'relative w-full rounded-[1.5rem] bg-[#F6F4F9] border border-[#EFEBF3] p-[1.5rem]';
+    : 'relative w-full h-full lg:min-h-[38.75rem] rounded-[1.5rem] bg-[#F6F4F9] pt-[1.75rem] px-[1.75rem] pb-[2.125rem]';
 
   if (submitted && !isModal) {
     return (
@@ -191,7 +191,7 @@ export default function UniversalLeadForm({
     <form
       onSubmit={handleSubmit}
       className={`${outerClass} flex flex-col ${
-        isCart ? 'gap-[1.125rem]' : 'gap-[1.875rem]'
+        isCart ? 'gap-[1.125rem]' : isModal ? 'gap-[1.875rem]' : 'gap-[1.875rem] lg:justify-between'
       }`}
     >
       {/* Кнопка закрытия 44×44 (только в поп-апе 1654:674) */}
@@ -474,7 +474,11 @@ export default function UniversalLeadForm({
           {submitLabel}
         </button>
 
-        <p className="text-[12px] font-normal leading-[1.0625rem] text-[#9C90A2] text-left">
+        <p
+          className={`text-[12px] font-normal leading-[1.0625rem] text-[#9C90A2] ${
+            isModal || isCart ? 'text-left' : 'text-left lg:text-center'
+          }`}
+        >
           Как мы обрабатываем данные — в{' '}
           <a
             href="#privacy-policy"
