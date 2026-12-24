@@ -439,7 +439,16 @@ export default function UpholsteredProductPage({
                 <img src={angles[safeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain scale-[1.4] select-none" />
               )
             ) : (
-              <FurnitureBlueprintSvg product={product} kind={blueprintKind} dims={dims} seatHeight={seatHeightMm} />
+              product.blueprintImage ? (
+                <img
+                  src={product.blueprintImage}
+                  alt={`${product.name}, размеры в мм`}
+                  data-testid="blueprint-image"
+                  className="absolute inset-0 w-full h-full object-contain object-bottom pt-[3.75rem] pb-[0.75rem] select-none"
+                />
+              ) : (
+                <FurnitureBlueprintSvg product={product} kind={blueprintKind} dims={dims} seatHeight={seatHeightMm} />
+              )
             )}
             {viewMode === 'photo' && (
               <span data-testid="photo-note" className="absolute bottom-4 left-4 z-20 rounded-full bg-white/90 backdrop-blur-sm px-3.5 py-1.5 text-[12px] leading-[16px] text-[#6E6A75] pointer-events-none">

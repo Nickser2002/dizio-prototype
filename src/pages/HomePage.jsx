@@ -1196,99 +1196,67 @@ export default function HomePage({
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Собственное производство
           </h2>
-          <p className="mt-[0.875rem] text-[16px] leading-[1.35] text-[#69576F]">
-            Каркас, пошив и сборка в своём цеху. Поэтому за срок и качество отвечаем сами.
+          <p className="mt-[0.875rem] text-[16px] leading-[1.45] text-[#69576F]">
+            Полный цикл в Кировской области: работа с металлом и деревом, распил, швейный и обивочный цеха.
           </p>
         </div>
 
-        <div className="mt-[2.75rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
-          {/* Видео из цеха */}
-          <button
-            type="button"
-            onClick={() => setVideoOpen(true)}
-            className="group relative h-[27.5rem] sm:h-[37.5rem] rounded-[1.5rem] overflow-hidden bg-[#3F2B46] text-left"
-          >
-            <img
-              src="./images/v3/workshop-ceh.jpg"
-              loading="lazy"
-              decoding="async"
-              alt="Цех Dizio"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-[16.25rem] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
+        {/* Одна большая карточка с видео цеха (Figma 1776:2339, 1400 × 788, R24) */}
+        <button
+          type="button"
+          onClick={() => setVideoOpen(true)}
+          aria-label="Смотреть видео из цеха"
+          className="group relative mt-[3.125rem] block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[1400/788] rounded-[1.5rem] overflow-hidden bg-[#150C1A] text-left"
+        >
+          <img
+            src="./images/production/workshop-video.webp"
+            loading="lazy"
+            decoding="async"
+            alt="Сборочный цех Dizio"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+          {/* Круглая кнопка Play 80×80 (Figma 1776:2345) */}
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5rem] h-[5rem] rounded-full bg-white/[0.92] flex items-center justify-center transition group-hover:scale-105">
+            <svg className="w-[1.75rem] h-[1.75rem]" viewBox="0 0 28 28" fill="none">
+              <path d="M5.5 5.8724V22.1289C5.5 24.823 8.4567 26.526 10.8627 25.2176L25.81 17.0893C28.2856 15.7431 28.2856 12.2582 25.81 10.912L10.8627 2.7837C8.4567 1.4753 5.5 3.1783 5.5 5.8724Z" stroke="#3F2B46" strokeWidth="1.5" />
+            </svg>
+          </span>
+        </button>
 
-            {/* Круглая белая кнопка Play 84×84 */}
-            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5.25rem] h-[5.25rem] rounded-full bg-white text-[#3F2B46] shadow-xl group-hover:scale-105 transition flex items-center justify-center">
-              <svg style={{ width: "1.375rem", height: "1.5rem" }} viewBox="0 0 22 24" fill="currentColor">
-                <path d="M4 2.8v18.4c0 1.1 1.2 1.8 2.2 1.2l14.2-9.2c.9-.6.9-1.9 0-2.4L6.2 1.6C5.2 1 4 1.7 4 2.8Z" />
-              </svg>
-            </span>
-
-            <div className="absolute left-[1.875rem] bottom-[1.875rem] max-w-[21.25rem] text-[26px] font-medium leading-[1.28] text-white">
-              Как мы собираем кресло от каркаса до обивки
-            </div>
-          </button>
-
-          {/* Правая колонка: Массив бука + карточка срока от 14 дней */}
-          <div className="grid grid-rows-2 gap-[0.75rem]">
-            <div className="relative h-[18.375rem] rounded-[1.5rem] overflow-hidden bg-[#F6F4F9]">
-              <img
-                src="./images/v3/beech-macro.jpg"
-                loading="lazy"
-                decoding="async"
-                alt="Раскрой и каркас"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-[8.125rem] bg-gradient-to-t from-[#150A19]/75 to-transparent" />
-              <div className="absolute left-[1.75rem] bottom-[1.625rem] max-w-[16.25rem] text-[26px] font-medium leading-[1.28] text-white">
-                Раскрой и каркас делаем сами
-              </div>
-            </div>
-
-            <div className="h-[18.375rem] rounded-[1.5rem] bg-[#3F2B46] p-[1.5rem] text-white flex flex-col justify-between">
-              <div>
-                <div className="text-[40px] font-medium leading-[1.2] tabular-nums">
-                  от 14 дней
-                </div>
-                <p className="mt-[0.875rem] text-[16px] leading-[1.35] text-white/75 max-w-[22.5rem]">
-                  От подписания договора до отгрузки серийной партии из цеха.
-                </p>
-              </div>
-              <div>
-                <div className="h-[1px] w-full bg-white/15 mb-[1.125rem]" />
-                <div className="text-[14px] text-white/90">
-                  Дату отгрузки фиксируем в договоре
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3 швейцарские колонки внизу блока производства */}
-        <div className="mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-[0.625rem]">
+        {/* 3 белые карточки 01, 02, 03 (Figma 1776:2372 / 2379 / 2386, 453 × 180, R20) */}
+        <div className="mt-[1.25rem] grid grid-cols-1 md:grid-cols-3 gap-[1.25rem]">
           {[
-            [
-              '01',
-              'Свои мастера',
-              'Мебель делают наши мастера в нашем цеху. В цене нет наценки посредника.',
-            ],
-            [
-              '02',
-              'Срок в договоре',
-              'О любых изменениях по сроку предупреждаем сами и заранее.',
-            ],
-            [
-              '03',
-              'Доставка по России и СНГ',
-              'Отправляем готовую мебель до вашего зала.',
-            ],
-          ].map(([n, ttl, txt]) => (
-            <div key={n} className="pt-[1.125rem] border-t border-[#3F2B46]/[0.09] pr-6">
-              <div className="text-[12px] leading-[1.3] text-[#9C90A2] tabular-nums">{n}</div>
-              <div className="mt-[0.625rem] text-[26px] font-medium leading-[1.25] text-[#3F2B46]">{ttl}</div>
-              <p className="mt-[0.625rem] text-[16px] leading-[1.4] text-[#69576F] max-w-[24rem]">
-                {txt}
-              </p>
+            {
+              n: '01',
+              icon: './images/production/prod-icon-factory.svg',
+              title: 'Прямая цена производства',
+              desc: 'Все этапы выполняем в собственных цехах — без посредников и лишних наценок.',
+            },
+            {
+              n: '02',
+              icon: './images/production/prod-icon-check.svg',
+              title: 'Срок закреплён в договоре',
+              desc: 'Стандарт 10 рабочих дней, кастом 15, нестандарт 45. Каждую партию проверяет ОТК перед отгрузкой.',
+            },
+            {
+              n: '03',
+              icon: './images/production/prod-icon-delivery.svg',
+              title: 'Доставка по всей России',
+              desc: 'Отправляем заказы транспортными компаниями в любой регион или выдаём самовывозом со склада в Кирове.',
+            },
+          ].map((card) => (
+            <div
+              key={card.n}
+              className="rounded-[1.25rem] bg-white px-[1.625rem] pt-[1.875rem] pb-[1.75rem] min-h-[11.25rem] flex flex-col"
+            >
+              <div className="flex items-start justify-between">
+                <img src={card.icon} alt="" aria-hidden="true" width="40" height="40" className="block w-10 h-10" />
+                <span className="text-[12px] font-medium leading-[1.25] text-[#9C90A2] tabular-nums pt-[0.3125rem]">
+                  {card.n}
+                </span>
+              </div>
+              <div className="mt-[0.9375rem] text-[16px] font-medium leading-[1.2] text-[#3F2B46]">{card.title}</div>
+              <p className="mt-[0.625rem] text-[14px] leading-[1.4] text-[#69576F]">{card.desc}</p>
             </div>
           ))}
         </div>
