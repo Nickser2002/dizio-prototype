@@ -265,10 +265,12 @@ export default function NonUpholsteredProductPage({
 
   const topMaterials = isTable ? getTopMaterials(meta) : [];
   const topOptions = isTable && meta.topOptions ? meta.topOptions : [];
-  const variantOptions = topOptions.length ? topOptions : (isTable && meta.colorOptions ? meta.colorOptions : []);
+  const bodyColors = !isTable && meta.bodyColors ? meta.bodyColors : [];
+  const variantOptions = topOptions.length ? topOptions : (isTable && meta.colorOptions ? meta.colorOptions : bodyColors);
   const variantCount = variantOptions.length;
-  const selectedVariantIdx = topOptions.length ? topIdx : colorIdx;
+  const selectedVariantIdx = !isTable ? bodyIdx : topOptions.length ? topIdx : colorIdx;
   const visibleIdx = visibleThree(variantCount, selectedVariantIdx);
+  const bodyVisibleIdx = visibleThree(bodyColors.length, bodyIdx);
   const materialName = topMaterials.length > 1 ? topMaterials[Math.min(materialIdx, topMaterials.length - 1)] : null;
 
   const wholesale = qty >= WHOLESALE_FROM;
@@ -566,37 +568,36 @@ export default function NonUpholsteredProductPage({
               </>
             ) : (
               <div data-testid="body-section">
+                {/* Стул без обивки: та же 3-колоночная сетка карточек, что и у столешниц столов; один вариант не растягивается */}
                 <div className="h-[18px] flex items-center justify-between gap-4">
                   <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Материал и цвет</span>
-                </div>
-                <div className="mt-[12px] rounded-[20px] bg-[#F6F4F9] p-[6px] flex items-stretch gap-5" data-testid="body-card">
-                  <div className="w-[46%] aspect-[4/3] rounded-[14px] overflow-hidden bg-[#E6E1EA] shrink-0">
-                    {body && <img src={getBodyTexture(meta, body.name)} alt={meta.bodyMaterial + ', ' + body.name} className="w-full h-full object-cover" />}
-                  </div>
-                  <div className="flex flex-col justify-center py-3 pr-4 min-w-0">
-                    <div className="text-[16px] leading-[20px] font-medium text-[#2F1E36]">{meta.bodyMaterial}</div>
-                    {body && <div className="mt-[6px] text-[12px] leading-[15px] text-[#8E8296]">Цвет: {body.name}</div>}
-                    {meta.bodyColors && meta.bodyColors.length > 1 && (
-                      <div className="mt-[14px] flex flex-wrap items-center gap-[8px]">
-                        {meta.bodyColors.map((sw, bi) => {
-                          const on = body && sw.name === body.name;
-                          return (
-                            <button
-                              key={sw.name}
-                              type="button"
-                              title={sw.name}
-                              aria-label={meta.bodyMaterial + ': ' + sw.name}
-                              aria-pressed={Boolean(on)}
-                              onClick={() => setBodyIdx(bi)}
-                              className={'w-[26px] h-[26px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]' : 'hover:scale-110')}
-                              style={{ backgroundColor: sw.hex, boxShadow: dotOutline(sw, false) }}
-                            />
-                          );
-                        })}
-                      </div>
+                  <div className="flex items-center gap-4">
+                    {bodyColors.length > 1 && (
+                      <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.bodyMaterial}</span>
                     )}
-                    <div className="mt-[16px] text-[16px] leading-[20px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</div>
+                    {bodyColors.length > 3 && (
+                      <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8] whitespace-nowrap">
+                        все {bodyColors.length} {variantWord(bodyColors.length)} →
+                      </button>
+                    )}
                   </div>
+                </div>
+                <div className="mt-[12px] grid gap-[9px] grid-cols-3" data-testid="body-cards">
+                  {bodyVisibleIdx.map((bi) => {
+                    const opt = bodyColors[bi];
+                    return (
+                      <TextureCard
+                        key={opt.name}
+                        testId={'body-card-' + bi}
+                        image={getBodyTexture(meta, opt.name)}
+                        alt={meta.bodyMaterial + ', ' + opt.name}
+                        title={opt.name}
+                        subtitle={meta.bodyMaterial}
+                        active={bodyColors.length > 1 && bi === bodyIdx}
+                        onSelect={bodyColors.length > 1 ? () => setBodyIdx(bi) : undefined}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -631,20 +632,23 @@ export default function NonUpholsteredProductPage({
         </div>
       </div>
 
-      {isTable && (
+      {variantCount > 3 && (
         <TabletopPickerModal
           isOpen={topPopupOpen}
           onClose={() => setTopPopupOpen(false)}
           product={product}
+          kind={isTable ? 'table' : 'chair'}
           options={variantOptions}
-          materials={topMaterials}
-          materialLabel={topMaterials[0] || meta.topMaterial}
+          materials={isTable ? topMaterials : []}
+          materialLabel={isTable ? topMaterials[0] || meta.topMaterial : meta.bodyMaterial}
           initialDecorIdx={selectedVariantIdx}
           initialMaterialIdx={materialIdx}
           price={unitPrice}
-          getTexture={(name) => getTopDecorTexture(meta, name)}
+          getTexture={(name) => (isTable ? getTopDecorTexture(meta, name) : getBodyTexture(meta, name))}
           onApply={(di, mi) => {
-            if (topOptions.length) {
+            if (!isTable) {
+              setBodyIdx(di);
+            } else if (topOptions.length) {
               setTopIdx(di);
               if (topMaterials.length > 1) {
                 setMaterialIdx(mi);
