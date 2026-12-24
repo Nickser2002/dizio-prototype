@@ -294,16 +294,17 @@ export default function NonUpholsteredProductPage({
   const has3d = Boolean(product.has3d);
   const hasPdf = Boolean(product.hasPassport);
 
-  const modelSet = useMemo(
+  const modelSets = useMemo(
     () =>
-      CURATED_SETS.find(
+      CURATED_SETS.filter(
         (st) =>
-          st.showOnProductPage &&
-          (st.items.some((it) => it.productId === product.id) ||
-            st.pins.some((pin) => pin.productId === product.id))
-      ) || null,
+          (st.items || []).some((it) => it.productId === product.id) ||
+          (st.pins || []).some((pin) => pin.productId === product.id)
+      ),
     [product.id]
   );
+  const hasBlueprint = Boolean(product.blueprintImage);
+  const effectiveViewMode = hasBlueprint ? viewMode : 'photo';
 
   // Похожие модели: строго из той же категории
   const similarModels = useMemo(
@@ -380,31 +381,38 @@ export default function NonUpholsteredProductPage({
         {/* ЛЕВАЯ КОЛОНКА */}
         <div>
           <div className="relative w-full aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
-            <div
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-              className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
-            >
-              <button type="button" onClick={() => setViewMode('photo')}
-                className={'h-8 w-[114px] rounded-full text-[14px] font-medium transition ' + (viewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
-                Фотографии
-              </button>
-              <button type="button" onClick={() => setViewMode('dims')}
-                className={'h-8 w-[120px] rounded-full text-[14px] font-medium transition ' + (viewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
-                Размеры (мм)
-              </button>
-            </div>
-            {viewMode === 'photo' ? (
+            {hasBlueprint && (
+              <div
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
+                className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
+              >
+                <button type="button" onClick={() => setViewMode('photo')}
+                  className={'h-8 w-[114px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  Фотографии
+                </button>
+                <button type="button" onClick={() => setViewMode('dims')}
+                  className={'h-8 w-[120px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  Размеры (мм)
+                </button>
+              </div>
+            )}
+            {effectiveViewMode === 'photo' ? (
               isDetailShot(safeThumb) ? (
                 <img src={angles[safeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
                 <img src={angles[safeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain scale-[1.4] select-none" />
               )
             ) : (
-              <HardFurnitureBlueprintSvg product={product} meta={meta} />
+              <img
+                src={product.blueprintImage}
+                alt={`${product.name}, размеры в мм`}
+                data-testid="blueprint-image"
+                className="absolute inset-0 w-full h-full object-contain pt-[3.25rem] pb-[0.5rem] select-none"
+              />
             )}
           </div>
 
-          {viewMode === 'photo' && angles.length > 1 && (
+          {effectiveViewMode === 'photo' && angles.length > 1 && (
             <div
               className="mt-[10px] grid gap-[10px]"
               style={{ gridTemplateColumns: `repeat(${Math.min(angles.length, 5)}, minmax(0, 1fr))` }}
@@ -418,7 +426,7 @@ export default function NonUpholsteredProductPage({
               ))}
             </div>
           )}
-          {viewMode === 'dims' && angles.length > 1 && (
+          {effectiveViewMode === 'dims' && angles.length > 1 && (
             <div aria-hidden="true" className="mt-[10px] h-[95px]" />
           )}
 
@@ -686,11 +694,13 @@ export default function NonUpholsteredProductPage({
       </section>
 
       {/* ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) */}
-      {modelSet && (
+      {modelSets.length > 0 && (
         <section className="mt-28 sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Где используется эта мебель</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <InlineCuratedSetCard set={modelSet} productId={product.id} onOpenSetInCart={handleOpenSetInCart} onNavigate={onNavigate} />
+            {modelSets.map((ms) => (
+              <InlineCuratedSetCard key={ms.id} set={ms} productId={product.id} onOpenSetInCart={handleOpenSetInCart} onNavigate={onNavigate} />
+            ))}
           </div>
         </section>
       )}

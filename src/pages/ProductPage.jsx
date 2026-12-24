@@ -52,15 +52,14 @@ function LegacyProductPage({
     setFabricCat(product.defaultCat || 1);
   }, [productId, product]);
 
-  // Готовая подборка, в которую входит эта модель (если есть)
-  const modelSet = useMemo(
+  // Все готовые подборки, в которые входит эта модель
+  const modelSets = useMemo(
     () =>
-      CURATED_SETS.find(
+      CURATED_SETS.filter(
         (st) =>
-          st.showOnProductPage &&
-          (st.items.some((it) => it.productId === product.id) ||
-            st.pins.some((pin) => pin.productId === product.id))
-      ) || null,
+          (st.items || []).some((it) => it.productId === product.id) ||
+          (st.pins || []).some((pin) => pin.productId === product.id)
+      ),
     [product.id]
   );
 
@@ -559,19 +558,22 @@ function LegacyProductPage({
       </div>
 
       {/* Где используется эта мебель (если модель есть в подборке) */}
-      {modelSet && (
+      {modelSets.length > 0 && (
         <section className="mt-28 sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
             Где используется эта мебель
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <InlineCuratedSetCard
-              set={modelSet}
-              productId={product.id}
-              onOpenSetInCart={handleOpenSetInCart}
-              onNavigate={onNavigate}
-            />
+            {modelSets.map((ms) => (
+              <InlineCuratedSetCard
+                key={ms.id}
+                set={ms}
+                productId={product.id}
+                onOpenSetInCart={handleOpenSetInCart}
+                onNavigate={onNavigate}
+              />
+            ))}
           </div>
         </section>
       )}

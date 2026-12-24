@@ -85,6 +85,7 @@ export const HERO_CATEGORIES = [
 export const PRODUCTS = [
   {
     "id": "portofino",
+    blueprintImage: 'images/blueprints/portofino.webp',
     "alias": "k120",
     "figmaRow": 1,
     "sku": "ДИВ-011",
@@ -185,6 +186,7 @@ export const PRODUCTS = [
   },
   {
     "id": "teo",
+    blueprintImage: 'images/blueprints/teo.webp',
     "alias": null,
     "figmaRow": 5,
     "sku": "СТУ-001",
@@ -386,6 +388,7 @@ export const PRODUCTS = [
   },
   {
     "id": "allen",
+    blueprintImage: 'images/blueprints/allen.webp',
     "alias": null,
     "figmaRow": 3,
     "sku": "СТО-011",
@@ -486,6 +489,7 @@ export const PRODUCTS = [
   },
   {
     "id": "pong",
+    blueprintImage: 'images/blueprints/pong.webp',
     "alias": null,
     "figmaRow": 65,
     "sku": "ДИВ-023",
@@ -586,6 +590,7 @@ export const PRODUCTS = [
   },
   {
     "id": "bali",
+    blueprintImage: 'images/blueprints/bali.webp',
     "alias": null,
     "figmaRow": 35,
     "sku": "СТУ-020",
@@ -786,6 +791,7 @@ export const PRODUCTS = [
   },
   {
     "id": "sona",
+    blueprintImage: 'images/blueprints/sona.webp',
     "alias": "sona-800",
     "figmaRow": 6,
     "sku": "СТО-012",
@@ -886,6 +892,7 @@ export const PRODUCTS = [
   },
   {
     "id": "dolce",
+    blueprintImage: 'images/blueprints/dolce.webp',
     "alias": null,
     "figmaRow": 4,
     "sku": "КРЕ-003",
@@ -986,6 +993,7 @@ export const PRODUCTS = [
   },
   {
     "id": "monti",
+    blueprintImage: 'images/blueprints/monti.webp',
     "alias": null,
     "figmaRow": 17,
     "sku": "СТУ-002",
@@ -1186,6 +1194,7 @@ export const PRODUCTS = [
   },
   {
     "id": "medison",
+    blueprintImage: 'images/blueprints/medison.webp',
     "alias": null,
     "figmaRow": 76,
     "sku": "СТО-014",
@@ -1286,6 +1295,7 @@ export const PRODUCTS = [
   },
   {
     "id": "lilia",
+    blueprintImage: 'images/blueprints/lilia.webp',
     "alias": null,
     "figmaRow": 37,
     "sku": "КРЕ-001",
@@ -1386,6 +1396,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-tyulpan",
+    blueprintImage: 'images/blueprints/stul-tyulpan.webp',
     "alias": null,
     "figmaRow": 18,
     "sku": "СТУ-003",
@@ -1486,6 +1497,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-neo",
+    blueprintImage: 'images/blueprints/divan-neo.webp',
     "alias": null,
     "figmaRow": 38,
     "sku": "КРЕ-002",
@@ -1586,6 +1598,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-simba",
+    blueprintImage: 'images/blueprints/stol-simba.webp',
     "alias": null,
     "figmaRow": 7,
     "sku": "СТО-001",
@@ -1686,6 +1699,7 @@ export const PRODUCTS = [
   },
   {
     "id": "polukreslo-fendi",
+    blueprintImage: 'images/blueprints/polukreslo-fendi.webp',
     "alias": null,
     "figmaRow": 39,
     "sku": "КРЕ-004",
@@ -1786,6 +1800,7 @@ export const PRODUCTS = [
   },
   {
     "id": "rockwell",
+    blueprintImage: 'images/blueprints/rockwell.webp',
     "alias": null,
     "figmaRow": 19,
     "sku": "СТУ-004",
@@ -1886,6 +1901,7 @@ export const PRODUCTS = [
   },
   {
     "id": "felini",
+    blueprintImage: 'images/blueprints/felini.webp',
     "alias": null,
     "figmaRow": 40,
     "sku": "КРЕ-005",
@@ -1986,6 +2002,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-rokki",
+    blueprintImage: 'images/blueprints/stol-rokki.webp',
     "alias": null,
     "figmaRow": 8,
     "sku": "СТО-002",
@@ -2086,6 +2103,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-toko",
+    blueprintImage: 'images/blueprints/kreslo-toko.webp',
     "alias": null,
     "figmaRow": 41,
     "sku": "КРЕ-006",
@@ -2186,6 +2204,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-safir",
+    blueprintImage: 'images/blueprints/stul-safir.webp',
     "alias": null,
     "figmaRow": 20,
     "sku": "СТУ-005",
@@ -2286,6 +2305,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-crug",
+    blueprintImage: 'images/blueprints/divan-crug.webp',
     "alias": null,
     "figmaRow": 42,
     "sku": "ДИВ-003",
@@ -2386,6 +2406,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-fud-kort",
+    blueprintImage: 'images/blueprints/stol-fud-kort.webp',
     "alias": null,
     "figmaRow": 9,
     "sku": "СТО-003",
@@ -2486,6 +2507,7 @@ export const PRODUCTS = [
   },
   {
     "id": "polukreslo-ostin",
+    blueprintImage: 'images/blueprints/polukreslo-ostin.webp',
     "alias": null,
     "figmaRow": 44,
     "sku": "КРЕ-010",
@@ -2586,6 +2608,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-toni",
+    blueprintImage: 'images/blueprints/stul-toni.webp',
     "alias": null,
     "figmaRow": 21,
     "sku": "СТУ-006",
@@ -2686,6 +2709,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-lineynyy",
+    blueprintImage: 'images/blueprints/divan-lineynyy.webp',
     "alias": null,
     "figmaRow": 43,
     "sku": "КРЕ-009",
@@ -2786,6 +2810,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-klassik-kr",
+    blueprintImage: 'images/blueprints/stol-klassik-kr.webp',
     "alias": null,
     "figmaRow": 10,
     "sku": "СТО-005",
@@ -2886,6 +2911,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-dash",
+    blueprintImage: 'images/blueprints/kreslo-dash.webp',
     "alias": null,
     "figmaRow": 56,
     "sku": "ДИВ-012",
@@ -2986,6 +3012,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-konsberg",
+    blueprintImage: 'images/blueprints/stul-konsberg.webp',
     "alias": null,
     "figmaRow": 22,
     "sku": "СТУ-007",
@@ -3086,6 +3113,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-steyt-gross",
+    blueprintImage: 'images/blueprints/divan-steyt-gross.webp',
     "alias": null,
     "figmaRow": 45,
     "sku": "КРЕ-011",
@@ -3186,6 +3214,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-loft-tu",
+    blueprintImage: 'images/blueprints/stol-loft-tu.webp',
     "alias": null,
     "figmaRow": 11,
     "sku": "СТО-006",
@@ -3286,6 +3315,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-lord",
+    blueprintImage: 'images/blueprints/kreslo-lord.webp',
     "alias": null,
     "figmaRow": 57,
     "sku": "ДИВ-013",
@@ -3386,6 +3416,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-krossbek",
+    blueprintImage: 'images/blueprints/stul-krossbek.webp',
     "alias": null,
     "figmaRow": 23,
     "sku": "СТУ-008",
@@ -3586,6 +3617,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-klassik-kv",
+    blueprintImage: 'images/blueprints/stol-klassik-kv.webp',
     "alias": null,
     "figmaRow": 12,
     "sku": "СТО-007",
@@ -3686,6 +3718,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-dzhenks",
+    blueprintImage: 'images/blueprints/kreslo-dzhenks.webp',
     "alias": null,
     "figmaRow": 58,
     "sku": "ДИВ-014",
@@ -3786,6 +3819,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-flay",
+    blueprintImage: 'images/blueprints/stul-flay.webp',
     "alias": null,
     "figmaRow": 24,
     "sku": "СТУ-009",
@@ -3886,6 +3920,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-golf",
+    blueprintImage: 'images/blueprints/divan-golf.webp',
     "alias": null,
     "figmaRow": 47,
     "sku": "КРЕ-013",
@@ -3986,6 +4021,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-ma-07",
+    blueprintImage: 'images/blueprints/stol-ma-07.webp',
     "alias": null,
     "figmaRow": 13,
     "sku": "СТО-008",
@@ -4086,6 +4122,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-kapuchino",
+    blueprintImage: 'images/blueprints/kreslo-kapuchino.webp',
     "alias": null,
     "figmaRow": 59,
     "sku": "ДИВ-015",
@@ -4186,6 +4223,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-taker",
+    blueprintImage: 'images/blueprints/stul-taker.webp',
     "alias": null,
     "figmaRow": 25,
     "sku": "СТУ-010",
@@ -4386,6 +4424,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-poster",
+    blueprintImage: 'images/blueprints/stol-poster.webp',
     "alias": null,
     "figmaRow": 14,
     "sku": "СТО-009",
@@ -4586,6 +4625,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-topas",
+    blueprintImage: 'images/blueprints/stul-topas.webp',
     "alias": null,
     "figmaRow": 26,
     "sku": "СТУ-011",
@@ -4786,6 +4826,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stol-vostrikova",
+    blueprintImage: 'images/blueprints/stol-vostrikova.webp',
     "alias": null,
     "figmaRow": 15,
     "sku": "СТО-010",
@@ -5186,6 +5227,7 @@ export const PRODUCTS = [
   },
   {
     "id": "classic-ov",
+    blueprintImage: 'images/blueprints/classic-ov.webp',
     "alias": null,
     "figmaRow": 16,
     "sku": "СТО-013",
@@ -5386,6 +5428,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-dark",
+    blueprintImage: 'images/blueprints/stul-dark.webp',
     "alias": null,
     "figmaRow": 28,
     "sku": "СТУ-013",
@@ -5486,6 +5529,7 @@ export const PRODUCTS = [
   },
   {
     "id": "savit",
+    blueprintImage: 'images/blueprints/savit.webp',
     "alias": null,
     "figmaRow": 51,
     "sku": "ДИВ-005",
@@ -5686,6 +5730,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-kub",
+    blueprintImage: 'images/blueprints/kreslo-kub.webp',
     "alias": null,
     "figmaRow": 63,
     "sku": "ДИВ-021",
@@ -5786,6 +5831,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-napoleon",
+    blueprintImage: 'images/blueprints/stul-napoleon.webp',
     "alias": null,
     "figmaRow": 29,
     "sku": "СТУ-014",
@@ -5886,6 +5932,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-duplet",
+    blueprintImage: 'images/blueprints/divan-duplet.webp',
     "alias": null,
     "figmaRow": 52,
     "sku": "ДИВ-006",
@@ -5986,6 +6033,7 @@ export const PRODUCTS = [
   },
   {
     "id": "kreslo-konnor",
+    blueprintImage: 'images/blueprints/kreslo-konnor.webp',
     "alias": null,
     "figmaRow": 64,
     "sku": "ДИВ-022",
@@ -6086,6 +6134,7 @@ export const PRODUCTS = [
   },
   {
     "id": "rikko",
+    blueprintImage: 'images/blueprints/rikko.webp',
     "alias": null,
     "figmaRow": 30,
     "sku": "СТУ-015",
@@ -6186,6 +6235,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-garda-s-ekranom",
+    blueprintImage: 'images/blueprints/divan-garda-s-ekranom.webp',
     "alias": null,
     "figmaRow": 53,
     "sku": "ДИВ-008",
@@ -6286,6 +6336,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-roza",
+    blueprintImage: 'images/blueprints/stul-roza.webp',
     "alias": null,
     "figmaRow": 31,
     "sku": "СТУ-016",
@@ -6486,6 +6537,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-kyavari",
+    blueprintImage: 'images/blueprints/stul-kyavari.webp',
     "alias": null,
     "figmaRow": 32,
     "sku": "СТУ-017",
@@ -6586,6 +6638,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-oregon",
+    blueprintImage: 'images/blueprints/divan-oregon.webp',
     "alias": null,
     "figmaRow": 55,
     "sku": "ДИВ-010",
@@ -6686,6 +6739,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-toliks-barnyy",
+    blueprintImage: 'images/blueprints/stul-toliks-barnyy.webp',
     "alias": null,
     "figmaRow": 33,
     "sku": "СТУ-018",
@@ -6786,6 +6840,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-khenk",
+    blueprintImage: 'images/blueprints/divan-khenk.webp',
     "alias": null,
     "figmaRow": 66,
     "sku": "ДИВ-018",
@@ -6886,6 +6941,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-vente",
+    blueprintImage: 'images/blueprints/stul-vente.webp',
     "alias": null,
     "figmaRow": 34,
     "sku": "СТУ-019",
@@ -6986,6 +7042,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-strayp",
+    blueprintImage: 'images/blueprints/divan-strayp.webp',
     "alias": null,
     "figmaRow": 67,
     "sku": "ДИВ-024",
@@ -7086,6 +7143,7 @@ export const PRODUCTS = [
   },
   {
     "id": "stul-gabana",
+    blueprintImage: 'images/blueprints/stul-gabana.webp',
     "alias": null,
     "figmaRow": 36,
     "sku": "СТУ-025",
@@ -7186,6 +7244,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-sofiya",
+    blueprintImage: 'images/blueprints/divan-sofiya.webp',
     "alias": null,
     "figmaRow": 69,
     "sku": "ДИВ-026",
@@ -7686,6 +7745,7 @@ export const PRODUCTS = [
   },
   {
     "id": "divan-d26",
+    blueprintImage: 'images/blueprints/divan-d26.webp',
     "alias": null,
     "figmaRow": 75,
     "sku": "ДИВ-032",
