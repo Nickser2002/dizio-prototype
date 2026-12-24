@@ -710,13 +710,13 @@ export default function CartPage({
                 </div>
 
                 {/* Переключатель НДС (Без НДС / С НДС 20%) */}
-                <div className="h-[2.5rem] rounded-full bg-[#F6F4F9] p-[0.1875rem] inline-flex items-center gap-[0.125rem]">
+                <div className="h-[2.5rem] rounded-full bg-[#F6F4F9] p-[0.1875rem] grid grid-cols-2 items-center gap-[0.125rem]">
                   <button
                     type="button"
                     onClick={() => setVatMode('no_vat')}
-                    className={`h-[2.125rem] rounded-full px-3 text-[14px] transition-colors duration-200 whitespace-nowrap ${
+                    className={`h-[2.125rem] w-full rounded-full px-3 text-[14px] font-medium inline-flex items-center justify-center transition-colors duration-200 whitespace-nowrap ${
                       vatMode === 'no_vat'
-                        ? 'bg-[#3F2B46] font-medium text-white'
+                        ? 'bg-[#3F2B46] text-white'
                         : 'text-[#69576F] hover:text-[#3F2B46]'
                     }`}
                   >
@@ -725,9 +725,9 @@ export default function CartPage({
                   <button
                     type="button"
                     onClick={() => setVatMode('with_vat')}
-                    className={`h-[2.125rem] rounded-full px-3 text-[14px] transition-colors duration-200 whitespace-nowrap ${
+                    className={`h-[2.125rem] w-full rounded-full px-3 text-[14px] font-medium inline-flex items-center justify-center transition-colors duration-200 whitespace-nowrap ${
                       vatMode === 'with_vat'
-                        ? 'bg-[#3F2B46] font-medium text-white'
+                        ? 'bg-[#3F2B46] text-white'
                         : 'text-[#69576F] hover:text-[#3F2B46]'
                     }`}
                   >
