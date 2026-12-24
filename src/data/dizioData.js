@@ -8000,12 +8000,12 @@ export const CURATED_SETS = [
     category: 'Бары и лаунж',
     title: 'Коктейльный бар и лаунж',
     subtitle: '24 предмета в комплекте',
-    image: './images/sets/cocktail-bar-lounge-v3.webp',
+    image: './images/sets/cocktail-bar-lounge-v4.webp',
     tooltipDarkText: false,
     pins: [
-      { x: 10, y: 41, productId: 'stul-toliks-barnyy' },
-      { x: 56, y: 57, productId: 'stol-loft-tu' },
-      { x: 81, y: 44, productId: 'divan-steyt-gross', defaultOpen: true },
+      { x: 15, y: 40, productId: 'stul-toliks-barnyy' },
+      { x: 62, y: 39, productId: 'stol-loft-tu' },
+      { x: 80, y: 36, productId: 'divan-steyt-gross', defaultOpen: true },
     ],
     items: [
       { productId: 'stul-toliks-barnyy', qty: 12, fabricCat: 1, swatchName: 'Чёрный матовый', swatchHex: '#2E2E30' },
