@@ -19,6 +19,8 @@ import {
   getBlueprintKind,
   getModelTypeLabel,
   parseDims,
+  isUpholsteredWholesale,
+  getUpholsteredUnitPrice,
 } from '../data/upholsteredMeta';
 import { PRODUCTS } from '../data/dizioData';
 
@@ -294,7 +296,11 @@ export default function UpholsteredProductPage({
   const blueprintKind = getBlueprintKind(product);
   const modelType = getModelTypeLabel(product);
   const prices = product.prices || { 1: 18200, 2: 19400, 3: 21300 };
-  const unitPrice = prices[selectedFabric.category] || prices[2];
+  // От 10 шт. действует цена «от 10 шт.» из таблицы (как на карточках мебели без обивки)
+  const wholesale = isUpholsteredWholesale(product, qty);
+  const priceForCat = (cat) => getUpholsteredUnitPrice(product, cat, qty) || prices[cat] || prices[1];
+  const retailPrice = prices[selectedFabric.category] || prices[2];
+  const unitPrice = priceForCat(selectedFabric.category) || retailPrice;
   // Файлы модели для проекта: data-driven. null/undefined → кнопка скрыта; нет обоих → плашка не рендерится.
   // Реальных 3D/PDF Лилии в public/ пока нет — эталон держит демо-заглушки.
   const fileBase = `DI-ZIO_${product.shortName || product.name}_${product.sku || ''}`.replace(/\s+/g, '_');
@@ -487,9 +493,16 @@ export default function UpholsteredProductPage({
         {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
         <div className="relative flex flex-col h-full">
           <h1 className="pt-5 text-[40px] leading-[48px] font-medium text-[#2F1E36]">{product.name}</h1>
-          <div className="mt-5 h-[29px] flex items-end gap-5">
+          <div data-testid="unit-price" className="mt-5 min-h-[32px] flex flex-wrap items-end gap-x-5 gap-y-1">
             <span className="text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
-            <span className="pb-[2px] text-[12px] leading-[15px] text-[#9C90A2]">за 1 шт. без НДС</span>
+            {wholesale ? (
+              <span className="pb-[2px] flex items-baseline gap-3 text-[12px] leading-[15px]">
+                <span className="text-[#6B3CF5] font-medium">Оптовая цена от 10 шт., без НДС</span>
+                <span className="text-[#9C90A2] line-through tabular-nums">{formatRub(retailPrice)}</span>
+              </span>
+            ) : (
+              <span className="pb-[2px] text-[12px] leading-[15px] text-[#9C90A2]">за 1 шт. без НДС</span>
+            )}
           </div>
           <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
           <div className="mt-[21px] h-[15px] flex items-center justify-between">
@@ -500,7 +513,7 @@ export default function UpholsteredProductPage({
           <div className="mt-[15px] grid grid-cols-3 gap-[9px]">
             {popularFabrics.map((fab) => {
               const isAct = selectedFabric.id === fab.id;
-              const fabPrice = prices[fab.category] || prices[1];
+              const fabPrice = priceForCat(fab.category);
               const tip = fab.martindale >= 60000
                 ? 'Тест Мартиндейла на истираемость. 60 000 циклов — повышенная износостойкость для залов с интенсивной посадкой.'
                 : 'Тест Мартиндейла на истираемость. 40 000 циклов — контрактный класс для ресторанов и кафе с ежедневной посадкой.';
@@ -779,6 +792,7 @@ export default function UpholsteredProductPage({
         onClose={() => setPopupOpen(false)}
         onApply={handleApplyFromPopup}
         product={product}
+        qty={qty}
         initialFabricId={popupFocusFabricId}
         initialColorName={
           popupFocusFabricId === selectedFabric.id

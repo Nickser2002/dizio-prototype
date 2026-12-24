@@ -7,6 +7,7 @@ import {
   formatMartindaleShort,
 } from '../data/fabricsData';
 import { formatRub } from '../data/dizioData';
+import { getUpholsteredUnitPrice } from '../data/upholsteredMeta';
 import {
   Layers,
   Star,
@@ -46,6 +47,7 @@ export default function FabricPickerModal({
   product,
   initialFabricId = 'velutto',
   initialColorName = 'Беж',
+  qty = 1,
 }) {
   const [catFilter, setCatFilter] = useState(0); // 0 = all, 1, 2, 3
   const [draftFabricId, setDraftFabricId] = useState(initialFabricId);
@@ -90,7 +92,13 @@ export default function FabricPickerModal({
     );
   }, [isOpen]);
 
-  const prices = product?.prices || { 1: 18200, 2: 19400, 3: 21300 };
+  // Цены с учётом тиража на карточке: от 10 шт. действует цена «от 10 шт.» из таблицы
+  const retailPrices = product?.prices || { 1: 18200, 2: 19400, 3: 21300 };
+  const prices = {
+    1: getUpholsteredUnitPrice(product, 1, qty) || retailPrices[1],
+    2: getUpholsteredUnitPrice(product, 2, qty) || retailPrices[2],
+    3: getUpholsteredUnitPrice(product, 3, qty) || retailPrices[3],
+  };
   const basePrice = prices[1] || 18200;
 
   const visibleFabrics = useMemo(() => {

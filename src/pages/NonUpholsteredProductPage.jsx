@@ -53,9 +53,22 @@ function isLight(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 215;
 }
 
-// Кружок цвета. Светлые цвета и стекло получают тонкую внутреннюю обводку, иначе кружок сливается с подложкой.
-function ColorDot({ color, size = 22 }) {
-  const light = color.glass || isLight(color.hex);
+function luminance(hex) {
+  const h = String(hex || '').replace('#', '');
+  if (h.length !== 6) return 255;
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000;
+}
+
+// Тёмный кружок на тёмной активной пилюле (#35233B) получает светлый контур,
+// светлый кружок или стекло на светлой подложке получает серый контур.
+function dotOutline(color, onDark) {
+  if (onDark) return luminance(color.hex) < 80 ? '0 0 0 1px rgba(255, 255, 255, 0.45)' : undefined;
+  return color.glass || isLight(color.hex) ? 'inset 0 0 0 1px rgba(63, 43, 70, 0.25)' : undefined;
+}
+
+// Кружок цвета. onDark = кружок стоит на тёмной подложке (выбранная пилюля).
+function ColorDot({ color, size = 22, onDark = false }) {
   return (
     <span
       aria-hidden="true"
@@ -64,7 +77,7 @@ function ColorDot({ color, size = 22 }) {
         width: size,
         height: size,
         backgroundColor: color.hex,
-        boxShadow: light ? 'inset 0 0 0 1px #D9D4DF' : undefined,
+        boxShadow: dotOutline(color, onDark),
       }}
     />
   );
@@ -99,7 +112,7 @@ function OptionSection({ title, note, options, value, onChange, testId }) {
               onClick={() => onChange(idx)}
               className={'h-10 rounded-full pl-[10px] pr-4 inline-flex items-center gap-[9px] transition ' + (active ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] text-[#2F1E36] hover:bg-[#EFEBF5]')}
             >
-              <ColorDot color={opt} />
+              <ColorDot color={opt} onDark={active} />
               <span className="text-[14px] leading-[18px] font-medium">{opt.name}</span>
             </button>
           );
@@ -144,7 +157,7 @@ function TextureCard({ image, alt, title, subtitle, price, active, onSelect, swa
                   aria-pressed={on}
                   onClick={(e) => { e.stopPropagation(); onPickSwatch && onPickSwatch(sw.name); }}
                   className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? (active ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]') : 'hover:scale-110')}
-                  style={{ backgroundColor: sw.hex, boxShadow: !on && (sw.glass || isLight(sw.hex)) ? 'inset 0 0 0 1px #D9D4DF' : undefined }}
+                  style={{ backgroundColor: sw.hex, boxShadow: dotOutline(sw, active) }}
                 />
               );
             })}
@@ -190,7 +203,7 @@ function FramePlate({ note, options, value, onChange, materialOnly }) {
                 onClick={() => onChange(idx)}
                 className={'h-9 rounded-full pl-[9px] pr-4 inline-flex items-center gap-[9px] transition ' + (active ? 'bg-[#35233B] text-white' : 'bg-white text-[#2F1E36] hover:bg-[#EFEBF5]')}
               >
-                <ColorDot color={opt} size={20} />
+                <ColorDot color={opt} size={20} onDark={active} />
                 <span className="text-[14px] leading-[18px] font-medium">{opt.name}</span>
               </button>
             );
@@ -222,7 +235,6 @@ export default function NonUpholsteredProductPage({
   const [bodyIdx, setBodyIdx] = useState(0);
   const [materialIdx, setMaterialIdx] = useState(0);
   // Декор, показанный на каждой карточке материала столешницы
-  const [cardDecorByMaterial, setCardDecorByMaterial] = useState({});
   const [qty, setQty] = useState(12);
   const [topPopupOpen, setTopPopupOpen] = useState(false);
 
@@ -234,7 +246,6 @@ export default function NonUpholsteredProductPage({
     setColorIdx(0);
     setBodyIdx(0);
     setMaterialIdx(0);
-    setCardDecorByMaterial({});
     setQty(12);
     setTopPopupOpen(false);
   }, [product.id]);
@@ -458,10 +469,30 @@ export default function NonUpholsteredProductPage({
           <div className="mt-[21px] flex flex-col gap-[12px]">
             {isTable ? (
               <>
-                {/* Столешница: крупные карточки материалов (если в таблице два материала) или карточки декоров (один материал) */}
+                {/* Столешница: 3 карточки декоров в ряд; если в таблице два материала (ЛДСП / HPL), материал выбирается компактным переключателем в шапке */}
                 <div data-testid="top-section">
                   <div className="h-[18px] flex items-center justify-between gap-4">
-                    <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
+                      {topMaterials.length > 1 && (
+                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-flex items-center gap-[2px] rounded-full bg-[#F1EDF6] p-[3px] -my-[7px]">
+                          {topMaterials.map((matName, mi) => {
+                            const on = mi === materialIdx;
+                            return (
+                              <button
+                                key={matName}
+                                type="button"
+                                aria-pressed={on}
+                                onClick={() => setMaterialIdx(mi)}
+                                className={'h-[26px] px-[12px] rounded-full text-[12px] leading-[15px] font-medium transition ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
+                              >
+                                {matName}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                     <div className="flex items-center gap-4">
                       {topMaterials.length === 1 && topOptions.length > 1 && (
                         <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
@@ -474,39 +505,7 @@ export default function NonUpholsteredProductPage({
                     </div>
                   </div>
 
-                  {topMaterials.length > 1 ? (
-                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="material-cards">
-                      {topMaterials.map((matName, mi) => {
-                        const isAct = mi === materialIdx;
-                        const shownDecor = isAct ? top : topOptions[Math.min(cardDecorByMaterial[mi] ?? topIdx, topOptions.length - 1)];
-                        return (
-                          <TextureCard
-                            key={matName}
-                            testId={'material-card-' + mi}
-                            image={getTopDecorTexture(meta, shownDecor ? shownDecor.name : '')}
-                            alt={matName + (shownDecor ? ', ' + shownDecor.name : '')}
-                            title={matName}
-                            subtitle={shownDecor ? (isAct ? 'Декор: ' : '') + shownDecor.name : null}
-                            price={formatRub(unitPrice)}
-                            active={isAct}
-                            onSelect={() => {
-                              setMaterialIdx(mi);
-                              if (!isAct && cardDecorByMaterial[mi] !== undefined) setTopIdx(cardDecorByMaterial[mi]);
-                            }}
-                            swatches={topOptions.length > 1 ? topOptions : null}
-                            swatchActiveName={shownDecor ? shownDecor.name : ''}
-                            swatchPrefix={matName}
-                            onPickSwatch={(name) => {
-                              const di = Math.max(0, topOptions.findIndex((o) => o.name === name));
-                              setCardDecorByMaterial((prev) => ({ ...prev, [mi]: di }));
-                              setMaterialIdx(mi);
-                              setTopIdx(di);
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-                  ) : meta.topMaterial === 'Стекло' ? (
+                  {meta.topMaterial === 'Стекло' ? (
                     <div className="mt-[12px] grid gap-[9px] grid-cols-3" data-testid="glass-card">
                       <TextureCard image={getTopDecorTexture(meta, 'Стекло')} alt="Стекло" title="Стекло" subtitle="Столешница" />
                     </div>
@@ -521,7 +520,7 @@ export default function NonUpholsteredProductPage({
                           image={getTopDecorTexture(meta, opt.name)}
                           alt={opt.name}
                           title={opt.name}
-                          subtitle={topMaterials[0]}
+                          subtitle={topMaterials.length > 1 ? topMaterials[Math.min(materialIdx, topMaterials.length - 1)] : topMaterials[0]}
                           active={di === topIdx}
                           onSelect={() => setTopIdx(di)}
                         />
@@ -581,7 +580,7 @@ export default function NonUpholsteredProductPage({
                               aria-pressed={Boolean(on)}
                               onClick={() => setBodyIdx(bi)}
                               className={'w-[26px] h-[26px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]' : 'hover:scale-110')}
-                              style={{ backgroundColor: sw.hex, boxShadow: !on && (sw.glass || isLight(sw.hex)) ? 'inset 0 0 0 1px #D9D4DF' : undefined }}
+                              style={{ backgroundColor: sw.hex, boxShadow: dotOutline(sw, false) }}
                             />
                           );
                         })}
@@ -640,7 +639,6 @@ export default function NonUpholsteredProductPage({
               setTopIdx(di);
               if (topMaterials.length > 1) {
                 setMaterialIdx(mi);
-                setCardDecorByMaterial((prev) => ({ ...prev, [mi]: di }));
               }
             } else {
               setColorIdx(di);

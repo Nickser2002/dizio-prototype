@@ -9,7 +9,7 @@ import {
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
-import { formatCartMaterial } from '../data/upholsteredMeta';
+import { formatCartMaterial, isUpholsteredFurniture, getUpholsteredUnitPrice } from '../data/upholsteredMeta';
 import { getNonUpholsteredUnitPrice } from '../data/nonUpholsteredMeta';
 import UniversalLeadForm from '../components/UniversalLeadForm';
 
@@ -106,7 +106,9 @@ export default function CartPage({
         const qty = Math.max(1, Number(row.qty) || 1);
         // Мебель без обивки: цена за штуку из таблицы (от 10 шт. оптовая цена)
         const hardPrice = getNonUpholsteredUnitPrice(product, qty);
-        const unitPrice = hardPrice || product.prices[cat] || product.prices[1];
+        // Мягкая мебель: от 10 шт. цена «от 10 шт.» из таблицы с той же скидкой для выбранной категории ткани
+        const softPrice = !hardPrice && isUpholsteredFurniture(product) ? getUpholsteredUnitPrice(product, cat, qty) : null;
+        const unitPrice = hardPrice || softPrice || product.prices[cat] || product.prices[1];
         const lineTotal = unitPrice * qty;
         const rowKey =
           row.key || `${product.id}__${cat}__${row.swatchName || ''}__${idx}`;
