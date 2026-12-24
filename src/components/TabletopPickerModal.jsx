@@ -119,7 +119,7 @@ export default function TabletopPickerModal({
         </div>
 
         {/* Тело: слева фильтры и сетка вариантов, справа выбранный вариант */}
-        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row lg:pr-[30px]">
+        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row lg:pr-[30px] lg:pb-[20px]">
           <div className="lg:flex-1 lg:min-w-0 lg:min-h-0 lg:overflow-y-auto flex flex-col gap-[30px] px-[30px] pb-[30px]">
             {pills.length > 0 && (
               <div className="flex flex-wrap items-center gap-[10px] shrink-0" data-testid="tabletop-modal-filters">
@@ -175,16 +175,9 @@ export default function TabletopPickerModal({
                 <img src={getTexture(decor.name)} alt={decor.name} className="w-full h-full object-cover" />
               </div>
               <div className="flex flex-col">
-                {currentMaterial && (
-                  <div className="flex flex-wrap items-center gap-[6px]">
-                    <span className="h-[40px] px-[16px] rounded-full bg-white text-[#1E1324] text-[12px] font-medium leading-[16px] inline-flex items-center justify-center whitespace-nowrap">
-                      {currentMaterial}
-                    </span>
-                  </div>
-                )}
-                <div className={(currentMaterial ? 'pt-[20px] ' : '') + 'flex flex-col gap-[10px]'}>
+                <div className="flex flex-col gap-[10px]">
                   <div className="text-[26px] font-semibold leading-[33px] text-[#1E1324]">{decor.name}</div>
-                  {cardMaterial && cardMaterial !== currentMaterial && (
+                  {cardMaterial && (
                     <div className="text-[14px] leading-[20px] text-[#7D6E86]">{cardMaterial}</div>
                   )}
                 </div>

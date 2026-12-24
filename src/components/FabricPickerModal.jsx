@@ -199,7 +199,7 @@ export default function FabricPickerModal({
         </div>
 
         {/* Тело: слева фильтры и сетка тканей, справа карточка выбранной ткани */}
-        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row lg:pr-[30px]">
+        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row lg:pr-[30px] lg:pb-[20px]">
           {/* Левая колонка */}
           <div className="lg:flex-1 lg:min-w-0 lg:min-h-0 lg:overflow-y-auto flex flex-col gap-[30px] px-[30px] pb-[30px]">
             <div className="flex flex-wrap items-center gap-[10px] shrink-0">
