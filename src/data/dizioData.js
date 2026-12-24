@@ -7910,12 +7910,12 @@ export const CURATED_SETS = [
     category: 'Рестораны',
     title: 'Ресторан с панорамными окнами',
     subtitle: '36 предметов в комплекте',
-    image: './images/sets/panoramic-restaurant-v2.webp',
+    image: './images/sets/panoramic-restaurant-v3.webp',
     tooltipDarkText: true,
     pins: [
-      { x: 23, y: 56, productId: 'oskol' },
-      { x: 50, y: 58, productId: 'stol-poster' },
-      { x: 77, y: 70, productId: 'bali', defaultOpen: true },
+      { x: 86, y: 41, productId: 'oskol' },
+      { x: 58, y: 44, productId: 'stol-poster' },
+      { x: 12, y: 43, productId: 'bali', defaultOpen: true },
     ],
     items: [
       { productId: 'bali', qty: 20, fabricCat: 1, swatchName: 'Изумрудный велюр', swatchHex: '#243B2E' },
@@ -8000,12 +8000,12 @@ export const CURATED_SETS = [
     category: 'Бары и лаунж',
     title: 'Коктейльный бар и лаунж',
     subtitle: '24 предмета в комплекте',
-    image: './images/sets/cocktail-bar-lounge-v2.webp',
+    image: './images/sets/cocktail-bar-lounge-v3.webp',
     tooltipDarkText: false,
     pins: [
-      { x: 15, y: 55, productId: 'stul-toliks-barnyy' },
-      { x: 66, y: 51, productId: 'stol-loft-tu' },
-      { x: 90, y: 40, productId: 'divan-steyt-gross', defaultOpen: true },
+      { x: 10, y: 41, productId: 'stul-toliks-barnyy' },
+      { x: 56, y: 57, productId: 'stol-loft-tu' },
+      { x: 81, y: 44, productId: 'divan-steyt-gross', defaultOpen: true },
     ],
     items: [
       { productId: 'stul-toliks-barnyy', qty: 12, fabricCat: 1, swatchName: 'Чёрный матовый', swatchHex: '#2E2E30' },
