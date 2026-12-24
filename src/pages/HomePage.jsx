@@ -328,8 +328,7 @@ export default function HomePage({
   const [homeCat, setHomeCat] = useState('Все');
   const [homeSort, setHomeSort] = useState('popular'); // 'popular' | 'price' | 'stock'
   const [homeSortOpen, setHomeSortOpen] = useState(false);
-  const [homeFabricHintOpen, setHomeFabricHintOpen] = useState(false);
-  const [homeFabricCat, setHomeFabricCat] = useState(0); // 0 = от 1 кат.
+  const [homeOnly3d, setHomeOnly3d] = useState(false);
 
   // 06 — Модалка видео с производства
   const [videoOpen, setVideoOpen] = useState(false);
@@ -422,26 +421,24 @@ export default function HomePage({
   };
 
   // 12 карточек на главной
+  // «Только с 3D-моделью»: реально есть 3D-модель (has3d), всего 60 моделей
   const homeProducts = useMemo(() => {
-    let list =
-      homeCat === 'Все'
-        ? PRODUCTS.slice(0, 12)
-        : PRODUCTS.filter((p) => p.category === homeCat);
+    const inCat = (p) => homeCat === 'Все' || p.category === homeCat;
+    let list = PRODUCTS.filter((p) => inCat(p) && (!homeOnly3d || p.has3d));
 
     if (homeSort === 'price') {
       list = [...list].sort((a, b) => a.prices[1] - b.prices[1]);
     } else if (homeSort === 'priceDesc') {
       list = [...list].sort((a, b) => b.prices[1] - a.prices[1]);
     }
-    if (homeFabricCat > 0) {
-      list = list.map((p) => ({
-        ...p,
-        defaultCat: homeFabricCat,
-        exactCardPrice: true,
-      }));
+    if (!homeOnly3d && homeCat === 'Все') {
+      list = list.slice(0, 12);
     }
-    return list.slice(0, 12);
-  }, [homeCat, homeSort, homeFabricCat]);
+    return list;
+  }, [homeCat, homeSort, homeOnly3d]);
+
+  const homeCatTabs3dCount = (c) =>
+    PRODUCTS.filter((p) => p.has3d && (c === 'Все' || p.category === c)).length;
 
   const filteredSets = useMemo(() => {
     const base =
@@ -490,12 +487,6 @@ export default function HomePage({
     priceDesc: 'Сначала дороже',
   };
 
-  const fabricFilterLabels = {
-    0: 'Категория ткани',
-    1: '1 кат., Базовая',
-    2: '2 кат., Easy Clean',
-    3: '3 кат., 75 000',
-  };
 
   return (
     <div className="overflow-x-clip">
@@ -811,7 +802,9 @@ export default function HomePage({
           <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
             Каталог
           </h2>
-          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">{PRODUCTS.length}</span>
+          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">
+            {homeOnly3d ? PRODUCTS.filter((p) => p.has3d).length : PRODUCTS.length}
+          </span>
         </div>
 
         {/* Строка фильтров и текстовых табов над линией 1px */}
@@ -820,10 +813,7 @@ export default function HomePage({
           <div className="relative">
             <button
               type="button"
-              onClick={() => {
-                setHomeSortOpen((v) => !v);
-                setHomeFabricHintOpen(false);
-              }}
+              onClick={() => setHomeSortOpen((v) => !v)}
               className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
                 homeSortOpen
                   ? 'bg-[#3F2B46] text-white'
@@ -877,7 +867,9 @@ export default function HomePage({
                       : 'text-[#9C90A2] hover:text-[#3F2B46]'
                   }`}
                 >
-                  <span>{tab.label}</span>
+                  <span>
+                    {tab.id} {homeOnly3d ? homeCatTabs3dCount(tab.id) : tab.label.replace(tab.id + ' ', '')}
+                  </span>
                   {isAct && (
                     <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[1.5px] bg-[#6B3CF5]" />
                   )}
@@ -886,51 +878,27 @@ export default function HomePage({
             })}
           </div>
 
-          {/* Правый выпадающий фильтр категории ткани */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setHomeFabricHintOpen((v) => !v);
-                setHomeSortOpen(false);
-              }}
-              className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
-                homeFabricHintOpen
-                  ? 'bg-[#3F2B46] text-white'
-                  : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
-              }`}
-            >
-              <span>{fabricFilterLabels[homeFabricCat]}</span>
-              <Solar.ChevronDown
-                strokeWidth={1.75}
-                className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
-                  homeFabricHintOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-
-            {homeFabricHintOpen && (
-              <div className="absolute right-0 mt-2 w-[13.125rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
-                {Object.entries(fabricFilterLabels).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => {
-                      setHomeFabricCat(Number(k));
-                      setHomeFabricHintOpen(false);
-                    }}
-                    className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
-                      homeFabricCat === Number(k)
-                        ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
-                        : 'text-[#69576F] hover:bg-[#FAF9FC]'
-                    }`}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Правый переключатель «Только с 3D-моделью» */}
+          <button
+            type="button"
+            aria-pressed={homeOnly3d}
+            onClick={() => {
+              setHomeOnly3d((v) => !v);
+              setHomeSortOpen(false);
+            }}
+            className={
+              'h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.375rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.5rem] ' +
+              (homeOnly3d
+                ? 'bg-[#3F2B46] text-white'
+                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white')
+            }
+          >
+            <Solar.Box strokeWidth={1.5} className="w-[1rem] h-[1rem] shrink-0" />
+            <span>Только с 3D-моделью</span>
+            <span className={'tabular-nums ' + (homeOnly3d ? 'text-white/70' : 'text-[#9C90A2]')}>
+              {homeCatTabs3dCount(homeCat)}
+            </span>
+          </button>
         </div>
 
         {/* Сетка карточек (3 ряда по 4 карточки) */}
@@ -1534,44 +1502,72 @@ export default function HomePage({
       </section>
 
       {/* ===================================================================== */}
-      {/* БЛОК 09 — КАК ПРОХОДИТ ЗАКАЗ (4 ШАГА С ИКОНКАМИ SOLAR LINEAR)        */}
+      {/* БЛОК 09 — КАК ПРОХОДИТ ЗАКАЗ (1-в-1 Figma 1553:1311)                  */}
       {/* ===================================================================== */}
       <section
         id="section-order"
         className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
-        <div className="text-center max-w-[46.25rem] mx-auto">
-          <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+        <div className="text-center mx-auto">
+          <h2 className="text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
             Как проходит заказ
           </h2>
-          <p className="mt-[0.875rem] text-[16px] leading-[1.35] text-[#69576F]">
-            Фиксируем дату отгрузки в договоре и присылаем фото готовой мебели из цеха перед отправкой.
+          <p className="mt-[0.75rem] mx-auto max-w-[37rem] text-[16px] leading-[1.4] text-[#69576F]">
+            Фиксируем дату отгрузки в договоре и проверяем всю партию в отделе контроля качества перед отправкой.
           </p>
         </div>
 
-        <div className="mt-[2.5rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
-          {ORDER_STEPS.map((step) => (
+        {/* 4 карточки 341 × 249, шаг 12px; линия-коннектор 1px #E6E3E8 идёт от плашки иконки через кружок номера к следующей карточке */}
+        <div className="relative mt-[2.5rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+          {ORDER_STEPS.map((step, idx) => (
             <div
               key={step.num}
-              className="rounded-[1.5rem] bg-[#F6F4F9] p-[1.5rem] min-h-[17.375rem] flex flex-col justify-between"
+              className="relative rounded-[1.5rem] bg-[#F6F4F9] h-[15.5625rem]"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="w-[2.75rem] h-[2.75rem] rounded-full bg-white flex items-center justify-center shrink-0">
-                  <StepSolarIcon type={step.icon} />
-                </span>
-                <span className="h-[1.875rem] rounded-full bg-white px-3.5 inline-flex items-center text-[14px] text-[#6B3CF5] tabular-nums">
-                  {step.time}
-                </span>
-              </div>
+              {/* Белая плашка 44 × 44, r10, с фиолетовой иконкой Solar 22 × 22 */}
+              <span className="absolute left-[1.875rem] top-[1.875rem] w-[2.75rem] h-[2.75rem] rounded-[0.625rem] bg-white flex items-center justify-center">
+                <img
+                  src={'images/order-steps/' + step.icon + '.svg'}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="block w-[1.375rem] h-[1.375rem]"
+                />
+              </span>
 
-              <div className="mt-6">
-                <div className="text-[14px] text-[#9C90A2] tabular-nums">{step.num}</div>
-                <h3 className="mt-[0.5rem] text-[26px] font-medium leading-[1.24] text-[#3F2B46]">
-                  {step.title}
-                </h3>
-                <p className="mt-[0.875rem] text-[14px] leading-[1.42] text-[#69576F]">
-                  {step.desc}
-                </p>
-              </div>
+              {/* Линия от правого края плашки иконки до кружка номера */}
+              <span
+                aria-hidden="true"
+                className="hidden lg:block absolute left-[4.625rem] right-[4.625rem] top-[3.25rem] h-px bg-[#E6E3E8]"
+              />
+              {/* Линия от кружка номера через зазор 12px до плашки иконки следующей карточки */}
+              {idx < ORDER_STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="hidden lg:block absolute left-[calc(100%-1.875rem)] top-[3.25rem] w-[4.5rem] h-px bg-[#E6E3E8]"
+                />
+              )}
+
+              {/* Белый кружок 44 × 44 с номером шага (белое стекло 38%, blur 8px) */}
+              <span
+                className="absolute right-[1.875rem] top-[1.875rem] w-[2.75rem] h-[2.75rem] rounded-full flex items-center justify-center text-[12px] font-medium text-[#9C90A2] tabular-nums"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.38)',
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
+                }}
+              >
+                {step.num}
+              </span>
+
+              <h3 className="absolute left-[1.875rem] top-[7.75rem] text-[26px] font-medium leading-[1.2] text-[#3F2B46] whitespace-nowrap">
+                {step.title}
+              </h3>
+              <p
+                className="absolute left-[1.875rem] top-[10.5rem] text-[14px] leading-[1.45] text-[#69576F]"
+                style={{ maxWidth: step.descWidth }}
+              >
+                {step.desc}
+              </p>
             </div>
           ))}
         </div>

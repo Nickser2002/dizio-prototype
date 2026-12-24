@@ -261,31 +261,48 @@ export default function CatalogPage({
         )}
       </div>
 
-      {/* Баннер индивидуального заказа (Figma 1656:8815) */}
+      {/* Баннер индивидуального заказа (1-в-1 Figma 1656:8815): текст и кнопка слева, фирменный паттерн справа */}
       <div className="mt-[3.75rem]">
-        <div className="rounded-[1.5rem] bg-[#3F2B46] px-8 sm:px-12 py-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-[38rem]">
-            <h3 className="text-[40px] font-medium leading-[1.2]">
-              Не нашли нужный размер или форму?
-            </h3>
-            <p className="mt-[0.75rem] text-[16px] leading-[1.4] text-[#D3CED6]">
-              Изготовим диваны, кресла и столы по вашей идее.
-            </p>
+        <div className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#3F2B46] text-white lg:h-[20.5rem]">
+          {/* Паттерн из силуэтов мебели Dizio (тайл 1400 × 212 из ноды 1656:8816), бесшовно движется сверху вниз */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="dizio-banner-pattern-track absolute left-0 top-0 w-full">
+              {[0, 1, 2].map((i) => (
+                <img
+                  key={i}
+                  src="images/banners/custom-pattern-tile.svg"
+                  alt=""
+                  className="block w-full h-auto select-none"
+                  draggable={false}
+                />
+              ))}
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              onOpenManager({
-                title: 'Изготовить мебель по вашему проекту',
-                subtitle: 'Оставьте контакты — менеджер свяжется в Telegram или по телефону.',
-                withFile: true,
-              })
-            }
-            className="h-[3.25rem] px-8 rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition shrink-0 inline-flex items-center justify-center"
-          >
-            Прислать фото или проект
-          </button>
+          {/* Контент: x 60, y 57; заголовок, подзаголовок, кнопка 256 × 52 снизу */}
+          <div className="relative px-6 py-10 sm:px-10 lg:absolute lg:left-[3.75rem] lg:top-[3.5625rem] lg:p-0 lg:w-[40.0625rem]">
+            <h3 className="text-[40px] font-medium leading-[1.2]">
+              Не нашли нужный
+              <br />
+              размер или форму?
+            </h3>
+            <p className="mt-[1.25rem] text-[16px] leading-[1.5] text-[#D3CED6]">
+              Изготовим диваны, кресла и столы по вашей идее.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                onOpenManager({
+                  title: 'Изготовить мебель по вашему проекту',
+                  subtitle: 'Оставьте контакты — менеджер свяжется в Telegram или по телефону.',
+                  withFile: true,
+                })
+              }
+              className="mt-[1.875rem] w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition inline-flex items-center justify-center"
+            >
+              Прислать фото или проект
+            </button>
+          </div>
         </div>
       </div>
     </div>

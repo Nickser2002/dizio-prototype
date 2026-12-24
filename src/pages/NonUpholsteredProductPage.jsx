@@ -482,11 +482,11 @@ export default function NonUpholsteredProductPage({
               <>
                 {/* Столешница: 3 карточки декоров в ряд; если в таблице два материала (ЛДСП / HPL), материал выбирается компактным переключателем в шапке */}
                 <div data-testid="top-section">
-                  <div className="h-[18px] flex items-center justify-between gap-4">
+                  <div className={(topMaterials.length > 1 ? 'min-h-[44px] ' : 'h-[18px] ') + 'flex items-center justify-between gap-4'}>
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
                       {topMaterials.length > 1 && (
-                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-flex items-center gap-[2px] rounded-full bg-[#F1EDF6] p-[3px] -my-[7px]">
+                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-grid grid-cols-2 gap-[2px] min-w-[184px] rounded-full bg-[#F1EDF6] p-[4px]">
                           {topMaterials.map((matName, mi) => {
                             const on = mi === materialIdx;
                             return (
@@ -495,7 +495,7 @@ export default function NonUpholsteredProductPage({
                                 type="button"
                                 aria-pressed={on}
                                 onClick={() => setMaterialIdx(mi)}
-                                className={'h-[26px] px-[12px] rounded-full text-[12px] leading-[15px] font-medium transition ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
+                                className={'h-[36px] px-[20px] rounded-full text-[14px] leading-[20px] font-medium transition inline-flex items-center justify-center ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
                               >
                                 {matName}
                               </button>
@@ -517,11 +517,11 @@ export default function NonUpholsteredProductPage({
                   </div>
 
                   {meta.topMaterial === 'Стекло' ? (
-                    <div className="mt-[12px] grid gap-[9px] grid-cols-3" data-testid="glass-card">
+                    <div className={(topMaterials.length > 1 ? 'mt-[20px] ' : 'mt-[12px] ') + 'grid gap-[9px] grid-cols-3'} data-testid="glass-card">
                       <TextureCard image={getTopDecorTexture(meta, 'Стекло')} alt="Стекло" title="Стекло" subtitle="Столешница" />
                     </div>
                   ) : topOptions.length > 0 ? (
-                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="decor-cards">
+                    <div className={(topMaterials.length > 1 ? 'mt-[20px] ' : 'mt-[12px] ') + 'grid gap-[9px] grid-cols-3'} data-testid="decor-cards">
                       {visibleIdx.map((di) => {
                         const opt = topOptions[di];
                         return (
@@ -539,7 +539,7 @@ export default function NonUpholsteredProductPage({
                       })}
                     </div>
                   ) : generic ? (
-                    <div className={'mt-[12px] grid gap-[9px] grid-cols-3'} data-testid="color-section">
+                    <div className={(topMaterials.length > 1 ? 'mt-[20px] ' : 'mt-[12px] ') + 'grid gap-[9px] grid-cols-3'} data-testid="color-section">
                       {visibleIdx.map((ci) => {
                         const opt = meta.colorOptions[ci];
                         return (
