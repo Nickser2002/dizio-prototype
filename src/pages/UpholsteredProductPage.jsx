@@ -514,13 +514,13 @@ export default function UpholsteredProductPage({
               <span className="pb-[2px] text-[12px] leading-[15px] text-[#9C90A2]">за 1 шт. без НДС</span>
             )}
           </div>
-          <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
-          <div className="mt-[21px] h-[15px] flex items-center justify-between">
+          <div className="mt-[27px] h-px bg-[#EEEAF4]" />
+          <div className="mt-[21px] min-h-[18px] sm:h-[15px] flex items-baseline sm:items-center justify-between gap-3">
             <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Материал обивки (самые популярные)</span>
-            <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">все 14 тканей →</button>
+            <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8] whitespace-nowrap shrink-0">все 14 тканей →</button>
           </div>
 
-          <div className="mt-[15px] grid grid-cols-3 gap-[9px]">
+          <div className="mt-[15px] grid grid-cols-1 sm:grid-cols-3 gap-[9px]">
             {popularFabrics.map((fab) => {
               const isAct = selectedFabric.id === fab.id;
               const fabPrice = priceForCat(fab.category);
@@ -535,19 +535,19 @@ export default function UpholsteredProductPage({
                 <div key={fab.id} role="button" tabIndex={0}
                   onClick={() => pick(isAct ? selectedColor.name : fab.swatches[0].name)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(isAct ? selectedColor.name : fab.swatches[0].name); } }}
-                  className={'rounded-[20px] p-[6px] cursor-pointer transition flex flex-col ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
-                  <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
+                  className={'rounded-[20px] p-[6px] cursor-pointer transition flex flex-row sm:flex-col gap-2.5 sm:gap-0 ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
+                  <div className="relative w-[108px] sm:w-full aspect-[4/3] sm:aspect-[16/9] rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
                     {cardImage && <img src={cardImage} alt={fab.name + ', ' + fab.type + (cardSwatch ? ', ' + cardSwatch.name : '')} className="w-full h-full object-cover" />}
                     {fab.popularBadge && (
-                      <span className="absolute top-2 right-2 h-6 rounded-full bg-white px-[10px] inline-flex items-center text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
+                      <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 h-5 sm:h-6 rounded-full bg-white px-2 sm:px-[10px] inline-flex items-center text-[11px] sm:text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
                     )}
                   </div>
-                  <div className="px-[9px] flex flex-col">
-                    <div className="mt-3 text-[14px] leading-[18px] font-medium">{fab.name}, {fab.type}</div>
-                    <div className={'mt-4 text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
+                  <div className="px-1.5 py-0.5 sm:py-0 sm:px-[9px] flex-1 min-w-0 flex flex-col">
+                    <div className="mt-0.5 sm:mt-3 text-[14px] leading-[18px] font-medium">{fab.name}, {fab.type}</div>
+                    <div className={'mt-1.5 sm:mt-4 text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
                       {isAct ? 'Цвет: ' + selectedColor.name : fab.swatches.length + ' ' + pluralShade(fab.swatches.length) + ':'}
                     </div>
-                    <div className="mt-[13px] h-6 flex items-center gap-[7px]">
+                    <div className="mt-2 sm:mt-[13px] min-h-6 sm:h-6 flex flex-wrap sm:flex-nowrap items-center gap-[7px]">
                       {fab.swatches.slice(0, 4).map((sw) => {
                         const on = isAct && selectedColor.name === sw.name;
                         return (
@@ -560,13 +560,13 @@ export default function UpholsteredProductPage({
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
                         className={'w-[22px] h-[22px] p-0 shrink-0 rounded-full inline-flex items-center justify-center leading-none transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1.5V8.5M1.5 5H8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>
                     </div>
-                    <div className="mt-4 mb-[9px] flex items-center justify-between">
-                      <span className="text-[16px] leading-[20px] font-semibold tabular-nums">{formatRub(fabPrice)}</span>
-                      <div className="relative group/mart inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                        <span className={'text-[12px] tabular-nums ' + (isAct ? 'text-white/65' : 'text-[#9C90A2]')}>{formatMartindaleShort(fab.martindale)}</span>
+                    <div className="mt-2.5 sm:mt-4 mb-0.5 sm:mb-[9px] flex items-center justify-between gap-2">
+                      <span className="text-[16px] leading-[20px] font-semibold tabular-nums whitespace-nowrap">{formatRub(fabPrice)}</span>
+                      <div className="relative group/mart inline-flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                        <span className={'text-[12px] tabular-nums whitespace-nowrap ' + (isAct ? 'text-white/65' : 'text-[#9C90A2]')}>{formatMartindaleShort(fab.martindale)}</span>
                         <span aria-label="Что такое циклы Мартиндейла"
                           className={'w-[14px] h-[14px] rounded-full inline-flex items-center justify-center text-[12px] font-semibold cursor-help ' + (isAct ? 'bg-white/20 text-white group-hover/mart:bg-[#6B3CF5]' : 'bg-white text-[#8E8296] group-hover/mart:bg-[#6B3CF5] group-hover/mart:text-white')}>?</span>
-                        <div role="tooltip" className="pointer-events-none opacity-0 translate-y-1 group-hover/mart:opacity-100 group-hover/mart:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 z-30 w-[216px] rounded-[12px] bg-[#1E1324] text-white px-3 py-[10px] text-[12px] leading-[1.45] font-normal shadow-[0_10px_28px_rgba(18,10,22,0.28)]">{tip}</div>
+                        <div role="tooltip" className="pointer-events-none opacity-0 translate-y-1 group-hover/mart:opacity-100 group-hover/mart:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 z-30 w-[216px] whitespace-normal rounded-[12px] bg-[#1E1324] text-white px-3 py-[10px] text-[12px] leading-[1.45] font-normal shadow-[0_10px_28px_rgba(18,10,22,0.28)]">{tip}</div>
                       </div>
                     </div>
                   </div>
@@ -577,22 +577,22 @@ export default function UpholsteredProductPage({
 
 
           {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
-          <div data-testid="order-block" className="mt-4 flex-1 flex flex-col rounded-[24px] bg-[#F6F4F9] p-5">
-            <div className="h-11 flex items-center">
-              <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
+          <div data-testid="order-block" className="mt-4 flex-1 flex flex-col rounded-[24px] bg-[#F6F4F9] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:h-11 sm:flex-nowrap sm:gap-0">
+              <div className="w-[126px] h-10 sm:w-[152px] sm:h-11 rounded-full bg-white px-1 flex items-center justify-between shrink-0">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
                 <QtyInput value={qty} onCommit={setQty} className="text-[#2F1E36]" />
-                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
+                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
               </div>
-              <div className="ml-[15px] flex items-center gap-[5px]">
+              <div className="flex-1 min-w-0 grid grid-cols-4 gap-[4px] sm:flex-none sm:ml-[15px] sm:flex sm:items-center sm:gap-[5px]">
                 {QTY_PRESETS.map((preset) => (
                   <button key={preset} type="button" onClick={() => setQty(preset)}
-                    className={'w-16 h-9 rounded-full text-[14px] font-medium tabular-nums transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
+                    className={'h-9 px-1 sm:px-0 sm:w-16 rounded-full text-[12px] sm:text-[14px] font-medium tabular-nums whitespace-nowrap transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
                     {preset} шт.
                   </button>
                 ))}
               </div>
-              <div className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
+              <div data-testid="line-total" className="w-full sm:w-auto sm:ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
             <div data-testid="selected-config" className="mt-auto pt-6 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
               <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: selectedColor.hex }} />

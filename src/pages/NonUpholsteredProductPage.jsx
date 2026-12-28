@@ -476,18 +476,18 @@ export default function NonUpholsteredProductPage({
             )}
           </div>
 
-          <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
+          <div className="mt-[27px] h-px bg-[#EEEAF4]" />
 
           <div className="mt-[21px] flex flex-col gap-[12px]">
             {isTable ? (
               <>
                 {/* Столешница: 3 карточки декоров в ряд; если в таблице два материала (ЛДСП / HPL), материал выбирается компактным переключателем в шапке */}
                 <div data-testid="top-section">
-                  <div className={(topMaterials.length > 1 ? 'min-h-[44px] ' : 'h-[18px] ') + 'flex items-center justify-between gap-4'}>
+                  <div className={(topMaterials.length > 1 ? 'min-h-[44px] ' : 'min-h-[18px] sm:h-[18px] ') + 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-2'}>
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
                       {topMaterials.length > 1 && (
-                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-grid grid-cols-2 gap-[2px] min-w-[184px] rounded-full bg-[#F1EDF6] p-[4px]">
+                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-grid grid-cols-2 gap-[2px] min-w-[168px] sm:min-w-[184px] rounded-full bg-[#F1EDF6] p-[4px]">
                           {topMaterials.map((matName, mi) => {
                             const on = mi === materialIdx;
                             return (
@@ -496,7 +496,7 @@ export default function NonUpholsteredProductPage({
                                 type="button"
                                 aria-pressed={on}
                                 onClick={() => setMaterialIdx(mi)}
-                                className={'h-[36px] px-[20px] rounded-full text-[14px] leading-[20px] font-medium transition inline-flex items-center justify-center ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
+                                className={'h-[36px] px-4 sm:px-[20px] rounded-full text-[14px] leading-[20px] font-medium transition inline-flex items-center justify-center ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
                               >
                                 {matName}
                               </button>
@@ -510,7 +510,7 @@ export default function NonUpholsteredProductPage({
                         <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
                       )}
                       {variantCount > 3 && (
-                        <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">
+                        <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8] whitespace-nowrap shrink-0">
                           все {variantCount} {variantWord(variantCount)} →
                         </button>
                       )}
@@ -605,22 +605,22 @@ export default function NonUpholsteredProductPage({
           </div>
 
           {/* Блок покупки партии */}
-          <div data-testid="order-block" className="mt-auto flex flex-col rounded-[24px] bg-[#F6F4F9] p-5">
-            <div className="h-11 flex items-center">
-              <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between shrink-0">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
+          <div data-testid="order-block" className="mt-auto flex flex-col rounded-[24px] bg-[#F6F4F9] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:h-11 sm:flex-nowrap sm:gap-0">
+              <div className="w-[126px] h-10 sm:w-[152px] sm:h-11 rounded-full bg-white px-1 flex items-center justify-between shrink-0">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
                 <QtyInput value={qty} onCommit={setQty} className="text-[#2F1E36]" />
-                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
+                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
               </div>
-              <div className="ml-[15px] flex items-center gap-[5px]">
+              <div className="flex-1 min-w-0 grid grid-cols-4 gap-[4px] sm:flex-none sm:ml-[15px] sm:flex sm:items-center sm:gap-[5px]">
                 {QTY_PRESETS.map((preset) => (
                   <button key={preset} type="button" onClick={() => setQty(preset)}
-                    className={'w-16 h-9 rounded-full text-[14px] font-medium tabular-nums transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
+                    className={'h-9 px-1 sm:px-0 sm:w-16 rounded-full text-[12px] sm:text-[14px] font-medium tabular-nums whitespace-nowrap transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
                     {preset} шт.
                   </button>
                 ))}
               </div>
-              <div data-testid="line-total" className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
+              <div data-testid="line-total" className="w-full sm:w-auto sm:ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
             <div data-testid="selected-config" className="mt-4 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
               {configDot && <ColorDot color={configDot} size={14} />}
