@@ -698,7 +698,7 @@ export default function HomePage({
               key={cat.id}
               type="button"
               onClick={() => handleCategoryTileClick(cat.id)}
-              className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
+              className="card-lift group relative w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
             >
               <img
                 src={cat.img}
@@ -735,7 +735,7 @@ export default function HomePage({
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Диваны')}
-            className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem]"
+            className="card-lift group relative block w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem]"
           >
             <img
               src={HERO_CATEGORIES[3].img}
@@ -768,7 +768,7 @@ export default function HomePage({
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Подстолья и столешницы')}
-            className="card-lift group relative h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
+            className="card-lift group relative w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between"
           >
             <img
               src={HERO_CATEGORIES[4].img}
