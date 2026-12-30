@@ -1,0 +1,2398 @@
+{
+  "project": "Dizio",
+  "batch": "стулья (для Google Antigravity)",
+  "createdAt": "2026-12-30",
+  "categoryRule": "category === \"Стулья\" в src/data/dizioData.js (21 модель, совпадает с HERO_CATEGORIES «Стулья: 21 модель»). Стул Тюльпан (stul-tyulpan) входит. Других товаров со словом «стул» в названии вне этой категории нет.",
+  "sourceNote": "Максимальное разрешение первого ракурса на боксе: public/images/catalog/<slug>/1.jpg, 1200×1200 у всех 21 стула. Среди 44–45 копий каталога на боксе крупнее 1200 px нет; есть только уменьшенные 600×600.",
+  "matchRule": "Цвет поверхности на фото: медиана LAB по участкам, выбранным глазами на кропе первого ракурса. Совпадение: ΔE2000 ≤ 6 и совпадение тона на глаз, как в партии кресел. ΔE76 справочно.",
+  "outputNaming": "recolor/chairs/out/<slug>/<номер-цвета>-<translit>.webp, номер цвета 1..4 в порядке swatches; полноразмерные исходники генерации в recolor/chairs/out-full/<slug>/; отчёт в recolor/chairs/out/REPORT.md",
+  "trial": [
+    "stul-konsberg",
+    "bali"
+  ],
+  "counts": {
+    "products": 21,
+    "framesTotal": 84,
+    "framesSourceColor": 4,
+    "framesToGenerate": 80,
+    "trialProducts": 2,
+    "trialFramesToGenerate": 7
+  },
+  "products": [
+    {
+      "slug": "teo",
+      "sku": "СТУ-001",
+      "name": "Стул Тео",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Бук/старинный орех/Светлый орех / Черный / Натуральный бук",
+      "photoSurface": "обивка (серо-коричневый велюр) и деревянные ножки",
+      "firstAngle": {
+        "sitePath": "./images/catalog/teo/1.jpg",
+        "repoPath": "public/images/catalog/teo/1.jpg",
+        "sourceCopy": "recolor/chairs/src/teo.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 44991,
+        "ghPagesPath": "v3/images/catalog/teo/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 1,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#615B62"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый песок",
+          "hex": "#D8CCB8",
+          "translit": "pesok",
+          "fileBase": "1-pesok",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#615B62",
+              "dE2000": 39.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/teo/1-pesok.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light sand (#D8CCB8), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#7A7B82",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#615B62",
+              "dE2000": 12.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/teo/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#7A7B82), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Хвойный оливковый",
+          "hex": "#37452C",
+          "translit": "olivkovyy",
+          "fileBase": "3-olivkovyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#615B62",
+              "dE2000": 24.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/teo/3-olivkovyy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to pine olive green (#37452C), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Антрацит",
+          "hex": "#3B3A40",
+          "translit": "antratsit",
+          "fileBase": "4-antratsit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#615B62",
+              "dE2000": 11.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/teo/4-antratsit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to anthracite (#3B3A40), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Фото темнее и коричневее «Базового серого» (ΔE2000 12,5) и светлее «Антрацита» (11,9). Ни один не совпадает. В данных defaultSwatchIdx=1 («Базовый серый»), но фото с ним не совпадает."
+    },
+    {
+      "slug": "bali",
+      "sku": "СТУ-020",
+      "name": "Стул Бали",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Темный (Венге/Черный) / Натуральный",
+      "photoSurface": "обивка (тёмно-зелёный велюр)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/bali/1.jpg",
+        "repoPath": "public/images/catalog/bali/1.jpg",
+        "sourceCopy": "recolor/chairs/src/bali.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 46598,
+        "ghPagesPath": "v3/images/catalog/bali/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#1E2820"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#1E2820",
+              "dE2000": 68.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/bali/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#1E2820",
+              "dE2000": 26.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/bali/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#1E2820",
+              "dE2000": 24.1
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/bali/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#1E2820",
+              "dE2000": 11.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/bali/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Тёмно-зелёная обивка; ближайший «Тёмный графит» #323033, ΔE2000 11,7. Не совпадает."
+    },
+    {
+      "slug": "monti",
+      "sku": "СТУ-002",
+      "name": "Стул Монти",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Бук/старинный орех/Венге / Светлый бук",
+      "photoSurface": "деревянный каркас тёмно-коричневый, сиденье светлое",
+      "firstAngle": {
+        "sitePath": "./images/catalog/monti/1.jpg",
+        "repoPath": "public/images/catalog/monti/1.jpg",
+        "sourceCopy": "recolor/chairs/src/monti.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 47163,
+        "ghPagesPath": "v3/images/catalog/monti/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "дерево каркаса": {
+            "measuredHex": "#433838"
+          },
+          "светлое сиденье": {
+            "measuredHex": "#F6F4F9"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "1-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#433838",
+              "dE2000": 44.4
+            },
+            {
+              "surface": "светлое сиденье",
+              "measuredHex": "#F6F4F9",
+              "dE2000": 27.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/monti/1-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#7C5338",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#433838",
+              "dE2000": 18.1
+            },
+            {
+              "surface": "светлое сиденье",
+              "measuredHex": "#F6F4F9",
+              "dE2000": 49.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/monti/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёмный графит",
+          "hex": "#463227",
+          "translit": "temnyy-grafit",
+          "fileBase": "3-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#433838",
+              "dE2000": 7.0
+            },
+            {
+              "surface": "светлое сиденье",
+              "measuredHex": "#F6F4F9",
+              "dE2000": 66.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/monti/3-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#262423",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#433838",
+              "dE2000": 8.9
+            },
+            {
+              "surface": "светлое сиденье",
+              "measuredHex": "#F6F4F9",
+              "dE2000": 77.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/monti/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Свотчи описывают цвет дерева. Тёмно-коричневый каркас ближе всего к «Тёмному графиту» #463227 (ΔE2000 7,0), это выше порога совпадения. Сиденье светлое. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-tyulpan",
+      "sku": "СТУ-003",
+      "name": "Стул Тюльпан",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл (черный матовый RAL 9005)",
+      "photoSurface": "обивка (жёлтый велюр)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-tyulpan/1.jpg",
+        "repoPath": "public/images/catalog/stul-tyulpan/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-tyulpan.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 55133,
+        "ghPagesPath": "v3/images/catalog/stul-tyulpan/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#DFAC0E"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#DFAC0E",
+              "dE2000": 25.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-tyulpan/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#DFAC0E",
+              "dE2000": 33.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-tyulpan/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#DFAC0E",
+              "dE2000": 44.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-tyulpan/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#DFAC0E",
+              "dE2000": 59.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-tyulpan/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Жёлтая обивка, ни один свотч не жёлтый. Не совпадает."
+    },
+    {
+      "slug": "rockwell",
+      "sku": "СТУ-004",
+      "name": "Стул Роквелл",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Темный орех, Светлый бук, Черный, Белый, Серый",
+      "photoSurface": "деревянный каркас почти чёрный, сиденье пыльно-розовое",
+      "firstAngle": {
+        "sitePath": "./images/catalog/rockwell/1.jpg",
+        "repoPath": "public/images/catalog/rockwell/1.jpg",
+        "sourceCopy": "recolor/chairs/src/rockwell.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 35490,
+        "ghPagesPath": "v3/images/catalog/rockwell/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "спинка (дерево)": {
+            "measuredHex": "#484846"
+          },
+          "дерево ножек": {
+            "measuredHex": "#282723"
+          }
+        },
+        "matchedIndex": 4,
+        "matchedName": "Тёмный графит"
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "1-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "спинка (дерево)",
+              "measuredHex": "#484846",
+              "dE2000": 40.9
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#282723",
+              "dE2000": 49.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rockwell/1-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#7C5338",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "спинка (дерево)",
+              "measuredHex": "#484846",
+              "dE2000": 19.2
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#282723",
+              "dE2000": 24.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rockwell/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёмный графит",
+          "hex": "#463227",
+          "translit": "temnyy-grafit",
+          "fileBase": "3-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "спинка (дерево)",
+              "measuredHex": "#484846",
+              "dE2000": 12.6
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#282723",
+              "dE2000": 11.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rockwell/3-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#262423",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": true,
+          "dE2000BySurface": [
+            {
+              "surface": "спинка (дерево)",
+              "measuredHex": "#484846",
+              "dE2000": 11.6
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#282723",
+              "dE2000": 2.5
+            }
+          ],
+          "generate": false,
+          "note": "Совпадает с цветом исходного фото: берётся исходный кадр recolor/chairs/src/rockwell.jpg, генерация не нужна.",
+          "outputWebp": "recolor/chairs/out/rockwell/4-temnyy-grafit.webp"
+        }
+      ],
+      "note": "Свотчи описывают цвет дерева. Ножки #282723 совпадают с «Тёмным графитом» #262423 (ΔE2000 2,5). Сиденье пыльно-розовое, спинка серо-чёрная. Совпадение засчитано по каркасу; нужно подтверждение, что перекрашивается каркас, а не сиденье.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-safir",
+      "sku": "СТУ-005",
+      "name": "Стул Сафир",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Бук/старинный орех",
+      "photoSurface": "обивка (бирюзовый велюр)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-safir/1.jpg",
+        "repoPath": "public/images/catalog/stul-safir/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-safir.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 67972,
+        "ghPagesPath": "v3/images/catalog/stul-safir/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#4B7988"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#4B7988",
+              "dE2000": 33.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-safir/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#4B7988",
+              "dE2000": 17.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-safir/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#4B7988",
+              "dE2000": 12.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-safir/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#4B7988",
+              "dE2000": 28.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-safir/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Бирюзовая обивка; ближайший «Глубокий синий» #5C6470, ΔE2000 12,8. Не совпадает."
+    },
+    {
+      "slug": "stul-toni",
+      "sku": "СТУ-006",
+      "name": "Стул Тони",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл/белый муар",
+      "photoSurface": "обивка (светло-серая)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-toni/1.jpg",
+        "repoPath": "public/images/catalog/stul-toni/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-toni.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 43107,
+        "ghPagesPath": "v3/images/catalog/stul-toni/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#A6ADA6"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#A6ADA6",
+              "dE2000": 11.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toni/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#A6ADA6",
+              "dE2000": 19.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toni/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#A6ADA6",
+              "dE2000": 28.0
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toni/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#A6ADA6",
+              "dE2000": 47.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toni/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Светло-серая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,3. Не совпадает."
+    },
+    {
+      "slug": "stul-konsberg",
+      "sku": "СТУ-007",
+      "name": "Стул Консберг",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл/черный муар",
+      "photoSurface": "обивка (бежевая)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-konsberg/1.jpg",
+        "repoPath": "public/images/catalog/stul-konsberg/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-konsberg.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 40822,
+        "ghPagesPath": "v3/images/catalog/stul-konsberg/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#C5BDB2"
+          }
+        },
+        "matchedIndex": 1,
+        "matchedName": "Светлый тон"
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": true,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#C5BDB2",
+              "dE2000": 4.4
+            }
+          ],
+          "generate": false,
+          "note": "Совпадает с цветом исходного фото: берётся исходный кадр recolor/chairs/src/stul-konsberg.jpg, генерация не нужна.",
+          "outputWebp": "recolor/chairs/out/stul-konsberg/1-svetlyy-ton.webp"
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#C5BDB2",
+              "dE2000": 25.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-konsberg/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#C5BDB2",
+              "dE2000": 33.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-konsberg/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#C5BDB2",
+              "dE2000": 56.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-konsberg/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Бежевая обивка совпадает со «Светлым тоном» #D4CEC5, ΔE2000 4,4."
+    },
+    {
+      "slug": "stul-krossbek",
+      "sku": "СТУ-008",
+      "name": "Стул Кроссбэк",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Бук/венге",
+      "photoSurface": "деревянный каркас рыже-коричневый, плетёное сиденье светлое",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-krossbek/1.jpg",
+        "repoPath": "public/images/catalog/stul-krossbek/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-krossbek.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 55790,
+        "ghPagesPath": "v3/images/catalog/stul-krossbek/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "дерево каркаса": {
+            "measuredHex": "#946D5A"
+          },
+          "плетёное сиденье": {
+            "measuredHex": "#DAC4AD"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "1-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#946D5A",
+              "dE2000": 18.4
+            },
+            {
+              "surface": "плетёное сиденье",
+              "measuredHex": "#DAC4AD",
+              "dE2000": 11.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-krossbek/1-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#7C5338",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#946D5A",
+              "dE2000": 10.2
+            },
+            {
+              "surface": "плетёное сиденье",
+              "measuredHex": "#DAC4AD",
+              "dE2000": 37.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-krossbek/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёмный графит",
+          "hex": "#463227",
+          "translit": "temnyy-grafit",
+          "fileBase": "3-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#946D5A",
+              "dE2000": 22.9
+            },
+            {
+              "surface": "плетёное сиденье",
+              "measuredHex": "#DAC4AD",
+              "dE2000": 57.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-krossbek/3-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#262423",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "дерево каркаса",
+              "measuredHex": "#946D5A",
+              "dE2000": 31.6
+            },
+            {
+              "surface": "плетёное сиденье",
+              "measuredHex": "#DAC4AD",
+              "dE2000": 65.6
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-krossbek/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Свотчи описывают цвет дерева. Каркас рыже-коричневый, ближайший «Тёплый орех» #7C5338, ΔE2000 10,2; плетёное сиденье ближе к «Дубу натуральному», ΔE2000 11,8. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-flay",
+      "sku": "СТУ-009",
+      "name": "Стул Флай",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл/черный муар",
+      "photoSurface": "полосатая чёрно-белая обивка и бирюзовая боковина",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-flay/1.jpg",
+        "repoPath": "public/images/catalog/stul-flay/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-flay.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 56515,
+        "ghPagesPath": "v3/images/catalog/stul-flay/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "белая полоса": {
+            "measuredHex": "#0E0E0E"
+          },
+          "чёрная полоса": {
+            "measuredHex": "#C5C4C5"
+          },
+          "бирюзовая боковина": {
+            "measuredHex": "#306C7E"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "белая полоса",
+              "measuredHex": "#0E0E0E",
+              "dE2000": 73.3
+            },
+            {
+              "surface": "чёрная полоса",
+              "measuredHex": "#C5C4C5",
+              "dE2000": 5.3
+            },
+            {
+              "surface": "бирюзовая боковина",
+              "measuredHex": "#306C7E",
+              "dE2000": 39.6
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-flay/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "белая полоса",
+              "measuredHex": "#0E0E0E",
+              "dE2000": 34.5
+            },
+            {
+              "surface": "чёрная полоса",
+              "measuredHex": "#C5C4C5",
+              "dE2000": 27.9
+            },
+            {
+              "surface": "бирюзовая боковина",
+              "measuredHex": "#306C7E",
+              "dE2000": 20.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-flay/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "белая полоса",
+              "measuredHex": "#0E0E0E",
+              "dE2000": 28.0
+            },
+            {
+              "surface": "чёрная полоса",
+              "measuredHex": "#C5C4C5",
+              "dE2000": 33.1
+            },
+            {
+              "surface": "бирюзовая боковина",
+              "measuredHex": "#306C7E",
+              "dE2000": 13.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-flay/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "белая полоса",
+              "measuredHex": "#0E0E0E",
+              "dE2000": 10.7
+            },
+            {
+              "surface": "чёрная полоса",
+              "measuredHex": "#C5C4C5",
+              "dE2000": 59.2
+            },
+            {
+              "surface": "бирюзовая боковина",
+              "measuredHex": "#306C7E",
+              "dE2000": 26.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-flay/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Полосатая чёрно-белая обивка и бирюзовая боковина. Одного цвета исходника нет, ни один свотч не совпадает."
+    },
+    {
+      "slug": "stul-taker",
+      "sku": "СТУ-010",
+      "name": "Стул Такер",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Массив дерева/Красный, Белый, Синий, Желтый, Черный, Натуральный",
+      "photoSurface": "белый крашеный каркас",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-taker/1.jpg",
+        "repoPath": "public/images/catalog/stul-taker/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-taker.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 30701,
+        "ghPagesPath": "v3/images/catalog/stul-taker/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "каркас": {
+            "measuredHex": "#E0DEE3"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "1-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#E0DEE3",
+              "dE2000": 24.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-taker/1-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#7C5338",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#E0DEE3",
+              "dE2000": 45.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-taker/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёмный графит",
+          "hex": "#463227",
+          "translit": "temnyy-grafit",
+          "fileBase": "3-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#E0DEE3",
+              "dE2000": 62.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-taker/3-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#262423",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#E0DEE3",
+              "dE2000": 73.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-taker/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Белый крашеный каркас; свотчи — цвета дерева, белого среди них нет. Ближайший «Дуб натуральный», ΔE2000 24,7. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-topas",
+      "sku": "СТУ-011",
+      "name": "Стул Топас",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Старинный орех / Черный / Натуральный бук",
+      "photoSurface": "обивка с пёстрым рисунком",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-topas/1.jpg",
+        "repoPath": "public/images/catalog/stul-topas/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-topas.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 72649,
+        "ghPagesPath": "v3/images/catalog/stul-topas/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка с рисунком": {
+            "measuredHex": "#64432F"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка с рисунком",
+              "measuredHex": "#64432F",
+              "dE2000": 48.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-topas/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка с рисунком",
+              "measuredHex": "#64432F",
+              "dE2000": 26.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-topas/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка с рисунком",
+              "measuredHex": "#64432F",
+              "dE2000": 23.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-topas/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка с рисунком",
+              "measuredHex": "#64432F",
+              "dE2000": 18.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-topas/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Пёстрая обивка с рисунком, одного цвета нет. Перекраска в однотонный цвет изменит рисунок. Нужно решение."
+    },
+    {
+      "slug": "stul-toliks-s-loktyami",
+      "sku": "СТУ-012",
+      "name": "Стул Толикс с локтями",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Металл RAL",
+      "frameSpec": "Металл/черный глянец/серебро",
+      "photoSurface": "светло-серый металл",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-toliks-s-loktyami/1.jpg",
+        "repoPath": "public/images/catalog/stul-toliks-s-loktyami/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-toliks-s-loktyami.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 25388,
+        "ghPagesPath": "v3/images/catalog/stul-toliks-s-loktyami/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "металл": {
+            "measuredHex": "#C8C6C7"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Чёрный муар",
+          "hex": "#262629",
+          "translit": "chernyy-muar",
+          "fileBase": "1-chernyy-muar",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#C8C6C7",
+              "dE2000": 63.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/1-chernyy-muar.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to black moire (#262629), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#7C8087",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#C8C6C7",
+              "dE2000": 21.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to muted gray-green (#7C8087), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Молочный",
+          "hex": "#E6E4E0",
+          "translit": "molochnyy",
+          "fileBase": "3-molochnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#C8C6C7",
+              "dE2000": 7.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/3-molochnyy.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to milky white (#E6E4E0), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёплый орех",
+          "hex": "#8B3A2B",
+          "translit": "teplyy-orekh",
+          "fileBase": "4-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#C8C6C7",
+              "dE2000": 46.6
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/4-teplyy-orekh.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to warm walnut brown (#8B3A2B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Свотчи — цвета металла RAL. Светло-серый металл, ближайший «Молочный» #E6E4E0, ΔE2000 7,4. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-dark",
+      "sku": "СТУ-013",
+      "name": "Стул Дарк",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Экокожа Fiji",
+      "frameSpec": "Массив дерева/Морилка «Старинный орех» / «Черный» / «Натуральный бук»",
+      "photoSurface": "чёрная экокожа",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-dark/1.jpg",
+        "repoPath": "public/images/catalog/stul-dark/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-dark.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 51013,
+        "ghPagesPath": "v3/images/catalog/stul-dark/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "экокожа": {
+            "measuredHex": "#363636"
+          }
+        },
+        "matchedIndex": 1,
+        "matchedName": "Тёмный графит"
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Тёмный графит",
+          "hex": "#2F2C2B",
+          "translit": "temnyy-grafit",
+          "fileBase": "1-temnyy-grafit",
+          "isSourceColor": true,
+          "dE2000BySurface": [
+            {
+              "surface": "экокожа",
+              "measuredHex": "#363636",
+              "dE2000": 3.6
+            }
+          ],
+          "generate": false,
+          "note": "Совпадает с цветом исходного фото: берётся исходный кадр recolor/chairs/src/stul-dark.jpg, генерация не нужна.",
+          "outputWebp": "recolor/chairs/out/stul-dark/1-temnyy-grafit.webp"
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#6B4433",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "экокожа",
+              "measuredHex": "#363636",
+              "dE2000": 18.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-dark/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the eco-leather upholstery of this chair to warm walnut brown (#6B4433), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёплый орех",
+          "hex": "#A9896C",
+          "translit": "teplyy-orekh",
+          "fileBase": "3-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "экокожа",
+              "measuredHex": "#363636",
+              "dE2000": 36.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-dark/3-teplyy-orekh.webp",
+          "prompt": "Recolor only the eco-leather upholstery of this chair to warm walnut brown (#A9896C), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Графит",
+          "hex": "#4A5248",
+          "translit": "grafit",
+          "fileBase": "4-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "экокожа",
+              "measuredHex": "#363636",
+              "dE2000": 11.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-dark/4-grafit.webp",
+          "prompt": "Recolor only the eco-leather upholstery of this chair to graphite (#4A5248), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Чёрная экокожа совпадает с «Тёмным графитом» #2F2C2B, ΔE2000 3,6."
+    },
+    {
+      "slug": "stul-napoleon",
+      "sku": "СТУ-014",
+      "name": "Стул Наполеон",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Массив дерева/Белый / Натуральное дерево / Черный / Золотой / Серебро",
+      "photoSurface": "белый каркас",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-napoleon/1.jpg",
+        "repoPath": "public/images/catalog/stul-napoleon/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-napoleon.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 28043,
+        "ghPagesPath": "v3/images/catalog/stul-napoleon/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "каркас": {
+            "measuredHex": "#DCDADF"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Молочный",
+          "hex": "#F0EEE9",
+          "translit": "molochnyy",
+          "fileBase": "1-molochnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#DCDADF",
+              "dE2000": 6.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-napoleon/1-molochnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to milky white (#F0EEE9), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "2-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#DCDADF",
+              "dE2000": 24.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-napoleon/2-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёплый орех",
+          "hex": "#6E4A32",
+          "translit": "teplyy-orekh",
+          "fileBase": "3-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#DCDADF",
+              "dE2000": 48.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-napoleon/3-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#6E4A32), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#2B2624",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "каркас",
+              "measuredHex": "#DCDADF",
+              "dE2000": 71.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-napoleon/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#2B2624), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Белый каркас, ближайший «Молочный» #F0EEE9, ΔE2000 6,8, чуть выше порога. Спорно, засчитано как «не совпадает».",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "rikko",
+      "sku": "СТУ-015",
+      "name": "Стул Рикко",
+      "category": "Стулья",
+      "specType": "wood-chair",
+      "fabricLabel": "Массив бука",
+      "frameSpec": "Массив бука/старинный орех",
+      "photoSurface": "деревянные ножки рыже-коричневые, обивка персиковая",
+      "firstAngle": {
+        "sitePath": "./images/catalog/rikko/1.jpg",
+        "repoPath": "public/images/catalog/rikko/1.jpg",
+        "sourceCopy": "recolor/chairs/src/rikko.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 73476,
+        "ghPagesPath": "v3/images/catalog/rikko/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка спинки": {
+            "measuredHex": "#B48468"
+          },
+          "обивка сиденья": {
+            "measuredHex": "#C09378"
+          },
+          "дерево ножек": {
+            "measuredHex": "#9E583C"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Дуб натуральный",
+          "hex": "#C59E74",
+          "translit": "dub-naturalnyy",
+          "fileBase": "1-dub-naturalnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка спинки",
+              "measuredHex": "#B48468",
+              "dE2000": 9.7
+            },
+            {
+              "surface": "обивка сиденья",
+              "measuredHex": "#C09378",
+              "dE2000": 6.8
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#9E583C",
+              "dE2000": 24.0
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rikko/1-dub-naturalnyy.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Тёплый орех",
+          "hex": "#7C5338",
+          "translit": "teplyy-orekh",
+          "fileBase": "2-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка спинки",
+              "measuredHex": "#B48468",
+              "dE2000": 19.9
+            },
+            {
+              "surface": "обивка сиденья",
+              "measuredHex": "#C09378",
+              "dE2000": 25.0
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#9E583C",
+              "dE2000": 8.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rikko/2-teplyy-orekh.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Тёмный графит",
+          "hex": "#463227",
+          "translit": "temnyy-grafit",
+          "fileBase": "3-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка спинки",
+              "measuredHex": "#B48468",
+              "dE2000": 33.3
+            },
+            {
+              "surface": "обивка сиденья",
+              "measuredHex": "#C09378",
+              "dE2000": 39.2
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#9E583C",
+              "dE2000": 22.1
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rikko/3-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#262423",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка спинки",
+              "measuredHex": "#B48468",
+              "dE2000": 41.3
+            },
+            {
+              "surface": "обивка сиденья",
+              "measuredHex": "#C09378",
+              "dE2000": 46.6
+            },
+            {
+              "surface": "дерево ножек",
+              "measuredHex": "#9E583C",
+              "dE2000": 31.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/rikko/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Свотчи описывают цвет дерева. Ножки #9E583C, ближайший «Тёплый орех» #7C5338, ΔE2000 8,7; персиковая обивка ближе к «Дубу натуральному», ΔE2000 6,8. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-roza",
+      "sku": "СТУ-016",
+      "name": "Стул Роза",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл (черный матовый) — RAL 9005",
+      "photoSurface": "обивка (сиреневая)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-roza/1.jpg",
+        "repoPath": "public/images/catalog/stul-roza/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-roza.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 45191,
+        "ghPagesPath": "v3/images/catalog/stul-roza/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#947A96"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#947A96",
+              "dE2000": 29.6
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-roza/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#947A96",
+              "dE2000": 30.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-roza/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#947A96",
+              "dE2000": 20.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-roza/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#947A96",
+              "dE2000": 32.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-roza/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Сиреневая обивка, ни один свотч не сиреневый. Ближайший «Глубокий синий», ΔE2000 20,2. Не совпадает."
+    },
+    {
+      "slug": "stul-kyavari",
+      "sku": "СТУ-017",
+      "name": "Стул Кьявари",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Поликарбонат",
+      "frameSpec": "Поликарбонат / Ударопрочный пластик/прозрачный",
+      "photoSurface": "прозрачный поликарбонат",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-kyavari/1.jpg",
+        "repoPath": "public/images/catalog/stul-kyavari/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-kyavari.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 31131,
+        "ghPagesPath": "v3/images/catalog/stul-kyavari/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "пластик": {
+            "measuredHex": "#DDDCE1"
+          }
+        },
+        "matchedIndex": 1,
+        "matchedName": "Молочный"
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Молочный",
+          "hex": "#EAECEF",
+          "translit": "molochnyy",
+          "fileBase": "1-molochnyy",
+          "isSourceColor": true,
+          "dE2000BySurface": [
+            {
+              "surface": "пластик",
+              "measuredHex": "#DDDCE1",
+              "dE2000": 3.9
+            }
+          ],
+          "generate": false,
+          "note": "Совпадает с цветом исходного фото: берётся исходный кадр recolor/chairs/src/stul-kyavari.jpg, генерация не нужна.",
+          "outputWebp": "recolor/chairs/out/stul-kyavari/1-molochnyy.webp"
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#D6C4A8",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "пластик",
+              "measuredHex": "#DDDCE1",
+              "dE2000": 15.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-kyavari/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to muted gray-green (#D6C4A8), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Серый графит",
+          "hex": "#8C8F96",
+          "translit": "seryy-grafit",
+          "fileBase": "3-seryy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "пластик",
+              "measuredHex": "#DDDCE1",
+              "dE2000": 21.3
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-kyavari/3-seryy-grafit.webp",
+          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to gray graphite (#8C8F96), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#2B2B2E",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "пластик",
+              "measuredHex": "#DDDCE1",
+              "dE2000": 68.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-kyavari/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to dark graphite (#2B2B2E), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Прозрачный поликарбонат. Светлые участки #DDDCE1 близки к «Молочному» #EAECEF, ΔE2000 3,9, засчитано как совпадение, но материал прозрачный: перекраска в непрозрачный цвет изменит вид. Нужно решение.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-toliks-barnyy",
+      "sku": "СТУ-018",
+      "name": "Стул Толикс барный",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Металл RAL",
+      "frameSpec": "Металл (сталь) с глянцевым порошковым покрытием./Черный глянец / Белый глянец / Красный глянец",
+      "photoSurface": "мятно-зелёный металл",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-toliks-barnyy/1.jpg",
+        "repoPath": "public/images/catalog/stul-toliks-barnyy/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-toliks-barnyy.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 37572,
+        "ghPagesPath": "v3/images/catalog/stul-toliks-barnyy/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "металл": {
+            "measuredHex": "#B7D8BD"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Чёрный муар",
+          "hex": "#262629",
+          "translit": "chernyy-muar",
+          "fileBase": "1-chernyy-muar",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#B7D8BD",
+              "dE2000": 70.2
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/1-chernyy-muar.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to black moire (#262629), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#7C8087",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#B7D8BD",
+              "dE2000": 29.9
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to muted gray-green (#7C8087), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Молочный",
+          "hex": "#E6E4E0",
+          "translit": "molochnyy",
+          "fileBase": "3-molochnyy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#B7D8BD",
+              "dE2000": 16.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/3-molochnyy.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to milky white (#E6E4E0), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёплый орех",
+          "hex": "#8B3A2B",
+          "translit": "teplyy-orekh",
+          "fileBase": "4-teplyy-orekh",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "металл",
+              "measuredHex": "#B7D8BD",
+              "dE2000": 57.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/4-teplyy-orekh.webp",
+          "prompt": "Recolor only the painted metal of this metal chair to warm walnut brown (#8B3A2B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Мятно-зелёный металл, ни один свотч не зелёный. Ближайший «Молочный», ΔE2000 16,5. Не совпадает.",
+      "recolorTargetQuestion": true
+    },
+    {
+      "slug": "stul-vente",
+      "sku": "СТУ-019",
+      "name": "Стул Венте",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Рогожка Practik",
+      "frameSpec": "Металл (RAL 9005 — черный матовый)",
+      "photoSurface": "обивка (зелёная рогожка)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-vente/1.jpg",
+        "repoPath": "public/images/catalog/stul-vente/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-vente.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 41035,
+        "ghPagesPath": "v3/images/catalog/stul-vente/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#71855A"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#CFC7BC",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#71855A",
+              "dE2000": 27.7
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-vente/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#CFC7BC), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#8E877E",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#71855A",
+              "dE2000": 17.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-vente/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#8E877E), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Шалфей / Хвоя",
+          "hex": "#5A6355",
+          "translit": "shalfey-khvoya",
+          "fileBase": "3-shalfey-khvoya",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#71855A",
+              "dE2000": 15.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-vente/3-shalfey-khvoya.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to sage green (#5A6355), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#38383B",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#71855A",
+              "dE2000": 32.4
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-vente/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#38383B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Зелёная рогожка; ближайший «Шалфей / Хвоя» #5A6355, ΔE2000 15,5, заметно темнее. Не совпадает."
+    },
+    {
+      "slug": "stul-gabana",
+      "sku": "СТУ-025",
+      "name": "Стул Габана",
+      "category": "Стулья",
+      "specType": "upholstered",
+      "fabricLabel": "Велюр Velutto",
+      "frameSpec": "Металл/Черный глянец",
+      "photoSurface": "обивка (бежево-коричневая)",
+      "firstAngle": {
+        "sitePath": "./images/catalog/stul-gabana/1.jpg",
+        "repoPath": "public/images/catalog/stul-gabana/1.jpg",
+        "sourceCopy": "recolor/chairs/src/stul-gabana.jpg",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 65659,
+        "ghPagesPath": "v3/images/catalog/stul-gabana/1.jpg"
+      },
+      "anglesCount": 5,
+      "defaultSwatchIdx": 0,
+      "sourceColor": {
+        "surfaces": {
+          "обивка": {
+            "measuredHex": "#BFA994"
+          }
+        },
+        "matchedIndex": null,
+        "matchedName": null
+      },
+      "colors": [
+        {
+          "index": 1,
+          "name": "Светлый тон",
+          "hex": "#D4CEC5",
+          "translit": "svetlyy-ton",
+          "fileBase": "1-svetlyy-ton",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#BFA994",
+              "dE2000": 11.6
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-gabana/1-svetlyy-ton.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 2,
+          "name": "Базовый серый",
+          "hex": "#6E7664",
+          "translit": "bazovyy-seryy",
+          "fileBase": "2-bazovyy-seryy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#BFA994",
+              "dE2000": 24.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-gabana/2-bazovyy-seryy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 3,
+          "name": "Глубокий синий",
+          "hex": "#5C6470",
+          "translit": "glubokiy-siniy",
+          "fileBase": "3-glubokiy-siniy",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#BFA994",
+              "dE2000": 31.8
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-gabana/3-glubokiy-siniy.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        },
+        {
+          "index": 4,
+          "name": "Тёмный графит",
+          "hex": "#323033",
+          "translit": "temnyy-grafit",
+          "fileBase": "4-temnyy-grafit",
+          "isSourceColor": false,
+          "dE2000BySurface": [
+            {
+              "surface": "обивка",
+              "measuredHex": "#BFA994",
+              "dE2000": 49.5
+            }
+          ],
+          "generate": true,
+          "outputWebp": "recolor/chairs/out/stul-gabana/4-temnyy-grafit.webp",
+          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+        }
+      ],
+      "note": "Бежево-коричневая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,6. Не совпадает."
+    }
+  ]
+}
