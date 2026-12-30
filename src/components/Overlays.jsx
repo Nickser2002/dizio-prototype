@@ -328,7 +328,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[45rem] rounded-[1.5rem] bg-[#FAF9FC] p-6 shadow-2xl animate-fade-up"
+        className="w-full max-w-[45rem] rounded-[1.5rem] bg-[#FAF9FC] p-4 sm:p-6 shadow-2xl animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 rounded-[1rem] bg-[#F6F4F9] px-4 h-[3rem]">
@@ -338,7 +338,7 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Поиск по моделям, артикулам и проектам..."
+            placeholder="Поиск по каталогу"
             className="w-full bg-transparent text-[16px] text-[#3F2B46] placeholder:text-[#9C90A2] outline-none"
           />
           <button

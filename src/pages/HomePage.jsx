@@ -765,7 +765,7 @@ export default function HomePage({
             <img
               src={HERO_CATEGORIES[3].img}
               alt="Диваны"
-              className="pointer-events-none absolute -right-[24%] bottom-0 w-[132%] max-w-none h-auto max-h-[76%] sm:right-auto sm:left-0 sm:w-full sm:max-h-full object-contain object-right-bottom sm:object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+              className="pointer-events-none absolute left-0 bottom-0 w-[172%] max-w-none h-auto max-h-none sm:w-full sm:max-h-full object-contain object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
             />
 
             {/* Текст Диваны и цена сверху слева на мобилке, справа на sm+ */}
@@ -869,7 +869,7 @@ export default function HomePage({
                   key={tab.id}
                   type="button"
                   onClick={() => setHomeCat(tab.id)}
-                  className={`relative py-1.5 md:py-1 text-[16px] md:text-[14px] leading-[1.35] whitespace-nowrap shrink-0 transition ${
+                  className={`dz-touch-y relative py-1.5 md:py-1 text-[16px] md:text-[14px] leading-[1.35] whitespace-nowrap shrink-0 transition ${
                     isAct
                       ? 'font-medium text-[#3F2B46]'
                       : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -1543,7 +1543,7 @@ export default function HomePage({
                 key={t.id}
                 type="button"
                 onClick={() => setSetsTab(t.id)}
-                className={`relative pb-[0.3125rem] text-[15px] md:text-[14px] leading-[1.32] whitespace-nowrap shrink-0 transition ${
+                className={`dz-touch-y relative pb-[0.3125rem] text-[15px] md:text-[14px] leading-[1.32] whitespace-nowrap shrink-0 transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'

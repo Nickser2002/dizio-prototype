@@ -308,3 +308,70 @@
 .mob-hscroll::-webkit-scrollbar {
   display: none;
 }
+
+/* ========================================================================= */
+/* Круг правок 1: мобильная шкала ровно 30/24/18/14/12 и тач-зоны 44 px        */
+/* ========================================================================= */
+
+/* Тач-зоны: визуальный размер не меняется, зона нажатия расширяется
+   прозрачным псевдоэлементом до 44×44 без обводок. Только мобилка. */
+@media (max-width: 767px) {
+  .dz-touch,
+  .dz-touch-y {
+    position: relative;
+  }
+  .dz-touch::after,
+  .dz-touch-y::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    background: transparent;
+  }
+}
+
+/* Текстовые табы и категории: своя высота кнопки 44 px, вид текста не меняется (фона нет). */
+@media (max-width: 767px) {
+  button.dz-touch-y {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Мобильные брейкпоинты: любой размер вне шкалы приводится к ближайшей ступени.
+   10/11/13 -> 12, 15/16 -> 14, 20/22 -> 18, 26/28 -> 24, 32 и больше -> 24 (заголовки страниц). */
+@media (max-width: 767px) {
+  [class~="text-[10px]"],
+  [class~="text-[11px]"],
+  [class~="text-[13px]"] {
+    font-size: var(--mob-fs-caption) !important;
+  }
+  [class~="text-[15px]"],
+  [class~="text-[16px]"],
+  [class~="text-[17px]"] {
+    font-size: var(--mob-fs-body) !important;
+  }
+  [class~="text-[20px]"],
+  [class~="text-[22px]"] {
+    font-size: var(--mob-fs-h3) !important;
+  }
+  [class~="text-[26px]"],
+  [class~="text-[28px]"] {
+    font-size: var(--mob-fs-h2) !important;
+  }
+  [class~="text-[32px]"],
+  [class~="text-[36px]"],
+  [class~="text-[40px]"],
+  [class~="text-[44px]"],
+  [class~="text-[48px]"] {
+    font-size: var(--mob-fs-h2) !important;
+  }
+  [style*="font-size: 26px"],
+  [style*="font-size:26px"] {
+    font-size: var(--mob-fs-h2) !important;
+  }
+}

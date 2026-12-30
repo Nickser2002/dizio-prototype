@@ -250,7 +250,7 @@ export default function ProductCard({
                   onToggleFavorite(item.id);
                 }}
                 aria-label="В избранное"
-                className="group/fav w-[1.8125rem] h-[1.8125rem] rounded-full bg-white flex items-center justify-center text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
+                className="dz-touch group/fav w-[1.8125rem] h-[1.8125rem] rounded-full bg-white flex items-center justify-center text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
               >
                 <svg
                   style={{ width: '0.875rem', height: '0.875rem' }}

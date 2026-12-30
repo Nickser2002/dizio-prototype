@@ -98,13 +98,13 @@ export function InlineCuratedSetCard({ set, productId, onOpenSetInCart, onNaviga
                         backdropFilter: 'blur(8px)',
                         WebkitBackdropFilter: 'blur(8px)',
                       }}
-                      className={`absolute bottom-full mb-[0.625rem] left-1/2 ${
-                        pin.x > 83
-                          ? '-translate-x-[68%]'
-                          : pin.x < 17
-                          ? '-translate-x-[32%]'
-                          : '-translate-x-1/2'
-                      } h-[1.9375rem] rounded-full pl-[0.875rem] pr-[0.3125rem] py-[0.25rem] inline-flex items-center gap-[0.625rem] whitespace-nowrap transition-transform duration-150 hover:scale-[1.02]`}
+                      className={`absolute bottom-full mb-[0.625rem] ${
+                        pin.x > 62
+                          ? 'right-0 translate-x-0'
+                          : pin.x < 38
+                          ? 'left-0 translate-x-0'
+                          : 'left-1/2 -translate-x-1/2'
+                      } max-w-[calc(100vw-64px)] sm:max-w-none h-[1.9375rem] rounded-full pl-[0.875rem] pr-[0.3125rem] py-[0.25rem] inline-flex items-center gap-[0.625rem] whitespace-nowrap transition-transform duration-150 hover:scale-[1.02]`}
                     >
                       <span
                         className={`text-[12px] font-medium leading-none ${
@@ -413,12 +413,11 @@ export default function UpholsteredProductPage({
       {/* ===== БЛОК 1, ВЕРХНИЙ ЭКРАН строго по Figma 1752:877: левая 700 px, gap 40, правая 640 px; обе колонки заканчиваются на y=793 ===== */}
       <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start lg:items-stretch">
         {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
-        <div>
-          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
+        <div className="relative flex flex-col sm:block">
             {hasBlueprint && (
               <div
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-                className="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
+                className="relative self-start mb-2 sm:mb-0 sm:absolute sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
               >
                 <button type="button" onClick={() => setViewMode('photo')}
                   className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[114px] rounded-full text-[12px] sm:text-[14px] font-medium transition whitespace-nowrap ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
@@ -430,6 +429,7 @@ export default function UpholsteredProductPage({
                 </button>
               </div>
             )}
+          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             {effectiveViewMode === 'photo' ? (
               isDetailShot(safeThumb) ? (
                 <img src={angles[safeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
@@ -477,7 +477,7 @@ export default function UpholsteredProductPage({
               <a
                 href={glbUrl}
                 download={glbDownloadName(product.id)}
-                className="h-[42px] px-4 sm:h-[35px] sm:px-0 sm:w-[clamp(150px,14vw,220px)] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                className="h-[42px] px-4 sm:h-[35px] sm:px-0 sm:w-[clamp(150px,14vw,220px)] dz-touch-y rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
                 Скачать 3D (GLB)
               </a>
@@ -608,7 +608,7 @@ export default function UpholsteredProductPage({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-3.5 text-[16px] font-medium whitespace-nowrap shrink-0 transition border-b-2 -mb-[1px] ${
+                className={`dz-touch-y pb-3.5 text-[16px] font-medium whitespace-nowrap shrink-0 transition border-b-2 -mb-[1px] ${
                   isAct
                     ? 'border-[#6B3CF5] text-[#2F1E36]'
                     : 'border-transparent text-[#9C90A2] hover:text-[#3F2B46]'

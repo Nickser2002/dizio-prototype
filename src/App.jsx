@@ -530,7 +530,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
+              className="dz-touch w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
               aria-label="Открыть меню"
             >
               <Solar.Menu className="w-4 h-4" />
@@ -561,12 +561,12 @@ export default function App() {
               backdropFilter: 'blur(20px) saturate(165%)',
               WebkitBackdropFilter: 'blur(20px) saturate(165%)',
             }}
-            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_4px_12px_rgba(63,43,70,0.022)] pr-3 pl-2 flex items-center justify-end gap-1.5"
+            className="pointer-events-auto flex-1 h-[4rem] rounded-b-[1.25rem] shadow-[0_4px_12px_rgba(63,43,70,0.022)] pr-3 pl-2 flex items-center justify-end gap-2"
           >
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
+              className="dz-touch w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
               aria-label="Поиск"
             >
               <Solar.Search className="w-4 h-4" />
@@ -574,7 +574,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setFavoritesOpen(true)}
-              className="relative w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
+              className="dz-touch relative w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
               aria-label="Избранное"
             >
               <Solar.Heart className="w-4 h-4" filled={favorites.length > 0} />

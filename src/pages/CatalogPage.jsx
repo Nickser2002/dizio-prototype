@@ -81,7 +81,7 @@ export default function CatalogPage({
     SORT_OPTIONS.find((o) => o.id === sortMode)?.label || 'По популярности';
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-10 animate-fade-up">
+    <div className="dizio-container px-4 md:px-[0.625rem] pt-[3.5rem] lg:pt-[5rem] pb-10 animate-fade-up">
       {/* Центральная шапка каталога: 80px (5rem) от меню сверху и 80px (5rem) до панели фильтров снизу (Figma 1553:1721) */}
       <Reveal distance={12}>
       <div className="text-center mx-auto px-4">
@@ -161,7 +161,7 @@ export default function CatalogPage({
                     setSeatFilter('all');
                   }
                 }}
-                className={`relative py-1.5 md:py-1 text-[16px] md:text-[14px] whitespace-nowrap shrink-0 transition tabular-nums ${
+                className={`dz-touch-y relative py-1.5 md:py-1 text-[16px] md:text-[14px] whitespace-nowrap shrink-0 transition tabular-nums ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'

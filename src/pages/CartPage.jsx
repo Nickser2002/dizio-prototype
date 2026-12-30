@@ -548,7 +548,7 @@ export default function CartPage({
                                   title={
                                     isFav ? 'Убрать из избранного' : 'В избранное'
                                   }
-                                  className="group/fav w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+                                  className="dz-touch group/fav w-[2.25rem] h-[2.25rem] rounded-full bg-[#F6F4F9] text-[#69576F] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
                                 >
                                   <svg
                                     style={{ width: '1rem', height: '1rem' }}
@@ -699,7 +699,7 @@ export default function CartPage({
                 {recommendedProducts.map((item) => (
                   <div
                     key={item.id}
-                    className="w-[21.3125rem] shrink-0"
+                    className="w-[calc(100vw-5rem)] max-w-[21.3125rem] md:w-[21.3125rem] shrink-0"
                   >
                     <ProductCard
                       item={item}

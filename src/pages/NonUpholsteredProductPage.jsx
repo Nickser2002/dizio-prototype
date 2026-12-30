@@ -385,12 +385,11 @@ export default function NonUpholsteredProductPage({
 
       <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start lg:items-stretch">
         {/* ЛЕВАЯ КОЛОНКА */}
-        <div>
-          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
+        <div className="relative flex flex-col sm:block">
             {hasBlueprint && (
               <div
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-                className="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
+                className="relative self-start mb-2 sm:mb-0 sm:absolute sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
               >
                 <button type="button" onClick={() => setViewMode('photo')}
                   className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[114px] rounded-full text-[12px] sm:text-[14px] whitespace-nowrap font-medium transition ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
@@ -402,6 +401,7 @@ export default function NonUpholsteredProductPage({
                 </button>
               </div>
             )}
+          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             {effectiveViewMode === 'photo' ? (
               isDetailShot(safeThumb) ? (
                 <img src={angles[safeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
@@ -444,7 +444,7 @@ export default function NonUpholsteredProductPage({
                   <a
                     href={glbUrl}
                     download={glbDownloadName(product.id)}
-                    className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
+                    className="w-[clamp(150px,14vw,220px)] h-[35px] dz-touch-y rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
                     Скачать 3D (GLB)
                   </a>

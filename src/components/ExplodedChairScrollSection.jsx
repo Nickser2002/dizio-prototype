@@ -414,7 +414,7 @@ export default function ExplodedChairScrollSection() {
           </div>
 
           {/* Контейнер стула (точное соотношение 1200x1440 = 5:6) */}
-          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[42vh] max-h-[340px] md:h-[min(74vh,calc(100vh-200px))] lg:h-[min(77vh,calc(100vh-210px))] md:max-h-[760px] aspect-[5/6] shrink-0 select-none">
+          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[456px] max-h-[456px] md:h-[min(74vh,calc(100vh-200px))] lg:h-[min(77vh,calc(100vh-210px))] md:max-h-[760px] aspect-[5/6] shrink-0 select-none">
             {/* Скролл-последовательность 36 кадров */}
             <canvas
               ref={canvasRef}
