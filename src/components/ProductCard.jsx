@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import QtyInput from './QtyInput';
 import { glbHref } from '../data/glbModels';
 import { formatRub } from '../data/dizioData';
+import { getRecolorEntry } from '../data/recolorMap';
 
 /**
  * Утверждённая карточка каталога Dizio (341 × 459, по макету Figma 1566:24 / 1589:3673)
@@ -28,17 +29,53 @@ export default function ProductCard({
   onToggleFavorite,
   bordered = false,
 }) {
-  const initialSwatch = item.defaultSwatchIdx ?? 0;
+  // Перекраска первого ракурса: только миниатюра каталога.
+  // sourceIdx — цвет исходного фото. Если ни один цвет не совпадает с фото, -1: ни один кружок не подсвечен.
+  const recolor = getRecolorEntry(item.id);
+  const recolorFrames = recolor ? recolor.frames || {} : {};
+  const sourceSwatch = recolor
+    ? recolor.sourceIdx !== null && recolor.sourceIdx !== undefined
+      ? recolor.sourceIdx
+      : -1
+    : item.defaultSwatchIdx ?? 0;
+  const initialSwatch = recolor ? sourceSwatch : item.defaultSwatchIdx ?? 0;
   const [angleIdx, setAngleIdx] = useState(0);
   const [swatchIdx, setSwatchIdx] = useState(initialSwatch);
+  const [readyFrames, setReadyFrames] = useState({});
   const [hoveredOnce, setHoveredOnce] = useState(false);
   const touchStartRef = useRef({ x: 0, y: 0, active: false });
   const didSwipeRef = useRef(false);
 
   useEffect(() => {
-    setSwatchIdx(item.defaultSwatchIdx ?? 0);
+    setSwatchIdx(initialSwatch);
     setAngleIdx(0);
-  }, [item.id, item.defaultSwatchIdx]);
+  }, [item.id, initialSwatch]);
+
+  // Предзагрузка и декодирование перекрашенных кадров, чтобы клик по кружку не мигал
+  const recolorKey = Object.values(recolorFrames).join('|');
+  useEffect(() => {
+    if (!recolorKey) return undefined;
+    let alive = true;
+    recolorKey.split('|').forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      const done = () => {
+        if (alive) setReadyFrames((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+      };
+      if (img.decode) img.decode().then(done).catch(() => { if (img.complete && img.naturalWidth) done(); });
+      else img.onload = done;
+    });
+    return () => {
+      alive = false;
+    };
+  }, [recolorKey]);
+
+  // Кадр перекраски показываем только на первом ракурсе и только если он уже загружен.
+  const wantedRecolor = angleIdx === 0 && swatchIdx !== sourceSwatch ? recolorFrames[swatchIdx] : null;
+  const shownRecolor = wantedRecolor && readyFrames[wantedRecolor] ? wantedRecolor : null;
+  // На других ракурсах цвет исходный, поэтому подсвечен кружок исходного цвета.
+  const highlightedSwatch = angleIdx === 0 ? swatchIdx : sourceSwatch;
 
   const swatches = item.swatches || [];
   const activeSwatch = swatches[swatchIdx] || swatches[0] || {
@@ -66,12 +103,19 @@ export default function ProductCard({
     [cart, item.id]
   );
 
+  // Листание ракурсов сбрасывает выбранный цвет: при возврате на первый ракурс — исходное фото.
+  const changeAngle = (idx) => {
+    if (idx === angleIdx) return;
+    setAngleIdx(idx);
+    if (recolor) setSwatchIdx(sourceSwatch);
+  };
+
   const handleMouseMove = (e) => {
     if (!hoveredOnce) setHoveredOnce(true);
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
     const idx = Math.min(angles.length - 1, Math.floor(relX * angles.length));
-    if (idx !== angleIdx) setAngleIdx(idx);
+    changeAngle(idx);
   };
 
   const handlePhotoTouchStart = (e) => {
@@ -103,9 +147,9 @@ export default function ProductCard({
     const dy = t.clientY - touchStartRef.current.y;
     if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) {
       didSwipeRef.current = true;
-      setAngleIdx((prev) =>
-        dx < 0 ? (prev + 1) % angles.length : (prev - 1 + angles.length) % angles.length
-      );
+      const nextIdx =
+        dx < 0 ? (angleIdx + 1) % angles.length : (angleIdx - 1 + angles.length) % angles.length;
+      changeAngle(nextIdx);
       window.setTimeout(() => {
         didSwipeRef.current = false;
       }, 350);
@@ -170,7 +214,7 @@ export default function ProductCard({
         <div
           onMouseEnter={() => setHoveredOnce(true)}
           onMouseMove={handleMouseMove}
-          onMouseLeave={() => setAngleIdx(0)}
+          onMouseLeave={() => changeAngle(0)}
           onTouchStart={handlePhotoTouchStart}
           onTouchMove={handlePhotoTouchMove}
           onTouchEnd={handlePhotoTouchEnd}
@@ -206,6 +250,47 @@ export default function ProductCard({
                 style={cropStyle}
                 className={`pointer-events-none absolute max-w-none object-cover transition-opacity duration-150 ${
                   angleIdx === i ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
+                }`}
+              />
+            );
+          })}
+
+          {/* Перекрашенный первый ракурс: лежит поверх исходного первого кадра, без смены src */}
+          {Object.values(recolorFrames).map((src) => {
+            const c = crops[0];
+            const cropStyle = c
+              ? {
+                  left: `${(c[0] / 329) * 100}%`,
+                  top: `${(c[1] / 258) * 100}%`,
+                  width: `${(c[2] / 329) * 100}%`,
+                  height: `${(c[3] / 258) * 100}%`,
+                }
+              : {
+                  left: '0%',
+                  top: '-13.95%',
+                  width: '100%',
+                  height: '127.5%',
+                };
+            const visible = shownRecolor === src;
+            return (
+              <img
+                key={`recolor-${src}`}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                draggable={false}
+                data-recolor={visible ? 'shown' : 'hidden'}
+                style={cropStyle}
+                onError={() =>
+                  setReadyFrames((prev) => {
+                    const next = { ...prev };
+                    delete next[src];
+                    return next;
+                  })
+                }
+                className={`pointer-events-none absolute max-w-none object-cover ${
+                  visible ? 'opacity-100 z-[2]' : 'opacity-0 z-[2]'
                 }`}
               />
             );
@@ -294,10 +379,10 @@ export default function ProductCard({
                   <button
                     key={i}
                     type="button"
-                    onMouseEnter={() => setAngleIdx(i)}
+                    onMouseEnter={() => changeAngle(i)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      setAngleIdx(i);
+                      changeAngle(i);
                     }}
                     aria-label={`Ракурс ${i + 1}`}
                     style={{
@@ -340,7 +425,7 @@ export default function ProductCard({
         >
           <div className="flex items-center gap-[0.375rem]">
             {swatches.slice(0, 4).map((sw, i) => {
-              const isSelected = swatchIdx === i;
+              const isSelected = highlightedSwatch === i;
               const lightBorder = !isSelected && isVeryLightHex(sw.hex);
               return (
                 <button
@@ -349,6 +434,8 @@ export default function ProductCard({
                   onClick={(e) => {
                     e.stopPropagation();
                     setSwatchIdx(i);
+                    // Кружок всегда показывает первый ракурс
+                    if (recolor) setAngleIdx(0);
                   }}
                   title={sw.name}
                   aria-label={`Оттенок ${sw.name}`}
