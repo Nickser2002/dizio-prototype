@@ -7,6 +7,7 @@ import HardFurnitureBlueprintSvg from '../components/HardFurnitureBlueprintSvg';
 import { InlineCuratedSetCard } from './UpholsteredProductPage';
 import { getNonUpholsteredMeta, getTopMaterials, getTopDecorTexture, getBodyTexture } from '../data/nonUpholsteredMeta';
 import TabletopPickerModal from '../components/TabletopPickerModal';
+import { glbHref, glbDownloadName } from '../data/glbModels';
 
 // Карточка мебели без обивки (столы и стулья без обивки) на визуальной базе эталона мягкой мебели.
 // Все материалы, цвета, цены и габариты берутся из nonUpholsteredMeta (таблица Максима, dizio_v4.xlsx).
@@ -294,8 +295,10 @@ export default function NonUpholsteredProductPage({
   const configDot = top && !top.glass ? top : frame || generic || body || top;
 
   const fileBase = `DI-ZIO_${product.shortName || product.name}_${product.sku || ''}`.replace(/\s+/g, '_');
-  const has3d = Boolean(product.has3d);
-  const hasPdf = Boolean(product.hasPassport);
+  // 3D: только если на сервере есть /models/glb/<id>.glb. Техпаспорт PDF скрыт: файлов нет.
+  const glbUrl = glbHref(product.id);
+  const has3d = Boolean(glbUrl);
+  const hasPdf = false;
 
   const modelSets = useMemo(
     () =>
@@ -363,7 +366,7 @@ export default function NonUpholsteredProductPage({
       ].filter((r) => r && r[1]);
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-10 sm:pt-14 pb-6 animate-fade-up">
+    <div className="dizio-container px-4 sm:px-[0.625rem] pt-6 sm:pt-14 pb-0 sm:pb-6 animate-fade-up">
       {/* Хлебные крошки и артикул */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
@@ -383,18 +386,18 @@ export default function NonUpholsteredProductPage({
       <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start lg:items-stretch">
         {/* ЛЕВАЯ КОЛОНКА */}
         <div>
-          <div className="relative w-full aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
+          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             {hasBlueprint && (
               <div
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-                className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
+                className="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
               >
                 <button type="button" onClick={() => setViewMode('photo')}
-                  className={'h-8 w-[114px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[114px] rounded-full text-[12px] sm:text-[14px] whitespace-nowrap font-medium transition ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                   Фотографии
                 </button>
                 <button type="button" onClick={() => setViewMode('dims')}
-                  className={'h-8 w-[120px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[120px] rounded-full text-[12px] sm:text-[14px] whitespace-nowrap font-medium transition ' + (effectiveViewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                   Размеры (мм)
                 </button>
               </div>
@@ -434,26 +437,19 @@ export default function NonUpholsteredProductPage({
           )}
 
           {(has3d || hasPdf) && (
-            <div data-testid="project-files" className="mt-[10px] h-[51px] rounded-full bg-[#F6F4F9] pl-6 pr-2 flex items-center justify-between">
+            <div data-testid="project-files" className="mt-[10px] h-auto py-3 px-4 sm:py-0 sm:h-[51px] rounded-[1.25rem] sm:rounded-full bg-[#F6F4F9] sm:pl-6 sm:pr-2 flex items-center justify-between gap-3">
               <span className="text-[12px] text-[#69576F]">Файлы модели для проекта:</span>
               <div className="flex items-center gap-[5px]">
                 {has3d && (
-                  <button type="button"
-                    onClick={() => triggerStubDownload(`${fileBase}_3D.txt`, `DIZIO 3D-модель ${product.name} (${product.sku})\n`, onToast, `Файл загружается: 3D-модель ${product.shortName || product.name} (max / obj)`)}
+                  <a
+                    href={glbUrl}
+                    download={glbDownloadName(product.id)}
                     className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
-                    Скачать 3D (max / obj)
-                  </button>
+                    Скачать 3D (GLB)
+                  </a>
                 )}
-                {hasPdf && (
-                  <button type="button"
-                    onClick={() => triggerStubDownload(`${fileBase}_Techpassport.txt`, `DIZIO Техпаспорт ${product.name} (${product.sku})\n`, onToast, `Файл загружается: Техпаспорт PDF (${product.sku})`)}
-                    className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.8" stroke="currentColor" strokeWidth="1.35"/><path d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
-                    Техпаспорт PDF
-                  </button>
-                )}
-              </div>
+                              </div>
             </div>
           )}
         </div>
@@ -662,7 +658,7 @@ export default function NonUpholsteredProductPage({
       )}
 
       {/* ХАРАКТЕРИСТИКИ: только факты из таблицы */}
-      <Reveal as="section" className="mt-28 sm:mt-32" data-testid="specs">
+      <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32" data-testid="specs">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Характеристики</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
@@ -700,7 +696,7 @@ export default function NonUpholsteredProductPage({
 
       {/* ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) */}
       {modelSets.length > 0 && (
-        <Reveal as="section" className="mt-28 sm:mt-32">
+        <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Где используется эта мебель</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {modelSets.map((ms) => (
@@ -711,7 +707,7 @@ export default function NonUpholsteredProductPage({
       )}
 
       {/* ПОХОЖИЕ МОДЕЛИ (всегда) */}
-      <Reveal as="section" className="mt-28 sm:mt-32">
+      <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">Похожие модели</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {similarModels.map((m) => (

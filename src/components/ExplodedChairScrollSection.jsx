@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { fixWidows } from '../utils/typography';
 
 const TOTAL_FRAMES = 36;
 const FRAME_URLS = Array.from(
@@ -76,10 +77,12 @@ export default function ExplodedChairScrollSection() {
   const rightRailRef = useRef(null);
   const pinsWrapRef = useRef(null);
   const mobileCardsRef = useRef(null);
+  const mobileScrollRef = useRef(null);
   const titleRef = useRef(null);
   const hitMapsRef = useRef({});
 
   const [activeId, setActiveId] = useState(null);
+  const [mobileSlideIdx, setMobileSlideIdx] = useState(0);
   const [interactiveReady, setInteractiveReady] = useState(false);
   const [layersLoaded, setLayersLoaded] = useState(false);
 
@@ -222,11 +225,15 @@ export default function ExplodedChairScrollSection() {
           'translate3d(0, ' + lerp(16, 0, cardsT).toFixed(1) + 'px, 0)';
       }
 
-      // Scroll hint
+      // Scroll hint (только на десктопе >= 768px, на мобилке заголовок всегда выше кресла)
       if (titleRef.current && canvasRef.current) {
-        const ch = canvasRef.current.getBoundingClientRect().height || 600;
-        const off = lerp(ch * 0.15, 0, explodeT);
-        titleRef.current.style.transform = 'translate3d(0, ' + off.toFixed(1) + 'px, 0)';
+        if (window.innerWidth < 768) {
+          titleRef.current.style.transform = 'translate3d(0, 0px, 0)';
+        } else {
+          const ch = canvasRef.current.getBoundingClientRect().height || 600;
+          const off = lerp(ch * 0.15, 0, explodeT);
+          titleRef.current.style.transform = 'translate3d(0, ' + off.toFixed(1) + 'px, 0)';
+        }
       }
     };
 
@@ -368,13 +375,13 @@ export default function ExplodedChairScrollSection() {
     <section
       id="section-exploded-chair"
       ref={sectionRef}
-      className="relative w-full h-[270vh] bg-[#FAF9FC]"
+      className="relative w-full h-[240vh] md:h-[270vh] mt-[var(--mob-section-gap)] md:mt-0 bg-[#FAF9FC]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[clamp(84px,calc(17vh-7px),146px)] pb-3 lg:pb-4">
+      <div className="sticky top-0 h-screen w-full overflow-x-clip bg-[#FAF9FC] flex flex-col justify-between pt-[4.5rem] md:pt-[clamp(84px,calc(17vh-7px),146px)] pb-4 lg:pb-4">
         {/* Заголовок секции */}
         <div ref={titleRef} className="relative z-20 px-4 text-center shrink-0 will-change-transform">
-          <h2 className="text-[40px] font-medium leading-[1.15] tracking-[-0.02em] text-[#3F2B46]">
-            Сделано под нагрузку зала
+          <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.15] font-medium tracking-[-0.02em] text-[#3F2B46]">
+            {fixWidows('Сделано под нагрузку зала')}
           </h2>
         </div>
 
@@ -407,7 +414,7 @@ export default function ExplodedChairScrollSection() {
           </div>
 
           {/* Контейнер стула (точное соотношение 1200x1440 = 5:6) */}
-          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[46vh] md:h-[min(74vh,calc(100vh-200px))] lg:h-[min(77vh,calc(100vh-210px))] max-h-[760px] aspect-[5/6] shrink-0 select-none">
+          <div onMouseMove={handlePartMove} onMouseLeave={handleLeave} onClick={handlePartClick} className="relative z-10 h-[48vh] max-h-[400px] md:h-[min(74vh,calc(100vh-200px))] lg:h-[min(77vh,calc(100vh-210px))] md:max-h-[760px] aspect-[5/6] shrink-0 select-none">
             {/* Скролл-последовательность 36 кадров */}
             <canvas
               ref={canvasRef}
@@ -491,48 +498,98 @@ export default function ExplodedChairScrollSection() {
             </div>
           </div>
 
-          {/* Мобильная сетка карточек (<768px) */}
+          {/* Мобильная лента карточек (<768px): 1 карточка почти на ширину экрана + видна следующая + свайп + точки */}
           <div
             ref={mobileCardsRef}
             style={{
               opacity: 0,
               pointerEvents: interactiveReady ? 'auto' : 'none',
             }}
-            className="md:hidden w-full px-4 mt-2 grid grid-cols-2 gap-2.5 z-20"
+            className="md:hidden w-full mt-2 z-20"
           >
-            {CARDS.map((card) => {
-              const isActive = activeId === card.id;
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => handleToggle(card.id)}
-                  className={[
-                    'text-left rounded-2xl px-3.5 py-3 border transition-colors duration-250',
-                    isActive
-                      ? 'bg-[#120A16] border-[#120A16]'
-                      : 'bg-transparent border-[#E5E1EA]',
-                  ].join(' ')}
-                >
-                  <div
+            <div
+              ref={mobileScrollRef}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                const firstCard = el.firstElementChild;
+                const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : el.clientWidth * 0.84;
+                const idx = Math.max(0, Math.min(CARDS.length - 1, Math.round(el.scrollLeft / step)));
+                if (idx !== mobileSlideIdx) {
+                  setMobileSlideIdx(idx);
+                  if (interactiveReady) setActiveId(CARDS[idx].id);
+                }
+              }}
+              className="mob-hscroll flex items-stretch gap-3 px-4 snap-x snap-mandatory scroll-pl-4"
+            >
+              {CARDS.map((card, idx) => {
+                const isActive = activeId === card.id || (activeId === null && mobileSlideIdx === idx);
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => {
+                      setMobileSlideIdx(idx);
+                      setActiveId(card.id);
+                      const el = mobileScrollRef.current;
+                      const child = el?.children?.[idx];
+                      if (el && child) {
+                        el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
+                      }
+                    }}
                     className={[
-                      'text-[14px] font-medium leading-[1.2] whitespace-pre-line',
-                      isActive ? 'text-white' : 'text-[#3F2B46]',
+                      'w-[calc(100vw-56px)] max-w-[334px] shrink-0 snap-start text-left rounded-[1.25rem] px-4 py-4 transition-colors duration-250',
+                      isActive
+                        ? 'bg-[#120A16] shadow-[0_12px_28px_rgba(18,10,22,0.16)]'
+                        : 'bg-white shadow-[0_6px_20px_rgba(63,43,70,0.06)]',
                     ].join(' ')}
                   >
-                    {card.title}
-                  </div>
-                  <p
-                    className={[
-                      'mt-1.5 text-[12px] leading-[1.35]',
-                      isActive ? 'text-[#A397AA]' : 'text-[#69576F]',
-                    ].join(' ')}
-                  >
-                    {card.subtitle}
-                  </p>
-                </button>
-              );
-            })}
+                    <div
+                      className={[
+                        'text-[18px] font-medium leading-[1.25]',
+                        isActive ? 'text-white' : 'text-[#3F2B46]',
+                      ].join(' ')}
+                    >
+                      {fixWidows(card.title.replace(/\n/g, ' '))}
+                    </div>
+                    <p
+                      className={[
+                        'mt-2 text-[14px] leading-[1.38]',
+                        isActive ? 'text-[#A397AA]' : 'text-[#69576F]',
+                      ].join(' ')}
+                    >
+                      {fixWidows(card.subtitle)}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Точки слайдера под карточками */}
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {CARDS.map((card, idx) => {
+                const isCurrent = mobileSlideIdx === idx;
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    aria-label={`Показать: ${card.title.replace(/\n/g, ' ')}`}
+                    aria-pressed={isCurrent}
+                    onClick={() => {
+                      setMobileSlideIdx(idx);
+                      setActiveId(card.id);
+                      const el = mobileScrollRef.current;
+                      const child = el?.children?.[idx];
+                      if (el && child) {
+                        el.scrollTo({ left: child.offsetLeft - 16, behavior: 'smooth' });
+                      }
+                    }}
+                    className={`h-2 rounded-full transition-all duration-200 ${
+                      isCurrent ? 'w-5 bg-[#6B3CF5]' : 'w-2 bg-[#D3CED6]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
 

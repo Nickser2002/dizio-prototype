@@ -13,10 +13,12 @@ import {
   formatRub,
 } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import { glbHref } from '../data/glbModels';
 import ExplodedChairScrollSection from '../components/ExplodedChairScrollSection';
 import UniversalLeadForm from '../components/UniversalLeadForm';
 import Reveal from '../components/Reveal';
 import * as Solar from '../components/SolarIcons';
+import { fixWidows } from '../utils/typography';
 
 // Единая иконка Telegram с первого экрана (клон вектора 1424:2594)
 function TelegramPaperPlane({ className = 'w-4 h-4 text-[#6B3CF5]' }) {
@@ -176,13 +178,13 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                         backdropFilter: 'blur(8px)',
                         WebkitBackdropFilter: 'blur(8px)',
                       }}
-                      className={`absolute bottom-full mb-[0.625rem] left-1/2 ${
-                        pin.x > 83
-                          ? '-translate-x-[68%]'
-                          : pin.x < 17
-                          ? '-translate-x-[32%]'
-                          : '-translate-x-1/2'
-                      } h-[1.9375rem] rounded-full pl-[0.875rem] pr-[0.3125rem] py-[0.25rem] inline-flex items-center gap-[0.625rem] whitespace-nowrap transition-transform duration-150 hover:scale-[1.02]`}
+                      className={`absolute bottom-full mb-[0.5rem] ${
+                        pin.x > 62
+                          ? 'right-0 translate-x-0'
+                          : pin.x < 38
+                          ? 'left-0 translate-x-0'
+                          : 'left-1/2 -translate-x-1/2'
+                      } max-w-[calc(100vw-64px)] sm:max-w-none h-[1.9375rem] rounded-full pl-[0.75rem] sm:pl-[0.875rem] pr-[0.3125rem] py-[0.25rem] inline-flex items-center gap-[0.5rem] sm:gap-[0.625rem] whitespace-nowrap transition-transform duration-150 hover:scale-[1.02]`}
                     >
                       <span
                         className={`text-[12px] font-medium leading-none ${
@@ -223,12 +225,12 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
           </div>
         </div>
 
-        {/* Заголовок 24px + общая цена комплекта 24px (отступ 20px от фото, поля 20px по бокам) */}
-        <div className="mt-[1.25rem] px-[1.25rem] flex items-baseline justify-between gap-4">
-          <h3 className="text-[26px] font-medium leading-[1.32] text-[#3F2B46]">
-            {set.title}
+        {/* Заголовок + общая цена комплекта (на мобилке цена меньше названия) */}
+        <div className="mt-[1.25rem] px-4 sm:px-[1.25rem] flex items-baseline justify-between gap-3 sm:gap-4">
+          <h3 className="text-[20px] sm:text-[26px] font-medium leading-[1.25] sm:leading-[1.32] text-[#3F2B46]">
+            {fixWidows(set.title)}
           </h3>
-          <span className="text-[26px] font-medium leading-[1.28] text-[#3F2B46] tabular-nums shrink-0">
+          <span className="text-[16px] sm:text-[26px] font-medium leading-[1.28] text-[#3F2B46] tabular-nums shrink-0">
             {formatRub(totalSum)}
           </span>
         </div>
@@ -435,10 +437,10 @@ export default function HomePage({
   };
 
   // 12 карточек на главной
-  // «Только с 3D-моделью»: реально есть 3D-модель (has3d), всего 60 моделей
+  // «Только с 3D-моделью»: реально есть файл GLB на сервере, всего 60 моделей
   const homeProducts = useMemo(() => {
     const inCat = (p) => homeCat === 'Все' || p.category === homeCat;
-    let list = PRODUCTS.filter((p) => inCat(p) && (!homeOnly3d || p.has3d));
+    let list = PRODUCTS.filter((p) => inCat(p) && (!homeOnly3d || glbHref(p.id)));
 
     if (homeSort === 'price') {
       list = [...list].sort((a, b) => a.prices[1] - b.prices[1]);
@@ -452,7 +454,7 @@ export default function HomePage({
   }, [homeCat, homeSort, homeOnly3d]);
 
   const homeCatTabs3dCount = (c) =>
-    PRODUCTS.filter((p) => p.has3d && (c === 'Все' || p.category === c)).length;
+    PRODUCTS.filter((p) => glbHref(p.id) && (c === 'Все' || p.category === c)).length;
 
   const filteredSets = useMemo(() => {
     const base =
@@ -507,19 +509,23 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 01 — ПЕРВЫЙ ЭКРАН + ИЗОГНУТЫЙ 3D-СЛАЙДЕР ПРОЕКТОВ ВО ВСЮ ШИРИНУ  */}
       {/* ===================================================================== */}
-      <section className="pt-10 sm:pt-12">
+      <section className="pt-8 sm:pt-12">
         {/* Главный оффер по центру */}
         <div className="mx-auto px-4 text-center max-w-[42.5rem]">
-          <h1 className="text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
-            Мебель для ресторанов,
+          <h1 className="text-[30px] leading-[1.16] md:text-[40px] md:leading-[1.2] font-medium text-[#3F2B46]">
+            Мебель
+            <br className="md:hidden" />{' '}
+            для ресторанов,
             <br />
-            кафе и отелей
+            кафе и отелей
           </h1>
-          <p className="mt-[1.25rem] text-[16px] leading-[1.32] text-[#69576F]">
-            Индивидуальное производство в России для коммерческих интерьеров
+          <p className="mt-4 md:mt-[1.25rem] text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.32] text-[#69576F]">
+            Индивидуальное производство в России
+            <br className="md:hidden" />{' '}
+            для коммерческих интерьеров
           </p>
 
-          <div className="mt-[1.75rem] flex flex-col items-center">
+          <div className="mt-6 md:mt-[1.75rem] flex flex-col items-center">
             <button
               type="button"
               onClick={() =>
@@ -529,7 +535,7 @@ export default function HomePage({
                   withFile: true,
                 })
               }
-              className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+              className="w-[16rem] h-[3.25rem] rounded-full bg-[#6B3CF5] text-[15px] md:text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
             >
               Рассчитать проект
             </button>
@@ -538,9 +544,9 @@ export default function HomePage({
               href={MANAGER_PROFILE.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-[1.125rem] w-[16rem] text-center inline-flex items-center justify-center text-[14px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
+              className="mt-4 md:mt-[1.125rem] w-[16rem] text-center inline-flex items-center justify-center text-[14px] text-[#3F2B46] hover:text-[#6B3CF5] transition"
             >
-              Написать в Telegram
+              Написать в Telegram
             </a>
           </div>
         </div>
@@ -561,18 +567,18 @@ export default function HomePage({
               else goHeroPrev();
             }
           }}
-          className="relative w-full mt-2 select-none"
+          className="relative w-full mt-6 md:mt-2 select-none"
         >
           {/* Полотно фотографий под верхним и нижним овалом */}
-          <div className="relative w-full h-[20rem] sm:h-[25rem] md:h-[28.875rem] overflow-hidden bg-[#FAF9FC]">
+          <div className="relative w-full h-[18rem] sm:h-[25rem] md:h-[28.875rem] overflow-hidden bg-[#FAF9FC]">
             {/* Верхний овал (экватор строго по y=0 -> идеальное бесшовное соприкосновение по всей ширине) */}
             <div
               aria-hidden="true"
               className="pointer-events-none hidden md:block absolute -left-[0.5%] w-[101%] top-0 -translate-y-1/2 h-[14.4375rem] rounded-[50%] bg-[#FAF9FC] z-20"
             />
 
-            {/* Стрелки переключения внутри верхней вогнутой дуги (y=410 в макете) */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-3 md:top-[3.375rem] z-[25] flex items-center gap-[0.5rem]">
+            {/* Стрелки переключения внутри верхней вогнутой дуги (только десктоп; на мобилке точки и стрелки под фото) */}
+            <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-[3.375rem] z-[25] items-center gap-[0.5rem]">
               <button
                 type="button"
                 onClick={goHeroPrev}
@@ -644,7 +650,7 @@ export default function HomePage({
               onClick={() =>
                 onNavigate({ page: 'project', projectId: activeHeroProj.id })
               }
-              className="md:hidden w-full h-full px-3 cursor-pointer"
+              className="md:hidden w-full h-full px-4 cursor-pointer"
             >
               <img
                 src={activeHeroProj.image}
@@ -660,17 +666,36 @@ export default function HomePage({
             />
           </div>
 
+          {/* Мобильный пагинатор (точки) строго ПОД фото, между фото и текстовой частью */}
+          <div className="md:hidden mt-3 flex items-center justify-center gap-2 px-4">
+            {PROJECTS.map((pr, idx) => {
+              const isAct = ((heroCursor % PROJECTS.length) + PROJECTS.length) % PROJECTS.length === idx;
+              return (
+                <button
+                  key={pr.id}
+                  type="button"
+                  aria-label={`Проект: ${pr.title}`}
+                  aria-pressed={isAct}
+                  onClick={() => setHeroCursor(idx)}
+                  className={`h-2 rounded-full transition-all duration-200 ${
+                    isAct ? 'w-5 bg-[#6B3CF5]' : 'w-2 bg-[#D3CED6]'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
           {/* Подпись активного проекта внутри нижней вогнутой дуги (точно по координатам y=744..858 из Figma 1424:2513) */}
-          <div className="relative z-[25] mt-4 md:-mt-[4.625rem] flex flex-col items-center text-center px-4">
+          <div className="relative z-[25] mt-3 md:-mt-[4.625rem] flex flex-col items-center text-center px-4">
             <div
               key={activeHeroProj.id}
               className="animate-fade-up flex flex-col items-center"
             >
-              <div className="text-[14px] text-[#69576F] tabular-nums">
+              <div className="text-[12px] md:text-[14px] text-[#69576F] tabular-nums">
                 {activeHeroProj.heroMeta}
               </div>
-              <div className="mt-[0.5rem] text-[26px] font-medium leading-[1.25] text-[#3F2B46]">
-                {activeHeroProj.title}
+              <div className="mt-1.5 md:mt-[0.5rem] text-[22px] md:text-[26px] font-medium leading-[1.25] text-[#3F2B46]">
+                {fixWidows(activeHeroProj.title)}
               </div>
               <button
                 type="button"
@@ -689,7 +714,7 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* БЛОК 02 — 5 КАРТОЧЕК КАТЕГОРИЙ (СТУДИЙНАЯ МАКРО-СЪЁМКА НА #F6F4F9)   */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[5.5rem] relative z-20">
+      <section className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[5.5rem] relative z-20">
         {/* Верхний ряд: Кресла, Стулья, Столы */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[0.625rem]">
           {HERO_CATEGORIES.slice(0, 3).map((cat, i) => (
@@ -730,34 +755,39 @@ export default function HomePage({
 
         {/* Нижний ряд: Диваны (2/3) + Подстолья и столешницы (1/3) */}
         <div className="mt-[0.625rem] grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[0.625rem]">
-          {/* Широкая карточка Диваны */}
+          {/* Широкая карточка Диваны: на мобилке текст сверху как у остальных, диван вписан и не вылезает за правый край */}
           <Reveal delay={180} className="h-full">
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Диваны')}
-            className="card-lift group relative block w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem]"
+            className="card-lift group relative w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between sm:block"
           >
             <img
               src={HERO_CATEGORIES[3].img}
               alt="Диваны"
-              className="pointer-events-none absolute left-0 bottom-0 w-full h-auto max-h-full object-contain object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+              className="pointer-events-none absolute right-2 bottom-0 w-[86%] max-h-[64%] sm:right-auto sm:left-0 sm:w-full sm:h-auto sm:max-h-full object-contain object-right-bottom sm:object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
             />
 
-            {/* Текст Диваны и цена выровнены по верхней линии справа в чистой зоне циклорамы */}
-            <div className="relative z-10 sm:ml-[64%]">
-              <div className="text-[26px] font-medium leading-[1.2] text-[#3F2B46]">
-                Диваны
+            {/* Текст Диваны и цена сверху слева на мобилке, справа на sm+ */}
+            <div className="relative z-10 flex items-start justify-between w-full sm:block sm:ml-[64%] sm:w-auto">
+              <div>
+                <div className="text-[26px] font-medium leading-[1.2] text-[#3F2B46]">
+                  Диваны
+                </div>
+                <div className="mt-[0.625rem] text-[14px] text-[#69576F] tabular-nums">
+                  {HERO_CATEGORIES[3].priceFrom}
+                </div>
               </div>
-              <div className="mt-[0.625rem] text-[14px] text-[#69576F] tabular-nums">
-                {HERO_CATEGORIES[3].priceFrom}
-              </div>
+              <span className="sm:hidden w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] flex items-center justify-center text-[14px] shrink-0">
+                ↗
+              </span>
             </div>
 
-            <span className="absolute right-[1.25rem] top-[1.125rem] z-10 w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition flex items-center justify-center text-[14px]">
+            <span className="hidden sm:flex absolute right-[1.25rem] top-[1.125rem] z-10 w-[2.125rem] h-[2.125rem] rounded-full bg-white text-[#3F2B46] group-hover:bg-[#3F2B46] group-hover:text-white transition items-center justify-center text-[14px]">
               ↗
             </span>
 
-            <div className="absolute left-[1.25rem] bottom-[1.25rem] z-10 text-[14px] text-white/90">
+            <div className="relative z-10 sm:absolute sm:left-[1.25rem] sm:bottom-[1.25rem] text-[14px] text-[#9C90A2] sm:text-white/90">
               {HERO_CATEGORIES[3].count}
             </div>
           </button>
@@ -801,7 +831,7 @@ export default function HomePage({
       {/* Крупный фоновый знак DIZIO — наполовину заходит под нижний ряд карточек категорий (как в Figma y=1444 при низе карточек y=1595) */}
       <div
         aria-hidden="true"
-        className="dizio-container px-[0.625rem] relative z-0 -mt-[7.5rem] sm:-mt-[9.4rem] mb-[3.25rem] select-none pointer-events-none flex justify-center overflow-hidden"
+        className="dizio-container px-[0.625rem] relative z-0 -mt-[7.5rem] sm:-mt-[9.4rem] mb-[3.25rem] select-none pointer-events-none hidden md:flex justify-center overflow-hidden"
       >
         <img
           src="./images/dizio-logo-dark.svg"
@@ -815,27 +845,55 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-home-catalog"
-        className="dizio-container px-[0.625rem] scroll-mt-24"
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-0 scroll-mt-24"
       >
         {/* Заголовок Каталог */}
         <Reveal distance={12} className="flex items-start justify-center gap-1.5">
-          <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.32] font-medium text-[#3F2B46]">
             Каталог
           </h2>
           <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">
-            {homeOnly3d ? PRODUCTS.filter((p) => p.has3d).length : PRODUCTS.length}
+            {homeOnly3d ? PRODUCTS.filter((p) => glbHref(p.id)).length : PRODUCTS.length}
           </span>
         
         </Reveal>
 
-        {/* Строка фильтров и текстовых табов над линией 1px */}
-        <div className="mt-[1.625rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+        {/* Строка табов и фильтров: на мобилке сначала горизонтальные категории по левому краю, ниже 1 строка фильтров */}
+        <div className="mt-5 md:mt-[1.625rem] pb-3 md:pb-[0.875rem] border-b border-[#F0EDF1] flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 md:gap-4">
+          {/* Категории: на мобилке 1 строка со скроллом по левому краю крупнее (16px), на md+ по центру */}
+          <div className="order-1 md:order-2 mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-5 md:gap-7">
+            {homeCatTabs.map((tab) => {
+              const isAct = homeCat === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setHomeCat(tab.id)}
+                  className={`relative py-1.5 md:py-1 text-[16px] md:text-[14px] leading-[1.35] whitespace-nowrap shrink-0 transition ${
+                    isAct
+                      ? 'font-medium text-[#3F2B46]'
+                      : 'text-[#9C90A2] hover:text-[#3F2B46]'
+                  }`}
+                >
+                  <span>
+                    {tab.id} {homeOnly3d ? homeCatTabs3dCount(tab.id) : tab.label.replace(tab.id + ' ', '')}
+                  </span>
+                  {isAct && (
+                    <span className="absolute left-0 right-0 bottom-0 md:-bottom-[0.9375rem] h-[2px] md:h-[1.5px] bg-[#6B3CF5]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Фильтры: на мобилке строго в 1 строку (слева сортировка, справа Только с 3D), на md+ по краям */}
+          <div className="order-2 md:contents flex items-center justify-between gap-2 w-full">
           {/* Левый выпадающий фильтр */}
-          <div className="relative">
+          <div className="relative md:order-1 shrink-0">
             <button
               type="button"
               onClick={() => setHomeSortOpen((v) => !v)}
-              className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+              className={`h-[2.375rem] md:h-[2.5rem] md:min-w-[12.25rem] rounded-full px-3.5 md:px-[1.625rem] text-[13px] md:text-[14px] whitespace-nowrap transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
                 homeSortOpen
                   ? 'bg-[#3F2B46] text-white'
                   : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
@@ -873,32 +931,6 @@ export default function HomePage({
             )}
           </div>
 
-          {/* Центральные текстовые табы с подчёркиванием 1.5px #6B3CF5 */}
-          <div className="flex flex-wrap items-center justify-center gap-7">
-            {homeCatTabs.map((tab) => {
-              const isAct = homeCat === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setHomeCat(tab.id)}
-                  className={`relative py-1 text-[14px] transition ${
-                    isAct
-                      ? 'font-medium text-[#3F2B46]'
-                      : 'text-[#9C90A2] hover:text-[#3F2B46]'
-                  }`}
-                >
-                  <span>
-                    {tab.id} {homeOnly3d ? homeCatTabs3dCount(tab.id) : tab.label.replace(tab.id + ' ', '')}
-                  </span>
-                  {isAct && (
-                    <span className="absolute left-0 right-0 -bottom-[0.9375rem] h-[1.5px] bg-[#6B3CF5]" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
           {/* Правый переключатель «Только с 3D-моделью» */}
           <button
             type="button"
@@ -908,7 +940,7 @@ export default function HomePage({
               setHomeSortOpen(false);
             }}
             className={
-              'h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.375rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.5rem] ' +
+              'md:order-3 h-[2.375rem] md:h-[2.5rem] md:min-w-[12.25rem] rounded-full px-3.5 md:px-[1.375rem] text-[13px] md:text-[14px] whitespace-nowrap transition-colors duration-200 inline-flex items-center justify-center gap-1.5 md:gap-[0.5rem] shrink-0 ' +
               (homeOnly3d
                 ? 'bg-[#3F2B46] text-white'
                 : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white')
@@ -934,11 +966,12 @@ export default function HomePage({
                             strokeLinejoin="round"
                           />
                         </svg>
-            <span>Только с 3D-моделью</span>
+            <span>Только с 3D-моделью</span>
             <span className={'tabular-nums ' + (homeOnly3d ? 'text-white/70' : 'text-[#9C90A2]')}>
               {homeCatTabs3dCount(homeCat)}
             </span>
           </button>
+          </div>
         </div>
 
         {/* Сетка карточек (3 ряда по 4 карточки) */}
@@ -975,9 +1008,9 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-custom"
-        className="dizio-container px-[0.625rem] mt-[8.75rem] scroll-mt-24"
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[8.75rem] scroll-mt-24"
       >
-        <Reveal className="relative h-[42.5rem] sm:h-[49rem] lg:h-[53rem] w-full rounded-[1.5rem] overflow-hidden bg-[#0D0514] flex items-center justify-center px-6">
+        <Reveal className="relative h-auto py-12 sm:py-0 sm:h-[49rem] lg:h-[53rem] w-full rounded-[1.5rem] overflow-hidden bg-[#0D0514] flex items-center justify-center px-5 sm:px-6">
           {/* Живой переливающийся mesh/aurora градиент в фирменных глубоких фиолетовых тонах */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             {/* Вращающееся коническое шелковое поле */}
@@ -1128,13 +1161,19 @@ export default function HomePage({
 
           {/* Центральный контент */}
           <div className="relative z-10 text-center max-w-[30.9375rem] flex flex-col items-center">
-            <h2 className="text-[40px] font-medium leading-[1.22] text-white">
-              Изготовим мебель
-              <br />
-              по вашему проекту
+            <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.22] font-medium text-white">
+              Изготовим
+              <br className="md:hidden" />{' '}
+              мебель
+              <br className="hidden md:inline" />{' '}
+              по вашему
+              <br className="md:hidden" />{' '}
+              проекту
             </h2>
-            <p className="mt-[1.375rem] text-[16px] leading-[1.35] text-white/75">
-              По чертежу, 3D-модели или фото — расчёт за 1 рабочий день
+            <p className="mt-4 md:mt-[1.375rem] text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.35] text-white/75">
+              По чертежу, 3D-модели или фото
+              <br className="md:hidden" />{' '}
+              — расчёт за 1 рабочий день
             </p>
 
             <button
@@ -1171,9 +1210,9 @@ export default function HomePage({
       {/* ===================================================================== */}
       {/* ФАКТЫ НАДЁЖНОСТИ ПОД НАГРУЗКУ ЗАЛА                                    */}
       {/* ===================================================================== */}
-      <section className="dizio-container px-[0.625rem] mt-[2.5rem]">
+      <section className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[2.5rem]">
         {/* 4 карточки фактов с цифрами */}
-        <div className="mt-[0.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
+        <div className="mt-0 md:mt-[0.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[0.75rem]">
           {[
             [ShieldCheck, '3 года', 'Гарантия по договору', 'На каркас, сварные швы и пошив каждого изделия в партии.'],
             [Clock, '7+ лет', 'Срок службы в зале', 'Расчётный ресурс при ежедневной ресторанной посадке.'],
@@ -1187,7 +1226,7 @@ export default function HomePage({
               </div>
               <div className="mt-[32px]">
                 <div className="text-[16px] font-medium leading-[1.3] text-[#3F2B46] whitespace-nowrap">{ttl}</div>
-                <div className="mt-[8px] text-[14px] leading-[1.4] text-[#69576F] min-h-[2.8em]">{sub}</div>
+                <div className="mt-[8px] text-[14px] leading-[1.4] text-[#69576F] min-h-[2.8em]">{fixWidows(sub)}</div>
               </div>
             </Reveal>
           ))}
@@ -1199,13 +1238,13 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-production"
-        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[10rem] scroll-mt-24">
         <Reveal distance={12} className="text-center max-w-[42.5rem] mx-auto">
-          <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.22] font-medium text-[#3F2B46]">
             Собственное производство
           </h2>
-          <p className="mt-[0.875rem] text-[16px] leading-[1.45] text-[#69576F]">
-            Полный цикл в Кировской области: работа с металлом и деревом, распил, швейный и обивочный цеха.
+          <p className="mt-3 md:mt-[0.875rem] text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.45] text-[#69576F]">
+            {fixWidows('Полный цикл в Кировской области: работа с металлом и деревом, распил, швейный и обивочный цеха.')}
           </p>
         </Reveal>
 
@@ -1215,7 +1254,7 @@ export default function HomePage({
           type="button"
           onClick={() => setVideoOpen(true)}
           aria-label="Смотреть видео из цеха"
-          className="group relative mt-[3.125rem] block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[1400/788] rounded-[1.5rem] overflow-hidden bg-[#150C1A] text-left"
+          className="group relative mt-6 md:mt-[3.125rem] block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[1400/788] rounded-[1.5rem] overflow-hidden bg-[#150C1A] text-left"
         >
           <img
             src="./images/production/workshop-video.webp"
@@ -1224,17 +1263,17 @@ export default function HomePage({
             alt="Сборочный цех Dizio"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
-          {/* Круглая кнопка Play 80×80 (Figma 1776:2345) */}
+          {/* Круглая кнопка Play: на мобилке в 2 раза меньше, viewBox расширен до 30×28 чтобы не обрезалось справа */}
           <span
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.38)',
                 backdropFilter: 'blur(8px)',
                 WebkitBackdropFilter: 'blur(8px)',
               }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[5rem] h-[5rem] rounded-full flex items-center justify-center transition group-hover:scale-105"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2.75rem] h-[2.75rem] md:w-[5rem] md:h-[5rem] rounded-full flex items-center justify-center transition group-hover:scale-105"
             >
-            <svg className="w-[1.75rem] h-[1.75rem]" viewBox="0 0 28 28" fill="none">
-              <path d="M5.5 5.8724V22.1289C5.5 24.823 8.4567 26.526 10.8627 25.2176L25.81 17.0893C28.2856 15.7431 28.2856 12.2582 25.81 10.912L10.8627 2.7837C8.4567 1.4753 5.5 3.1783 5.5 5.8724Z" stroke="#3F2B46" strokeWidth="1.5" />
+            <svg className="w-[1rem] h-[1rem] md:w-[1.75rem] md:h-[1.75rem] translate-x-[1px]" viewBox="0 0 30 28" fill="none">
+              <path d="M5.5 5.8724V22.1289C5.5 24.823 8.4567 26.526 10.8627 25.2176L25.81 17.0893C28.2856 15.7431 28.2856 12.2582 25.81 10.912L10.8627 2.7837C8.4567 1.4753 5.5 3.1783 5.5 5.8724Z" stroke="#3F2B46" strokeWidth="1.6" />
             </svg>
           </span>
         </button>
@@ -1285,7 +1324,7 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-designers"
-        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[10rem] scroll-mt-24"
       >
         <Reveal className="rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden px-6 py-8 sm:px-10 sm:py-10 lg:px-[3.125rem] lg:py-[3.125rem] lg:min-h-[46.125rem] grid grid-cols-1 lg:grid-cols-[minmax(0,42.1875rem)_minmax(0,34.5625rem)] justify-between items-center gap-10 lg:gap-8">
           {/* Левая колонка: бейдж + заголовок + описание + 4 карточки выгод + 2 кнопки */}
@@ -1304,12 +1343,12 @@ export default function HomePage({
               </span>
             </div>
 
-            <h2 className="mt-[1.875rem] text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
-              Комплектуйте проекты с Dizio
+            <h2 className="mt-5 md:mt-[1.875rem] text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.2] font-medium text-[#3F2B46]">
+              {fixWidows('Комплектуйте проекты с Dizio')}
             </h2>
 
-            <p className="mt-[0.9375rem] text-[16px] font-normal leading-[1.45] text-[#69576F] max-w-[40.5rem]">
-              Закрепляем объект за вашим бюро, выплачиваем агентское вознаграждение и указываем авторство в каждом опубликованном кейсе.
+            <p className="mt-3 md:mt-[0.9375rem] text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.45] font-normal text-[#69576F] max-w-[40.5rem]">
+              {fixWidows('Закрепляем объект за вашим бюро, выплачиваем агентское вознаграждение и указываем авторство в каждом опубликованном кейсе.')}
             </p>
 
             {/* Сетка 2×2 карточек выгод (330 × 160, R20, шаг 15px) */}
@@ -1342,10 +1381,10 @@ export default function HomePage({
               ].map((card) => (
                 <div
                   key={card.title}
-                  className="rounded-[1.25rem] bg-white p-[1.25rem] min-h-[10rem] flex flex-col justify-between"
+                  className="rounded-[1.25rem] bg-white p-4 sm:p-[1.25rem] min-h-[8.5rem] sm:min-h-[10rem] h-full flex flex-col justify-between"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="text-[26px] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
+                    <div className="text-[24px] sm:text-[26px] font-medium leading-[1.2] text-[#3F2B46] tabular-nums">
                       {card.title}
                     </div>
                     <span className="w-[2.5rem] h-[2.5rem] rounded-[0.625rem] bg-[#F6F4F9] flex items-center justify-center shrink-0">
@@ -1360,16 +1399,16 @@ export default function HomePage({
                   </div>
 
                   <p
-                    className={`mt-4 text-[14px] font-normal leading-[1.4] text-[#69576F] ${card.descMaxW}`}
+                    className={`mt-3 sm:mt-4 text-[13px] sm:text-[14px] font-normal leading-[1.38] sm:leading-[1.4] text-[#69576F] min-h-[2.76em] max-w-none sm:${card.descMaxW}`}
                   >
-                    {card.desc}
+                    {fixWidows(card.desc)}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Кнопки действий (240 × 52 фиолетовая + 204 × 52 белая, зазор 10px) */}
-            <div className="mt-[2.5rem] lg:mt-[3.125rem] flex flex-wrap items-center gap-[0.625rem]">
+            {/* Кнопки действий: на мобилке строго одной ширины (w-full), на sm+ прежние */}
+            <div className="mt-6 sm:mt-[2.5rem] lg:mt-[3.125rem] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 onClick={() =>
@@ -1379,18 +1418,18 @@ export default function HomePage({
                       'Закрепим объект за вашим бюро, пришлём условия вознаграждения от 10% и отправим бокс тканей курьером.',
                   })
                 }
-                className="w-[15rem] h-[3.25rem] rounded-full bg-[#6B3CF5] px-5 text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
+                className="w-full sm:w-[15rem] h-[3.25rem] rounded-full bg-[#6B3CF5] px-5 text-[14px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
-                Условия для дизайнеров
+                Условия для дизайнеров
               </button>
 
               <a
                 href={MANAGER_PROFILE.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-[12.75rem] h-[3.25rem] rounded-full bg-white px-5 inline-flex items-center justify-center text-[14px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
+                className="w-full sm:w-[15rem] h-[3.25rem] rounded-full bg-white px-5 inline-flex items-center justify-center text-[14px] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition"
               >
-                Написать в Telegram
+                Написать в Telegram
               </a>
             </div>
           </div>
@@ -1486,17 +1525,17 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-sets"
-        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[10rem] scroll-mt-24"
       >
         <Reveal distance={12} className="flex items-start justify-center gap-1.5">
-          <h2 className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+          <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.32] font-medium text-[#3F2B46]">
             Готовые подборки
           </h2>
-          <span className="mt-1 text-[16px] text-[#9C90A2] tabular-nums">12</span>
+          <span className="mt-0.5 md:mt-1 text-[14px] md:text-[16px] text-[#9C90A2] tabular-nums">12</span>
         </Reveal>
 
-        {/* Текстовые табы форматов заведений 12px с короткой фиолетовой чертой над общей линией #F0EDF1 */}
-        <div className="mt-[1.875rem] pb-[1.1875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-8">
+        {/* Текстовые табы форматов заведений: на мобилке 1 строка со скроллом по левому краю */}
+        <div className="mt-5 md:mt-[1.875rem] pb-3 md:pb-[1.1875rem] border-b border-[#F0EDF1] mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-6 md:gap-8">
           {setsTabs.map((t) => {
             const isAct = setsTab === t.id;
             return (
@@ -1504,7 +1543,7 @@ export default function HomePage({
                 key={t.id}
                 type="button"
                 onClick={() => setSetsTab(t.id)}
-                className={`relative pb-[0.3125rem] text-[14px] leading-[1.32] transition ${
+                className={`relative pb-[0.3125rem] text-[15px] md:text-[14px] leading-[1.32] whitespace-nowrap shrink-0 transition ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'
@@ -1549,13 +1588,13 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-order"
-        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24">
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[10rem] scroll-mt-24">
         <Reveal distance={12} className="text-center mx-auto">
-          <h2 className="text-[40px] font-medium leading-[1.2] text-[#3F2B46]">
+          <h2 className="text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.2] font-medium text-[#3F2B46]">
             Как проходит заказ
           </h2>
-          <p className="mt-[0.75rem] mx-auto max-w-[37rem] text-[16px] leading-[1.4] text-[#69576F]">
-            Фиксируем дату отгрузки в договоре и проверяем всю партию в отделе контроля качества перед отправкой.
+          <p className="mt-3 md:mt-[0.75rem] mx-auto max-w-[37rem] text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.4] text-[#69576F]">
+            {fixWidows('Фиксируем дату отгрузки в договоре и проверяем всю партию в отделе контроля качества перед отправкой.')}
           </p>
         </Reveal>
 
@@ -1607,10 +1646,10 @@ export default function HomePage({
                 {step.title}
               </h3>
               <p
-                className="absolute left-[1.875rem] top-[10.5rem] text-[14px] leading-[1.45] text-[#69576F]"
+                className="absolute left-[1.5rem] right-[1.5rem] md:left-[1.875rem] md:right-auto top-[10.25rem] md:top-[10.5rem] text-[14px] leading-[1.38] md:leading-[1.45] text-[#69576F]"
                 style={{ maxWidth: step.descWidth }}
               >
-                {step.desc}
+                {fixWidows(step.desc)}
               </p>
             </Reveal>
           ))}
@@ -1622,10 +1661,10 @@ export default function HomePage({
       {/* ===================================================================== */}
       <section
         id="section-faq"
-        className="dizio-container px-[0.625rem] mt-[10rem] scroll-mt-24"
+        className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-[10rem] scroll-mt-24"
       >
-        {/* Заголовок над обеими колонками (Figma 1958:1262), отступ 36px до контента */}
-        <Reveal as="h2" distance={12} className="text-[40px] font-medium leading-[1.32] text-[#3F2B46]">
+        {/* Заголовок над обеими колонками: на мобилке по центру */}
+        <Reveal as="h2" distance={12} className="text-center lg:text-left text-[24px] leading-[1.2] md:text-[40px] md:leading-[1.32] font-medium text-[#3F2B46]">
           Частые вопросы
         </Reveal>
 
@@ -1639,17 +1678,17 @@ export default function HomePage({
                   key={faq.num}
                   distance={12}
                   delay={Math.min(idx, 4) * 60}
-                  className={`rounded-[1.25rem] bg-white pl-[1.75rem] pr-[1.5rem] ${
-                    isOpen ? 'pt-[1.625rem] pb-[1.75rem]' : 'py-[1.375rem]'
+                  className={`w-full rounded-[1.25rem] bg-white pl-4 pr-4 md:pl-[1.75rem] md:pr-[1.5rem] ${
+                    isOpen ? 'pt-4 pb-5 md:pt-[1.625rem] md:pb-[1.75rem]' : 'py-4 md:py-[1.375rem]'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 text-left"
+                    className="w-full min-h-[4.25rem] md:min-h-0 flex items-center justify-between gap-3 md:gap-4 text-left"
                   >
-                    <div className="flex items-center gap-[1.5rem] min-w-0">
+                    <div className="flex items-center gap-3 md:gap-[1.5rem] min-w-0 flex-1">
                       <span
                         className={`w-[1.5rem] shrink-0 text-[12px] font-medium leading-[1.125rem] tabular-nums ${
                           isOpen ? 'text-[#6B3CF5]' : 'text-[#9C90A2]'
@@ -1657,8 +1696,8 @@ export default function HomePage({
                       >
                         {faq.num}
                       </span>
-                      <span className="text-[16px] font-medium leading-[1.5] text-[#3F2B46]">
-                        {faq.q}
+                      <span className="text-[14px] leading-[1.38] md:text-[16px] md:leading-[1.5] font-medium text-[#3F2B46]">
+                        {fixWidows(faq.q)}
                       </span>
                     </div>
 
@@ -1675,8 +1714,8 @@ export default function HomePage({
                   </button>
 
                   {isOpen && (
-                    <p className="mt-[1rem] pl-[3rem] pr-[3.5rem] text-[14px] leading-[1.375rem] text-[#69576F]">
-                      {faq.a}
+                    <p className="mt-3 md:mt-[1rem] pl-[2.25rem] pr-2 md:pl-[3rem] md:pr-[3.5rem] text-[14px] leading-[1.38] md:leading-[1.375rem] text-[#69576F]">
+                      {fixWidows(faq.a)}
                     </p>
                   )}
                 </Reveal>

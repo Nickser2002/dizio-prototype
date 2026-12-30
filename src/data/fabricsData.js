@@ -107,7 +107,7 @@ export const FABRICS_CATALOG = [
     swatches: [
       { name: 'Беж', hex: '#D8C8B4', image: './images/fabrics/swatches/velutto__bezh.jpg' },
       { name: 'Серый', hex: '#9B9CA3', image: './images/fabrics/swatches/velutto__seryy.jpg' },
-      { name: 'Оливка', hex: '#4A5E24', image: './images/fabrics/swatches/velutto__olivka.jpg' },
+      { name: 'Оливка', hex: '#37452C', image: './images/fabrics/swatches/velutto__olivka.jpg' },
       { name: 'Терракота', hex: '#D76A39', image: './images/fabrics/swatches/velutto__terrakota.jpg' },
       { name: 'Графит', hex: '#626166', image: './images/fabrics/swatches/velutto__grafit.jpg' },
     ],

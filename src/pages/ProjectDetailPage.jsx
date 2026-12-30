@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { PROJECTS, findProduct } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
 import * as Solar from '../components/SolarIcons';
+import { fixWidows } from '../utils/typography';
 
 /**
  * Раскрытая страница кейса (по макету Figma 1553:2556 / 1794:985)
@@ -193,9 +194,9 @@ export default function ProjectDetailPage({
   const hasFurniture = kitProducts.length > 0 || Boolean(project.customBatch);
 
   return (
-    <div className="relative pt-[3.5rem] lg:pt-[5rem] pb-12 animate-fade-up overflow-x-clip">
-      {/* Верхняя навигация по краям сетки (слева крошки, справа следующий проект), не сдвигающая отступ 80px до заголовка */}
-      <div className="dizio-container px-[0.625rem] mb-6 lg:mb-0 lg:absolute lg:top-[1.5rem] lg:left-0 lg:right-0 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#9C90A2]">
+    <div className="relative pt-6 lg:pt-[5rem] pb-0 md:pb-12 animate-fade-up overflow-x-clip">
+      {/* Верхняя навигация: на мобилке по центру, на lg+ по краям сетки */}
+      <div className="dizio-container px-4 lg:px-[0.625rem] mb-4 lg:mb-0 lg:absolute lg:top-[1.5rem] lg:left-0 lg:right-0 flex flex-col items-center text-center lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3 text-[12px] text-[#9C90A2]">
         <div>
           <button
             type="button"
@@ -230,8 +231,8 @@ export default function ProjectDetailPage({
 
       {/* Центральный смысловой блок: 80px (5rem) от меню сверху и 80px (5rem) до центрального фото слайдера снизу */}
       <header className="dizio-container px-4 text-center">
-        <h1 className="text-[40px] font-medium leading-[1.22] text-[#3F2B46] max-w-[44rem] mx-auto">
-          {project.title}
+        <h1 className="text-[26px] leading-[1.16] md:text-[40px] md:leading-[1.22] font-medium text-[#3F2B46] max-w-[44rem] mx-auto">
+          {fixWidows(project.title)}
         </h1>
 
         {/* Пилюли локации, формата и посадочных мест — без дублирующего текста и без счётчика фото */}
@@ -334,7 +335,7 @@ export default function ProjectDetailPage({
               className="w-full h-full object-cover animate-fade-up"
             />
 
-            {/* Стеклянный пагинатор снизу по центру */}
+            {/* Стеклянный пагинатор поверх фото — только десктоп (на мобилке точки под фото) */}
             {photos.length > 1 && (
               <div
                 onClick={(e) => e.stopPropagation()}
@@ -343,7 +344,7 @@ export default function ProjectDetailPage({
                   backdropFilter: 'blur(16px)',
                   WebkitBackdropFilter: 'blur(16px)',
                 }}
-                className="absolute left-1/2 -translate-x-1/2 bottom-4 z-20 h-[1.375rem] px-3 rounded-full inline-flex items-center gap-[0.375rem]"
+                className="hidden md:inline-flex absolute left-1/2 -translate-x-1/2 bottom-4 z-20 h-[1.375rem] px-3 rounded-full items-center gap-[0.375rem]"
               >
                 {photos.map((_, i) => {
                   const dist = Math.abs(i - slideIdx);
@@ -416,12 +417,30 @@ export default function ProjectDetailPage({
             </>
           )}
         </div>
+
+        {/* Мобильные точки слайдера строго ПОД фото, между фото и текстовой частью / кнопкой */}
+        {photos.length > 1 && (
+          <div className="md:hidden mt-3 flex items-center justify-center gap-2 px-4">
+            {photos.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setSlideIdx(i)}
+                aria-label={`Фото ${i + 1}`}
+                aria-pressed={i === slideIdx}
+                className={`h-2 rounded-full transition-all duration-200 ${
+                  i === slideIdx ? 'w-5 bg-[#6B3CF5]' : 'w-2 bg-[#D3CED6]'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* ======================================================================= */}
       {/* КАРТОЧКИ ФАКТОВ ПРОЕКТА (рендерятся только если факты известны) + CTA    */}
       {/* ======================================================================= */}
-      <section className="dizio-container px-[0.625rem] mt-10">
+      <section className="dizio-container px-4 md:px-[0.625rem] mt-6 md:mt-10">
         {hasFacts && (
           <div
             className={[
@@ -649,22 +668,22 @@ export default function ProjectDetailPage({
         </section>
       ) : (
         /* Чистый компактный B2B-баннер внизу кейса, когда список артикулов не передан */
-        <section className="dizio-container px-[0.625rem] mt-16">
-          <div className="rounded-[1.5rem] bg-[#F6F4F9] px-7 sm:px-11 py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-16">
+          <div className="rounded-[1.5rem] bg-[#F6F4F9] px-5 sm:px-11 py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-[38rem]">
-              <h2 className="text-[26px] font-medium leading-[1.28] text-[#3F2B46]">
-                Понравились решения из проекта «{project.shortTitle}»?
+              <h2 className="text-[22px] sm:text-[26px] font-medium leading-[1.25] sm:leading-[1.28] text-[#3F2B46]">
+                {fixWidows(`Понравились решения из проекта «${project.shortTitle}»?`)}
               </h2>
-              <p className="mt-2 text-[14px] leading-[1.45] text-[#69576F]">
-                Подберём серийные модели из каталога Dizio и изготовим диваны, кресла и столы под размеры и палитру вашего зала.
+              <p className="mt-2.5 text-[14px] leading-[1.38] sm:leading-[1.45] text-[#69576F]">
+                {fixWidows('Подберём серийные модели из каталога Dizio и изготовим диваны, кресла и столы под размеры и палитру вашего зала.')}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 w-full md:w-auto">
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'catalog', category: 'Все' })}
-                className="h-[3.125rem] px-6 rounded-full bg-white text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition"
+                className="w-full sm:w-auto h-[3.125rem] px-6 rounded-full bg-white text-[14px] sm:text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center justify-center"
               >
                 Смотреть каталог
               </button>
@@ -677,17 +696,17 @@ export default function ProjectDetailPage({
                     withFile: true,
                   })
                 }
-                className="h-[3.125rem] px-7 rounded-full bg-[#6B3CF5] text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
+                className="w-full sm:w-auto h-[3.125rem] px-7 rounded-full bg-[#6B3CF5] text-[14px] sm:text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center justify-center"
               >
-                Подобрать мебель под мой зал
+                Подобрать мебель под мой зал
               </button>
             </div>
           </div>
         </section>
       )}
 
-      {/* Переход ко всем проектам и следующему кейсу внизу страницы (по краям сетки) */}
-      <div className="dizio-container px-[0.625rem] mt-12 pt-6 border-t border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4 text-[14px]">
+      {/* Переход ко всем проектам и следующему кейсу внизу страницы: на мобилке по центру друг под другом, на sm+ по краям */}
+      <div className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-12 pt-6 border-t border-[#F0EDF1] flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 text-[14px]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'projects' })}

@@ -276,3 +276,35 @@
     transform: none !important;
   }
 }
+
+/* ========================================================================= */
+/* МОБИЛЬНАЯ ШКАЛА DIZIO (390px) — из Figma Mobile — 390px (2020:9279)       */
+/* ========================================================================= */
+:root {
+  --mob-fs-h1: 30px;
+  --mob-lh-h1: 1.16;
+  --mob-fs-h2: 24px;
+  --mob-lh-h2: 1.2;
+  --mob-fs-h3: 18px;
+  --mob-lh-h3: 1.35;
+  --mob-fs-body: 14px;
+  --mob-lh-body: 1.38;
+  --mob-fs-caption: 12px;
+  --mob-lh-caption: 1.38;
+  --mob-px: 16px;
+  --mob-section-gap: 48px;
+  --mob-block-gap: 24px;
+  --mob-card-pad: 16px;
+  --mob-grid-gap: 16px;
+}
+
+/* Горизонтальный скролл пальцем без видимого скроллбара */
+.mob-hscroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mob-hscroll::-webkit-scrollbar {
+  display: none;
+}

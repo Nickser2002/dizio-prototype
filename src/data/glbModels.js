@@ -1,0 +1,73 @@
+// GLB, которые лежат на сервере в /models/glb/<id>.glb.
+// Список сверен с файлами на dizio-prod 29.12.2026. Нет файла — кнопки скачивания нет.
+const GLB_IDS = new Set([
+  'portofino',
+  'teo',
+  'allen',
+  'pong',
+  'bali',
+  'sona',
+  'dolce',
+  'monti',
+  'medison',
+  'lilia',
+  'stul-tyulpan',
+  'divan-neo',
+  'stol-simba',
+  'polukreslo-fendi',
+  'rockwell',
+  'felini',
+  'stol-rokki',
+  'kreslo-toko',
+  'stul-safir',
+  'divan-crug',
+  'stol-fud-kort',
+  'polukreslo-ostin',
+  'stul-toni',
+  'divan-lineynyy',
+  'stol-klassik-kr',
+  'kreslo-dash',
+  'stul-konsberg',
+  'divan-steyt-gross',
+  'stol-loft-tu',
+  'kreslo-lord',
+  'stul-krossbek',
+  'stol-klassik-kv',
+  'kreslo-dzhenks',
+  'stul-flay',
+  'divan-golf',
+  'stol-ma-07',
+  'kreslo-kapuchino',
+  'stul-taker',
+  'stol-poster',
+  'stul-topas',
+  'stol-vostrikova',
+  'classic-ov',
+  'stul-dark',
+  'savit',
+  'kreslo-kub',
+  'stul-napoleon',
+  'divan-duplet',
+  'kreslo-konnor',
+  'rikko',
+  'divan-garda-s-ekranom',
+  'stul-roza',
+  'stul-kyavari',
+  'divan-oregon',
+  'stul-toliks-barnyy',
+  'divan-khenk',
+  'stul-vente',
+  'divan-strayp',
+  'stul-gabana',
+  'divan-sofiya',
+  'divan-d26',
+]);
+
+export function glbHref(productId) {
+  if (!productId || !GLB_IDS.has(productId)) return null;
+  return '/models/glb/' + productId + '.glb';
+}
+
+export function glbDownloadName(productId) {
+  return productId + '.glb';
+}

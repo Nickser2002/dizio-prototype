@@ -1,5 +1,6 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import QtyInput from './QtyInput';
+import { glbHref } from '../data/glbModels';
 import { formatRub } from '../data/dizioData';
 
 /**
@@ -31,6 +32,8 @@ export default function ProductCard({
   const [angleIdx, setAngleIdx] = useState(0);
   const [swatchIdx, setSwatchIdx] = useState(initialSwatch);
   const [hoveredOnce, setHoveredOnce] = useState(false);
+  const touchStartRef = useRef({ x: 0, y: 0, active: false });
+  const didSwipeRef = useRef(false);
 
   useEffect(() => {
     setSwatchIdx(item.defaultSwatchIdx ?? 0);
@@ -69,6 +72,44 @@ export default function ProductCard({
     const relX = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
     const idx = Math.min(angles.length - 1, Math.floor(relX * angles.length));
     if (idx !== angleIdx) setAngleIdx(idx);
+  };
+
+  const handlePhotoTouchStart = (e) => {
+    if (angles.length <= 1) return;
+    const t = e.touches?.[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY, active: true };
+    didSwipeRef.current = false;
+    if (!hoveredOnce) setHoveredOnce(true);
+  };
+
+  const handlePhotoTouchMove = (e) => {
+    if (!touchStartRef.current.active) return;
+    const t = e.touches?.[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+      didSwipeRef.current = true;
+    }
+  };
+
+  const handlePhotoTouchEnd = (e) => {
+    if (!touchStartRef.current.active) return;
+    touchStartRef.current.active = false;
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) {
+      didSwipeRef.current = true;
+      setAngleIdx((prev) =>
+        dx < 0 ? (prev + 1) % angles.length : (prev - 1 + angles.length) % angles.length
+      );
+      window.setTimeout(() => {
+        didSwipeRef.current = false;
+      }, 350);
+    }
   };
 
   const handleAddOne = (e) => {
@@ -113,7 +154,13 @@ export default function ProductCard({
 
   return (
     <div
-      onClick={() => onNavigate({ page: 'product', productId: item.id })}
+      onClick={() => {
+        if (didSwipeRef.current) {
+          didSwipeRef.current = false;
+          return;
+        }
+        onNavigate({ page: 'product', productId: item.id });
+      }}
       className={`group/card rounded-[1.5rem] bg-white flex flex-col justify-between cursor-pointer transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(63,43,70,0.06)] ${
         bordered ? 'border border-[#EFEBF3]' : ''
       }`}
@@ -124,6 +171,10 @@ export default function ProductCard({
           onMouseEnter={() => setHoveredOnce(true)}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setAngleIdx(0)}
+          onTouchStart={handlePhotoTouchStart}
+          onTouchMove={handlePhotoTouchMove}
+          onTouchEnd={handlePhotoTouchEnd}
+          style={{ touchAction: 'pan-y' }}
           className="relative w-full aspect-[329/258] rounded-[1.125rem] bg-[#F5F3F8] overflow-hidden select-none"
         >
           {/* 5 ракурсов с точным попиксельным кадрированием из Figma [x, y, w, h] внутри 329×258 */}
@@ -162,7 +213,7 @@ export default function ProductCard({
 
           {/* Верхние кнопки справа (x: 222 / 290, top: 10px, right: 10px, gap: 5px): 3D + Избранное */}
           <div className="absolute right-[0.625rem] top-[0.625rem] z-10 flex items-center gap-[0.3125rem]">
-            {item.has3d && (
+            {glbHref(item.id) && (
               <span
                 aria-label="Есть 3D-модель"
                 className="h-[1.8125rem] px-[0.75rem] rounded-full bg-white text-[#3F2B46] pointer-events-none select-none inline-flex items-center justify-center gap-[0.375rem]"

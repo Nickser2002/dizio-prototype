@@ -124,7 +124,7 @@ export const PRODUCTS = [
       },
       {
         "name": "Хвойный оливковый",
-        "hex": "#6E7443",
+        "hex": "#37452C",
         "cat": 2
       },
       {
@@ -225,7 +225,7 @@ export const PRODUCTS = [
       },
       {
         "name": "Хвойный оливковый",
-        "hex": "#6E7443",
+        "hex": "#37452C",
         "cat": 2
       },
       {
@@ -325,7 +325,7 @@ export const PRODUCTS = [
       },
       {
         "name": "Хвойный оливковый",
-        "hex": "#6E7443",
+        "hex": "#37452C",
         "cat": 1
       },
       {

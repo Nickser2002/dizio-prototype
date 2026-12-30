@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
+import { glbHref } from '../data/glbModels';
 import Reveal from '../components/Reveal';
 import * as Solar from '../components/SolarIcons';
 
@@ -62,7 +63,7 @@ export default function CatalogPage({
       items = items.filter((p) => p.seatType === seatFilter);
     }
     if (sortMode === 'only_3d') {
-      items = items.filter((p) => p.has3d);
+      items = items.filter((p) => glbHref(p.id));
     } else if (sortMode === 'price_asc') {
       items.sort((a, b) => (a.prices[1] || 0) - (b.prices[1] || 0));
     } else if (sortMode === 'price_desc') {
@@ -146,8 +147,8 @@ export default function CatalogPage({
           )}
         </div>
 
-        {/* Текстовые табы категорий */}
-        <div className="flex flex-wrap items-center justify-center gap-7">
+        {/* Текстовые табы категорий: на мобилке горизонтальный скролл без переноса */}
+        <div className="mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 w-[calc(100%+2rem)] md:w-auto flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-5 md:gap-7">
           {catTabs.map((t) => {
             const isAct = category === t.id;
             return (
@@ -160,7 +161,7 @@ export default function CatalogPage({
                     setSeatFilter('all');
                   }
                 }}
-                className={`relative py-1 text-[14px] transition tabular-nums ${
+                className={`relative py-1.5 md:py-1 text-[16px] md:text-[14px] whitespace-nowrap shrink-0 transition tabular-nums ${
                   isAct
                     ? 'font-medium text-[#3F2B46]'
                     : 'text-[#9C90A2] hover:text-[#3F2B46]'

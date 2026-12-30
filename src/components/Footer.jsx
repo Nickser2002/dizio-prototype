@@ -245,7 +245,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
   return (
     <footer
       id="section-footer"
-      className="mt-[7.5rem] w-full rounded-t-[1.5rem] bg-[#120A16] text-white overflow-hidden relative"
+      className="mt-[var(--mob-section-gap)] md:mt-[7.5rem] w-full rounded-t-[1.5rem] bg-[#120A16] text-white overflow-hidden relative"
     >
       <div className="relative mx-auto w-full max-w-[92rem]">
         {/* Декоративные архитектурные контуры #2A232D со скруглением R24 (как в Figma 1776:2573..2577) */}
@@ -263,8 +263,41 @@ export default function Footer({ onNavigate, onOpenManager }) {
           <div className="absolute left-[70.9028%] -right-[100vw] -bottom-[1.5rem] h-[11rem] rounded-tl-[1.5rem] border-l border-t border-[#2A232D]" />
         </div>
 
-        {/* 1. ВЕРХНИЙ ЯРУС (151px): Телефон, Белый логотип DIZIO, Почта */}
-        <div className="relative z-10 px-6 lg:px-[2.5rem] h-auto py-8 lg:py-0 lg:h-[9.4375rem] flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#2A232D] lg:border-b-0">
+        {/* 1. ВЕРХНИЙ ЯРУС: на мобилке логотип слева + телефон справа в одной строке + почта; на lg: прежний 3-колоночный */}
+        <div className="relative z-10 px-4 py-6 lg:hidden flex flex-col gap-3 border-b border-[#2A232D]">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'home' })}
+              aria-label="На главную Dizio"
+              className="flex items-center hover:opacity-85 transition shrink-0"
+            >
+              <img
+                src="./images/footer/dizio-logo-white.svg"
+                alt="DIZIO"
+                width="104"
+                height="26"
+                className="h-[1.375rem] w-auto block"
+              />
+            </button>
+
+            <a
+              href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
+              className="text-[18px] font-medium leading-none text-white hover:text-[#A888FF] transition tabular-nums whitespace-nowrap"
+            >
+              {MANAGER_PROFILE.phone}
+            </a>
+          </div>
+
+          <a
+            href={`mailto:${MANAGER_PROFILE.email}`}
+            className="text-[14px] leading-[1.38] text-[#A397AA] hover:text-white transition self-start"
+          >
+            {MANAGER_PROFILE.email}
+          </a>
+        </div>
+
+        <div className="relative z-10 hidden lg:flex px-[2.5rem] h-[9.4375rem] flex-row items-center justify-between gap-4">
           <a
             href={`tel:${MANAGER_PROFILE.phone.replace(/[^+\d]/g, '')}`}
             className="text-[26px] font-medium leading-none text-white hover:text-[#A888FF] transition tabular-nums"
@@ -298,7 +331,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
         {/* 2. ЦЕНТРАЛЬНЫЙ ЯРУС (572px): Левые колонки, Центральный бокс с лупом 3 букв D, Правые колонки и соцсети */}
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-stretch">
           {/* Левое крыло: Каталог + Дизайнерам и B2B */}
-          <div className="px-6 py-8 lg:pl-[2.5rem] lg:pr-6 lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col justify-between gap-10">
+          <div className="order-1 lg:order-1 px-4 pt-6 pb-4 lg:pl-[2.5rem] lg:pr-6 lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col justify-between gap-8 lg:gap-10 text-left">
             <div>
               <div className="text-[16px] font-medium text-white">Каталог</div>
               <ul className="mt-[1.875rem] space-y-[0.9375rem] text-[14px] text-[#A397AA]">
@@ -366,7 +399,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </div>
 
           {/* Центральная витрина (601 × 572, R24 border #2A232D): 5 композиций буквы D с 3D-вращением вокруг оси Y каждые 4 секунды */}
-          <div className="mx-6 lg:mx-0 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[35.75rem] rounded-[1.5rem] border border-[#2A232D] flex items-center justify-center relative overflow-hidden">
+          <div className="order-3 lg:order-2 mx-4 my-6 lg:mx-0 lg:my-0 min-h-[18rem] sm:min-h-[24rem] lg:min-h-[35.75rem] rounded-[1.5rem] bg-[#1A1120] lg:bg-transparent lg:border lg:border-[#2A232D] flex items-center justify-center relative overflow-hidden">
             <div
               role="img"
               aria-label="Фирменный знак D с мебелью Dizio"
@@ -428,7 +461,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
           </div>
 
           {/* Правое крыло: 3 вертикальных кружка соцсетей + Навигация + Документы и условия */}
-          <div className="px-6 py-8 lg:pl-[2.5rem] lg:pr-[2.5rem] lg:pt-[2.5rem] lg:pb-[2.5rem] flex items-start justify-between gap-6">
+          <div className="order-2 lg:order-3 px-4 py-4 lg:pl-[2.5rem] lg:pr-[2.5rem] lg:pt-[2.5rem] lg:pb-[2.5rem] flex flex-col-reverse lg:flex-row items-start justify-between gap-8 lg:gap-6">
             {/* Вертикальная колонка соцсетей (44×44, шаг 5px) */}
             <div className="flex flex-row lg:flex-col items-center gap-[0.3125rem] shrink-0">
               <a
@@ -479,7 +512,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
             </div>
 
             {/* Правые колонки ссылок (выровнены по правому краю) */}
-            <div className="flex flex-col justify-between items-end text-right gap-10 h-full ml-auto">
+            <div className="flex flex-col justify-between items-start text-left lg:items-end lg:text-right gap-8 lg:gap-10 h-full lg:ml-auto w-full lg:w-auto">
               <div>
                 <div className="text-[16px] font-medium text-white">
                   Навигация
@@ -497,7 +530,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                       <button
                         type="button"
                         onClick={() => onNavigate(dest)}
-                        className="hover:text-white transition text-right"
+                        className="hover:text-white transition text-left lg:text-right"
                       >
                         {lbl}
                       </button>
@@ -523,7 +556,7 @@ export default function Footer({ onNavigate, onOpenManager }) {
                       <button
                         type="button"
                         onClick={() => openDoc(lbl)}
-                        className="hover:text-white transition text-right"
+                        className="hover:text-white transition text-left lg:text-right"
                       >
                         {lbl}
                       </button>
@@ -536,9 +569,9 @@ export default function Footer({ onNavigate, onOpenManager }) {
         </div>
 
         {/* 3. НИЖНИЙ ЯРУС (152px): Копирайт, Юр. ссылки, Режим работы, Яндекс Карты и 2ГИС */}
-        <div className="relative z-10 px-6 py-8 lg:px-0 lg:py-0 lg:h-[9.5rem] grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-center gap-6 lg:gap-0 border-t border-[#2A232D] lg:border-t-0">
+        <div className="relative z-10 px-4 py-6 lg:px-0 lg:py-0 lg:h-[9.5rem] grid grid-cols-1 lg:grid-cols-[29.1667%_41.7361%_29.0972%] items-center gap-5 lg:gap-0 border-t border-[#2A232D] lg:border-t-0">
           {/* Левый нижний блок */}
-          <div className="lg:pl-[2.5rem] lg:pr-4 text-[12px] leading-[1.125rem] text-[#6F6278]">
+          <div className="lg:pl-[2.5rem] lg:pr-4 text-[12px] leading-[1.38] text-[#A397AA] lg:text-[#6F6278]">
             <div>Dizio — производство контрактной мебели HoReCa</div>
             <div>Все права защищены, Россия и СНГ</div>
           </div>

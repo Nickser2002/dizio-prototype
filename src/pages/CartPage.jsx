@@ -306,7 +306,7 @@ export default function CartPage({
   };
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-[2.25rem] lg:pt-[2.5rem] pb-14 animate-fade-up">
+    <div className="dizio-container px-4 md:px-[0.625rem] pt-6 lg:pt-[2.5rem] pb-0 md:pb-14 animate-fade-up">
       {/* Хлебные крошки по сетке (Figma 1553:2222: 12px, 40px от шапки) */}
       <div className="px-[1.25rem] text-[12px] text-[#9C90A2] flex items-center gap-2">
         <button

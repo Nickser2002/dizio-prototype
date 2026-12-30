@@ -566,10 +566,23 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center"
+              className="w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
               aria-label="Поиск"
             >
               <Solar.Search className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setFavoritesOpen(true)}
+              className="relative w-9 h-9 rounded-full bg-[#F6F4F9] text-[#3F2B46] flex items-center justify-center shrink-0"
+              aria-label="Избранное"
+            >
+              <Solar.Heart className="w-4 h-4" filled={favorites.length > 0} />
+              {favorites.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[1rem] h-[1rem] rounded-full bg-[#6B3CF5] px-1 text-[10px] font-medium text-white flex items-center justify-center leading-none tabular-nums">
+                  {favorites.length}
+                </span>
+              )}
             </button>
             <button
               type="button"

@@ -184,177 +184,101 @@ export function PreloaderOverlay({ onDone }) {
 export function MenuOverlay({
   onClose,
   onNavigate,
-  onOpenManager,
-  cartCount = 0,
-  favoritesCount = 0,
-  onOpenFavorites,
 }) {
   const navItems = [
-    { num: '01', label: 'Каталог мебели', note: '73 модели', dest: { page: 'catalog', category: 'Все' } },
-    { num: '02', label: 'Реализованные проекты', note: '10 объектов', dest: { page: 'projects' } },
-    { num: '03', label: 'Дизайнерам интерьера', note: '10% и 3D', dest: { page: 'home', hash: 'section-designers' } },
-    { num: '04', label: 'Мебель по вашему проекту', note: 'По фото и чертежу', dest: { page: 'home', hash: 'section-custom' } },
-    { num: '05', label: 'Готовые подборки', note: 'Комплекты залов', dest: { page: 'home', hash: 'section-sets' } },
-    { num: '06', label: 'Частые вопросы и контакты', note: 'Связь с менеджером', dest: { page: 'home', hash: 'section-faq' } },
+    { id: 'catalog', label: 'Каталог', dest: { page: 'catalog', category: 'Все' } },
+    { id: 'projects', label: 'Проекты', dest: { page: 'projects' } },
+    { id: 'designers', label: 'Дизайнерам', dest: { page: 'home', hash: 'section-designers' } },
+    { id: 'custom', label: 'На заказ', dest: { page: 'home', hash: 'section-custom' } },
+    { id: 'contacts', label: 'Контакты', dest: { page: 'home', hash: 'section-faq' } },
   ];
+
+  const getSocialUrl = (matcher, fallback) => {
+    const found = SOCIAL_LINKS.find((s) => matcher.test(s.id || '') || matcher.test(s.label || ''));
+    return found?.url || fallback;
+  };
+  const vkUrl = getSocialUrl(/vk|вконт/i, 'https://vk.com');
+  const tgUrl = getSocialUrl(/tg|tele/i, MANAGER_PROFILE.telegramUrl);
+  const ytUrl = getSocialUrl(/yt|you/i, 'https://youtube.com');
 
   return (
     <div className="fixed inset-0 z-[90] bg-[#FAF9FC] flex flex-col animate-fade-up overflow-y-auto">
-      <div className="dizio-container h-[4.5rem] px-6 flex items-center justify-between border-b border-[#3F2B46]/[0.09] shrink-0">
+      {/* Верхняя полоса меню: логотип слева, только крестик закрытия справа */}
+      <div className="dizio-container h-[4rem] px-4 flex items-center justify-between shrink-0">
         <button
           type="button"
           onClick={() => {
             onNavigate({ page: 'home' });
             onClose();
           }}
+          aria-label="На главную Dizio"
           className="flex items-center"
         >
-          <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[1.25rem] w-auto" />
+          <img src="./images/dizio-logo-dark.svg" alt="DIZIO" className="h-[1.125rem] w-auto" />
         </button>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              if (onOpenFavorites) onOpenFavorites();
-            }}
-            className="h-[2.375rem] rounded-full bg-[#F6F4F9] px-4 text-[12px] font-medium text-[#3F2B46] hover:bg-[#EDE7F5] transition flex items-center gap-2 tabular-nums"
-          >
-            <Solar.Heart className="w-4 h-4" />
-            <span>Избранное ({favoritesCount})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ page: 'cart' });
-              onClose();
-            }}
-            className="h-[2.375rem] rounded-full bg-[#6B3CF5] px-4 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition flex items-center gap-2 tabular-nums"
-          >
-            <Solar.Cart className="w-4 h-4" />
-            <span>Корзина ({cartCount})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-[2.375rem] h-[2.375rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
-            aria-label="Закрыть меню"
-          >
-            <Solar.Close className="w-4 h-4" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="w-10 h-10 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white transition flex items-center justify-center"
+          aria-label="Закрыть меню"
+        >
+          <Solar.Close className="w-4 h-4" />
+        </button>
       </div>
 
-      <div className="dizio-container flex-1 grid grid-cols-1 lg:grid-cols-[1fr_28.75rem]">
-        <div className="px-6 lg:px-10 py-10 flex flex-col justify-between border-r border-[#3F2B46]/[0.09]">
-          <div>
-            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-              РАЗДЕЛЫ САЙТА
-            </div>
-            <nav className="mt-6 space-y-3">
-              {navItems.map((item) => (
-                <button
-                  key={item.num}
-                  type="button"
-                  onClick={() => {
-                    onNavigate(item.dest);
-                    onClose();
-                  }}
-                  className="group w-full flex items-baseline justify-between py-2 text-left hover:translate-x-1 transition-transform"
-                >
-                  <div className="flex items-baseline gap-5">
-                    <span className="text-[12px] font-medium text-[#9C90A2] tabular-nums">
-                      {item.num}
-                    </span>
-                    <span className="text-[26px] font-medium text-[#3F2B46] group-hover:text-[#6B3CF5] transition">
-                      {item.label}
-                    </span>
-                  </div>
-                  <span className="text-[12px] text-[#9C90A2] group-hover:text-[#3F2B46] transition">
-                    {item.note}
-                  </span>
-                </button>
-              ))}
-            </nav>
-          </div>
+      {/* Тело меню: только 5 разделов (как в десктопной шапке) + 3 иконки соцсетей */}
+      <div className="dizio-container flex-1 px-4 pt-8 pb-10 flex flex-col justify-between">
+        <nav aria-label="Основное меню" className="flex flex-col items-start gap-5">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                onNavigate(item.dest);
+                onClose();
+              }}
+              className="text-[24px] leading-[1.2] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition whitespace-nowrap text-left"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-          <div className="mt-10 pt-6 border-t border-[#3F2B46]/[0.09] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#69576F]">
-            <span>Мебель, которая держит слово</span>
-            <div className="flex items-center gap-5">
-              {SOCIAL_LINKS.map((soc) => (
-                <a
-                  key={soc.id}
-                  href={soc.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition"
-                >
-                  {soc.label} ↗
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="px-6 lg:px-10 py-10 flex flex-col justify-between">
-          <div>
-            <div className="text-[12px] font-medium tracking-[0.04em] text-[#9C90A2]">
-              КАТАЛОГ, 5 КАТЕГОРИЙ
-            </div>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {HERO_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    onNavigate({ page: 'catalog', category: cat.id });
-                    onClose();
-                  }}
-                  className="rounded-[1.125rem] bg-[#F6F4F9] px-4 py-3.5 text-left hover:bg-[#EDE7F5] transition"
-                >
-                  <div className="text-[16px] font-medium text-[#3F2B46]">
-                    {cat.flatLabel || cat.label}
-                  </div>
-                  <div className="mt-1 text-[12px] text-[#69576F]">
-                    {cat.count}, {cat.priceFrom}
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-7 rounded-[1.5rem] bg-[#3F2B46] p-7 text-white">
-              <div className="text-[26px] font-medium leading-[1.25]">
-                Нужна помощь с подбором?
-              </div>
-              <p className="mt-2 text-[12px] text-[#D3CED6] leading-[1.45]">
-                Менеджер {MANAGER_PROFILE.name} подскажет по наличию, пришлёт образцы тканей и посчитает заказ.
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenManager({ title: 'Связаться с менеджером' });
-                  }}
-                  className="h-[2.625rem] rounded-full bg-[#6B3CF5] px-5 text-[12px] font-medium text-white hover:bg-[#5b2ee6] transition"
-                >
-                  Оставить телефон
-                </button>
-                <a
-                  href={MANAGER_PROFILE.telegramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="h-[2.625rem] rounded-full bg-white/14 px-4 inline-flex items-center text-[12px] font-medium text-white hover:bg-white/22 transition"
-                >
-                  Telegram ↗
-                </a>
-              </div>
-            </div>
-          </div>
+        <div className="mt-12 flex items-center gap-3">
+          <a
+            href={vkUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="ВКонтакте"
+            className="w-11 h-11 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708Z" />
+            </svg>
+          </a>
+          <a
+            href={tgUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Telegram"
+            className="w-11 h-11 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z" />
+            </svg>
+          </a>
+          <a
+            href={ytUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube"
+            className="w-11 h-11 rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>
@@ -420,9 +344,12 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
           <button
             type="button"
             onClick={onClose}
-            className="text-[12px] text-[#9C90A2] hover:text-[#3F2B46]"
+            aria-label="Закрыть поиск"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#9C90A2] hover:bg-[#F6F4F9] hover:text-[#3F2B46] transition shrink-0"
           >
-            Закрыть
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
 
@@ -471,10 +398,13 @@ export function SearchModal({ onClose, onNavigate, onAddToCart }) {
                         qty: 1,
                       })
                     }
-                    className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center text-[16px] shrink-0"
+                    className="w-[2.125rem] h-[2.125rem] rounded-full bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#6B3CF5] hover:text-white transition flex items-center justify-center shrink-0 leading-none"
                     title="В корзину"
+                    aria-label="Добавить в корзину"
                   >
-                    +
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="block">
+                      <path d="M7 2.5v9M2.5 7h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
                   </button>
                 </div>
               ))}

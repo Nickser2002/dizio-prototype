@@ -23,6 +23,7 @@ import {
   isUpholsteredWholesale,
   getUpholsteredUnitPrice,
 } from '../data/upholsteredMeta';
+import { glbHref, glbDownloadName } from '../data/glbModels';
 import { PRODUCTS } from '../data/dizioData';
 
 function pluralShade(n){const a=n%10,b=n%100;if(a===1&&b!==11)return 'оттенок';if(a>=2&&a<=4&&(b<10||b>=20))return 'оттенка';return 'оттенков';}
@@ -304,17 +305,10 @@ export default function UpholsteredProductPage({
   const unitPrice = priceForCat(selectedFabric.category) || retailPrice;
   // Файлы модели для проекта: data-driven. null/undefined → кнопка скрыта; нет обоих → плашка не рендерится.
   // Реальных 3D/PDF Лилии в public/ пока нет — эталон держит демо-заглушки.
-  const fileBase = `DI-ZIO_${product.shortName || product.name}_${product.sku || ''}`.replace(/\s+/g, '_');
-  const projectFiles = product.projectFiles !== undefined ? product.projectFiles : {
-    model3d: product.has3d
-      ? { onDownload: () => triggerStubDownload(`${fileBase}_3D.txt`, `DI,ZIO, 3D-модель ${product.name} (${product.sku})\n`, onToast, `Файл загружается: 3D-модель ${product.shortName || product.name} (max / obj)`) }
-      : null,
-    pdf: product.hasPassport
-      ? { onDownload: () => triggerStubDownload(`${fileBase}_Techpassport.txt`, `DI,ZIO, Техпаспорт ${product.name} (${product.sku})\n`, onToast, `Файл загружается: Техпаспорт PDF (${product.sku})`) }
-      : null,
-  };
-  const has3d = Boolean(projectFiles && projectFiles.model3d);
-  const hasPdf = Boolean(projectFiles && projectFiles.pdf);
+  // 3D: только если на сервере есть /models/glb/<id>.glb. Техпаспорт PDF скрыт: файлов нет.
+  const glbUrl = glbHref(product.id);
+  const has3d = Boolean(glbUrl);
+  const hasPdf = false;
   const lineTotal = unitPrice * qty;
 
   // Все готовые подборки, в которые входит эта модель
@@ -391,7 +385,7 @@ export default function UpholsteredProductPage({
   };
 
   return (
-    <div className="dizio-container px-[0.625rem] pt-10 sm:pt-14 pb-6 animate-fade-up">
+    <div className="dizio-container px-4 sm:px-[0.625rem] pt-6 sm:pt-14 pb-0 sm:pb-6 animate-fade-up">
       {/* Хлебные крошки и артикул */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#9C90A2]">
         <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5">
@@ -420,18 +414,18 @@ export default function UpholsteredProductPage({
       <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] gap-10 items-start lg:items-stretch">
         {/* ЛЕВАЯ КОЛОНКА: фото 700×480 → gap 10 → миниатюры 132×95 → gap 10 → файлы 700×51 */}
         <div>
-          <div className="relative w-full aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
+          <div className="relative w-full aspect-[4/4.5] sm:aspect-[700/480] rounded-[24px] bg-[#F5F4F9] overflow-hidden flex items-center justify-center">
             {hasBlueprint && (
               <div
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.45)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-                className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 rounded-full p-1"
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
+                className="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 inline-flex items-center gap-1 rounded-full p-0.5 sm:p-1"
               >
                 <button type="button" onClick={() => setViewMode('photo')}
-                  className={'h-8 w-[114px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[114px] rounded-full text-[12px] sm:text-[14px] font-medium transition whitespace-nowrap ' + (effectiveViewMode === 'photo' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                   Фотографии
                 </button>
                 <button type="button" onClick={() => setViewMode('dims')}
-                  className={'h-8 w-[120px] rounded-full text-[14px] font-medium transition ' + (effectiveViewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
+                  className={'h-7 px-3 sm:h-8 sm:px-0 sm:w-[120px] rounded-full text-[12px] sm:text-[14px] font-medium transition whitespace-nowrap ' + (effectiveViewMode === 'dims' ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46]')}>
                   Размеры (мм)
                 </button>
               </div>
@@ -440,7 +434,7 @@ export default function UpholsteredProductPage({
               isDetailShot(safeThumb) ? (
                 <img src={angles[safeThumb]} alt={product.name} className="w-full h-full object-cover select-none" />
               ) : (
-                <img src={angles[safeThumb]} alt={product.name} className="w-[90%] h-[90%] mt-[4%] object-contain scale-[1.4] select-none" />
+                <img src={angles[safeThumb]} alt={product.name} className="w-[88%] h-[82%] mt-8 sm:w-[90%] sm:h-[90%] sm:mt-[4%] object-contain scale-[1.2] sm:scale-[1.4] select-none" />
               )
             ) : (
               <img
@@ -476,24 +470,17 @@ export default function UpholsteredProductPage({
           )}
 
           {(has3d || hasPdf) && (
-          <div className="mt-[10px] h-[51px] rounded-full bg-[#F6F4F9] pl-6 pr-2 flex items-center justify-between">
-            <span className="text-[12px] text-[#69576F]">Файлы модели для проекта:</span>
-            <div className="flex items-center gap-[5px]">
+          <div className="mt-[10px] h-auto py-3 px-4 sm:py-0 sm:h-[51px] rounded-[1.25rem] sm:rounded-full bg-[#F6F4F9] sm:pl-6 sm:pr-2 flex items-center justify-between gap-3">
+            <span className="text-[12px] leading-[1.35] text-[#69576F] max-w-[8.5rem] sm:max-w-none">Файлы модели для проекта:</span>
+            <div className="flex items-center gap-[5px] shrink-0">
               {has3d && (
-              <button type="button"
-                onClick={() => projectFiles.model3d.onDownload()}
-                className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
-                Скачать 3D (max / obj)
-              </button>
-              )}
-              {hasPdf && (
-              <button type="button"
-                onClick={() => projectFiles.pdf.onDownload()}
-                className="w-[clamp(150px,14vw,220px)] h-[35px] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="1.75" width="10" height="12.5" rx="1.8" stroke="currentColor" strokeWidth="1.35"/><path d="M5.5 5.5H10.5M5.5 8.2H10.5M5.5 10.9H8.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
-                Техпаспорт PDF
-              </button>
+              <a
+                href={glbUrl}
+                download={glbDownloadName(product.id)}
+                className="h-[42px] px-4 sm:h-[35px] sm:px-0 sm:w-[clamp(150px,14vw,220px)] rounded-full bg-white text-[14px] font-medium text-[#3F2B46] hover:text-[#6B3CF5] transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/><path d="M2.5 4.7L8 7.9L13.5 4.7M8 7.9V14.5" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/></svg>
+                Скачать 3D (GLB)
+              </a>
               )}
             </div>
           </div>
@@ -502,7 +489,7 @@ export default function UpholsteredProductPage({
 
         {/* ПРАВАЯ КОЛОНКА: заголовок y+20 → цена y+84 → разделитель y+140 → «Материал» y+162 → карточки 207×288 y+192 → gap 10 → блок покупки 640×156 */}
         <div className="relative flex flex-col h-full">
-          <h1 className="pt-5 text-[40px] leading-[48px] font-medium text-[#2F1E36]">{product.name}</h1>
+          <h1 className="pt-2 sm:pt-5 text-[24px] leading-[1.16] sm:text-[40px] sm:leading-[48px] font-medium text-[#2F1E36]">{product.name}</h1>
           <div data-testid="unit-price" className="mt-5 min-h-[32px] flex flex-wrap items-end gap-x-5 gap-y-1">
             <span className="text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(unitPrice)}</span>
             {wholesale ? (
@@ -520,7 +507,7 @@ export default function UpholsteredProductPage({
             <button type="button" onClick={() => handleOpenPopup(selectedFabric.id)} className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8] whitespace-nowrap shrink-0">все 14 тканей →</button>
           </div>
 
-          <div className="mt-[15px] grid grid-cols-1 sm:grid-cols-3 gap-[9px]">
+          <div className="mt-4 sm:mt-[15px] grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-[9px]">
             {popularFabrics.map((fab) => {
               const isAct = selectedFabric.id === fab.id;
               const fabPrice = priceForCat(fab.category);
@@ -535,30 +522,30 @@ export default function UpholsteredProductPage({
                 <div key={fab.id} role="button" tabIndex={0}
                   onClick={() => pick(isAct ? selectedColor.name : fab.swatches[0].name)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(isAct ? selectedColor.name : fab.swatches[0].name); } }}
-                  className={'rounded-[20px] p-[6px] cursor-pointer transition flex flex-row sm:flex-col gap-2.5 sm:gap-0 ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
-                  <div className="relative w-[108px] sm:w-full aspect-[4/3] sm:aspect-[16/9] rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
+                  className={'rounded-[20px] p-3.5 sm:p-[6px] cursor-pointer transition flex flex-col gap-3 sm:gap-0 ' + (isAct ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] hover:bg-[#EFEBF5] text-[#2F1E36]')}>
+                  <div className="relative w-full aspect-[16/9] rounded-[14px] overflow-hidden bg-[#D5C9BC] shrink-0">
                     {cardImage && <img src={cardImage} alt={fab.name + ', ' + fab.type + (cardSwatch ? ', ' + cardSwatch.name : '')} className="w-full h-full object-cover" />}
                     {fab.popularBadge && (
-                      <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 h-5 sm:h-6 rounded-full bg-white px-2 sm:px-[10px] inline-flex items-center text-[11px] sm:text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
+                      <span className="absolute top-2 right-2 h-6 rounded-full bg-white px-[10px] inline-flex items-center text-[12px] font-medium text-[#2F1E36]">{fab.popularBadge}</span>
                     )}
                   </div>
-                  <div className="px-1.5 py-0.5 sm:py-0 sm:px-[9px] flex-1 min-w-0 flex flex-col">
-                    <div className="mt-0.5 sm:mt-3 text-[14px] leading-[18px] font-medium">{fab.name}, {fab.type}</div>
-                    <div className={'mt-1.5 sm:mt-4 text-[12px] leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
+                  <div className="px-1 sm:px-[9px] flex-1 min-w-0 flex flex-col">
+                    <div className="mt-0.5 sm:mt-3 text-[16px] sm:text-[14px] leading-[1.3] sm:leading-[18px] font-medium">{fab.name}, {fab.type}</div>
+                    <div className={'mt-2 sm:mt-4 text-[13px] sm:text-[12px] leading-[1.35] sm:leading-[15px] ' + (isAct ? 'text-white/75' : 'text-[#8E8296]')}>
                       {isAct ? 'Цвет: ' + selectedColor.name : fab.swatches.length + ' ' + pluralShade(fab.swatches.length) + ':'}
                     </div>
-                    <div className="mt-2 sm:mt-[13px] min-h-6 sm:h-6 flex flex-wrap sm:flex-nowrap items-center gap-[7px]">
+                    <div className="mt-3 sm:mt-[13px] min-h-9 sm:h-6 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-[7px]">
                       {fab.swatches.slice(0, 4).map((sw) => {
                         const on = isAct && selectedColor.name === sw.name;
                         return (
                           <button key={sw.name} type="button" title={sw.name} aria-label={fab.name + ': ' + sw.name}
                             onClick={(e) => { e.stopPropagation(); pick(sw.name); }}
-                            className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'hover:scale-110')}
+                            className={'w-9 h-9 sm:w-[22px] sm:h-[22px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'hover:scale-110')}
                             style={{ backgroundColor: sw.hex }} />
                         );
                       })}
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
-                        className={'w-[22px] h-[22px] p-0 shrink-0 rounded-full inline-flex items-center justify-center leading-none transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1.5V8.5M1.5 5H8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>
+                        className={'w-9 h-9 sm:w-[22px] sm:h-[22px] p-0 shrink-0 rounded-full inline-flex items-center justify-center leading-none transition ' + (isAct ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-white text-[#69576F] hover:text-[#6B3CF5]')}><svg width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1.5V8.5M1.5 5H8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></button>
                     </div>
                     <div className="mt-2.5 sm:mt-4 mb-0.5 sm:mb-[9px] flex items-center justify-between gap-2">
                       <span className="text-[16px] leading-[20px] font-semibold tabular-nums whitespace-nowrap">{formatRub(fabPrice)}</span>
@@ -578,21 +565,23 @@ export default function UpholsteredProductPage({
 
           {/* Блок покупки партии 640×156: p20, счётчик 152×44, пилюли 64×36, сумма, кнопка 600×52 */}
           <div data-testid="order-block" className="mt-4 flex-1 flex flex-col rounded-[24px] bg-[#F6F4F9] p-4 sm:p-5">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:h-11 sm:flex-nowrap sm:gap-0">
-              <div className="w-[126px] h-10 sm:w-[152px] sm:h-11 rounded-full bg-white px-1 flex items-center justify-between shrink-0">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
-                <QtyInput value={qty} onCommit={setQty} className="text-[#2F1E36]" />
-                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:h-11">
+              <div className="mob-hscroll -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap items-center gap-2 sm:gap-0">
+                <div className="w-[144px] h-11 sm:w-[152px] rounded-full bg-white px-1 flex items-center justify-between shrink-0">
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
+                  <QtyInput value={qty} onCommit={setQty} className="text-[#2F1E36]" />
+                  <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
+                </div>
+                <div className="flex items-center gap-2 sm:ml-[15px] sm:gap-[5px] shrink-0">
+                  {QTY_PRESETS.map((preset) => (
+                    <button key={preset} type="button" onClick={() => setQty(preset)}
+                      className={'h-11 px-4 sm:h-9 sm:px-0 sm:w-16 rounded-full text-[14px] font-medium tabular-nums whitespace-nowrap shrink-0 transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
+                      {preset} шт.
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="flex-1 min-w-0 grid grid-cols-4 gap-[4px] sm:flex-none sm:ml-[15px] sm:flex sm:items-center sm:gap-[5px]">
-                {QTY_PRESETS.map((preset) => (
-                  <button key={preset} type="button" onClick={() => setQty(preset)}
-                    className={'h-9 px-1 sm:px-0 sm:w-16 rounded-full text-[12px] sm:text-[14px] font-medium tabular-nums whitespace-nowrap transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
-                    {preset} шт.
-                  </button>
-                ))}
-              </div>
-              <div data-testid="line-total" className="w-full sm:w-auto sm:ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
+              <div data-testid="line-total" className="w-full sm:w-auto sm:ml-auto text-[24px] sm:text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
             </div>
             <div data-testid="selected-config" className="mt-auto pt-6 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
               <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: selectedColor.hex }} />
@@ -606,8 +595,8 @@ export default function UpholsteredProductPage({
       </div>
 
       {/* ===== БЛОК 2, ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
-      <Reveal as="section" className="mt-28 sm:mt-32">
-        <div className="flex items-center gap-8 border-b border-[#EAE5F0]">
+      <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
+        <div className="mob-hscroll -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap items-center gap-6 sm:gap-8 border-b border-[#EAE5F0]">
           {[
             { id: 'specs', label: 'Характеристики' },
             { id: 'about', label: 'О модели' },
@@ -619,7 +608,7 @@ export default function UpholsteredProductPage({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-3.5 text-[16px] font-medium transition border-b-2 -mb-[1px] ${
+                className={`pb-3.5 text-[16px] font-medium whitespace-nowrap shrink-0 transition border-b-2 -mb-[1px] ${
                   isAct
                     ? 'border-[#6B3CF5] text-[#2F1E36]'
                     : 'border-transparent text-[#9C90A2] hover:text-[#3F2B46]'
@@ -757,7 +746,7 @@ export default function UpholsteredProductPage({
 
       {/* ===== БЛОК 3, ГДЕ ИСПОЛЬЗУЕТСЯ ЭТА МЕБЕЛЬ (если модель есть в подборке) ===== */}
       {modelSets.length > 0 && (
-        <Reveal as="section" className="mt-28 sm:mt-32">
+        <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
           <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
             Где используется эта мебель
           </h2>
@@ -777,7 +766,7 @@ export default function UpholsteredProductPage({
       )}
 
       {/* ===== БЛОК 4, ПОХОЖИЕ МОДЕЛИ (всегда) ===== */}
-      <Reveal as="section" className="mt-28 sm:mt-32">
+      <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
         <h2 className="text-[26px] font-medium text-[#2F1E36] mb-7">
           Похожие модели
         </h2>
