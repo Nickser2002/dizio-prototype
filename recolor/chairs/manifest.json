@@ -12,9 +12,18 @@
   ],
   "counts": {
     "products": 21,
+    "activeProducts": 19,
+    "upholsteryProducts": 10,
+    "frameProducts": 9,
+    "excludedProducts": 2,
+    "excludedFrames": 8,
+    "unclearProducts": 0,
     "framesTotal": 84,
+    "activeFrames": 76,
     "framesSourceColor": 4,
-    "framesToGenerate": 80,
+    "framesToGenerate": 72,
+    "upholsteryFramesToGenerate": 38,
+    "frameFramesToGenerate": 34,
     "trialProducts": 2,
     "trialFramesToGenerate": 7
   },
@@ -122,7 +131,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to anthracite (#3B3A40), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Фото темнее и коричневее «Базового серого» (ΔE2000 12,5) и светлее «Антрацита» (11,9). Ни один не совпадает. В данных defaultSwatchIdx=1 («Базовый серый»), но фото с ним не совпадает."
+      "note": "Фото темнее и коричневее «Базового серого» (ΔE2000 12,5) и светлее «Антрацита» (11,9). Ни один не совпадает. В данных defaultSwatchIdx=1 («Базовый серый»), но фото с ним не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 16,
+        "material": "Бук/старинный орех/Светлый орех / Черный / Натуральный бук",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "bali",
@@ -227,7 +245,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Тёмно-зелёная обивка; ближайший «Тёмный графит» #323033, ΔE2000 11,7. Не совпадает."
+      "note": "Тёмно-зелёная обивка; ближайший «Тёмный графит» #323033, ΔE2000 11,7. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 35,
+        "material": "Темный (Венге/Черный) / Натуральный",
+        "upholsteryColor": "Зеленый, Бежевый, Серый, Коричневый"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "monti",
@@ -283,7 +310,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/monti/1-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, armrests and the wooden trim under the seat and backrest) of this chair to natural oak (#C59E74), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -306,7 +333,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/monti/2-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, armrests and the wooden trim under the seat and backrest) of this chair to warm walnut brown (#7C5338), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -329,7 +356,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/monti/3-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, armrests and the wooden trim under the seat and backrest) of this chair to dark graphite (#463227), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -352,11 +379,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/monti/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, armrests and the wooden trim under the seat and backrest) of this chair to dark graphite (#262423), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Свотчи описывают цвет дерева. Тёмно-коричневый каркас ближе всего к «Тёмному графиту» #463227 (ΔE2000 7,0), это выше порога совпадения. Сиденье светлое. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 17,
+        "material": "Бук/старинный орех/Венге / Светлый бук",
+        "upholsteryColor": "Шенилл Easy Clean (кат. 3) — серый, беж, синий"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": false,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-tyulpan",
@@ -461,7 +498,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Жёлтая обивка, ни один свотч не жёлтый. Не совпадает."
+      "note": "Жёлтая обивка, ни один свотч не жёлтый. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 18,
+        "material": "Металл (черный матовый RAL 9005).",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит, терракота"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "rockwell",
@@ -517,7 +563,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rockwell/1-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, seat rail and curved backrest) of this chair to natural oak (#C59E74), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -540,7 +586,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rockwell/2-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, seat rail and curved backrest) of this chair to warm walnut brown (#7C5338), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -563,7 +609,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rockwell/3-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, seat rail and curved backrest) of this chair to dark graphite (#463227), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -589,8 +635,18 @@
           "outputWebp": "recolor/chairs/out/rockwell/4-temnyy-grafit.webp"
         }
       ],
-      "note": "Свотчи описывают цвет дерева. Ножки #282723 совпадают с «Тёмным графитом» #262423 (ΔE2000 2,5). Сиденье пыльно-розовое, спинка серо-чёрная. Совпадение засчитано по каркасу; нужно подтверждение, что перекрашивается каркас, а не сиденье.",
-      "recolorTargetQuestion": true
+      "note": "Свотчи описывают цвет дерева. Ножки #282723 совпадают с «Тёмным графитом» #262423 (ΔE2000 2,5). Сиденье пыльно-розовое, спинка серо-чёрная. Совпадение определено по каркасу: перекрашивается каркас, сиденье не меняется.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 19,
+        "material": "Темный орех, Светлый бук, Черный, Белый, Серый",
+        "upholsteryColor": "Серый, Бежевый, Желтый, Красный, Черный"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": false,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-safir",
@@ -695,7 +751,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Бирюзовая обивка; ближайший «Глубокий синий» #5C6470, ΔE2000 12,8. Не совпадает."
+      "note": "Бирюзовая обивка; ближайший «Глубокий синий» #5C6470, ΔE2000 12,8. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 20,
+        "material": "Бук/старинный орех",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-toni",
@@ -800,7 +865,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Светло-серая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,3. Не совпадает."
+      "note": "Светло-серая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,3. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 21,
+        "material": "Металл/белый муар",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-konsberg",
@@ -905,7 +979,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Бежевая обивка совпадает со «Светлым тоном» #D4CEC5, ΔE2000 4,4."
+      "note": "Бежевая обивка совпадает со «Светлым тоном» #D4CEC5, ΔE2000 4,4.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 22,
+        "material": "Металл/черный муар",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит, терракота"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-krossbek",
@@ -961,7 +1044,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-krossbek/1-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, cross-shaped back and seat rim) of this chair to natural oak (#C59E74), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -984,7 +1067,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-krossbek/2-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, cross-shaped back and seat rim) of this chair to warm walnut brown (#7C5338), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -1007,7 +1090,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-krossbek/3-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, cross-shaped back and seat rim) of this chair to dark graphite (#463227), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -1030,11 +1113,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-krossbek/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, cross-shaped back and seat rim) of this chair to dark graphite (#262423), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Свотчи описывают цвет дерева. Каркас рыже-коричневый, ближайший «Тёплый орех» #7C5338, ΔE2000 10,2; плетёное сиденье ближе к «Дубу натуральному», ΔE2000 11,8. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 23,
+        "material": "Бук/венге",
+        "upholsteryColor": "Сьемная сидушкаЖелтый, Бежевый, Серый, Бордовый"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": false,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-flay",
@@ -1096,9 +1189,8 @@
               "dE2000": 39.6
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-flay/1-svetlyy-ton.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 2,
@@ -1124,9 +1216,8 @@
               "dE2000": 20.5
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-flay/2-bazovyy-seryy.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 3,
@@ -1152,9 +1243,8 @@
               "dE2000": 13.3
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-flay/3-glubokiy-siniy.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 4,
@@ -1180,12 +1270,20 @@
               "dE2000": 26.3
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-flay/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         }
       ],
-      "note": "Полосатая чёрно-белая обивка и бирюзовая боковина. Одного цвета исходника нет, ни один свотч не совпадает."
+      "note": "рисунок, исключён, кружки без смены фото",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 24,
+        "material": "Металл/черный муар",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": true,
+      "generate": false
     },
     {
       "slug": "stul-taker",
@@ -1233,7 +1331,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-taker/1-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat and spindle back) of this chair to natural oak (#C59E74), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -1251,7 +1349,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-taker/2-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat and spindle back) of this chair to warm walnut brown (#7C5338), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -1269,7 +1367,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-taker/3-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat and spindle back) of this chair to dark graphite (#463227), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -1287,11 +1385,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-taker/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat and spindle back) of this chair to dark graphite (#262423), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Белый крашеный каркас; свотчи — цвета дерева, белого среди них нет. Ближайший «Дуб натуральный», ΔE2000 24,7. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 25,
+        "material": "Массив дерева/Красный, Белый, Синий, Желтый, Черный, Натуральный",
+        "upholsteryColor": "Без обивки"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": true,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-topas",
@@ -1337,9 +1445,8 @@
               "dE2000": 48.9
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-topas/1-svetlyy-ton.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to light warm gray (#D4CEC5), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 2,
@@ -1355,9 +1462,8 @@
               "dE2000": 26.5
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-topas/2-bazovyy-seryy.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to muted gray-green (#6E7664), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 3,
@@ -1373,9 +1479,8 @@
               "dE2000": 23.5
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-topas/3-glubokiy-siniy.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to deep blue-gray (#5C6470), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         },
         {
           "index": 4,
@@ -1391,12 +1496,20 @@
               "dE2000": 18.2
             }
           ],
-          "generate": true,
-          "outputWebp": "recolor/chairs/out/stul-topas/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "generate": false,
+          "note": "рисунок, исключён, кружки без смены фото"
         }
       ],
-      "note": "Пёстрая обивка с рисунком, одного цвета нет. Перекраска в однотонный цвет изменит рисунок. Нужно решение."
+      "note": "рисунок, исключён, кружки без смены фото",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 26,
+        "material": "Старинный орех / Черный / Натуральный бук",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": true,
+      "generate": false
     },
     {
       "slug": "stul-toliks-s-loktyami",
@@ -1444,7 +1557,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/1-chernyy-muar.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to black moire (#262629), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, seat, back and armrests) of this chair to black moire (#262629), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -1462,7 +1575,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/2-bazovyy-seryy.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to muted gray-green (#7C8087), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, seat, back and armrests) of this chair to muted gray-green (#7C8087), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -1480,7 +1593,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/3-molochnyy.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to milky white (#E6E4E0), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, seat, back and armrests) of this chair to milky white (#E6E4E0), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -1498,11 +1611,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-s-loktyami/4-teplyy-orekh.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to warm walnut brown (#8B3A2B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, seat, back and armrests) of this chair to warm walnut brown (#8B3A2B), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Свотчи — цвета металла RAL. Светло-серый металл, ближайший «Молочный» #E6E4E0, ΔE2000 7,4. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 27,
+        "material": "Металл/черный глянец/серебро",
+        "upholsteryColor": "Без обивки"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "metal",
+      "recolorWholeItem": true,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-dark",
@@ -1607,7 +1730,16 @@
           "prompt": "Recolor only the eco-leather upholstery of this chair to graphite (#4A5248), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Чёрная экокожа совпадает с «Тёмным графитом» #2F2C2B, ΔE2000 3,6."
+      "note": "Чёрная экокожа совпадает с «Тёмным графитом» #2F2C2B, ΔE2000 3,6.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 28,
+        "material": "Массив дерева/Морилка «Старинный орех» / «Черный» / «Натуральный бук»",
+        "upholsteryColor": "Экокожа Fiji (кат. 1) — графит, беж, коричневый, чёрный"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-napoleon",
@@ -1655,7 +1787,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-napoleon/1-molochnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to milky white (#F0EEE9), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat, armrests and curved back) of this chair to milky white (#F0EEE9), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -1673,7 +1805,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-napoleon/2-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat, armrests and curved back) of this chair to natural oak (#C59E74), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -1691,7 +1823,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-napoleon/3-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#6E4A32), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat, armrests and curved back) of this chair to warm walnut brown (#6E4A32), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -1709,11 +1841,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-napoleon/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#2B2624), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs, crossbars, seat, armrests and curved back) of this chair to dark graphite (#2B2624), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Белый каркас, ближайший «Молочный» #F0EEE9, ΔE2000 6,8, чуть выше порога. Спорно, засчитано как «не совпадает».",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 29,
+        "material": "Массив дерева/Белый / Натуральное дерево / Черный / Золотой / Серебро",
+        "upholsteryColor": "Без обивки"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": true,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "rikko",
@@ -1777,7 +1919,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rikko/1-dub-naturalnyy.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to natural oak (#C59E74), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs and armrest supports) of this chair to natural oak (#C59E74), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -1805,7 +1947,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rikko/2-teplyy-orekh.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to warm walnut brown (#7C5338), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs and armrest supports) of this chair to warm walnut brown (#7C5338), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -1833,7 +1975,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rikko/3-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#463227), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs and armrest supports) of this chair to dark graphite (#463227), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -1861,11 +2003,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/rikko/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the wood finish of the frame and legs (and the seat if it is wooden) of this wooden chair to dark graphite (#262423), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the wooden frame (legs and armrest supports) of this chair to dark graphite (#262423), keep the upholstery/seat color, shape, angle, framing, background, shadows and texture exactly the same. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Свотчи описывают цвет дерева. Ножки #9E583C, ближайший «Тёплый орех» #7C5338, ΔE2000 8,7; персиковая обивка ближе к «Дубу натуральному», ΔE2000 6,8. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 30,
+        "material": "Массив бука/старинный орех",
+        "upholsteryColor": "Велю/Желтый, Бежевый, Зеленый, Серый, Темно-синий"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "wooden",
+      "recolorWholeItem": false,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-roza",
@@ -1970,7 +2122,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Сиреневая обивка, ни один свотч не сиреневый. Ближайший «Глубокий синий», ΔE2000 20,2. Не совпадает."
+      "note": "Сиреневая обивка, ни один свотч не сиреневый. Ближайший «Глубокий синий», ΔE2000 20,2. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 31,
+        "material": "Металл (черный матовый) — RAL 9005.",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-kyavari",
@@ -2036,7 +2197,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-kyavari/2-bazovyy-seryy.webp",
-          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to muted gray-green (#D6C4A8), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the plastic frame (legs, crossbars, seat and back) of this chair to muted gray-green (#D6C4A8), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -2054,7 +2215,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-kyavari/3-seryy-grafit.webp",
-          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to gray graphite (#8C8F96), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the plastic frame (legs, crossbars, seat and back) of this chair to gray graphite (#8C8F96), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -2072,11 +2233,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-kyavari/4-temnyy-grafit.webp",
-          "prompt": "Recolor only the polycarbonate of this polycarbonate chair to dark graphite (#2B2B2E), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the plastic frame (legs, crossbars, seat and back) of this chair to dark graphite (#2B2B2E), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Прозрачный поликарбонат. Светлые участки #DDDCE1 близки к «Молочному» #EAECEF, ΔE2000 3,9, засчитано как совпадение, но материал прозрачный: перекраска в непрозрачный цвет изменит вид. Нужно решение.",
-      "recolorTargetQuestion": true
+      "note": "Прозрачный поликарбонат, обивки нет: цвет относится ко всему стулу. Светлые участки #DDDCE1 близки к «Молочному» #EAECEF, ΔE2000 3,9, засчитано как совпадение. Перекрашивается весь стул; изменение прозрачности отметить в списке сомнительных кадров.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 32,
+        "material": "Поликарбонат / Ударопрочный пластик/прозрачный",
+        "upholsteryColor": "Без обивки"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "plastic",
+      "recolorWholeItem": true,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-toliks-barnyy",
@@ -2124,7 +2295,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/1-chernyy-muar.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to black moire (#262629), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, footrest, seat and back) of this chair to black moire (#262629), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 2,
@@ -2142,7 +2313,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/2-bazovyy-seryy.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to muted gray-green (#7C8087), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, footrest, seat and back) of this chair to muted gray-green (#7C8087), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 3,
@@ -2160,7 +2331,7 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/3-molochnyy.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to milky white (#E6E4E0), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, footrest, seat and back) of this chair to milky white (#E6E4E0), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         },
         {
           "index": 4,
@@ -2178,11 +2349,21 @@
           ],
           "generate": true,
           "outputWebp": "recolor/chairs/out/stul-toliks-barnyy/4-teplyy-orekh.webp",
-          "prompt": "Recolor only the painted metal of this metal chair to warm walnut brown (#8B3A2B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
+          "prompt": "Recolor only the metal frame (legs, footrest, seat and back) of this chair to warm walnut brown (#8B3A2B), recolor the entire chair evenly since it has no upholstery, keep the exact same shape, angle, framing, background, shadows and texture. Photorealistic, no text, no watermark."
         }
       ],
       "note": "Мятно-зелёный металл, ни один свотч не зелёный. Ближайший «Молочный», ΔE2000 16,5. Не совпадает.",
-      "recolorTargetQuestion": true
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 33,
+        "material": "Металл (сталь) с глянцевым порошковым покрытием./Черный глянец / Белый глянец / Красный глянец",
+        "upholsteryColor": "Без обивки"
+      },
+      "recolorPart": "frame",
+      "recolorMaterial": "metal",
+      "recolorWholeItem": true,
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-vente",
@@ -2287,7 +2468,16 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#38383B), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Зелёная рогожка; ближайший «Шалфей / Хвоя» #5A6355, ΔE2000 15,5, заметно темнее. Не совпадает."
+      "note": "Зелёная рогожка; ближайший «Шалфей / Хвоя» #5A6355, ΔE2000 15,5, заметно темнее. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 34,
+        "material": "Металл (RAL 9005 — черный матовый)",
+        "upholsteryColor": "Рогожка Vinuela (кат. 2) — серый, беж, коричневый"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     },
     {
       "slug": "stul-gabana",
@@ -2392,7 +2582,18 @@
           "prompt": "Recolor only the upholstery fabric of this chair to dark graphite (#323033), keep the exact same shape, angle, framing, background, shadows, legs and fabric texture. Photorealistic, no text, no watermark."
         }
       ],
-      "note": "Бежево-коричневая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,6. Не совпадает."
+      "note": "Бежево-коричневая обивка; ближайший «Светлый тон» #D4CEC5, ΔE2000 11,6. Не совпадает.",
+      "xlsx": {
+        "sheet": "Модели",
+        "row": 40,
+        "material": "Металл/Черный глянец",
+        "upholsteryColor": "Велюр Velutto (кат. 2) — беж, серый, оливка, графит"
+      },
+      "recolorPart": "upholstery",
+      "excluded": false,
+      "generate": true
     }
-  ]
+  ],
+  "recolorRule": "К чему относится цвет, определять по dizio_v4.xlsx, лист «Модели», колонки «Материал (как в каталоге)» и «Обивка / Цвет (как в каталоге)», сверяя с четырьмя цветами из dizioData.js. Если у товара нет обивки (стул целиком металлический, деревянный или пластиковый), цвет относится ко всему изделию: перекрашивается весь стул. Если обивка есть и цвета относятся к ткани, перекрашивается обивка, каркас не меняется. Если обивка есть, но цвета относятся к дереву, металлу или пластику, перекрашивается только каркас, обивка и сиденье не меняются. Если по строке однозначно не понять, к какой части относится цвет, товар не генерировать: он попадает в список «неясно» с цитатой обеих колонок.",
+  "unclear": []
 }
