@@ -16,10 +16,10 @@
 | Стул Тео (`teo`) | 2 Базовый серый | `#7A7B82` | `teo/2-bazovyy-seryy.webp` | `teo/2-bazovyy-seryy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#6E736D` | 9,08 | годится |
 | Стул Тео (`teo`) | 3 Хвойный оливковый | `#37452C` | `teo/3-olivkovyy.webp` | `teo/3-olivkovyy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#373B2B` | 6,45 | годится |
 | Стул Тео (`teo`) | 4 Антрацит | `#3B3A40` | `teo/4-antratsit.webp` | `teo/4-antratsit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#312E34` | 3,94 | годится |
-| Стул Бали (`bali`) | 1 Светлый тон | `#D4CEC5` | `bali/1-svetlyy-ton.webp` | `bali/1-svetlyy-ton.jpeg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#948D82` | 18,46 | сомнительно |
-| Стул Бали (`bali`) | 2 Базовый серый | `#6E7664` | `bali/2-bazovyy-seryy.webp` | `bali/2-bazovyy-seryy.jpeg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#4E5143` | 13,50 | сомнительно |
-| Стул Бали (`bali`) | 3 Глубокий синий | `#5C6470` | `bali/3-glubokiy-siniy.webp` | `bali/3-glubokiy-siniy.jpeg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#333940` | 15,00 | сомнительно |
-| Стул Бали (`bali`) | 4 Тёмный графит | `#323033` | `bali/4-temnyy-grafit.webp` | `bali/4-temnyy-grafit.jpeg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#262828` | 4,83 | годится |
+| Стул Бали (`bali`) | 1 Светлый тон | `#D4CEC5` | `bali/1-svetlyy-ton.webp` | `bali/1-svetlyy-ton.jpg` | `image-generator` (`gemini-nano-banana-3`, правка Круг 1/2, попытка 2) | 1024×1024 | `#C4BBAE` | 5,09 (`1,16` к `#C8BFB3`) | годится |
+| Стул Бали (`bali`) | 2 Базовый серый | `#6E7664` | `bali/2-bazovyy-seryy.webp` | `bali/2-bazovyy-seryy.jpg` | `image-generator` (`gemini-nano-banana-3`, правка Круг 1/2) | 1024×1024 | `#767868` | 3,29 (`2,38` к `#7C7D6F`) | годится |
+| Стул Бали (`bali`) | 3 Глубокий синий | `#5C6470` | `bali/3-glubokiy-siniy.webp` | `bali/3-glubokiy-siniy.jpg` | `image-generator` (`gemini-nano-banana-3`, правка Круг 1/2) | 1024×1024 | `#50555E` | 5,51 (`2,40` к `#575B65`) | годится |
+| Стул Бали (`bali`) | 4 Тёмный графит | `#323033` | `bali/4-temnyy-grafit.webp` | `bali/4-temnyy-grafit.jpeg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#2F3031` | 2,69 (`4,99` к `#3E3B3E`) | годится |
 | Стул Монти (`monti`) | 1 Дуб натуральный | `#C59E74` | `monti/1-dub-naturalnyy.webp` | `monti/1-dub-naturalnyy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#C99468` | 4,48 | годится |
 | Стул Монти (`monti`) | 2 Тёплый орех | `#7C5338` | `monti/2-teplyy-orekh.webp` | `monti/2-teplyy-orekh.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#6D4736` | 5,66 | годится |
 | Стул Монти (`monti`) | 3 Тёмный графит | `#463227` | `monti/3-temnyy-grafit.webp` | `monti/3-temnyy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#4A3731` | 3,06 | годится |
@@ -73,7 +73,7 @@
 | Стул Роза (`stul-roza`) | 3 Глубокий синий | `#5C6470` | `stul-roza/3-glubokiy-siniy.webp` | `stul-roza/3-glubokiy-siniy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#646674` | 3,70 | годится |
 | Стул Роза (`stul-roza`) | 4 Тёмный графит | `#323033` | `stul-roza/4-temnyy-grafit.webp` | `stul-roza/4-temnyy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#403B41` | 4,70 | годится |
 | Стул Кьявари (`stul-kyavari`) | 1 Молочный | `#EAECEF` | `stul-kyavari/1-molochnyy.webp` | `stul-kyavari/1-molochnyy.jpg` | Копия исходника (`src/stul-kyavari.jpg`) | 1200×1200 | `#F5F3F9` | 2,89 | годится |
-| Стул Кьявари (`stul-kyavari`) | 2 Базовый серый | `#D6C4A8` | `stul-kyavari/2-bazovyy-seryy.webp` | `stul-kyavari/2-bazovyy-seryy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#9B9D8F` | 15,07 | сомнительно |
+| Стул Кьявари (`stul-kyavari`) | 2 Базовый серый | `#D6C4A8` | `stul-kyavari/2-bazovyy-seryy.webp` | `stul-kyavari/2-bazovyy-seryy.jpg` | `image-generator` (`gemini-nano-banana-3`, правка Круг 1/2 под кружок `#D6C4A8`) | 1024×1024 | `#DFC6AC` | 3,55 | годится |
 | Стул Кьявари (`stul-kyavari`) | 3 Серый графит | `#8C8F96` | `stul-kyavari/3-seryy-grafit.webp` | `stul-kyavari/3-seryy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#94949E` | 2,92 | годится |
 | Стул Кьявари (`stul-kyavari`) | 4 Тёмный графит | `#2B2B2E` | `stul-kyavari/4-temnyy-grafit.webp` | `stul-kyavari/4-temnyy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#403E44` | 6,68 | годится |
 | Стул Толикс барный (`stul-toliks-barnyy`) | 1 Чёрный муар | `#262629` | `stul-toliks-barnyy/1-chernyy-muar.webp` | `stul-toliks-barnyy/1-chernyy-muar.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#3A383D` | 6,20 | годится |
@@ -86,22 +86,78 @@
 | Стул Венте (`stul-vente`) | 4 Тёмный графит | `#38383B` | `stul-vente/4-temnyy-grafit.webp` | `stul-vente/4-temnyy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#3D3D3F` | 1,75 | годится |
 | Стул Габана (`stul-gabana`) | 1 Светлый тон | `#D4CEC5` | `stul-gabana/1-svetlyy-ton.webp` | `stul-gabana/1-svetlyy-ton.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#C5BBB1` | 5,10 | годится |
 | Стул Габана (`stul-gabana`) | 2 Базовый серый | `#6E7664` | `stul-gabana/2-bazovyy-seryy.webp` | `stul-gabana/2-bazovyy-seryy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#8E8A7C` | 11,02 | сомнительно |
-| Стул Габана (`stul-gabana`) | 3 Глубокий синий | `#5C6470` | `stul-gabana/3-glubokiy-siniy.webp` | `stul-gabana/3-glubokiy-siniy.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#757379` | 8,18 | годится |
+| Стул Габана (`stul-gabana`) | 3 Глубокий синий | `#5C6470` | `stul-gabana/3-glubokiy-siniy.webp` | `stul-gabana/3-glubokiy-siniy.jpg` | `image-generator` (`gemini-nano-banana-3`, правка Круг 1/2 с референсом `#575B65`) | 1024×1024 | `#6A6C76` | 4,50 (`6,56` к `#575B65`) | годится |
 | Стул Габана (`stul-gabana`) | 4 Тёмный графит | `#323033` | `stul-gabana/4-temnyy-grafit.webp` | `stul-gabana/4-temnyy-grafit.jpg` | `image-generator` (`gemini-nano-banana-3`) | 1024×1024 | `#4C4746` | 7,98 | годится |
 
-## Повторные попытки (светлые цвета на тёмном исходнике)
+## Сверка обивки Велюр Velutto и Бали с ориентирами Консберга
+
+По требованию Issue #7 все модели с обивкой «Велюр Velutto» (`stul-konsberg`, `teo`, `stul-tyulpan`, `stul-safir`, `stul-toni`, `stul-roza`, `stul-gabana`) и модель `bali` сверены с ориентирами на освещённых плоскостях Консберга: светлый `#C8BFB3`, серый `#7C7D6F`, синий `#575B65`, графит `#3E3B3E` (цель `ΔE2000 ≤ 6` для единого тона ткани). Примечание: у `teo` в `manifest.json` цвет 3 задан как «Хвойный оливковый» (`#37452C`), поэтому к синему ориентиру `#575B65` он не приравнивается.
+
+| Модель | Цвет | Целевой hex (кружок) | Ориентир Консберга | Замеренный hex | ΔE2000 к кружку | ΔE2000 к ориентиру Консберга |
+|---|---|---|---|---|---|---|
+| `stul-konsberg` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#C4BDB2` | 4,33 | 1,12 |
+| `stul-konsberg` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#767868` | 3,21 | 2,38 |
+| `stul-konsberg` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#545862` | 4,42 | 1,07 |
+| `stul-konsberg` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#3C393D` | 3,11 | 0,89 |
+| `bali` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#C4BBAE` (сиденье `#E4DFD9`) | 5,09 (4,19 сиденье) | 1,16 |
+| `bali` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#767868` | 3,29 | 2,38 |
+| `bali` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#50555E` | 5,51 | 2,40 |
+| `bali` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#2F3031` | 2,69 | 4,99 |
+| `teo` | 1 Светлый песок | `#D8CCB8` | `#C8BFB3` | `#D7C7B8` | 3,54 | 3,80 |
+| `teo` | 2 Базовый серый | `#7A7B82` | `#7C7D6F` | `#6E736D` | 9,08 | 5,71 |
+| `teo` | 3 Хвойный оливковый | `#37452C` | — (другой цвет) | `#373B2B` | 6,45 | — |
+| `teo` | 4 Антрацит | `#3B3A40` | `#3E3B3E` | `#312E34` | 3,94 | 4,57 |
+| `stul-tyulpan` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#D1C0AC` | 6,39 | 3,96 |
+| `stul-tyulpan` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#807D64` | 6,59 | 4,48 |
+| `stul-tyulpan` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#66666C` | 4,74 | 4,97 |
+| `stul-tyulpan` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#413A39` | 5,02 | 3,10 |
+| `stul-safir` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#B4B1AA` | 7,75 | 5,08 |
+| `stul-safir` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#68766E` | 4,83 | 7,22 |
+| `stul-safir` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#586471` | 1,98 | 4,50 |
+| `stul-safir` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#3D3E43` | 4,91 | 2,58 |
+| `stul-toni` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#C1BBB1` | 4,90 | 1,86 |
+| `stul-toni` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#76786B` | 3,87 | 2,12 |
+| `stul-toni` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#545964` | 3,92 | 0,97 |
+| `stul-toni` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#313134` | 1,52 | 3,90 |
+| `stul-roza` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#C0B5AF` | 6,90 | 4,26 |
+| `stul-roza` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#7C7C72` | 6,43 | 2,00 |
+| `stul-roza` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#646674` | 3,70 | 4,99 |
+| `stul-roza` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#403B41` | 4,70 | 2,29 |
+| `stul-gabana` | 1 Светлый тон | `#D4CEC5` | `#C8BFB3` | `#C5BBB1` | 5,10 | 1,57 |
+| `stul-gabana` | 2 Базовый серый | `#6E7664` | `#7C7D6F` | `#8E8A7C` | 11,02 | 5,87 |
+| `stul-gabana` | 3 Глубокий синий | `#5C6470` | `#575B65` | `#6A6C76` | 4,50 | 6,56 |
+| `stul-gabana` | 4 Тёмный графит | `#323033` | `#3E3B3E` | `#4C4746` | 7,98 | 4,79 |
+
+## Проверка сдвига силуэта в пикселях (Бали и Консберг, база 1200×1200)
+
+Наложением исходников (`src/stul-konsberg.jpg`, `src/bali.jpg`) и итоговых WebP-кадров в масштабе 400% замерены `IoU` силуэта, сдвиг верхнего края спинки и сдвиг габаритного прямоугольника `(левый, верхний, правый, нижний)` в пикселях:
+
+| Кадр | IoU силуэта | Сдвиг верхнего края спинки | Средний сдвиг по кромке спинки | Сдвиг габаритов `(L, T, R, B)` |
+|---|---|---|---|---|
+| `stul-konsberg/1-svetlyy-ton.webp` | 0,9832 | 0 px | −0,02 px | `(0, 0, 0, 0)` px |
+| `stul-konsberg/2-bazovyy-seryy.webp` | 0,9704 | −1 px | −0,59 px | `(0, −1, 0, 0)` px |
+| `stul-konsberg/3-glubokiy-siniy.webp` | 0,9691 | −1 px | −0,62 px | `(0, −1, 0, 0)` px |
+| `stul-konsberg/4-temnyy-grafit.webp` | 0,9721 | −1 px | −0,90 px | `(0, −1, +1, 0)` px |
+| `bali/1-svetlyy-ton.webp` | 0,9826 | +2 px | +1,17 px | `(0, +1, 0, +2)` px |
+| `bali/2-bazovyy-seryy.webp` | 0,9865 | +1 px | +0,29 px | `(+1, 0, −1, +2)` px |
+| `bali/3-glubokiy-siniy.webp` | 0,9828 | 0 px | +0,11 px | `(+1, 0, −1, +2)` px |
+| `bali/4-temnyy-grafit.webp` | 0,9858 | 0 px | −0,04 px | `(−1, 0, 0, +2)` px |
+
+У `stul-konsberg` 2, 3, 4 сдвиг верхнего края спинки составляет `−1 px` (`−0,59..−0,90 px` в среднем по кромке), что при визуальной проверке наложения 400% является субпиксельной разницей антиалиасинга между светлым кантом исходника и тёмной обивкой на светлом фоне; геометрия и ножки совпадают с точностью `0..1 px`.
+
+## Повторные попытки и исправления (Круг 1/2)
 
 - `stul-dark/3-teplyy-orekh.webp` (целевой `#A9896C` на чёрной экокоже исходника): первая попытка по базовому промпту дала `#8B5D46` (`ΔE2000 = 16,72`). Выполнена вторая попытка с уточнением `make the fabric noticeably lighter, matching #A9896C on lit surfaces`: получено `#A26F4D` (`ΔE2000 = 9,74 ≤ 10`) на освещённой плоскости сиденья (и `#8D674F` при усреднении с теневой спинкой). В результат взят второй, более светлый вариант.
+- `bali/1-svetlyy-ton.webp` (целевой `#D4CEC5`, ориентир Консберга `#C8BFB3` на тёмно-зелёном исходнике): после возврата Круга 1/2 выполнена перегенерация от `src/bali.jpg` с цветовым референсом Консберга. Первая попытка дала `#AEA598` на спинке (`ΔE2000 = 7,20` к `#C8BFB3`); во второй попытке с уточнением равномерного осветления спинки получено `#C4BBAE` на спинке (`ΔE2000 = 1,16` к `#C8BFB3`, `5,09` к `#D4CEC5`) и `#E4DFD9` на сиденье (`4,19` к `#D4CEC5`) — выбран второй вариант.
+- `bali/2-bazovyy-seryy.webp` и `bali/3-glubokiy-siniy.webp`: перегенерированы от `src/bali.jpg` с цветовыми референсами Консберга; на освещённых плоскостях спинки получено `#767868` (`ΔE2000 = 2,38` к `#7C7D6F`) и `#50555E` (`ΔE2000 = 2,40` к `#575B65`), тёмная спинка устранена.
+- `stul-kyavari/2-bazovyy-seryy.webp`: в `recolor/chairs/manifest.json` промпт содержал противоречивое словесное описание `muted gray-green (#D6C4A8)`, из-за чего в первой версии пластик получился оливково-зелёным (`#9B9D8F`, `ΔE2000 = 15,07` к бежевому кружку `#D6C4A8`). По замечанию Круга 1/2 кадр перегенерирован от `src/stul-kyavari.jpg` под фактический цвет кружка `#D6C4A8` (`warm sand beige (#D6C4A8)`): замерено `#DFC6AC` на стойке спинки (`ΔE2000 = 3,55`), `#E5D0BB` на кромке сиденья (`4,78`), `#D9C7B8` на ножке (`5,45`).
+- `stul-gabana/3-glubokiy-siniy.webp`: по замечанию Круга 1/2 кадр перегенерирован от `src/stul-gabana.jpg` с цветовым референсом `stul-konsberg/3-glubokiy-siniy.jpeg` (`#575B65`), чтобы серо-синий оттенок чётко считывался поверх узорной ткани зигзаг (`#6A6C76` на сиденье, `ΔE2000 = 4,50` к `#5C6470`, `6,56` к `#575B65`).
 
 ## Список сомнительных кадров и причины
 
-Размер `1024×1024` по условиям Issue #7 не считается причиной пометки «сомнительно». Всего сомнительных кадров: 5 из 76.
+Размер `1024×1024` по условиям Issue #7 не считается причиной пометки «сомнительно». Всего сомнительных кадров: 1 из 76.
 
-1. `bali/1-svetlyy-ton.webp` (проба Issue #5, принята) — на затемнённой спинке `ΔE2000 = 18,46` (`#948D82` против `#D4CEC5`), на горизонтальной части сиденья `ΔE2000 = 3,35` (`#E0DBD5`).
-2. `bali/2-bazovyy-seryy.webp` (проба Issue #5, принята) — на затемнённой спинке `ΔE2000 = 13,50` (`#4E5143` против `#6E7664`).
-3. `bali/3-glubokiy-siniy.webp` (проба Issue #5, принята) — на затемнённой спинке `ΔE2000 = 15,00` (`#333940` против `#5C6470`).
-4. `stul-kyavari/2-bazovyy-seryy.webp` — замерено `#9B9D8F` (`ΔE2000 = 15,07` к `#D6C4A8`). Причина: в `recolor/chairs/manifest.json` промпт содержит словесное описание `muted gray-green (#D6C4A8)`, из-за которого модель окрасила пластик в серо-зелёный оттенок вместо светло-бежевого `#D6C4A8` (промпт взят из манифеста без изменений).
-5. `stul-gabana/2-bazovyy-seryy.webp` — замерено `#8E8A7C` (`ΔE2000 = 11,02` к `#6E7664`). Причина: ткань имеет контрастный двухцветный зигзагообразный узор; медианный замер по площади смешивает оливково-серый фон ткани со светлыми нитями рисунка. Визуально оттенок ткани соответствует целевому.
+1. `stul-gabana/2-bazovyy-seryy.webp` — замерено `#8E8A7C` (`ΔE2000 = 11,02` к `#6E7664`, но `ΔE2000 = 5,87 ≤ 6` к ориентиру Консберга `#7C7D6F`). Причина: ткань имеет контрастный двухцветный зигзагообразный узор; медианный замер по площади смешивает оливково-серый фон ткани со светлыми нитями рисунка. Визуально оттенок ткани соответствует целевому.
 
 ## Исключённые товары (`generate: false`)
 
