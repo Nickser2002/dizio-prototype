@@ -343,12 +343,12 @@ export default function ExplodedChairScrollSection() {
           'group text-left flex flex-col justify-center w-full',
           'min-h-[190px] lg:h-[224px] xl:h-[229px]',
           isLeft
-            ? 'rounded-r-[24px] pl-[clamp(28px,9.6vw,144px)] pr-[clamp(24px,4.2vw,60px)]'
-            : 'rounded-l-[24px] pl-[clamp(24px,3.6vw,52px)] pr-[clamp(28px,8.5vw,124px)]',
-          'py-6 transition-[background-color,border-color,color,box-shadow] duration-300 ease-out outline-none focus-visible:shadow-[var(--shadow-overlay)]',
+            ? 'rounded-r-[24px] border border-l-0 pl-[clamp(28px,9.6vw,144px)] pr-[clamp(24px,4.2vw,60px)]'
+            : 'rounded-l-[24px] border border-r-0 pl-[clamp(24px,3.6vw,52px)] pr-[clamp(28px,8.5vw,124px)]',
+          'py-6 transition-[background-color,border-color,color,box-shadow] duration-300 ease-out outline-none',
           isActive
-            ? 'bg-[#120A16] shadow-[0_16px_40px_-24px_rgba(18,10,22,0.18)]'
-            : 'bg-[var(--accent)] hover:bg-[var(--card)] hover:shadow-[var(--shadow-selected)]',
+            ? 'bg-[#120A16] border-[#120A16] shadow-[0_16px_40px_-24px_rgba(18,10,22,0.18)]'
+            : 'bg-transparent border-[#E5E1EA] hover:border-[#120A16]',
         ].join(' ')}
       >
         <h3

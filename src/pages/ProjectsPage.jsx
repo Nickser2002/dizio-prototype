@@ -50,7 +50,7 @@ export default function ProjectsPage({ onNavigate, onOpenManager }) {
       </Reveal>
 
       {/* Текстовые табы с подчёркиванием над 1px линией */}
-      <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] flex flex-wrap items-center justify-center gap-7">
+      <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-center gap-7">
         {tabs.map((t) => {
           const isAct = filter === t.id;
           return (

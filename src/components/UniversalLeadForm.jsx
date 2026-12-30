@@ -147,7 +147,7 @@ export default function UniversalLeadForm({
   };
 
   const outerClass = isModal
-    ? 'relative w-full max-w-[29.25rem] rounded-[1.5rem] bg-white p-[1.5rem] shadow-2xl animate-fade-up'
+    ? 'relative w-full max-w-[29.25rem] rounded-[1.5rem] bg-white border border-[#EFEBF3] p-[1.5rem] shadow-2xl animate-fade-up'
     : isCart
     ? 'relative w-full rounded-[1.5rem] bg-[#F6F4F9] p-[1.25rem]'
     : 'relative w-full h-full lg:min-h-[38.75rem] rounded-[1.5rem] bg-[#F6F4F9] pt-[1.75rem] px-[1.75rem] pb-[2.125rem]';
@@ -335,7 +335,7 @@ export default function UniversalLeadForm({
           {dropdownOpen && (
             <div
               role="listbox"
-              className="absolute left-0 right-0 top-[calc(100%+0.375rem)] z-20 rounded-[1.25rem] bg-white p-1.5 shadow-[0_14px_34px_rgba(63,43,70,0.12)]"
+              className="absolute left-0 right-0 top-[calc(100%+0.375rem)] z-20 rounded-[1.25rem] bg-white border border-[#EFEBF3] p-1.5 shadow-[0_14px_34px_rgba(63,43,70,0.12)]"
             >
               {CHANNEL_OPTIONS.map((opt) => {
                 const active = opt.value === channel;
@@ -428,7 +428,7 @@ export default function UniversalLeadForm({
           className={`w-[1.25rem] h-[1.25rem] rounded-[0.375rem] flex items-center justify-center shrink-0 transition-colors duration-150 ${
             agreed
               ? 'bg-[#6B3CF5]'
-              : `bg-[var(--accent)] hover:bg-[var(--line)]`
+              : `${pillBg} border border-[#D3CED6] hover:border-[#6B3CF5]`
           }`}
         >
           {agreed && (

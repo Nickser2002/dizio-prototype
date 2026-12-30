@@ -18,11 +18,13 @@ function isLightHex(hex) {
 
 // Квадратный свотч текстуры 36×36 (в макете у светлого свотча тонкий контур, чтобы он был виден на белом)
 function Swatch({ src, hex, size = 36, radius = 10, lightBorderOn = 'light' }) {
+  const light = isLightHex(hex);
+  const border = light && lightBorderOn === 'light' ? 'inset 0 0 0 1px #E4DEEC' : undefined;
   return (
     <span
       aria-hidden="true"
       className="shrink-0 overflow-hidden inline-block"
-      style={{ width: size, height: size, borderRadius: radius, backgroundColor: hex || '#E6E1EA' }}
+      style={{ width: size, height: size, borderRadius: radius, backgroundColor: hex || '#E6E1EA', boxShadow: border }}
     >
       {src && <img src={src} alt="" className="w-full h-full object-cover" />}
     </span>
@@ -147,7 +149,7 @@ export default function TabletopPickerModal({
                     onClick={() => setDraftDecor(idx)}
                     aria-pressed={isSelected}
                     data-testid={'tabletop-modal-card-' + idx}
-                    className={'rounded-[24px] p-[16px] text-left transition flex flex-col gap-[14px] ' + (isSelected ? 'bg-[#120A16] text-white' : 'bg-[var(--surface-light)] hover:bg-[var(--accent)] text-[#1E1324]')}
+                    className={'rounded-[24px] p-[16px] text-left transition flex flex-col gap-[14px] ' + (isSelected ? 'bg-[#120A16] text-white border border-[#120A16]' : 'bg-white border border-[#ECE7F2] hover:border-[#C5B6DC] text-[#1E1324]')}
                   >
                     <div className="flex items-center gap-[12px] w-full">
                       <Swatch src={getTexture(opt.name)} hex={opt.hex} lightBorderOn={isSelected ? 'none' : 'light'} />
@@ -207,7 +209,7 @@ export default function TabletopPickerModal({
         </div>
 
         {/* Низ */}
-        <div className="pl-[30px] pr-[32px] py-[30px] [@media(max-height:960px)]:py-[20px] shrink-0 flex flex-wrap items-center justify-between gap-[16px] bg-white">
+        <div className="pl-[30px] pr-[32px] py-[30px] [@media(max-height:960px)]:py-[20px] border-t border-[#F2EEF7] shrink-0 flex flex-wrap items-center justify-between gap-[16px] bg-white">
           <div className="flex items-center gap-[14px] px-[2px] min-w-0">
             <span className="w-[44px] h-[44px] rounded-full shrink-0 overflow-hidden bg-[#E6E1EA]">
               <img src={getTexture(decor.name)} alt="" className="w-full h-full object-cover" />

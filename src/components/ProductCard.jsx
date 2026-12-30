@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import QtyInput from './QtyInput';
-import SwatchCheck from './SwatchCheck';
 import { glbHref } from '../data/glbModels';
 import { formatRub } from '../data/dizioData';
 
@@ -15,7 +14,7 @@ import { formatRub } from '../data/dizioData';
  * - Без плашки «В наличии» и без веса в кг
  * - Заголовок 16px Medium + цена «от X ₽» 16px Medium
  * - Габариты 12px Regular #9C90A2
- * - 4 кружка цветов 20×20 (шаг 6px, активный с галочкой) + подпись материала справа 12px #69576F
+ * - 4 кружка цветов 20×20 (шаг 6px, активный с внутренней обводкой 2px #6B3CF5) + подпись материала справа 12px #69576F
  * - Разделитель 1px #F0EDF1 + кнопка «+ В корзину» 44px #F6F4F9 (12px Medium #3F2B46)
  */
 export default function ProductCard({
@@ -163,7 +162,7 @@ export default function ProductCard({
         onNavigate({ page: 'product', productId: item.id });
       }}
       className={`group/card rounded-[1.5rem] bg-white flex flex-col justify-between cursor-pointer transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(63,43,70,0.06)] ${
-        bordered ? 'shadow-[var(--shadow-selected)]' : ''
+        bordered ? 'border border-[#EFEBF3]' : ''
       }`}
     >
       {/* Верхний блок сцены: отступы 6px (0.375rem) сверху и по бокам, внутри 329 × 258 */}
@@ -342,6 +341,7 @@ export default function ProductCard({
           <div className="flex items-center gap-[0.375rem]">
             {swatches.slice(0, 4).map((sw, i) => {
               const isSelected = swatchIdx === i;
+              const lightBorder = !isSelected && isVeryLightHex(sw.hex);
               return (
                 <button
                   key={`${sw.hex}-${i}`}
@@ -352,12 +352,16 @@ export default function ProductCard({
                   }}
                   title={sw.name}
                   aria-label={`Оттенок ${sw.name}`}
-                  style={{ backgroundColor: sw.hex }}
-                  aria-pressed={isSelected}
-                  className="w-[1.25rem] h-[1.25rem] rounded-full shrink-0 inline-flex items-center justify-center transition-transform hover:scale-105"
-                >
-                  {isSelected && <SwatchCheck hex={sw.hex} />}
-                </button>
+                  style={{
+                    backgroundColor: sw.hex,
+                    boxShadow: isSelected
+                      ? 'inset 0 0 0 2px #6B3CF5'
+                      : lightBorder
+                      ? 'inset 0 0 0 1px rgba(63, 43, 70, 0.14)'
+                      : 'none',
+                  }}
+                  className="w-[1.25rem] h-[1.25rem] rounded-full shrink-0 transition-transform hover:scale-105"
+                />
               );
             })}
           </div>

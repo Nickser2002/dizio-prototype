@@ -706,7 +706,7 @@ export default function ProjectDetailPage({
       )}
 
       {/* Переход ко всем проектам и следующему кейсу внизу страницы: на мобилке по центру друг под другом, на sm+ по краям */}
-      <div className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-12 pt-6 flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 text-[14px]">
+      <div className="dizio-container px-4 md:px-[0.625rem] mt-[var(--mob-section-gap)] md:mt-12 pt-6 border-t border-[#F0EDF1] flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 text-[14px]">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'projects' })}
