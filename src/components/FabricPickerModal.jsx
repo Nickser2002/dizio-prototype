@@ -234,8 +234,8 @@ export default function FabricPickerModal({
                     aria-pressed={isSelected}
                     className={`rounded-[24px] p-[16px] text-left transition flex flex-col gap-[14px] ${
                       isSelected
-                        ? 'bg-[#120A16] text-white border border-[#120A16]'
-                        : 'bg-white border border-[#ECE7F2] hover:border-[#C5B6DC] text-[#1E1324]'
+                        ? 'bg-[#120A16] text-white'
+                        : 'bg-[var(--surface-light)] hover:bg-[var(--accent)] text-[#1E1324]'
                     }`}
                   >
                     <div className="flex items-center gap-[12px] w-full">
@@ -387,7 +387,7 @@ export default function FabricPickerModal({
         </div>
 
         {/* Футер */}
-        <div className="pl-[30px] pr-[32px] py-[30px] [@media(max-height:960px)]:py-[20px] border-t border-[#F2EEF7] bg-white flex flex-wrap items-center justify-between gap-[16px] shrink-0">
+        <div className="pl-[30px] pr-[32px] py-[30px] [@media(max-height:960px)]:py-[20px] bg-white flex flex-wrap items-center justify-between gap-[16px] shrink-0">
           <div className="flex items-center gap-[14px] px-[2px]">
             <span
               className="w-[44px] h-[44px] rounded-full shrink-0"

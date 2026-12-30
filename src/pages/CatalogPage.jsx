@@ -134,7 +134,7 @@ export default function CatalogPage({
       </Reveal>
 
       {/* Панель фильтров и текстовых табов с фиолетовым подчёркиванием */}
-      <div className="catalog-filter-panel mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+      <div className="catalog-filter-panel mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] flex flex-wrap items-center justify-between gap-4">
         <div className="mob-hscroll catalog-mobile-filters md:contents -mx-4 px-4 w-[calc(100%+2rem)] flex flex-nowrap items-center gap-2">
         {/* Левый выпадающий фильтр «Высота посадки» */}
         <div className="relative max-md:shrink-0 catalog-seat">

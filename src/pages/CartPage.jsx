@@ -37,7 +37,7 @@ function CartCheckbox({ checked, indeterminate = false, onClick, label }) {
       className={`w-[1.25rem] h-[1.25rem] rounded-[0.375rem] flex items-center justify-center shrink-0 transition-colors duration-150 ${
         checked || indeterminate
           ? 'bg-[#6B3CF5] text-white hover:bg-[#5b2ee6]'
-          : 'bg-[#F6F4F9] border border-[#D3CED6] hover:border-[#6B3CF5]'
+          : 'bg-[var(--accent)] hover:bg-[var(--line)]'
       }`}
     >
       {checked ? (
@@ -694,7 +694,7 @@ export default function CartPage({
                 ref={recTrackRef}
                 onScroll={updateRecScrollState}
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                className="mt-[1.375rem] flex items-stretch gap-[1rem] overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden"
+                className="mt-[0.375rem] p-4 -mx-4 -mb-4 flex items-stretch gap-[1rem] overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden"
               >
                 {recommendedProducts.map((item) => (
                   <div
@@ -914,7 +914,7 @@ export default function CartPage({
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-[54.5rem] rounded-[1.5rem] bg-white p-7 shadow-2xl animate-fade-up"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F0EDF1]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5">
                 <div className="flex items-center gap-4">
                   <img
                     src="./images/dizio-logo-dark.svg"
@@ -995,7 +995,7 @@ export default function CartPage({
                 ))}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#F0EDF1] flex flex-wrap items-baseline justify-between gap-4">
+              <div className="mt-5 pt-4 flex flex-wrap items-baseline justify-between gap-4">
                 <span className="text-[12px] text-[#69576F]">
                   <a
                     href="https://dizio.ru"

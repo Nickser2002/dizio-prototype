@@ -265,10 +265,10 @@ function CuratedSetCard({ set, onOpenSetInCart, onNavigate }) {
                 onClick={() =>
                   onNavigate({ page: 'product', productId: item.prod.id })
                 }
-                className={`rounded-[1.125rem] bg-white border p-[0.3125rem] pb-[0.875rem] text-left transition ${
+                className={`rounded-[1.125rem] p-[calc(0.3125rem+1px)] pb-[calc(0.875rem+1px)] text-left transition ${
                   isHighlighted
-                    ? 'border-[#DCD0FF]'
-                    : 'border-[#F4F0FF] hover:border-[#DCD0FF]'
+                    ? 'bg-[var(--accent)]'
+                    : 'bg-[var(--card)] hover:bg-[var(--surface-light)]'
                 }`}
               >
                 <div className="relative h-[8.9375rem] w-full rounded-[0.875rem] bg-[#F6F4F9] flex items-center justify-center overflow-hidden">
@@ -864,7 +864,7 @@ export default function HomePage({
         </Reveal>
 
         {/* Строка табов и фильтров: на мобилке сначала горизонтальные категории по левому краю, ниже 1 строка фильтров */}
-        <div className="mt-5 md:mt-[1.625rem] pb-3 md:pb-[0.875rem] border-b border-[#F0EDF1] flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 md:gap-4">
+        <div className="mt-5 md:mt-[1.625rem] pb-3 md:pb-[0.875rem] flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 md:gap-4">
           {/* Категории: на мобилке 1 строка со скроллом по левому краю крупнее (16px), на md+ по центру */}
           <div className="order-1 md:order-2 mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-5 md:gap-7">
             {homeCatTabs.map((tab) => {
@@ -1540,7 +1540,7 @@ export default function HomePage({
         </Reveal>
 
         {/* Текстовые табы форматов заведений: на мобилке 1 строка со скроллом по левому краю */}
-        <div className="mt-5 md:mt-[1.875rem] pb-3 md:pb-[1.1875rem] border-b border-[#F0EDF1] mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-6 md:gap-8">
+        <div className="mt-5 md:mt-[1.875rem] pb-3 md:pb-[1.1875rem] mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-6 md:gap-8">
           {setsTabs.map((t) => {
             const isAct = setsTab === t.id;
             return (

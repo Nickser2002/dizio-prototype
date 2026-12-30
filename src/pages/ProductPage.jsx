@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import SwatchCheck from '../components/SwatchCheck';
 import QtyInput from '../components/QtyInput';
 import UpholsteredProductPage from './UpholsteredProductPage';
 import NonUpholsteredProductPage from './NonUpholsteredProductPage';
@@ -310,7 +311,7 @@ function LegacyProductPage({
                   }}
                   className={`relative aspect-square rounded-[1rem] overflow-hidden bg-[#F5F3F8] transition ${
                     isSelected
-                      ? 'ring-2 ring-[#6B3CF5]'
+                      ? 'bg-[var(--primary)]/15 p-[3px]'
                       : 'opacity-85 hover:opacity-100'
                   }`}
                 >
@@ -399,11 +400,13 @@ function LegacyProductPage({
                     aria-label={sw.name}
                     className={`w-[1.5rem] h-[1.5rem] rounded-full transition ${
                       isAct
-                        ? 'ring-[1.8px] ring-[#6B3CF5] ring-offset-[0.1875rem] ring-offset-[#FAF9FC]'
+                        ? 'inline-flex items-center justify-center'
                         : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: sw.hex }}
-                  />
+                  >
+                    {isAct && <SwatchCheck hex={sw.hex} />}
+                  </button>
                 );
               })}
             </div>
@@ -535,19 +538,19 @@ function LegacyProductPage({
 
           {/* 3 строки характеристик */}
           <div className="mt-[1.125rem] text-[14px]">
-            <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
+            <div className="py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Размеры и посадка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">
                 {product.dims}, сиденье {product.seatHeight}
               </span>
             </div>
-            <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
+            <div className="py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Вес изделия и упаковка</span>
               <span className="text-[#3F2B46] text-right tabular-nums">
                 {formattedWeight}&nbsp;кг, объём {formattedVolume}&nbsp;м³
               </span>
             </div>
-            <div className="border-t border-[#F0EDF1] py-3 flex justify-between gap-4">
+            <div className="py-3 flex justify-between gap-4">
               <span className="text-[#9C90A2]">Каркас и гарантия</span>
               <span className="text-[#3F2B46] text-right">
                 {product.frameSpec}, гарантия 3 года

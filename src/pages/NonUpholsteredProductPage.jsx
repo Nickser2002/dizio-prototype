@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import SwatchCheck from '../components/SwatchCheck';
 import QtyInput from '../components/QtyInput';
 import { CURATED_SETS, PRODUCTS, findProduct, formatRub } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
@@ -62,15 +63,8 @@ function luminance(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000;
 }
 
-// Тёмный кружок на тёмной активной пилюле (#35233B) получает светлый контур,
-// светлый кружок или стекло на светлой подложке получает серый контур.
-function dotOutline(color, onDark) {
-  if (onDark) return luminance(color.hex) < 80 ? '0 0 0 1px rgba(255, 255, 255, 0.45)' : undefined;
-  return color.glass || isLight(color.hex) ? 'inset 0 0 0 1px rgba(63, 43, 70, 0.25)' : undefined;
-}
-
-// Кружок цвета. onDark = кружок стоит на тёмной подложке (выбранная пилюля).
-function ColorDot({ color, size = 22, onDark = false }) {
+// Кружок цвета.
+function ColorDot({ color, size = 22 }) {
   return (
     <span
       aria-hidden="true"
@@ -79,7 +73,6 @@ function ColorDot({ color, size = 22, onDark = false }) {
         width: size,
         height: size,
         backgroundColor: color.hex,
-        boxShadow: dotOutline(color, onDark),
       }}
     />
   );
@@ -114,7 +107,7 @@ function OptionSection({ title, note, options, value, onChange, testId }) {
               onClick={() => onChange(idx)}
               className={'h-10 rounded-full pl-[10px] pr-4 inline-flex items-center gap-[9px] transition ' + (active ? 'bg-[#35233B] text-white' : 'bg-[#F6F4F9] text-[#2F1E36] hover:bg-[#EFEBF5]')}
             >
-              <ColorDot color={opt} onDark={active} />
+              <ColorDot color={opt} />
               <span className="text-[14px] leading-[18px] font-medium">{opt.name}</span>
             </button>
           );
@@ -158,9 +151,11 @@ function TextureCard({ image, alt, title, subtitle, price, active, onSelect, swa
                   aria-label={(swatchPrefix || title) + ': ' + sw.name}
                   aria-pressed={on}
                   onClick={(e) => { e.stopPropagation(); onPickSwatch && onPickSwatch(sw.name); }}
-                  className={'w-[22px] h-[22px] rounded-full shrink-0 transition ' + (on ? (active ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'ring-2 ring-[#6B3CF5] ring-offset-2 ring-offset-[#F6F4F9]') : 'hover:scale-110')}
-                  style={{ backgroundColor: sw.hex, boxShadow: dotOutline(sw, active) }}
-                />
+                  className={'w-[22px] h-[22px] rounded-full shrink-0 inline-flex items-center justify-center transition ' + (on ? '' : 'hover:scale-110')}
+                  style={{ backgroundColor: sw.hex }}
+                >
+                  {on && <SwatchCheck hex={sw.hex} />}
+                </button>
               );
             })}
           </div>
@@ -205,7 +200,7 @@ function FramePlate({ note, options, value, onChange, materialOnly }) {
                 onClick={() => onChange(idx)}
                 className={'h-9 rounded-full pl-[9px] pr-4 inline-flex items-center gap-[9px] transition ' + (active ? 'bg-[#35233B] text-white' : 'bg-white text-[#2F1E36] hover:bg-[#EFEBF5]')}
               >
-                <ColorDot color={opt} size={20} onDark={active} />
+                <ColorDot color={opt} size={20} />
                 <span className="text-[14px] leading-[18px] font-medium">{opt.name}</span>
               </button>
             );
@@ -425,9 +420,9 @@ export default function NonUpholsteredProductPage({
             >
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={angleLabels[idx] || 'Ракурс ' + (idx + 1)}
-                  className="group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition">
+                  aria-pressed={idx === safeThumb}
+                  className={'group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition ' + (idx === safeThumb ? 'opacity-100 shadow-[var(--shadow-selected)]' : 'opacity-50 hover:opacity-100')}>
                   <img src={src} alt="" className={'w-full h-full ' + (isDetailShot(idx) ? 'object-cover' : 'object-contain p-2 scale-[1.4]')} />
-                  <span aria-hidden="true" className={'pointer-events-none absolute inset-0 z-10 rounded-[16px] border-2 transition ' + (idx === safeThumb ? 'border-[#6B3CF5]' : 'border-transparent group-hover:border-[#D9CFE8]')} />
                 </button>
               ))}
             </div>
@@ -663,7 +658,7 @@ export default function NonUpholsteredProductPage({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <h3 className="text-[16px] font-medium text-[#2F1E36] mb-3">Габариты</h3>
-            <dl className="divide-y divide-[#EFEBF5] text-[14px]">
+            <dl className="text-[14px]">
               {specRows.map(([label, value]) => (
                 <div key={label} className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">{label}</dt>
@@ -674,7 +669,7 @@ export default function NonUpholsteredProductPage({
           </div>
           <div>
             <h3 className="text-[16px] font-medium text-[#2F1E36] mb-3">{isTable ? 'Материалы и цвета' : 'Материал и цвет'}</h3>
-            <dl className="divide-y divide-[#EFEBF5] text-[14px]">
+            <dl className="text-[14px]">
               {materialRows.map(([label, value]) => (
                 <div key={label} className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">{label}</dt>

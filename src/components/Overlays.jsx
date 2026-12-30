@@ -482,7 +482,7 @@ export function FavoritesDrawer({
         className="w-full max-w-[27.5rem] h-full bg-[#FAF9FC] p-6 flex flex-col justify-between shadow-2xl animate-fade-up"
       >
         <div className="flex-1 overflow-y-auto">
-          <div className="flex items-center justify-between pb-4 border-b border-[#F0EDF1]">
+          <div className="flex items-center justify-between pb-4">
             <div className="text-[26px] font-medium text-[#3F2B46]">
               Избранное{' '}
               <span className="text-[16px] text-[#9C90A2] tabular-nums">
@@ -668,7 +668,7 @@ export function FavoritesDrawer({
         </div>
 
         {favItems.length > 0 && (
-          <div className="pt-4 border-t border-[#F0EDF1]">
+          <div className="pt-4">
             <button
               type="button"
               onClick={() => {

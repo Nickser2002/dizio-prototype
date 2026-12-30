@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import SwatchCheck from '../components/SwatchCheck';
 import QtyInput from '../components/QtyInput';
 import {
   CURATED_SETS,
@@ -177,10 +178,10 @@ export function InlineCuratedSetCard({ set, productId, onOpenSetInCart, onNaviga
                   if (pIdx >= 0) setActivePin(pIdx);
                 }}
                 onClick={() => onNavigate({ page: 'product', productId: item.prod.id })}
-                className={`rounded-[1.125rem] bg-white border p-[0.3125rem] pb-[0.875rem] text-left transition ${
+                className={`rounded-[1.125rem] p-[calc(0.3125rem+1px)] pb-[calc(0.875rem+1px)] text-left transition ${
                   isHighlighted
-                    ? 'border-[#DCD0FF]'
-                    : 'border-[#F4F0FF] hover:border-[#DCD0FF]'
+                    ? 'bg-[var(--accent)]'
+                    : 'bg-[var(--card)] hover:bg-[var(--surface-light)]'
                 }`}
               >
                 <div className="relative h-[8.5rem] w-full rounded-[0.875rem] bg-[#F6F4F9] flex items-center justify-center overflow-hidden">
@@ -458,9 +459,9 @@ export default function UpholsteredProductPage({
             >
               {angles.map((src, idx) => (
                 <button key={src + idx} type="button" onClick={() => setActiveThumb(idx)} aria-label={angleLabels[idx] || 'Ракурс ' + (idx + 1)}
-                  className="group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition">
+                  aria-pressed={idx === safeThumb}
+                  className={'group relative h-[95px] rounded-[16px] bg-[#F5F4F9] overflow-hidden transition ' + (idx === safeThumb ? 'opacity-100 shadow-[var(--shadow-selected)]' : 'opacity-50 hover:opacity-100')}>
                   <img src={src} alt="" className={'w-full h-full ' + (isDetailShot(idx) ? 'object-cover' : 'object-contain p-2 scale-[1.4]')} />
-                  <span aria-hidden="true" className={'pointer-events-none absolute inset-0 z-10 rounded-[16px] border-2 transition ' + (idx === safeThumb ? 'border-[#6B3CF5]' : 'border-transparent group-hover:border-[#D9CFE8]')} />
                 </button>
               ))}
             </div>
@@ -540,8 +541,9 @@ export default function UpholsteredProductPage({
                         return (
                           <button key={sw.name} type="button" title={sw.name} aria-label={fab.name + ': ' + sw.name}
                             onClick={(e) => { e.stopPropagation(); pick(sw.name); }}
-                            className={'w-9 h-9 sm:w-[22px] sm:h-[22px] rounded-full shrink-0 transition ' + (on ? 'ring-2 ring-[#B89BFF] ring-offset-2 ring-offset-[#35233B]' : 'hover:scale-110')}
-                            style={{ backgroundColor: sw.hex }} />
+                            className={'w-9 h-9 sm:w-[22px] sm:h-[22px] rounded-full shrink-0 inline-flex items-center justify-center transition ' + (on ? '' : 'hover:scale-110')}
+                            aria-pressed={on}
+                            style={{ backgroundColor: sw.hex }}>{on && <SwatchCheck hex={sw.hex} />}</button>
                         );
                       })}
                       <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenPopup(fab.id); }} title={'Все оттенки ' + fab.name}
@@ -596,7 +598,7 @@ export default function UpholsteredProductPage({
 
       {/* ===== БЛОК 2, ТАБЫ: ХАРАКТЕРИСТИКИ / О МОДЕЛИ / ГАРАНТИЯ И КАЧЕСТВО (воздух ~3×) ===== */}
       <Reveal as="section" className="mt-[var(--mob-section-gap)] sm:mt-32">
-        <div className="mob-hscroll -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap items-center gap-6 sm:gap-8 border-b border-[#EAE5F0]">
+        <div className="mob-hscroll -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap items-center gap-6 sm:gap-8">
           {[
             { id: 'specs', label: 'Характеристики' },
             { id: 'about', label: 'О модели' },
@@ -608,10 +610,10 @@ export default function UpholsteredProductPage({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`dz-touch-y pb-3.5 text-[16px] font-medium whitespace-nowrap shrink-0 transition border-b-2 -mb-[1px] ${
+                className={`dz-touch-y pb-3.5 text-[16px] font-medium whitespace-nowrap shrink-0 transition ${
                   isAct
-                    ? 'border-[#6B3CF5] text-[#2F1E36]'
-                    : 'border-transparent text-[#9C90A2] hover:text-[#3F2B46]'
+                    ? 'text-[var(--primary)] font-semibold'
+                    : 'text-[#9C90A2] hover:text-[#3F2B46]'
                 }`}
               >
                 {tab.label}
@@ -627,7 +629,7 @@ export default function UpholsteredProductPage({
               <h2 className="text-[16px] font-medium text-[#2F1E36] mb-3">
                 Габариты и назначение
               </h2>
-              <dl className="divide-y divide-[#EFEBF5] text-[14px]">
+              <dl className="text-[14px]">
                 {[
                   ['Ширина', dims.w ? dims.w + ' мм' : ''],
                   ['Глубина', dims.d ? dims.d + ' мм' : ''],
@@ -648,7 +650,7 @@ export default function UpholsteredProductPage({
               <h2 className="text-[16px] font-medium text-[#2F1E36] mb-3">
                 Материалы и обивка
               </h2>
-              <dl className="divide-y divide-[#EFEBF5] text-[14px]">
+              <dl className="text-[14px]">
                 <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-[#9C90A2]">Каркас</dt>
                   <dd className="text-[#2F1E36] font-medium text-right max-w-[70%]">
