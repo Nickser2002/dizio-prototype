@@ -1,11 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import QtyInput from '../components/QtyInput';
+import ProductOrderBlock from '../components/ProductOrderBlock';
 import { CURATED_SETS, PRODUCTS, findProduct, formatRub } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
 import HardFurnitureBlueprintSvg from '../components/HardFurnitureBlueprintSvg';
 import { InlineCuratedSetCard } from './UpholsteredProductPage';
-import { getNonUpholsteredMeta, getTopMaterials, getTopDecorTexture, getBodyTexture } from '../data/nonUpholsteredMeta';
+import {
+  getNonUpholsteredMeta,
+  getTopMaterials,
+  getTopDecorTexture,
+  getBodyTexture,
+  getNonUpholsteredUnitPrice,
+  isNonUpholsteredWholesale,
+} from '../data/nonUpholsteredMeta';
 import TabletopPickerModal from '../components/TabletopPickerModal';
 
 // Карточка мебели без обивки (столы и стулья без обивки) на визуальной базе эталона мягкой мебели.
@@ -26,9 +33,6 @@ function visibleThree(total, selected) {
   if (selected >= 3 && selected < total) idx[2] = selected;
   return idx;
 }
-
-const QTY_PRESETS = [12, 24, 48, 96];
-const WHOLESALE_FROM = 10;
 
 function triggerStubDownload(filename, content, onToast, toastText) {
   try {
@@ -274,9 +278,8 @@ export default function NonUpholsteredProductPage({
   const bodyVisibleIdx = visibleThree(bodyColors.length, bodyIdx);
   const materialName = topMaterials.length > 1 ? topMaterials[Math.min(materialIdx, topMaterials.length - 1)] : null;
 
-  const wholesale = qty >= WHOLESALE_FROM;
-  const unitPrice = wholesale ? meta.price10 : meta.price1;
-  const lineTotal = unitPrice * qty;
+  const wholesale = isNonUpholsteredWholesale(product, qty);
+  const unitPrice = getNonUpholsteredUnitPrice(product, qty) ?? meta.price1;
 
   // Выбранная комплектация одной строкой
   const configParts = [];
@@ -476,18 +479,18 @@ export default function NonUpholsteredProductPage({
             )}
           </div>
 
-          <div className="mt-[27px] -mx-5 h-px bg-[#EEEAF4]" />
+          <div className="mt-[27px] h-px bg-[#EEEAF4]" />
 
           <div className="mt-[21px] flex flex-col gap-[12px]">
             {isTable ? (
               <>
                 {/* Столешница: 3 карточки декоров в ряд; если в таблице два материала (ЛДСП / HPL), материал выбирается компактным переключателем в шапке */}
                 <div data-testid="top-section">
-                  <div className={(topMaterials.length > 1 ? 'min-h-[44px] ' : 'h-[18px] ') + 'flex items-center justify-between gap-4'}>
+                  <div className={(topMaterials.length > 1 ? 'min-h-[44px] ' : 'min-h-[18px] sm:h-[18px] ') + 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-2'}>
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-[14px] leading-[18px] font-medium text-[#3F2B46]">Столешница</span>
                       {topMaterials.length > 1 && (
-                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-grid grid-cols-2 gap-[2px] min-w-[184px] rounded-full bg-[#F1EDF6] p-[4px]">
+                        <div role="group" aria-label="Материал столешницы" data-testid="material-switch" className="inline-grid grid-cols-2 gap-[2px] min-w-[168px] sm:min-w-[184px] rounded-full bg-[#F1EDF6] p-[4px]">
                           {topMaterials.map((matName, mi) => {
                             const on = mi === materialIdx;
                             return (
@@ -496,7 +499,7 @@ export default function NonUpholsteredProductPage({
                                 type="button"
                                 aria-pressed={on}
                                 onClick={() => setMaterialIdx(mi)}
-                                className={'h-[36px] px-[20px] rounded-full text-[14px] leading-[20px] font-medium transition inline-flex items-center justify-center ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
+                                className={'h-[36px] px-4 sm:px-[20px] rounded-full text-[14px] leading-[20px] font-medium transition inline-flex items-center justify-center ' + (on ? 'bg-[#3F2B46] text-white' : 'text-[#3F2B46] hover:bg-[#E7E1EF]')}
                               >
                                 {matName}
                               </button>
@@ -510,7 +513,7 @@ export default function NonUpholsteredProductPage({
                         <span className="text-[12px] leading-[15px] text-[#9C90A2]">{meta.topMaterial}</span>
                       )}
                       {variantCount > 3 && (
-                        <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8]">
+                        <button type="button" onClick={() => setTopPopupOpen(true)} data-testid="all-top-variants" className="text-[14px] leading-[18px] font-medium text-[#6B3CF5] hover:text-[#5528D8] whitespace-nowrap shrink-0">
                           все {variantCount} {variantWord(variantCount)} →
                         </button>
                       )}
@@ -605,31 +608,17 @@ export default function NonUpholsteredProductPage({
           </div>
 
           {/* Блок покупки партии */}
-          <div data-testid="order-block" className="mt-auto flex flex-col rounded-[24px] bg-[#F6F4F9] p-5">
-            <div className="h-11 flex items-center">
-              <div className="w-[152px] h-11 rounded-full bg-white px-1 flex items-center justify-between shrink-0">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Уменьшить количество" className="w-9 h-9 rounded-full bg-[#EEEAF4] text-[#69576F] hover:bg-[#E2DCEE] transition-colors flex items-center justify-center text-[16px]">−</button>
-                <QtyInput value={qty} onCommit={setQty} className="text-[#2F1E36]" />
-                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Увеличить количество" className="w-9 h-9 rounded-full bg-[#6B3CF5] text-white hover:bg-[#5B2EE6] flex items-center justify-center text-[16px]">+</button>
-              </div>
-              <div className="ml-[15px] flex items-center gap-[5px]">
-                {QTY_PRESETS.map((preset) => (
-                  <button key={preset} type="button" onClick={() => setQty(preset)}
-                    className={'w-16 h-9 rounded-full text-[14px] font-medium tabular-nums transition ' + (qty === preset ? 'bg-[#35233B] text-white' : 'bg-white text-[#69576F] hover:text-[#2F1E36]')}>
-                    {preset} шт.
-                  </button>
-                ))}
-              </div>
-              <div data-testid="line-total" className="ml-auto text-[26px] leading-[32px] font-semibold text-[#2F1E36] tabular-nums">{formatRub(lineTotal)}</div>
-            </div>
-            <div data-testid="selected-config" className="mt-4 flex items-center gap-2 text-[14px] leading-[18px] min-w-0">
-              {configDot && <ColorDot color={configDot} size={14} />}
-              <span className="truncate"><span className="text-[#6E6A75]">Выбрано: </span><span className="text-[#1F1B24] font-medium">{configText}</span></span>
-            </div>
-            <button type="button" onClick={handleAddToCart} className="mt-4 h-[52px] w-full rounded-full bg-[#6B3CF5] text-[14px] font-medium text-white hover:bg-[#5B2EE6] transition">
-              Добавить в корзину
-            </button>
-          </div>
+          <ProductOrderBlock
+            qty={qty}
+            onQtyChange={setQty}
+            unitPrice={unitPrice}
+            selectedLabel={configText}
+            colorIndicator={configDot ? <ColorDot color={configDot} size={14} /> : null}
+            onAddToCart={handleAddToCart}
+            className="mt-auto"
+            configClassName="mt-4"
+            buttonClassName="mt-4"
+          />
         </div>
       </div>
 

@@ -272,9 +272,18 @@ export function getNonUpholsteredMeta(product) {
   return NON_UPHOLSTERED_META[product.id] || null;
 }
 
+export const NON_UPHOLSTERED_WHOLESALE_FROM = 10;
+
+// Действует ли оптовая цена для этого тиража мебели без обивки
+export function isNonUpholsteredWholesale(product, qty) {
+  const m = getNonUpholsteredMeta(product);
+  if (!m) return false;
+  return Number(qty) >= NON_UPHOLSTERED_WHOLESALE_FROM && m.price10 < m.price1;
+}
+
 // Цена за штуку для мебели без обивки: от 10 шт. действует оптовая цена из таблицы
 export function getNonUpholsteredUnitPrice(product, qty) {
   const m = getNonUpholsteredMeta(product);
   if (!m) return null;
-  return Number(qty) >= 10 ? m.price10 : m.price1;
+  return Number(qty) >= NON_UPHOLSTERED_WHOLESALE_FROM ? m.price10 : m.price1;
 }
