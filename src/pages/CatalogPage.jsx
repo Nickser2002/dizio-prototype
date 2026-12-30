@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { PRODUCTS } from '../data/dizioData';
 import ProductCard from '../components/ProductCard';
 import { glbHref } from '../data/glbModels';
@@ -37,6 +37,42 @@ export default function CatalogPage({
   const [sortMode, setSortMode] = useState('popular');
   const [seatDropdownOpen, setSeatDropdownOpen] = useState(false);
   const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
+  const [catalogOnly3d, setCatalogOnly3d] = useState(false);
+
+  // Выпадающие списки не обрезаются горизонтальной лентой фильтров на мобилке.
+  useLayoutEffect(() => {
+    if (!seatDropdownOpen && !sortDropdownOpen) return undefined;
+    const place = () => {
+      document.querySelectorAll('.catalog-filter-menu').forEach((menu) => {
+        if (!window.matchMedia('(max-width: 767px)').matches) {
+          menu.removeAttribute('style');
+          return;
+        }
+        const anchor = menu.parentElement.getBoundingClientRect();
+        const width = menu.offsetWidth;
+        const left = Math.max(16, Math.min(anchor.left, document.documentElement.clientWidth - width - 16));
+        menu.style.position = 'fixed';
+        menu.style.top = (anchor.bottom + 4) + 'px';
+        menu.style.left = left + 'px';
+        menu.style.right = 'auto';
+        menu.style.marginTop = '0';
+        menu.style.zIndex = '40';
+        // У контейнера может остаться transform после анимации: компенсируем смещение.
+        const actual = menu.getBoundingClientRect();
+        const dx = left - actual.left;
+        const dy = anchor.bottom + 4 - actual.top;
+        if (Math.abs(dx) > 0.5) menu.style.left = (left + dx) + 'px';
+        if (Math.abs(dy) > 0.5) menu.style.top = (anchor.bottom + 4 + dy) + 'px';
+      });
+    };
+    place();
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    return () => {
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+    };
+  }, [seatDropdownOpen, sortDropdownOpen]);
 
   useEffect(() => {
     setCategory(normalizeCat(initialCategory));
@@ -69,8 +105,11 @@ export default function CatalogPage({
     } else if (sortMode === 'price_desc') {
       items.sort((a, b) => (b.prices[1] || 0) - (a.prices[1] || 0));
     }
+    if (catalogOnly3d) {
+      items = items.filter((p) => glbHref(p.id));
+    }
     return items;
-  }, [category, seatFilter, sortMode]);
+  }, [category, seatFilter, sortMode, catalogOnly3d]);
 
   const activeSeatLabel =
     seatFilter === 'all'
@@ -95,16 +134,17 @@ export default function CatalogPage({
       </Reveal>
 
       {/* Панель фильтров и текстовых табов с фиолетовым подчёркиванием */}
-      <div className="mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+      <div className="catalog-filter-panel mt-[3.25rem] lg:mt-[5rem] pb-[0.875rem] border-b border-[#F0EDF1] flex flex-wrap items-center justify-between gap-4">
+        <div className="mob-hscroll catalog-mobile-filters md:contents -mx-4 px-4 w-[calc(100%+2rem)] flex flex-nowrap items-center gap-2">
         {/* Левый выпадающий фильтр «Высота посадки» */}
-        <div className="relative">
+        <div className="relative max-md:shrink-0 catalog-seat">
           <button
             type="button"
             onClick={() => {
               setSeatDropdownOpen((v) => !v);
               setSortDropdownOpen(false);
             }}
-            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+            className={`catalog-filter-btn h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
               seatDropdownOpen
                 ? 'bg-[#3F2B46] text-white'
                 : seatFilter !== 'all'
@@ -122,7 +162,7 @@ export default function CatalogPage({
           </button>
 
           {seatDropdownOpen && (
-            <div className="absolute left-0 mt-2 w-[14.5rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
+            <div className="catalog-filter-menu absolute left-0 mt-2 w-[14.5rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
               {SEAT_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -134,7 +174,7 @@ export default function CatalogPage({
                     }
                     setSeatDropdownOpen(false);
                   }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
+                  className={`catalog-filter-option w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
                     seatFilter === opt.id
                       ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
                       : 'text-[#69576F] hover:bg-[#FAF9FC]'
@@ -147,8 +187,99 @@ export default function CatalogPage({
           )}
         </div>
 
+        {/* Правый выпадающий фильтр сортировки */}
+        <div className="relative max-md:shrink-0 catalog-sort">
+          <button
+            type="button"
+            onClick={() => {
+              setSortDropdownOpen((v) => !v);
+              setSeatDropdownOpen(false);
+            }}
+            className={`catalog-filter-btn h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
+              sortDropdownOpen
+                ? 'bg-[#3F2B46] text-white'
+                : sortMode !== 'popular'
+                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
+            }`}
+          >
+            <span>{activeSortLabel}</span>
+            <Solar.ChevronDown
+              strokeWidth={1.75}
+              className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
+                sortDropdownOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {sortDropdownOpen && (
+            <div className="catalog-filter-menu absolute right-0 mt-2 w-[13.75rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
+              {SORT_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setSortMode(opt.id);
+                    setSortDropdownOpen(false);
+                  }}
+                  className={`catalog-filter-option w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
+                    sortMode === opt.id
+                      ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
+                      : 'text-[#69576F] hover:bg-[#FAF9FC]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        {/* Переключатель 3D на мобилке, как в каталоге на главной */}
+        <button
+          type="button"
+          aria-pressed={catalogOnly3d || sortMode === 'only_3d'}
+          onClick={() => {
+            if (catalogOnly3d || sortMode === 'only_3d') {
+              setCatalogOnly3d(false);
+              if (sortMode === 'only_3d') setSortMode('popular');
+            } else {
+              setCatalogOnly3d(true);
+            }
+            setSeatDropdownOpen(false);
+            setSortDropdownOpen(false);
+          }}
+          className={'catalog-filter-btn catalog-3d md:hidden h-[2.75rem] shrink-0 rounded-full px-4 text-[14px] whitespace-nowrap transition-colors duration-200 inline-flex items-center justify-center gap-2 ' +
+            (catalogOnly3d || sortMode === 'only_3d' ? 'bg-[#3F2B46] text-white' : 'bg-[#F6F4F9] text-[#3F2B46]')}
+        >
+          <svg
+                          style={{ width: '1rem', height: '1rem' }}
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M10.3851 2.25464L11.7185 2.95435C13.1529 3.70711 13.8701 4.08349 14.2684 4.75983C14.6667 5.43617 14.6667 6.27778 14.6667 7.96101V8.03899C14.6667 9.72222 14.6667 10.5638 14.2684 11.2402C13.8701 11.9165 13.1529 12.2929 11.7185 13.0457L10.3851 13.7454C9.21472 14.3596 8.62951 14.6667 8 14.6667C7.37049 14.6667 6.78528 14.3596 5.61486 13.7454L4.28153 13.0457C2.84708 12.2929 2.12986 11.9165 1.7316 11.2402C1.33333 10.5638 1.33333 9.72222 1.33333 8.03899V7.96101C1.33333 6.27778 1.33333 5.43617 1.7316 4.75983C2.12986 4.08349 2.84708 3.70711 4.28153 2.95435L5.61486 2.25464C6.78528 1.64044 7.37049 1.33333 8 1.33333C8.62951 1.33333 9.21472 1.64044 10.3851 2.25464Z"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                          />
+                          <path
+                            d="M14 5L8 8M8 8L2 5M8 8V14.3333"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+          <span>Только с&nbsp;3D-моделью</span>
+          <span className={'tabular-nums ' + (catalogOnly3d || sortMode === 'only_3d' ? 'text-white/70' : 'text-[#9C90A2]')}>
+            {PRODUCTS.filter((p) => (category === 'Все' || p.category === category) && (seatFilter === 'all' || p.seatType === seatFilter) && glbHref(p.id)).length}
+          </span>
+        </button>
+
+        </div>
+
         {/* Текстовые табы категорий: на мобилке горизонтальный скролл без переноса */}
-        <div className="mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 w-[calc(100%+2rem)] md:w-auto flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-5 md:gap-7">
+        <div className="catalog-categories mob-hscroll -mx-4 px-4 md:mx-0 md:px-0 w-[calc(100%+2rem)] md:w-auto flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-5 md:gap-7">
           {catTabs.map((t) => {
             const isAct = category === t.id;
             return (
@@ -176,53 +307,6 @@ export default function CatalogPage({
           })}
         </div>
 
-        {/* Правый выпадающий фильтр сортировки */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => {
-              setSortDropdownOpen((v) => !v);
-              setSeatDropdownOpen(false);
-            }}
-            className={`h-[2.5rem] min-w-[12.25rem] rounded-full px-[1.625rem] text-[14px] transition-colors duration-200 inline-flex items-center justify-center gap-[0.375rem] ${
-              sortDropdownOpen
-                ? 'bg-[#3F2B46] text-white'
-                : sortMode !== 'popular'
-                ? 'bg-[#EDE7F5] font-medium text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
-                : 'bg-[#F6F4F9] text-[#3F2B46] hover:bg-[#3F2B46] hover:text-white'
-            }`}
-          >
-            <span>{activeSortLabel}</span>
-            <Solar.ChevronDown
-              strokeWidth={1.75}
-              className={`w-[0.9375rem] h-[0.9375rem] shrink-0 transition-transform duration-200 ${
-                sortDropdownOpen ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-
-          {sortDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[13.75rem] rounded-[1.125rem] bg-white p-1.5 shadow-xl z-20">
-              {SORT_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => {
-                    setSortMode(opt.id);
-                    setSortDropdownOpen(false);
-                  }}
-                  className={`w-full rounded-[0.75rem] px-3.5 py-2 text-left text-[14px] transition ${
-                    sortMode === opt.id
-                      ? 'bg-[#F6F4F9] font-medium text-[#3F2B46]'
-                      : 'text-[#69576F] hover:bg-[#FAF9FC]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Полная сетка всех карточек каталога (4 колонки, шаг 12px = 0.75rem, 1-в-1 Figma 1553:1721) */}

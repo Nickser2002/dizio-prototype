@@ -760,12 +760,17 @@ export default function HomePage({
           <button
             type="button"
             onClick={() => handleCategoryTileClick('Диваны')}
-            className="card-lift group relative w-full h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between sm:block"
+            className="card-lift group relative w-full h-[22rem] sm:h-[17.625rem] rounded-[1.5rem] bg-[#F6F4F9] overflow-hidden text-left p-[1.25rem] flex flex-col justify-between sm:block"
           >
             <img
               src={HERO_CATEGORIES[3].img}
               alt="Диваны"
-              className="pointer-events-none absolute left-0 bottom-0 w-[172%] max-w-none h-auto max-h-none sm:w-full sm:max-h-full object-contain object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+              className="pointer-events-none absolute left-0 bottom-0 w-full h-auto max-h-full hidden sm:block object-contain object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+            <img
+              src="./images/catalog/golum/1.jpg"
+              alt="Диваны"
+              className="pointer-events-none absolute max-w-none h-auto sm:hidden mobile-sofa-full"
             />
 
             {/* Текст Диваны и цена сверху слева на мобилке, справа на sm+ */}
@@ -787,7 +792,7 @@ export default function HomePage({
               ↗
             </span>
 
-            <div className="relative z-10 sm:absolute sm:left-[1.25rem] sm:bottom-[1.25rem] text-[14px] text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:drop-shadow-none">
+            <div className="mobile-sofa-count relative z-10 sm:absolute sm:left-[1.25rem] sm:bottom-[1.25rem] text-[14px] text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:drop-shadow-none">
               {HERO_CATEGORIES[3].count}
             </div>
           </button>

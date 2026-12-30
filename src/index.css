@@ -375,3 +375,54 @@
     font-size: var(--mob-fs-h2) !important;
   }
 }
+
+/* Мобильная карточка «Диваны»: целый левый подлокотник и низ дивана */
+@media (max-width: 639px) {
+  .mobile-sofa-full {
+    width: 158%;
+    left: calc(16px - 158% * 0.1157);
+    bottom: 48px;
+    transform: translateY(30.9%);
+  }
+  .mobile-sofa-count {
+    color: #3F2B46;
+    filter: none;
+  }
+}
+
+/* Каталог: категории сверху, все фильтры одной строкой с горизонтальным скроллом */
+@media (max-width: 767px) {
+  .catalog-filter-panel {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .catalog-categories {
+    order: 1;
+  }
+  .catalog-mobile-filters {
+    order: 2;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .catalog-sort { order: 1; }
+  .catalog-3d { order: 2; }
+  .catalog-seat { order: 3; }
+  .catalog-filter-btn {
+    height: 44px;
+    min-width: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    white-space: nowrap;
+  }
+  .catalog-filter-option {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 768px) {
+  .catalog-seat { order: 1; }
+  .catalog-categories { order: 2; }
+  .catalog-sort { order: 3; }
+}
