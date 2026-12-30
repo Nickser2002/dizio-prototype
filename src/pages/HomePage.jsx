@@ -765,7 +765,7 @@ export default function HomePage({
             <img
               src={HERO_CATEGORIES[3].img}
               alt="Диваны"
-              className="pointer-events-none absolute right-2 bottom-0 w-[86%] max-h-[64%] sm:right-auto sm:left-0 sm:w-full sm:h-auto sm:max-h-full object-contain object-right-bottom sm:object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
+              className="pointer-events-none absolute -right-[24%] bottom-0 w-[132%] max-w-none h-auto max-h-[76%] sm:right-auto sm:left-0 sm:w-full sm:max-h-full object-contain object-right-bottom sm:object-left-bottom transition-transform duration-500 group-hover:scale-[1.02]"
             />
 
             {/* Текст Диваны и цена сверху слева на мобилке, справа на sm+ */}
@@ -787,7 +787,7 @@ export default function HomePage({
               ↗
             </span>
 
-            <div className="relative z-10 sm:absolute sm:left-[1.25rem] sm:bottom-[1.25rem] text-[14px] text-[#9C90A2] sm:text-white/90">
+            <div className="relative z-10 sm:absolute sm:left-[1.25rem] sm:bottom-[1.25rem] text-[14px] text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:drop-shadow-none">
               {HERO_CATEGORIES[3].count}
             </div>
           </button>
@@ -1399,7 +1399,7 @@ export default function HomePage({
                   </div>
 
                   <p
-                    className={`mt-3 sm:mt-4 text-[13px] sm:text-[14px] font-normal leading-[1.38] sm:leading-[1.4] text-[#69576F] min-h-[2.76em] max-w-none sm:${card.descMaxW}`}
+                    className={`mt-3 sm:mt-4 text-[12px] tracking-[-0.01em] sm:tracking-normal sm:text-[14px] font-normal leading-[1.38] sm:leading-[1.4] text-[#69576F] min-h-[2.76em] max-w-none sm:${card.descMaxW}`}
                   >
                     {fixWidows(card.desc)}
                   </p>
